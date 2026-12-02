@@ -35,10 +35,6 @@ window.BridgifyRoles = {
      "div.trust-copy > h2"
     ],
     [
-     "sub",
-     "div.trust-copy > p"
-    ],
-    [
      "content",
      "div.trust-stat"
     ],
