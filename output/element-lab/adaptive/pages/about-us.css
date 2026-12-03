@@ -24,11 +24,10 @@
 
   /* The hub feeds the three partner types: one row of three tiles under it, joined by lines as on desktop */
   html body #top .wm-hub:not(#ad-x){position:relative!important;margin-inline:auto!important}
-  html body #top .wm-hub::after{content:"";position:absolute;left:50%;top:100%;width:1px;height:16px;background:rgba(244,102,73,.6)}
-  html body #top .wm-brands:not(#ad-x){display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important;position:relative!important;margin-top:32px!important}
-  html body #top .wm-brands::before{content:"";position:absolute;top:-16px;left:calc(100% / 6);right:calc(100% / 6);height:1px;background:rgba(244,102,73,.6)}
+  /* the hub, bus and drop lines are drawn and animated by about-globe.js (.wm-pflow) */
+  html body #top .wm-hub::after,html body #top .wm-brands::before,html body #top .wm-brand::before{display:none!important}
+  html body #top .wm-brands:not(#ad-x){display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:16px 8px!important;position:relative!important;margin-top:48px!important}
   html body #top .wm-brand:not(#ad-x){position:relative!important;flex-direction:column!important;justify-content:center!important;align-items:center!important;gap:8px!important;height:auto!important;min-height:80px!important;padding:12px 6px!important;text-align:center}
-  html body #top .wm-brand::before{content:"";position:absolute;bottom:100%;left:50%;width:1px;height:16px;background:rgba(244,102,73,.6)}
   html body #top .wm-brand>b{font-size:14px!important;line-height:18px!important;margin:0!important}
 
   /* Our mission, scene 2 (partners' own channels): three cards of one height; under each, its name and the

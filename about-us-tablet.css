@@ -28,6 +28,6 @@
   /* 1 · Hero: no badge row; the map and the Bridgify > Banks / Airlines / Super apps scene on the 32px line, small enough for one screen; wires run from the pins into Bridgify and out to the brands */
   html body:not(#bf-lab) section#top .ab-proof:not(#x):not(#y){display:none!important}
   html body:not(#bf-lab) section#top .wm:not(#x):not(#y){width:100%!important;max-width:none!important;margin:0!important;justify-self:stretch!important;gap:28px!important}
-  html body:not(#bf-lab) section#top .wm-map:not(#x):not(#y){width:62%!important;margin:0 auto!important}
+  html body:not(#bf-lab) section#top .wm-map:not(#x):not(#y){width:100%!important;margin:0 auto!important}
   html body:not(#bf-lab) section#top .wm-cap:not(#x):not(#y){font-size:20px!important;line-height:1.3!important;margin-top:8px!important}
 }

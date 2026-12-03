@@ -47,3 +47,7 @@ html body .demo-page .af-field [aria-invalid=true]:not(#x){border-color:#ff8a6b!
 @media(min-width:1000px){.demo-page .apply-form>.af-actions{margin-top:clamp(28px,4vh,40px)}}
 /* job.css hides every direct child of a finished page except #apply-done, but on this page #apply-done sits inside .apply-body */
 html body main.job-page.demo-page.is-done>.apply-body:not(#x){display:block!important}
+
+/* Confirmation: the message sits in the middle of the screen, vertically as well */
+html body main.job-page.demo-page.is-done:not(#x){min-height:100svh;display:flex!important;flex-direction:column;justify-content:center;align-items:stretch;padding-top:96px;padding-bottom:48px;box-sizing:border-box}
+html body main.demo-page.is-done>.apply-body:not(#x){padding-top:0;padding-bottom:0;width:100%;max-width:none;margin-inline:0;box-sizing:border-box}

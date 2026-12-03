@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tablet review · home</title>
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box}
+body{margin:0;background:#0d0908;color:#eee9de;font:14px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.top{position:sticky;top:0;z-index:9;display:flex;gap:16px;align-items:center;flex-wrap:wrap;padding:12px 20px;background:#160f0d;border-bottom:1px solid #f6c8b533}
+.top b{color:#FFB194}.top button{padding:8px 14px;border:1px solid #f6c8b566;border-radius:8px;background:#0d0908;color:#eee9de;font:inherit;cursor:pointer}
+.top button:hover{border-color:#F46649}
+.unit{padding:28px 20px 36px;border-bottom:1px solid #f6c8b522}
+.unit h2{margin:0 0 4px;font-size:18px;font-weight:600;color:#FFB194}
+.unit p{margin:0 0 16px;color:#C7B5A5;max-width:900px}
+.opts{display:flex;gap:28px;align-items:flex-start;overflow-x:auto;padding-bottom:8px}
+.opt{flex:none}
+.opt label{display:flex;align-items:center;gap:8px;margin-bottom:8px;font-weight:600;cursor:pointer}
+.opt label input{accent-color:#F46649;width:18px;height:18px}
+.opt .m{margin:0 0 8px;font-size:13px;color:#C7B5A5}
+.opt .m i{font-style:normal;padding:2px 8px;border-radius:999px;border:1px solid #f6c8b566;margin-left:6px}
+.ok{color:#9fd0a6!important;border-color:#9fd0a6!important}.bad{color:#F46649!important;border-color:#F46649!important}
+.fr{position:relative;overflow:hidden;border:2px solid #f6c8b566;border-radius:22px;background:#000;box-shadow:0 14px 36px #000a}
+.fr.sel{border-color:#F46649;box-shadow:0 0 0 3px #f4664955,0 14px 36px #000a}
+.fr iframe{position:absolute;left:0;top:0;width:834px;height:1194px;border:0;transform-origin:0 0;background:#160f0d}
+.fr:after{content:"";position:absolute;left:0;right:0;top:calc(var(--s)*1130px + var(--s)*64px - 1px);height:0;border-top:1px dashed #ffffff55;pointer-events:none}
+.note{margin-top:10px;max-width:420px}
+.note textarea{width:100%;min-height:44px;padding:8px;border:1px solid #f6c8b533;border-radius:8px;background:#0d0908;color:#eee9de;font:inherit}
+#out{display:none;margin:20px;padding:14px;border:1px solid #f6c8b566;border-radius:10px;background:#160f0d;white-space:pre-wrap}
+</style></head><body>
+<div class="top"><b>Tablet · home · iPad 834×1194</b><span>הקו המקווקו = סוף המסך (מתחת להדר). בחר אפשרות בכל סקשן.</span>
+<label>Scale <input id="sc" type="range" min="30" max="60" value="42"></label><button id="copy">Copy my choices</button></div>
+<div id="out"></div><div id="units"></div>
+<script>
+const FIT='min-height:calc(100vh - 64px)!important;display:flex!important;flex-direction:column!important;justify-content:center!important;box-sizing:border-box!important;';
+const UNITS=[
+ {id:'home',target:1194,name:'1 · Hero',about:'1258px, קצת יותר ממסך (המסך כולל את ההדר). צריך לקצר ב-60px.',sel:'#home',opts:[
+  {label:'A · פחות ריפוד למעלה',css:'html body #home.hero:not(#x){padding-top:112px!important;padding-bottom:80px!important;min-height:1194px!important}'},
+  {label:'B · ריפוד מצומצם בשני הצדדים, ממורכז',css:'html body #home.hero:not(#x){padding-top:88px!important;padding-bottom:48px!important;min-height:1194px!important}'}]},
+ {id:'sources',name:'2 · Sources (Global supply through one integration)',about:'451px, 0.4 מסך. נראה כמו חצי סקשן.',sel:'#sources',opts:[
+  {label:'A · ממורכז במסך מלא',css:'#sources{'+FIT+'}'},
+  {label:'B · מספרים גדולים במסך מלא',css:'#sources{'+FIT+'}#sources .trust-stat strong{font-size:48px!important;line-height:1.05!important}#sources .trust-stat{min-height:0!important;padding-top:20px!important;padding-bottom:20px!important}'}]},
+ {id:'opportunity-study',name:'3 · Opportunity (Your customers already book experiences)',about:'1776px, 1.57 מסך: שני פאנלים אחד מתחת לשני.',sel:'#opportunity-study',opts:[
+  {label:'A · פאנל אחד, החלפה בין השניים',tabs:{item:'.pb-panel',labels:['Building it yourself','With Bridgify'],parent:'.pb-panels'},css:'#opportunity-study .pb-panels{display:block!important}html body #opportunity-study:not(#x){padding-top:40px!important;padding-bottom:40px!important}html body #opportunity-study .pb-head:not(#x){margin-bottom:16px!important}html body #opportunity-study .pb-panel:not(#x){padding:16px!important}html body #opportunity-study .pb-bar:not(#x){margin-top:0!important;margin-bottom:16px!important}'},
+  {label:'B · שני הפאנלים זה לצד זה, טקסט קטן יותר',css:'#opportunity-study .pb-panels{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:16px!important}#opportunity-study .pb-panel{padding:16px!important}'}]},
+ {id:'why-bridgify',name:'4 · Why Bridgify (Everything between global supply and your customer)',about:'3226px, 2.85 מסך: ארבעה שלבים מוערמים.',sel:'#why-bridgify',opts:[
+  {label:'A · שלב אחד בכל פעם, 4 לשוניות',tabs:{item:'.wy-step',labels:['Aggregate','Normalize','Distribute','Personalize'],parent:'.wy-body'},css:'#why-bridgify{padding-top:64px!important;padding-bottom:64px!important}#why-bridgify .wy-sticky{gap:16px!important}#why-bridgify .wy-body{display:block!important}#why-bridgify .wy-step{margin-top:0!important}#why-bridgify .wy-copy{margin-bottom:12px!important}#why-bridgify .wy-copy p{font-size:15px!important}'}]},
+ {id:'personalization',name:'5 · Personalization (Don\'t give travelers a library)',about:'869px, 0.77 מסך.',sel:'#personalization',opts:[
+  {label:'A · ממורכז במסך מלא',css:'#personalization{'+FIT+'}'}]},
+ {id:'products',name:'6 · Products (Three products. One connected layer.)',about:'2438px, 2.16 מסך: שלושה כרטיסים אחד מתחת לשני.',sel:'#products',opts:[
+  {label:'A · מוצר אחד בכל פעם, 3 לשוניות',tabs:{item:'.pr-card',labels:['Experiences API','White-Label Marketplace','AIyelet'],parent:'.pr-grid'},css:'#products{padding-top:64px!important;padding-bottom:64px!important}#products .pr-grid{display:block!important}'}]},
+ {id:'audiences',name:'7 · Audiences (Built for brands that already have the traveler)',about:'984px, 0.87 מסך.',sel:'#audiences',opts:[
+  {label:'A · ממורכז במסך מלא',css:'#audiences{'+FIT+'}'}]},
+ {id:'marketplace-results',name:'8 · Results (What White-Label partners see)',about:'1534px, 1.36 מסך: סצנה נעוצה עם אורך גלילה.',sel:'#marketplace-results',opts:[
+  {label:'A · בלי נעיצה, מסך אחד',css:'#marketplace-results.v2e-scroll-ready{height:auto!important;overflow:hidden!important}#marketplace-results .v2e-stage{position:relative!important;top:auto!important}#marketplace-results{'+FIT+'}'}]},
+ {id:'security',name:'9-10 · Security + FAQ',about:'Security 412px (0.36) ו-FAQ 582px (0.52): שניהם קצרים מחצי מסך.',sel:'#security',opts:[
+  {label:'A · כל אחד ממורכז במסך מלא',css:'#security,#faq{'+FIT+'}'},
+  {label:'B · שניהם יחד במסך אחד',merge:['#security','#faq'],css:'.dp-merge{'+FIT+'}#security,#faq{min-height:0!important;padding-top:48px!important;padding-bottom:48px!important}'}]},
+ {id:'home-cta',name:'11 · CTA (Tell us who your customers are)',about:'897px, 0.79 מסך.',sel:'#home-cta',opts:[
+  {label:'A · ממורכז במסך מלא',css:'#home-cta{'+FIT+'}'}]}
+];
+const PAGE='index-v2.html?version=2';
+const st=JSON.parse(localStorage.getItem('tabletHome')||'{}');
+const sc=document.getElementById('sc');let S=.42;
+function frameBox(f){f.style.width=834*S+'px';f.style.height=1194*S+'px';f.style.setProperty('--s',S);f.querySelector('iframe').style.transform=`scale(${S})`}
+function tabify(doc,o){const items=[...doc.querySelectorAll(o.tabs.item)];if(!items.length)return;const par=doc.querySelector(o.tabs.parent)||items[0].parentElement;
+ const bar=doc.createElement('div');bar.style.cssText='display:flex;gap:8px;margin:0 0 16px;flex-wrap:wrap;position:relative;z-index:5';
+ let cur=0,timer;const show=i=>{cur=i;items.forEach((e,j)=>{e.style.display=j===i?'':'none';if(j===i){e.style.opacity='1';e.style.transform='none';e.classList.add('is-active')}else e.classList.remove('is-active')});[...bar.children].forEach((b,j)=>{b.style.background=j===i?'linear-gradient(105deg,#ff9862,#f46649)':'#160e0b';b.style.color=j===i?'#180F10':'#EEE9DE'})};
+ o.tabs.labels.slice(0,items.length).forEach((t,i)=>{const b=doc.createElement('button');b.textContent=t;b.style.cssText='height:40px;padding:0 18px;border:1px solid #f6c8b5aa;border-radius:999px;font:550 14px Sofia,sans-serif;cursor:pointer';b.onclick=()=>{clearInterval(timer);show(i)};bar.append(b)});
+ par.parentElement.insertBefore(bar,par);show(0);timer=setInterval(()=>show((cur+1)%items.length),5000)}
+function burger(doc){const h=doc.querySelector('header.top'),nav=h.querySelector('nav');const b=doc.createElement('button');b.setAttribute('aria-label','Menu');b.innerHTML='<i></i><i></i><i></i>';b.style.cssText='margin-left:12px;width:44px;height:44px;border:1px solid #f6c8b5aa;border-radius:12px;background:#160e0b;display:inline-flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;cursor:pointer';b.querySelectorAll('i').forEach(i=>i.style.cssText='display:block;width:20px;height:1.5px;background:#EEE9DE;border-radius:1px');
+ (h.querySelector('.nav-actions')||h).after(b);const m=doc.createElement('div');m.style.cssText='position:fixed;left:0;right:0;top:64px;bottom:0;background:#160f0d;z-index:99999;padding:24px 32px;display:none;overflow:auto';
+ [...nav.querySelectorAll('summary')].forEach(sm=>{const g=doc.createElement('div');g.style.cssText='border-bottom:1px solid #f6c8b522;padding:18px 0';g.innerHTML='<div style="font:550 20px Sofia,sans-serif;color:#EEE9DE;letter-spacing:.06em">'+sm.textContent+'</div>';m.append(g)});
+ [...nav.children].filter(e=>e.tagName==='A').forEach(a=>{const g=doc.createElement('div');g.style.cssText='border-bottom:1px solid #f6c8b522;padding:18px 0;font:550 20px Sofia,sans-serif;color:#EEE9DE;letter-spacing:.06em';g.textContent=a.textContent;m.append(g)});
+ doc.body.append(m);b.onclick=()=>{m.style.display=m.style.display==='none'?'block':'none'}}
+function merge(doc,ids){const [a,b]=ids.map(s=>doc.querySelector(s));if(!a||!b)return;const w=doc.createElement('div');w.className='dp-merge';a.parentElement.insertBefore(w,a);w.append(a,b)}
+function setup(u,o,fr){const ifr=fr.querySelector('iframe'),m=fr.parentElement.querySelector('.m');
+ ifr.onload=()=>{const doc=ifr.contentDocument,win=ifr.contentWindow;
+  const s=doc.createElement('style');s.textContent='html{scroll-behavior:auto!important;scrollbar-width:none}::-webkit-scrollbar{display:none}'+(o.css||'');doc.head.append(s);
+  if(o.js==='hamburger')burger(doc);if(o.merge)merge(doc,o.merge);if(o.tabs)tabify(doc,o);
+  const go=()=>{if(u.id==='header'){win.scrollTo(0,0);return}const e=doc.querySelector(u.sel);if(e)win.scrollTo(0,e.getBoundingClientRect().top+win.scrollY-64)};
+  const meas=()=>{const e=(o.merge?doc.querySelector('.dp-merge'):null)||doc.querySelector(u.sel);if(u.id==='header'){const hh=Math.round(e.getBoundingClientRect().height);m.querySelector('i').textContent=hh+'px';m.querySelector('i').className=hh<=64?'ok':'bad';return}if(!e)return;const h=Math.round(e.getBoundingClientRect().height),r=h/(u.target||1130);
+   m.querySelector('i').textContent=`${h}px · ${r.toFixed(2)} מסך`;m.querySelector('i').className=(r>=.9&&r<=1.03)?'ok':'bad'};
+  [900,1800,2800].forEach(t=>setTimeout(()=>{go();meas()},t))}}
+function build(){const root=document.getElementById('units');root.innerHTML='';
+ UNITS.forEach(u=>{const sec=document.createElement('section');sec.className='unit';sec.innerHTML=`<h2>${u.name}</h2><p>${u.about}</p><div class="opts"></div>`;const row=sec.querySelector('.opts');
+  const all=[{label:'היום',css:''},...u.opts];
+  all.forEach((o,i)=>{const key=u.id+':'+i,box=document.createElement('div');box.className='opt';
+   box.innerHTML=`<label><input type="radio" name="${u.id}" ${st[u.id]===i||(st[u.id]===undefined&&i===0)?'checked':''}> ${o.label}</label><div class="m">גובה<i>…</i></div><div class="fr"><iframe></iframe></div>`;
+   row.append(box);const fr=box.querySelector('.fr');frameBox(fr);
+   box.querySelector('input').onchange=()=>{st[u.id]=i;localStorage.setItem('tabletHome',JSON.stringify(st));mark()};
+   const io=new IntersectionObserver(([e])=>{if(e.isIntersecting){io.disconnect();setup(u,o,fr);fr.querySelector('iframe').src=PAGE}},{rootMargin:'400px'});io.observe(fr)});
+  const nt=document.createElement('div');nt.className='note';nt.innerHTML='<textarea placeholder="הערה לסקשן הזה (אופציונלי)"></textarea>';nt.querySelector('textarea').value=st[u.id+'_note']||'';nt.querySelector('textarea').oninput=e=>{st[u.id+'_note']=e.target.value;localStorage.setItem('tabletHome',JSON.stringify(st))};sec.append(nt);root.append(sec)});mark()}
+function mark(){document.querySelectorAll('.unit').forEach((sec,k)=>{const u=UNITS[k];sec.querySelectorAll('.opt').forEach((b,i)=>b.querySelector('.fr').classList.toggle('sel',(st[u.id]??0)===i))})}
+sc.oninput=()=>{S=sc.value/100;document.querySelectorAll('.fr').forEach(frameBox)};
+document.getElementById('copy').onclick=()=>{const t=UNITS.map(u=>{const i=st[u.id]??0;return `${u.name}: ${i===0?'להשאיר כמו שהיום':u.opts[i-1].label}${st[u.id+'_note']?' | הערה: '+st[u.id+'_note']:''}`}).join('\n');const o=document.getElementById('out');o.style.display='block';o.textContent=t;navigator.clipboard?.writeText(t)};
+build();
+</script></body></html>

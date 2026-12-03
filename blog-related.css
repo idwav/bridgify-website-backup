@@ -1,0 +1,81 @@
+/* Keep reading carousel (blog articles) */
+.blog-related .br-head{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.blog-related .br-head h2{margin:0}
+.br-nav{display:flex;gap:10px}
+.br-nav button{width:44px;height:44px;display:grid;place-items:center;padding:0;border-radius:50%;border:1px solid #f6c8b57a;background:radial-gradient(at 100% 0%,#ff896238,#0000 48%),#160e0b88;color:#f48665;cursor:pointer;transition:opacity .2s,border-color .2s}
+.br-nav button svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.br-nav button:hover:not(:disabled){border-color:#f46649}
+.br-nav button:disabled{opacity:.35;cursor:default}
+.br-nav button:focus-visible{outline:2px solid #f46649;outline-offset:3px}
+.br-track{display:flex;gap:24px;margin-top:28px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:4px}
+.br-track::-webkit-scrollbar{display:none}
+.br-track{gap:16px;margin-top:20px}
+.br-card{flex:0 0 min(260px,74%);scroll-snap-align:start}
+.br-card .blog-card-image{aspect-ratio:16/10}
+.br-card .blog-card-copy{padding:16px}
+.br-card h3{margin:10px 0 8px;font-size:var(--type-body);line-height:1.35}
+.br-card .blog-meta{font-size:13px}
+.br-card .blog-link{margin-top:12px;font-size:var(--type-small)}
+.br-card.is-soon .blog-link{opacity:.7}
+@media(prefers-reduced-motion:reduce){.br-track{scroll-behavior:auto}}
+.br-card h3{display:block;-webkit-line-clamp:unset;overflow:visible}
+.br-nav[hidden]{display:none}
+
+/* compact: a thumbnail beside the title, one short row of cards */
+.br-track{margin-top:16px}
+.br-card{flex:0 0 min(320px,82%);flex-direction:row;align-items:stretch}
+.br-card .blog-card-image{flex:0 0 96px;aspect-ratio:auto;height:auto;min-height:96px}
+.br-card .blog-card-copy{padding:12px 14px;justify-content:center;gap:2px}
+.br-card .blog-category{font-size:var(--type-eyebrow)}
+.br-card h3{margin:4px 0 0;font-size:15px;line-height:1.3}
+.br-card .blog-meta{display:none}
+.br-card .blog-link{margin-top:6px;font-size:13px}
+.br-card{flex:0 0 min(380px,86%)}
+.br-card .blog-category{display:none}
+.br-card .blog-card-image{flex:0 0 84px;min-height:84px}
+.br-card .blog-card-copy{padding:10px 14px}
+.br-card h3{margin:0;font-size:15px}
+.br-card .blog-link:not(.soon){display:none}
+.br-card .blog-link.soon{margin-top:4px;font-size:12px}
+.br-card{flex:0 0 min(440px,88%)}
+.br-card .blog-card-image{flex-basis:96px;min-height:0}
+.br-card .blog-link.soon{margin-top:2px}
+
+/* Our language: glass cards with the pale edge, the heading to the cards at the content gap, the title in the middle and "Coming soon" at the bottom */
+.blog-related .br-head{margin-bottom:0}
+.blog-related .br-head h2{margin:0}
+.br-track{margin-top:32px;gap:16px}
+html body .blog-related .br-card:not(#x){background:radial-gradient(at 100% 0%,#ff896238,#0000 48%),radial-gradient(at 0% 100%,#ff78532e,#0000 42%),linear-gradient(115deg,#fff8f114,#0000 60%),#160e0b88;border:1px solid #f6c8b57a!important;box-shadow:inset 0 1px 1px #fff1da55,inset 0 -1px 1px #ff997b33,0 6px 18px #0002!important;border-radius:14px;min-height:104px}
+.br-card .blog-card-image{flex:0 0 112px;border-radius:0;background:#1c1415}
+.br-card .blog-card-copy{position:relative;justify-content:center;padding:14px 16px}
+.br-card .blog-link.soon{position:absolute;left:16px;right:16px;bottom:10px;margin:0;font-size:12px}
+.br-card.is-soon .blog-card-copy{padding-bottom:30px;padding-top:30px}
+.br-card.is-soon .blog-card-image img{filter:saturate(.7) brightness(.85)}
+html body .blog-related .br-card:not(#x){height:124px;min-height:0}
+.br-card.is-soon .blog-card-copy{padding:14px 16px 30px}
+.br-card:not(.is-soon) .blog-card-copy{padding:14px 16px 30px}
+.br-card{flex:0 0 min(480px,90%)}
+html body .blog-related .br-card:not(#x){height:112px}
+.br-card .blog-card-copy,.br-card.is-soon .blog-card-copy,.br-card:not(.is-soon) .blog-card-copy{padding:14px 16px}
+html body .br-card .blog-link.soon:not(#x){min-height:0;height:auto;padding:0;line-height:1.2;display:block;bottom:10px}
+@media(max-width:599px){
+  html body .blog-related .br-card:not(#x){height:auto;min-height:124px}
+  html body .br-card .blog-link.soon:not(#x){position:static;margin-top:6px}
+  .br-card .blog-card-image{flex-basis:88px}
+}
+
+/* it reads as a carousel: the next card peeks in behind a fade, the arrows are clear and dots show the position */
+.blog-related{position:relative}
+.br-track{padding-right:8px}
+.blog-related.br-more .br-track{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 72px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 72px),transparent)}
+.br-nav button{width:48px;height:48px}
+.br-nav button:not(:disabled){border-color:#f46649;color:#ffba9b}
+.br-dots{display:flex;gap:8px;margin-top:16px}
+.br-dots i{width:8px;height:8px;border-radius:50%;border:1px solid #f6c8b57a;background:transparent;transition:background .2s,width .2s}
+.br-dots i.on{width:22px;border-radius:8px;background:#f46649;border-color:#f46649}
+html body .br-card .blog-link.soon:not(#x){bottom:8px}
+@media(max-width:599px){
+  html body .blog-related .br-card:not(#x){min-height:144px}
+  html body .br-card .blog-link.soon:not(#x){position:absolute;margin:0}
+  .br-card .blog-card-copy,.br-card.is-soon .blog-card-copy{padding:14px 14px 30px}
+}
