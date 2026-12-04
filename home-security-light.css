@@ -7,3 +7,11 @@ html body #security .v2-ink:not(#x){color:#F48B73!important;background-image:lin
 html body #security .sec2-badges li:not(#x){border:1px solid #f6c8b559!important;background:linear-gradient(115deg,#fff8f10c,#0000 60%),#00000030!important}
 html body #security .sec2-seal b:not(#x),html body #security .sec2-seal text:not(#x){color:#EEE9DE!important;fill:#EEE9DE!important}
 html body #security .sec2-seal:not(#x){color:#F46649!important}
+
+/* Copy v4 (Dec 2026): the body line under the heading, and the ISO badge now names the standard (two lines in the seal). */
+html body #security .sec2-copy>p:not(#x){margin:24px 0 0;max-width:520px;font:400 16px/1.55 Sofia,sans-serif;color:#d7c9bd}
+html body #security .sec2-seal b:not(#x){text-align:center}
+/* Products guide: the channels line reads as its own short paragraph under the three product answers */
+html body #products .pr-guide>.pr-guide-more{display:block;margin-top:12px}
+/* Desktop: the inner dashed ring is wider so it clears the badge text ("ISO 27001" in two lines) */
+@media(min-width:901px){html body #security .sec2-seal circle+circle{r:45px}}

@@ -150,6 +150,10 @@ window.BridgifyRoles = {
      "#sec2-title"
     ],
     [
+     "text",
+     "div.sec2-copy > p"
+    ],
+    [
      "content",
      "ul.sec2-badges"
     ]

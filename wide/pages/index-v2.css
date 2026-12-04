@@ -382,7 +382,7 @@
   html body #products > header:nth-child(1) > span:nth-child(1) { margin-top: 0px !important; margin-bottom: 0px !important; }
   html body #v2p-title { margin-top: 16px !important; margin-bottom: 0px !important; }
   html body #products > header:nth-child(1) > p:nth-child(3) { margin-top: 24px !important; margin-bottom: 0px !important; }
-  html body #products > div:nth-child(2) { margin-top: -56px !important; margin-bottom: 0px !important; }
+  html body #products > div:nth-child(2) { margin-top: 48px !important; margin-bottom: 0px !important; }
   html body #audiences { padding-top: 80px !important; padding-bottom: 80px !important; row-gap: 0px !important; }
   html body #audiences > div:nth-child(1) { margin-top: 0px !important; margin-bottom: 0px !important; padding-top: 0px !important; padding-bottom: 0px !important; }
   html body #audiences > div:nth-child(1) > div:nth-child(1) { margin-top: 0px !important; margin-bottom: 0px !important; padding-top: 0px !important; padding-bottom: 0px !important; row-gap: 0px !important; }
@@ -397,7 +397,8 @@
   html body #marketplace-results > div:nth-child(1) > div:nth-child(2) { margin-bottom: 0px !important; }
   html body #security > div:nth-child(1) > div:nth-child(1) { margin-top: 0px !important; padding-top: 0px !important; row-gap: 0px !important; }
   html body #security > div:nth-child(1) > div:nth-child(1) > span:nth-child(1) { margin-top: 0px !important; margin-bottom: 0px !important; }
-  html body #sec2-title { margin-top: 16px !important; }
+  html body #sec2-title { margin-top: 16px !important; margin-bottom: 0px !important; }
+  html body #security > div:nth-child(1) > div:nth-child(1) > p:nth-child(3) { margin-top: 24px !important; }
   html body #security > div:nth-child(1) > ul:nth-child(2) { margin-bottom: 0px !important; }
   html body #faq { padding-top: 80px !important; padding-bottom: 80px !important; }
   html body #faq > div:nth-child(1) { margin-top: 0px !important; margin-bottom: 0px !important; padding-top: 0px !important; padding-bottom: 0px !important; }
@@ -493,7 +494,8 @@
   html body #marketplace-results > div:nth-child(1) > div:nth-child(2) { margin-bottom: 0px !important; }
   html body #security > div:nth-child(1) > div:nth-child(1) { margin-top: 0px !important; padding-top: 0px !important; row-gap: 0px !important; }
   html body #security > div:nth-child(1) > div:nth-child(1) > span:nth-child(1) { margin-top: 0px !important; margin-bottom: 0px !important; }
-  html body #sec2-title { margin-top: 24px !important; }
+  html body #sec2-title { margin-top: 24px !important; margin-bottom: 0px !important; }
+  html body #security > div:nth-child(1) > div:nth-child(1) > p:nth-child(3) { margin-top: 32px !important; }
   html body #security > div:nth-child(1) > ul:nth-child(2) { margin-bottom: 0px !important; }
   html body #faq { padding-top: 96px !important; padding-bottom: 96px !important; }
   html body #faq > div:nth-child(1) { margin-top: 0px !important; margin-bottom: 0px !important; padding-top: 0px !important; padding-bottom: 0px !important; }

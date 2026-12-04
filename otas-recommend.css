@@ -47,34 +47,6 @@ html body .rc-six .rc-doc:not(#x){display:flex;flex-direction:column}
 .rc-scan small{display:block;font-size:11px;font-weight:400;color:#5d4f4a;margin-top:3px}
 .rc-qr{flex:0 0 58px;width:58px;height:58px}
 .rc-qr path{fill:#180f10}
-@media(min-width:600px) and (max-width:900px){
-  html body #section-3 .rc-six:not(#x){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:16px}
-  html body #section-3 .rc-six>:is(.rc-context,.rc-status):not(#x){grid-column:1/-1}
-  html body #section-3 .rc-six>:is(.rc-stages,.rc-screens):not(#x){display:contents}
-  html body #section-3 .rc-six .rc-stages>svg:not(#x){display:none}
-  html body #section-3 .rc-six .rc-stages>div:not(#x){grid-row:2;align-self:end;margin-bottom:24px;padding-bottom:24px}
-  html body #section-3 .rc-six .rc-stages>div:nth-of-type(n+4):not(#x){grid-row:4;margin-top:32px}
-  html body #section-3 .rc-six .rc-screens>*:not(#x){grid-row:3}
-  html body #section-3 .rc-six .rc-screens>:nth-child(n+4):not(#x){grid-row:5}
-  html body #section-3 .rc-six :is(.rc-stages>div:nth-of-type(3n+1),.rc-screens>:nth-child(3n+1)):not(#x){grid-column:1}
-  html body #section-3 .rc-six :is(.rc-stages>div:nth-of-type(3n+2),.rc-screens>:nth-child(3n+2)):not(#x){grid-column:2}
-  html body #section-3 .rc-six :is(.rc-stages>div:nth-of-type(3n),.rc-screens>:nth-child(3n)):not(#x){grid-column:3}
-  html body #section-3 .rc-six .rc-stages>div:not(#x):before{content:"";position:absolute;bottom:0;left:-8px;right:-8px;height:2px;background:#f46649}
-  html body #section-3 .rc-six .rc-stages>div:nth-of-type(3n+1):not(#x):before{left:50%}
-  html body #section-3 .rc-six .rc-stages>div:nth-of-type(3n):not(#x):before{right:50%}
-}
-@media(max-width:599px){
-  /* Phone: six stops on one line; only the moment you are on is named, centred above the line. */
-  html body #section-3 .rc-six .rc-stages.ad-stops:not(#ad-x):not(#y){grid-template-columns:repeat(6,minmax(0,1fr))!important;column-gap:0!important;padding-bottom:0!important;align-items:start}
-  html body #section-3 .rc-six .rc-stages.ad-stops>div:not(#ad-x):not(#y){position:static!important;padding:40px 0 14px!important;opacity:1}
-  html body #section-3 .rc-six .rc-stages.ad-stops>div>span:not(#ad-x):not(#y){position:absolute;left:0;right:0;top:0;text-align:center;font-size:15px!important;line-height:22px!important;font-weight:600;color:#FFB59E;opacity:0;transition:opacity .3s}
-  html body #section-3 .rc-six .rc-stages.ad-stops>div.ad-on>span:not(#ad-x):not(#y){opacity:1}
-  html body #section-3 .rc-six .rc-stages.ad-stops>div>i:not(#ad-x):not(#y){position:static!important;display:block;margin:0 auto;transform-origin:center}
-  html body #section-3 .rc-six .rc-stages.ad-stops>div:not(.ad-on):not(.ad-past)>i:not(#ad-x):not(#y){opacity:.55}
-  html body #section-3 .rc-six :is(.rc-picks,.rc-picks li,.rc-scan,.rc-scan>span,.rc-send):not(#ad-x):not(#y){font-size:14px!important}
-  html body #section-3 .rc-six .rc-scan small:not(#ad-x):not(#y){font-size:12px!important}
-}
-
 /* Desktop (901 and up): the Hotels "part of the stay" layout. Title, text and the numbered moments on the left,
    the moment you are on shown large on the right. Same DOM as tablet and phone; only this block lays it out. */
 @media(min-width:901px){
@@ -87,10 +59,10 @@ html body .rc-six .rc-doc:not(#x){display:flex;flex-direction:column}
   html body #section-3 .rc-six:not(#x):not(#y){display:contents}
   html body #section-3 .rc-six>.rc-status:not(#x){display:none}
   /* the numbered moments */
-  html body #section-3 .rc-six>.rc-stages:not(#x):not(#y){grid-column:1;grid-row:3;display:block;margin:28px 0 0;counter-reset:rcstage}
+  html body #section-3 .rc-six>.rc-stages:not(#x):not(#y){grid-column:1;grid-row:3;display:block;margin:20px 0 0;counter-reset:rcstage}
   html body #section-3 .rc-six>.rc-stages:not(#x)>svg,html body #section-3 .rc-six>.rc-stages:not(#x) i{display:none!important}
-  html body #section-3 .rc-six>.rc-stages:not(#x)>div{counter-increment:rcstage;position:relative;display:grid;grid-template-columns:40px minmax(0,1fr);align-items:baseline;text-align:left;padding:7px 16px 7px 26px;margin:0;color:#a99d94;cursor:pointer;font:300 clamp(17px,1.4vw,20px)/1.3 Chillax,sans-serif;letter-spacing:-.025em;text-wrap:initial;transition:color .4s}
-  html body #section-3 .rc-six>.rc-stages:not(#x)>div:before{content:counter(rcstage,decimal-leading-zero);position:static;width:auto;height:auto;background:none;font:600 13px/1 Sofia,sans-serif;letter-spacing:.08em;color:#f46649}
+  html body #section-3 .rc-six>.rc-stages:not(#x)>div{counter-increment:rcstage;position:relative;display:grid;grid-template-columns:40px minmax(0,1fr);align-items:start;text-align:left;padding:7px 16px 7px 26px;margin:0;color:#a99d94;cursor:pointer;font:300 clamp(17px,1.4vw,20px)/1.3 Chillax,sans-serif;letter-spacing:-.025em;text-wrap:initial;transition:color .4s}
+  html body #section-3 .rc-six>.rc-stages:not(#x)>div:before{content:counter(rcstage,decimal-leading-zero);position:static;width:auto;height:auto;background:none;padding-top:3px;font:550 13px/1.4 Sofia,sans-serif;letter-spacing:.12em;color:#f46649}
   html body #section-3 .rc-six>.rc-stages:not(#x)>div:after{content:"";position:absolute;left:0;top:4px;bottom:4px;width:2px;border-radius:2px;background:linear-gradient(#f46649,#f46649) top/100% 0 no-repeat,rgba(178,138,104,.24);transition:background-size .6s ease}
   html body #section-3 .rc-six>.rc-stages:not(#x)>div.rc-on{color:#eee9de}
   html body #section-3 .rc-six>.rc-stages:not(#x)>div.rc-on:after{background-size:100% 100%,auto}
@@ -303,3 +275,148 @@ html body #section-3 .rc-stage .rs-paper .rc-scan:not(#nf1):not(#nf2):not(#nf3):
 .rs-docs>.rs-flow{opacity:0;z-index:3}
 @media(prefers-reduced-motion:no-preference){.rs-scene.rc-on>.rs-flow{animation:rs-in .4s 2s both}}
 @media(prefers-reduced-motion:reduce){.rs-docs>.rs-flow{opacity:1}}
+
+/* The numbered moments are the Hotels "part of the stay" list, value for value (hotels-stay-scroll.css, .hs-steps-7).
+   otas-fit.css zooms the old panel; the list must not shrink with it, so the zoom moves to the stage alone. */
+@media(min-width:901px){
+  html body #section-3 .rc-panel.rc-six:not(#x):not(#y){zoom:1}
+  html body #section-3 .rc-six>.rc-stages>div>span:not(#x):not(#y){font:inherit!important;letter-spacing:inherit!important;color:inherit!important}
+}
+@media(min-width:1024px){html body #section-3 .rc-six>:is(.rc-stage,.rc-context):not(#x):not(#y){zoom:.93}}
+@media(min-width:1024px) and (max-height:820px){html body #section-3 .rc-six>:is(.rc-stage,.rc-context):not(#x):not(#y){zoom:.82}}
+@media(min-width:1024px) and (max-height:780px){html body #section-3 .rc-six>:is(.rc-stage,.rc-context):not(#x):not(#y){zoom:.68}}
+@media(min-width:901px) and (max-width:1150px),(min-width:901px) and (max-height:800px){
+  html body #section-3 .rc-six>.rc-stages:not(#x):not(#y){margin:14px 0 0}
+  html body #section-3 .rc-six>.rc-stages:not(#x):not(#y)>div{padding:4px 12px 4px 22px;grid-template-columns:30px minmax(0,1fr);font-size:16px}
+  html body #section-3 .rc-six>.rc-stages:not(#x):not(#y)>div:before{padding-top:2px;font-size:12px}
+}
+/* Text column centred against the stage, as on Hotels: equal free space above the eyebrow and below the list. */
+@media(min-width:901px){
+  html body:not(#bf-lab) #section-3.rc-section:not(#x):not(#y){grid-template-rows:1fr auto auto auto 1fr}
+  html body:not(#bf-lab) #section-3.rc-section:not(#x):not(#y)>.rc-eyebrow{grid-row:2}
+  html body:not(#bf-lab) #section-3:not(#x):not(#y)>header.rc-head{grid-row:3}
+  html body #section-3 .rc-six>.rc-stages:not(#x):not(#y){grid-row:4}
+}
+
+/* ===== iPad portrait and iPhone (900 and down): the same six scenes as desktop, laid out as Hotels "Make experiences
+   part of the stay" is on these screens. Numbered pills, then one scene. No outer panel. The small cards are not shown. */
+@media(max-width:900px){
+  html body[data-copy-page="otas"] #section-3 .rc-panel.rc-six:not(#x):not(#y){zoom:1;display:flex;flex-direction:column;border:0!important;background:none!important;box-shadow:none!important;padding:0!important;border-radius:0!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+  html body #section-3 .rc-six>*:not(#x):not(#y){margin-right:0!important}
+  html body #section-3 .rc-six>.rc-screens:not(#x):not(#y),html body #section-3 .rc-six .ad-dots:not(#x):not(#y),html body #section-3 .rc-six>.rc-status:not(#x):not(#y){display:none!important}
+  html body #section-3 .rc-six .rc-stage:not(#x):not(#y){display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr);order:3}
+  html body #section-3 .rc-six .rc-stages:not(#x):not(#y){counter-reset:rcstage;order:1}
+  html body #section-3 .rc-six .rc-stages:not(#x):not(#y)>svg,html body #section-3 .rc-six .rc-stages:not(#x):not(#y) i,html body #section-3 .rc-six .rc-stages:not(#x):not(#y):before,html body #section-3 .rc-six .rc-stages:not(#x):not(#y):after{display:none!important}
+  html body #section-3 .rc-six .rc-stages:not(#x):not(#y)>div{counter-increment:rcstage;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  html body #section-3 .rc-six .rc-stages:not(#x):not(#y)>div:before{content:counter(rcstage,decimal-leading-zero);position:static;width:auto;height:auto;background:none;flex:none}
+  html body #section-3 .rc-six .rc-stages:not(#x):not(#y)>div>span{position:static!important;opacity:1!important;font:inherit!important;letter-spacing:inherit!important;color:inherit!important;text-align:inherit!important}
+  html body #section-3 .rc-six>.rc-context:not(#x):not(#y){order:2}
+}
+/* iPad portrait: six pills in two rows, the scene full width at one height; moments change on tap and by themselves */
+@media(min-width:600px) and (max-width:900px){
+  html body #section-3 .rc-six .rc-stages:not(#x):not(#y){display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important;margin:0 0 24px!important;padding:0!important;height:auto!important}
+  html body #section-3 .rc-six .rc-stages:not(#x):not(#y)>div{display:flex;align-items:center;justify-content:center;gap:10px;min-height:48px;margin:0!important;padding:6px 12px!important;border:1px solid rgba(246,200,181,.333);border-radius:24px;background:#160e0b;font:700 13px/1.25 Sofia,sans-serif!important;letter-spacing:.12em;text-transform:uppercase;color:#eee9de;text-align:center;text-wrap:balance;opacity:1!important;transition:background .3s,color .3s}
+  html body #section-3 .rc-six .rc-stages>div:not(#nf1):not(#nf2):not(#nf3):not(#nf4){border-color:rgba(246,200,181,.333)!important}
+  html body #section-3 .rc-six .rc-stages:not(#x):not(#y)>div:before{opacity:.7;font:inherit}
+  html body #section-3 .rc-six .rc-stages:not(#x):not(#y)>div.rc-on{background:linear-gradient(105deg,#ff9862,#f46649);color:#180f10}
+  html body #section-3 .rc-six .rc-stages>div.rc-on:not(#nf1):not(#nf2):not(#nf3):not(#nf4){border-color:transparent!important}
+  html body #section-3 .rc-six .rc-stages:not(#x):not(#y)>div:focus-visible{outline:1px solid #f6c8b594;outline-offset:2px}
+  html body #section-3 .rc-six>.rc-context:not(#x):not(#y){margin:0 0 16px!important;gap:12px!important;flex-direction:row!important;flex-wrap:wrap!important;align-items:center!important}
+  html body #section-3 .rc-six>.rc-context>span:not(#nf1):not(#nf2):not(#nf3):not(#nf4){border-color:rgba(246,200,181,.127)!important}
+  html body[data-copy-page="otas"] #section-3 .rc-six>.rc-context>span:not(#x):not(#y){background:linear-gradient(115deg,#fff8f10f,transparent 60%),#160e0b88!important;box-shadow:inset 0 1px 1px #fff1da20!important}
+  html body #section-3 .rc-six .rc-stage:not(#x):not(#y){height:600px}
+}
+@media(min-width:600px) and (max-width:767px){
+  .rs-mail-body{grid-template-columns:minmax(0,1fr)}.rs-mail-body nav{display:none}
+  .rs-push{left:auto;right:14px;width:240px}
+  .rs-agent-body{grid-template-columns:40% minmax(0,1fr)}
+}
+/* iPhone: the pills are one row that scrolls sideways (the phone layer pins bar and scene and steps them with the
+   page's scroll: output/element-lab/adaptive/pages/otas.js). The two context lines stay above, in the page. */
+@media(max-width:599px){
+  html body #section-3 .rc-six .rc-stages:not(#ad-x):not(#y){display:flex!important;flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;gap:8px!important;height:auto!important;margin:0 calc(var(--ad-gutter,24px)*-1)!important;padding:0 var(--ad-gutter,24px)!important;grid-template-columns:none!important;align-items:center}
+  html body #section-3 .rc-six .rc-stages:not(#ad-x):not(#y)::-webkit-scrollbar{display:none}
+  html body #section-3 .rc-six .rc-stages:not(#ad-x):not(#y)>div{flex:none;position:static!important;display:flex;align-items:center;gap:8px;height:40px;margin:0!important;padding:0 14px!important;border:1px solid rgba(246,200,181,.32);border-radius:10px;background:rgba(33,23,26,.6);font:550 13px/1 Sofia,sans-serif!important;letter-spacing:.12em;text-transform:uppercase;color:#a99d94!important;white-space:nowrap;opacity:1!important;transition:color .3s,background .3s}
+  html body #section-3 .rc-six .rc-stages>div:not(#nf1):not(#nf2):not(#nf3):not(#nf4){border-color:rgba(246,200,181,.32)!important}
+  html body #section-3 .rc-six .rc-stages:not(#ad-x):not(#y)>div:before{font:600 13px/1 Sofia,sans-serif!important;letter-spacing:.04em;color:#f7957b}
+  html body #section-3 .rc-six .rc-stages:not(#ad-x):not(#y)>div>span{font-size:13px!important;line-height:1!important;font-weight:550!important}
+  html body #section-3 .rc-six .rc-stages:not(#ad-x):not(#y)>div.rc-on{background:linear-gradient(125deg,rgba(244,102,73,.22),rgba(244,102,73,.06));color:#fff8f1!important}
+  html body #section-3 .rc-six .rc-stages>div.rc-on:not(#nf1):not(#nf2):not(#nf3):not(#nf4){border-color:#f46649!important}
+  html body #section-3 .rc-six>.rc-context:not(#ad-x):not(#y){display:none!important}
+  html body #section-3 .rc-six .rc-stage:not(#ad-x):not(#y){margin-top:16px;height:clamp(380px,calc(100svh - var(--ad-header-h,64px) - 100px),560px)}
+  /* the phone layer sets every text in the panel to 1em; the scene sizes are put back here */
+  html body #section-3 .rc-stage .rs-scene:not(#ad-x):not(#y){font-size:13px!important}
+  html body #section-3 .rc-stage :is(small,dt,.rs-status,.rs-wm,.rs-ehero>i,.rs-pin>b,.rs-efoot):not(#ad-x):not(#y){font-size:11px!important}
+  html body #section-3 .rc-stage :is(.rs-btn,.rs-url,.rs-booked em,.rs-emore em,.rs-push b,.rs-ai,.rs-near small,.rs-card small,.rs-ehero small,.rs-offer small,.rs-push small):not(#ad-x):not(#y){font-size:12px!important}
+  html body #section-3 .rc-stage :is(.rs-row,.rs-brand,.rs-from>b,.rs-msg h4,.rs-paper .rc-scan>span:first-child):not(#ad-x):not(#y){font-size:15px!important}
+  html body #section-3 .rc-stage :is(.rs-main h4,.rs-offer b,.rs-paper strong):not(#ad-x):not(#y){font-size:18px!important}
+  html body #section-3 .rc-stage .rs-hero>span:not(#ad-x):not(#y){font-size:16px!important}
+  html body #section-3 .rc-stage .rs-ehero b:not(#ad-x):not(#y){font-size:20px!important}
+  html body #section-3 .rc-stage :is(.rs-row>span,.rs-brand,.rs-paper .rc-scan>span:first-child):not(#ad-x):not(#y){font-size:15px!important}
+  html body #section-3 .rc-stage .rs-win{border-radius:20px}.rs-bar{flex-basis:40px}
+  /* 01 checkout: the offers above, the trip summary as a bar under them */
+  html body #section-3 .rc-stage .rs-book-body{grid-template:minmax(0,1fr) auto/minmax(0,1fr)}
+  html body #section-3 .rc-stage .rs-main{padding:12px 12px 10px;gap:7px}
+  html body #section-3 .rc-stage .rs-booked{gap:8px;margin-bottom:2px}
+  html body #section-3 .rc-stage .rs-booked>div{flex-wrap:wrap;gap:2px 8px;padding:8px 10px}
+  html body #section-3 .rc-stage .rs-booked>div>span{flex:1}html body #section-3 .rc-stage .rs-booked small{display:none}html body #section-3 .rc-stage .rs-booked em{flex:0 0 100%;margin-left:23px}
+  html body #section-3 .rc-stage .rs-cards{gap:8px}
+  html body #section-3 .rc-stage .rs-card{padding:6px;border-radius:12px;gap:3px}
+  html body #section-3 .rc-stage .rs-card small{display:none}
+  html body #section-3 .rc-stage .rs-card b{line-height:1.2;min-height:2.4em}
+  html body #section-3 .rc-stage .rs-card .rs-btn{padding:6px 2px;margin-top:4px}
+  html body #section-3 .rc-stage .rs-side{flex-direction:row;align-items:stretch;gap:8px;padding:10px 12px;border-left:0;border-top:1px solid #f6c8b529}
+  html body #section-3 .rc-stage .rs-side>h5,html body #section-3 .rc-stage .rs-side>div:not(.rs-swap){display:none}
+  html body #section-3 .rc-stage .rs-side .rs-swap{flex:1}
+  html body #section-3 .rc-stage .rs-side .rs-cta{flex:none;margin:0;display:grid;place-items:center;padding:8px 12px}
+  /* 02 and 03 emails: the message alone, no folder list */
+  html body #section-3 .rc-stage .rs-mail-body{grid-template-columns:minmax(0,1fr)}html body #section-3 .rc-stage .rs-mail-body nav{display:none}
+  html body #section-3 .rc-stage .rs-msg{padding:12px;gap:8px}
+  html body #section-3 .rc-stage .rs-ebody{padding:10px 12px;gap:8px}
+  html body #section-3 .rc-stage .rs-esugs{gap:8px}
+  html body #section-3 .rc-stage .rs-esug{grid-template:minmax(0,1fr) auto auto/minmax(0,1fr);gap:4px}
+  html body #section-3 .rc-stage .rs-esug b{line-height:1.2}
+  html body #section-3 .rc-stage .rs-efoot{padding:6px 12px}
+  html body #section-3 .rc-stage .rs-offer{gap:10px}
+  html body #section-3 .rc-stage .rs-emore{grid-template-columns:minmax(0,1fr);grid-auto-rows:minmax(0,1fr);gap:8px}
+  html body #section-3 .rc-stage .rs-emore .rs-near .rs-img{flex:0 0 56px;width:56px}
+  html body #section-3 .rc-stage .rs-emore .rs-near{padding:6px 8px;gap:10px}
+  html body #section-3 .rc-stage .rs-emore .rs-near>span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  html body #section-3 .rc-stage .rs-emore .rs-near em{padding:6px 10px}
+  html body #section-3 .rc-stage .rs-mail-b .rs-ehero{flex:.75 1 0}
+  html body #section-3 .rc-stage .rs-mail-b .rs-ebody>h5{display:none}
+  /* 04 app: the phone fills the scene; the notification drops over its top */
+  html body #section-3 .rc-stage :is(.rs-app,.rs-docs){padding:12px;border-radius:20px}
+  html body #section-3 .rc-stage .rs-push{top:22px;left:calc(50% - 126px);width:252px;padding:10px 12px}
+  /* 05 agent desk: client, the three picks, then the sent message */
+  html body #section-3 .rc-stage .rs-agent-body{display:flex;flex-direction:column;gap:9px;padding:12px}
+  html body #section-3 .rc-stage .rs-agent-body aside{display:contents}
+  html body #section-3 .rc-stage .rs-agent-body dl{grid-template:auto auto/1fr 1fr;grid-auto-flow:column;gap:2px 12px}html body #section-3 .rc-stage .rs-agent-body dt{margin-top:0}
+  html body #section-3 .rc-stage .rs-picks{flex:1;padding:0;gap:8px;order:1}
+  html body #section-3 .rc-stage .rs-row{gap:12px;padding:6px}html body #section-3 .rc-stage .rs-row .rs-img{flex:0 0 76px;width:76px}
+  html body #section-3 .rc-stage .rs-wa{order:2;margin:0}
+  /* 06 itinerary: the paper above, the store it opens below; the wire runs down from the code */
+  html body #section-3 .rc-stage .rs-docs{flex-direction:column;gap:26px}
+  html body #section-3 .rc-stage .rs-paper{flex:0 0 auto;height:auto;padding:14px 14px 12px}
+  html body #section-3 .rc-stage .rs-paper li{padding:5px 0!important}
+  html body #section-3 .rc-stage .rs-paper .rc-scan{margin-top:10px;padding:8px 10px}
+  html body #section-3 .rc-stage .rs-qr{flex-basis:60px;height:60px}html body #section-3 .rc-stage .rs-qr .rc-qr{width:60px;height:60px}
+  html body #section-3 .rc-stage .rs-store{aspect-ratio:auto;height:auto;flex:1 1 0;min-height:0;border-radius:18px;padding:10px 12px;gap:7px}
+  html body #section-3 .rc-stage .rs-store>:is(.rs-status,.rc-home,.rs-hero){display:none}
+  html body #section-3 .rc-stage .rs-store .rs-near{flex:1 1 0;min-height:0;padding:5px 7px}
+  html body #section-3 .rc-stage .rs-store .rs-near .rs-img{height:100%;max-height:44px}
+}
+/* iPad landscape and narrow laptops (901-1150 wide): the column is narrow, so the scene is drawn a little smaller
+   rather than tiny, and the mail scenes drop their folder list. */
+@media(min-width:901px) and (max-width:1150px){
+  html body #section-3 .rc-six>:is(.rc-stage,.rc-context):not(#x):not(#y){zoom:.8}
+  html body #section-3 .rc-six>:is(.rc-stage,.rc-context):not(#x):not(#y){height:clamp(560px,calc((100svh - 64px - 110px)/.8),800px)}
+  .rs-mail-body{grid-template-columns:minmax(0,1fr)}.rs-mail-body nav{display:none}
+  .rs-push{left:auto;right:16px;width:230px}
+  .rs-docs{gap:30px}
+}
+@media(max-width:599px) and (max-height:720px){
+  html body #section-3 .rc-stage .rs-docs{gap:20px}
+  html body #section-3 .rc-stage .rs-paper li{padding:3px 0!important}
+  html body #section-3 .rc-stage .rs-paper>small,html body #section-3 .rc-stage .rs-store>h5{display:none}
+}
