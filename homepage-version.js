@@ -26,7 +26,9 @@
   function versionedLink(link) {
     const raw = link.getAttribute('href');
     if (!raw || raw.startsWith('#') || link.hasAttribute('download')) return;
-    const target = new URL(raw, location.href);
+    // Resolve against the document's base, not the address bar: /solutions/otas serves otas.html with
+    // <base href="/otas.html">, and resolving against /solutions/otas sent every link to /solutions/... (404).
+    const target = new URL(raw, document.baseURI);
     if (target.origin !== location.origin || !/^https?:$/.test(target.protocol)) return;
     // An explicit link to the original homepage stays as written.
     if (target.searchParams.get('version') === '1' && family !== '1') return;
