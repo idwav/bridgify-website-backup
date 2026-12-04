@@ -1,0 +1,9 @@
+/* Careers on a standard tablet (iPad upright, 600-900px; written 22 Nov 2026 from the rules agreed on the other pages).
+   Spacing only from Tom's tablet table (hero top 64 under the header, section 80). Only the hero and the 'What makes Bridgify Bridgify' section are changed; the rest stays as it is. (Earlier draft: short sections fill one screen under the 64px header; long scrolling parts
+   (lists, articles, the news grid, the performance animation) are left as they are. Phone and desktop are untouched. */
+@media (min-width:600px) and (max-width:900px){
+  /* 1 · Hero: on the 32px content line, copy and badge in one width */
+  html body:not(#bf-lab) section#top:not(#x):not(#y){padding-top:128px!important;padding-bottom:48px!important;padding-left:32px!important;padding-right:32px!important;min-height:100svh!important;box-sizing:border-box!important;display:flex!important;flex-direction:column!important;justify-content:center!important}
+  html body:not(#bf-lab) section#top .career-hero-copy:not(#x):not(#y){margin-left:0!important;margin-right:0!important;width:100%!important;max-width:none!important}
+  html body:not(#bf-lab) section#top .career-hero-copy>*:not(#x):not(#y){margin-left:0!important}
+}

@@ -7,7 +7,7 @@
    headings on the column-7 rule. TYPOGRAPHY.md exception kept: the visible SEO h1 takes the hero scale, the branded
    store promise (.ad-hero-title) the card scale. */
 @media (min-width: 600px) {
-  html body :is(section#section-1, section#section-2, section#section-3, section#section-4, section#section-5, section#build-or-buy, section#marketplace-audiences, section#marketplace-results) {
+  html body :is(section#section-1, section#section-2, section#section-3, section#section-4, section#section-5, section#build-or-buy, section#marketplace-audiences, section#marketplace-results, section#marketplace-activation) {
     padding-left: var(--try-margin) !important; padding-right: var(--try-margin) !important;
   }
   html body:not(#bf-lab) section#faq.copy-faq.copy-faq { padding-left: var(--try-margin) !important; padding-right: var(--try-margin) !important; }
@@ -34,7 +34,7 @@
    large empty bands on a tall screen. Here a section is as tall as its content plus section-y; the hero stacks
    (copy 7/8, the store demo across the content width), as on the homepage and API. */
 @media (min-width: 600px) and (max-width: 1023px), (min-width: 1024px) and (max-width: 1366px) and (orientation: portrait) {
-  html body :is(section#section-1, section#section-2, section#section-3, section#section-4, section#build-or-buy, section#marketplace-audiences, section#marketplace-results) { min-height: 0 !important; }
+  html body :is(section#section-1, section#section-2, section#section-3, section#section-4, section#build-or-buy, section#marketplace-audiences, section#marketplace-results, section#marketplace-activation) { min-height: 0 !important; }
   html body section#section-1.page-hero { display: grid !important; grid-template-columns: minmax(0, 1fr) !important; row-gap: 0 !important; /* the copy→demo gap is the spacing table's (64), set on the demo below */ column-gap: 0 !important; align-items: start !important; }
   html body #section-1 .block-copy { max-width: calc((100% + 24px) * 7 / 8 - 24px) !important; grid-column: 1 !important; grid-row: 1 !important; margin-left: 0 !important; margin-right: 0 !important; padding-left: 0 !important; padding-right: 0 !important; justify-self: start !important; }
   html body #section-1 .market-demo { width: 100% !important; max-width: none !important; margin: var(--bf-gap-to-visual) 0 0 !important; /* set here, not left to the spacing engine: an iPad Pro held upright is in the desktop class, whose spacing is baked on a landscape screen where this hero is side by side (18 Nov 2026: the demo sat on the buttons) */ justify-self: stretch !important; grid-column: 1 !important; grid-row: 2 !important; }
@@ -69,7 +69,7 @@
 /* sections a screen tall on the desktop (min-height 100vh, content centred) floated their content 106-146px from
    the edges: as tall as their content plus section-y, as on tablets */
 @media (min-width: 1024px) {
-  html body :is(section#section-2, section#section-3, section#section-4, section#build-or-buy, section#marketplace-audiences, section#marketplace-results) { min-height: 0 !important; justify-content: flex-start !important; }
+  html body :is(section#section-2, section#section-3, section#section-4, section#build-or-buy, section#marketplace-audiences, section#marketplace-results, section#marketplace-activation) { min-height: 0 !important; justify-content: flex-start !important; }
 }
 /* Split headings are a desktop pattern (from 1024: title on columns 1-7, intro from column 7). On tablets these
    headings stayed split, so the title sat centred against a long, narrow paragraph and the section seemed to start
@@ -145,6 +145,56 @@
 @media (min-width: 600px) and (max-width: 1023px) {
   html body:not(#bf-lab) #section-4.brand-light-section > .wo-stack > .wo-us { margin-top: 0 !important; padding-top: 40px !important; border-top: 1px solid rgba(24, 15, 16, .15) !important; }
   html body:not(#bf-lab) #section-4.brand-light-section > .wo-stack > .wo-you { padding-bottom: 40px !important; }
+}
+
+/* Owner, 4 Dec 2026 (desktop only), after Copy v4 made the three intros longer:
+   2. "From discovery to checkout": the step numbers floated alone at the far left. The pinned tour is now two columns:
+      heading, intro and the steps (pinned-tabs language) on the left, the store on the right.
+   3 + 4. The intro takes the wider column (5 : 7) so it runs in fewer lines, and the visual is drawn smaller on lower
+      screens, so heading and visual read as one screen. */
+@media (min-width: 1024px) {
+  html body:not(#bf-lab) :is(#section-3 header.wl-heading, #section-4 header.wo-heading) { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr) !important; column-gap: 56px !important; }
+  html body:not(#bf-lab) :is(#section-3 header.wl-heading, #section-4 header.wo-heading) > p { max-width: none !important; justify-self: stretch !important; margin-left: 0 !important; }
+
+  html body:not(#bf-lab) #section-2.market-product-tour { --mpt-s: .86; }
+  html body:not(#bf-lab) #section-2.market-product-tour .mpt-sticky { display: grid !important; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); grid-template-rows: auto auto; column-gap: 56px; align-items: start; }
+  html body:not(#bf-lab) #section-2.market-product-tour .mpt-sticky > header { display: block !important; grid-column: 1; grid-row: 1; margin-bottom: 0 !important; }
+  html body:not(#bf-lab) #section-2.market-product-tour .mpt-sticky > header > p { max-width: none !important; width: auto !important; margin: 24px 0 0 !important; }
+  html body:not(#bf-lab) #section-2.market-product-tour .mpt-sticky > .tour { display: contents !important; }
+  html body:not(#bf-lab) #section-2.market-product-tour .mpt-sticky .stages { grid-column: 1; grid-row: 2; align-self: start !important; width: 100%; margin: 40px 0 0 !important; gap: 0 !important; border-top: 1px solid #C3A98A3B; }
+  html body:not(#bf-lab) #section-2.market-product-tour .mpt-sticky .presentation { grid-column: 2; grid-row: 1 / span 2; align-self: center; width: calc(100% / var(--mpt-s)); margin-left: calc(100% - 100% / var(--mpt-s)); transform: translateY(calc((1 - var(--mpt-s)) * 50%)) scale(var(--mpt-s)); transform-origin: top right; }
+  html body:not(#bf-lab) #section-2.market-product-tour .mpt-sticky .stages button { grid-template-columns: 44px 1fr; min-height: 54px !important; padding: 0 16px !important; border-radius: 11px !important; font-size: 14px !important; letter-spacing: .12em; transition: background .48s cubic-bezier(.16,1,.3,1), box-shadow .48s cubic-bezier(.16,1,.3,1), color .3s; }
+  html body:not(#bf-lab) #section-2.market-product-tour .mpt-sticky .stages button::before,
+  html body:not(#bf-lab) #section-2.market-product-tour .mpt-sticky .stages button::after { left: 0; right: 0; top: auto; bottom: 0; width: auto; height: 1px; border-radius: 0; background: #C3A98A3B; }
+  html body:not(#bf-lab) #section-2.market-product-tour .mpt-sticky .stages button::after { background: #F46649; transform-origin: left; transform: scaleX(var(--f, 0)); }
+  html body:not(#bf-lab) #section-2.market-product-tour .mpt-sticky .stages button[aria-pressed=true] { background: linear-gradient(125deg, #A75E3726, #20140D66) !important; box-shadow: inset 0 0 0 1px #EF995A66, -3px 0 14px #F47B3522 !important; }
+}
+@media (min-width: 1280px) {
+  html body:not(#bf-lab) #section-2.market-product-tour .mpt-sticky { grid-template-columns: minmax(600px, 5fr) minmax(0, 7fr); }
+}
+@media (min-width: 1024px) and (max-height: 800px) {
+  html body:not(#bf-lab) #section-2.market-product-tour { --mpt-s: .78; }
+  html body:not(#bf-lab) #section-2.market-product-tour .mpt-sticky .stages { margin-top: 24px !important; }
+  html body:not(#bf-lab) #section-2.market-product-tour .mpt-sticky .stages button { min-height: 44px !important; }
+}
+/* 3: the visual is drawn smaller as the screen gets lower, and the section starts 64 from the top instead of 96 */
+@media (min-width: 1024px) and (max-height: 1040px) { html body:not(#bf-lab) section#section-3.wl-localization:not(#x) { padding-top: 64px !important; } html body:not(#bf-lab) #section-3 > .wl-layout { zoom: .88; } }
+@media (min-width: 1024px) and (max-height: 920px) { html body:not(#bf-lab) #section-3 > .wl-layout { zoom: .7; } }
+@media (min-width: 1024px) and (max-height: 800px) { html body:not(#bf-lab) #section-3 > .wl-layout { zoom: .6; } }
+/* 4: wide desktops put the heading and intro on the left and the two lists on the right (you bring in one row, what
+      Bridgify runs under it), like the tour above; 1024 to 1279 keeps the lists under the heading */
+@media (min-width: 1280px) {
+  html body:not(#bf-lab) section#section-4.brand-light-section:not(#x) { display: grid !important; grid-template-columns: minmax(580px, 5fr) minmax(0, 7fr); column-gap: 64px; align-items: center; }
+  html body:not(#bf-lab) #section-4.brand-light-section:not(#x) > header.wo-heading { display: block !important; grid-column: 1; }
+  html body:not(#bf-lab) #section-4.brand-light-section:not(#x) > header.wo-heading > p { margin: 24px 0 0 !important; max-width: none !important; width: auto !important; }
+  html body:not(#bf-lab) #section-4.brand-light-section:not(#x) > .wo-stack { grid-column: 2; grid-template-columns: minmax(0, 1fr) !important; margin-top: 0 !important; border-top: 0 !important; }
+  html body:not(#bf-lab) #section-4.brand-light-section:not(#x) > .wo-stack > .wo-you { padding: 0 0 28px !important; border-right: 0 !important; border-bottom: 1px solid rgba(24, 15, 16, .15) !important; }
+  html body:not(#bf-lab) #section-4.brand-light-section:not(#x) > .wo-stack > .wo-us { padding: 28px 0 0 !important; }
+  html body:not(#bf-lab) #section-4.brand-light-section:not(#x) .wo-chip span { font-size: 19px !important; white-space: nowrap; }
+  html body:not(#bf-lab) #section-4.brand-light-section:not(#x) .wo-chips { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; column-gap: 24px !important; margin-top: 12px !important; }
+}
+@media (min-width: 1280px) {
+  html body:not(#bf-lab) #section-3 header.wl-heading { grid-template-columns: minmax(580px, 5fr) minmax(0, 7fr) !important; }
 }
 
 /* ---- ink-fonts.css ---- */
@@ -302,7 +352,7 @@
   html body #section-1 > div:nth-child(1) > h2:nth-child(3) { margin-top: 0px !important; margin-bottom: 0px !important; }
   html body #section-1 > div:nth-child(1) > p:nth-child(4) { margin-top: 24px !important; margin-bottom: 0px !important; }
   html body #section-1 > div:nth-child(1) > div:nth-child(5) { margin-top: 40px !important; margin-bottom: 0px !important; row-gap: 12px !important; column-gap: 12px !important; }
-  html body #section-1 > div:nth-child(2) { margin-top: 64px !important; }
+  html body #section-1 > div:nth-child(2) { margin-top: 74.4186px !important; }
   html body #section-2 { padding-top: 80px !important; padding-bottom: 80px !important; }
   html body #section-2 > div:nth-child(1) { margin-top: 0px !important; margin-bottom: 0px !important; padding-top: 0px !important; padding-bottom: 0px !important; row-gap: 0px !important; }
   html body #section-2 > div:nth-child(1) > header:nth-child(1) { margin-top: 0px !important; margin-bottom: 0px !important; padding-top: 0px !important; padding-bottom: 0px !important; row-gap: 0px !important; }
@@ -310,8 +360,9 @@
   html body #section-2 > div:nth-child(1) > header:nth-child(1) > div:nth-child(1) > div:nth-child(1) { margin-top: 0px !important; margin-bottom: 0px !important; }
   html body #section-2 > div:nth-child(1) > header:nth-child(1) > div:nth-child(1) > h2:nth-child(2) { margin-top: 16px !important; margin-bottom: 0px !important; }
   html body #section-2 > div:nth-child(1) > header:nth-child(1) > p:nth-child(2) { margin-top: 24px !important; margin-bottom: 0px !important; }
-  html body #section-2 > div:nth-child(1) > section:nth-child(2) { margin-top: 0px !important; margin-bottom: 0px !important; padding-top: 0px !important; padding-bottom: 0px !important; border-top-width: 0px !important; }
-  html body #section-2 > div:nth-child(1) > section:nth-child(2) > div:nth-child(2) { margin-bottom: 0px !important; }
+  html body #section-2 > div:nth-child(1) > section:nth-child(2) { margin-top: 0px !important; margin-bottom: 0px !important; padding-top: 0px !important; padding-bottom: 0px !important; border-top-width: 0px !important; row-gap: 0px !important; }
+  html body #section-2 > div:nth-child(1) > section:nth-child(2) > nav:nth-child(1) { margin-top: 48px !important; margin-bottom: 0px !important; }
+  html body #section-2 > div:nth-child(1) > section:nth-child(2) > div:nth-child(2) { margin-top: 48px !important; margin-bottom: 0px !important; }
   html body #section-3 { padding-top: 80px !important; padding-bottom: 80px !important; row-gap: 0px !important; }
   html body #section-3 > header:nth-child(1) { margin-top: 0px !important; margin-bottom: 0px !important; padding-top: 0px !important; padding-bottom: 0px !important; row-gap: 0px !important; }
   html body #section-3 > header:nth-child(1) > div:nth-child(1) { margin-top: 0px !important; margin-bottom: 0px !important; padding-top: 0px !important; padding-bottom: 0px !important; row-gap: 0px !important; }
@@ -320,7 +371,7 @@
   html body #section-3 > header:nth-child(1) > p:nth-child(2) { margin-top: 24px !important; margin-bottom: 0px !important; }
   html body #section-3 > div:nth-child(2) { margin-top: 0px !important; margin-bottom: 0px !important; padding-top: 0px !important; padding-bottom: 0px !important; border-top-width: 0px !important; row-gap: 0px !important; }
   html body #section-3 > div:nth-child(2) > div:nth-child(2) { margin-top: 48px !important; margin-bottom: 0px !important; }
-  html body #section-3 > div:nth-child(2) > div:nth-child(3) { margin-top: 48px !important; margin-bottom: 0px !important; }
+  html body #section-3 > div:nth-child(2) > div:nth-child(3) { margin-top: 61.5385px !important; margin-bottom: 0px !important; }
   html body #section-4 { padding-top: 80px !important; padding-bottom: 80px !important; row-gap: 0px !important; }
   html body #section-4 > header:nth-child(1) { margin-top: 0px !important; margin-bottom: 0px !important; padding-top: 0px !important; padding-bottom: 0px !important; row-gap: 0px !important; }
   html body #section-4 > header:nth-child(1) > div:nth-child(1) { margin-top: 0px !important; margin-bottom: 0px !important; padding-top: 0px !important; padding-bottom: 0px !important; row-gap: 0px !important; }
@@ -356,6 +407,10 @@
   html body #marketplace-results > div:nth-child(1) { margin-top: 0px !important; margin-bottom: 0px !important; padding-top: 0px !important; padding-bottom: 0px !important; row-gap: 0px !important; }
   html body #results-title { margin-top: 0px !important; margin-bottom: 0px !important; }
   html body #marketplace-results > div:nth-child(1) > div:nth-child(2) { margin-top: 48px !important; margin-bottom: 0px !important; }
+  html body #marketplace-activation { padding-top: 80px !important; padding-bottom: 80px !important; }
+  html body #marketplace-activation > div:nth-child(1) { margin-top: 0px !important; margin-bottom: 0px !important; padding-top: 0px !important; padding-bottom: 0px !important; row-gap: 0px !important; }
+  html body #act-label { margin-top: 0px !important; margin-bottom: 0px !important; }
+  html body #marketplace-activation > div:nth-child(1) > div:nth-child(2) { margin-top: 16px !important; margin-bottom: 0px !important; }
   html body #faq { padding-top: 80px !important; padding-bottom: 80px !important; }
   html body #faq > div:nth-child(1) { margin-top: 0px !important; margin-bottom: 0px !important; padding-top: 0px !important; padding-bottom: 0px !important; }
   html body #faq > div:nth-child(1) > h2:nth-child(1) { margin-top: 0px !important; margin-bottom: 0px !important; }
@@ -374,14 +429,6 @@
   html body div:nth-child(4) > section:nth-child(1) > div:nth-child(1) > p:nth-child(2) { margin-top: 24px !important; margin-bottom: 0px !important; }
   html body div:nth-child(4) > section:nth-child(1) > div:nth-child(1) > div:nth-child(3) { margin-top: 40px !important; margin-bottom: 0px !important; row-gap: 12px !important; column-gap: 12px !important; }
 }
-@media (min-width: 600px) and (max-width: 800px) {
-  html body #section-2 > div:nth-child(1) > section:nth-child(2) { row-gap: 0px !important; }
-  html body #section-2 > div:nth-child(1) > section:nth-child(2) > nav:nth-child(1) { margin-top: 48px !important; margin-bottom: 0px !important; }
-  html body #section-2 > div:nth-child(1) > section:nth-child(2) > div:nth-child(2) { margin-top: 48px !important; }
-}
-@media (min-width: 801px) and (max-width: 1023px) {
-  html body #section-2 > div:nth-child(1) > section:nth-child(2) > nav:nth-child(1) { margin-top: -99px !important; }
-}
 @media (min-width: 1024px) {
   html body #section-1 > div:nth-child(1) { row-gap: 0px !important; }
   html body #section-1 > div:nth-child(1) > div:nth-child(1) { margin-bottom: 0px !important; }
@@ -391,12 +438,13 @@
   html body #section-1 > div:nth-child(1) > div:nth-child(5) { margin-top: 48px !important; row-gap: 16px !important; column-gap: 16px !important; }
   html body #section-2 { padding-top: 96px !important; padding-bottom: 96px !important; }
   html body #section-2 > div:nth-child(1) { margin-top: 0px !important; margin-bottom: 0px !important; padding-top: 0px !important; padding-bottom: 0px !important; row-gap: 0px !important; }
-  html body #section-2 > div:nth-child(1) > header:nth-child(1) { margin-top: 0px !important; margin-bottom: 0px !important; padding-top: 0px !important; padding-bottom: 0px !important; }
-  html body #section-2 > div:nth-child(1) > header:nth-child(1) > div:nth-child(1) { margin-top: 0px !important; padding-top: 0px !important; row-gap: 0px !important; }
+  html body #section-2 > div:nth-child(1) > header:nth-child(1) { margin-top: 0px !important; margin-bottom: 0px !important; padding-top: 0px !important; padding-bottom: 0px !important; row-gap: 0px !important; }
+  html body #section-2 > div:nth-child(1) > header:nth-child(1) > div:nth-child(1) { margin-top: 0px !important; margin-bottom: 0px !important; padding-top: 0px !important; padding-bottom: 0px !important; row-gap: 0px !important; }
   html body #section-2 > div:nth-child(1) > header:nth-child(1) > div:nth-child(1) > div:nth-child(1) { margin-top: 0px !important; margin-bottom: 0px !important; }
-  html body #section-2 > div:nth-child(1) > header:nth-child(1) > div:nth-child(1) > h2:nth-child(2) { margin-top: 24px !important; }
+  html body #section-2 > div:nth-child(1) > header:nth-child(1) > div:nth-child(1) > h2:nth-child(2) { margin-top: 24px !important; margin-bottom: 0px !important; }
   html body #section-2 > div:nth-child(1) > header:nth-child(1) > p:nth-child(2) { margin-bottom: 0px !important; }
   html body #section-2 > div:nth-child(1) > section:nth-child(2) { margin-top: 0px !important; margin-bottom: 0px !important; padding-top: 0px !important; padding-bottom: 0px !important; border-top-width: 0px !important; }
+  html body #section-2 > div:nth-child(1) > section:nth-child(2) > nav:nth-child(1) { margin-top: 64px !important; }
   html body #section-2 > div:nth-child(1) > section:nth-child(2) > div:nth-child(2) { margin-bottom: 0px !important; }
   html body #section-3 { padding-top: 96px !important; padding-bottom: 96px !important; row-gap: 0px !important; }
   html body #section-3 > header:nth-child(1) { margin-top: 0px !important; margin-bottom: 0px !important; padding-top: 0px !important; padding-bottom: 0px !important; }
@@ -405,16 +453,13 @@
   html body #section-3 > header:nth-child(1) > div:nth-child(1) > h2:nth-child(2) { margin-top: 24px !important; }
   html body #section-3 > header:nth-child(1) > p:nth-child(2) { margin-bottom: 0px !important; }
   html body #section-3 > div:nth-child(2) { margin-top: 0px !important; margin-bottom: 0px !important; padding-top: 0px !important; padding-bottom: 0px !important; border-top-width: 0px !important; }
-  html body #section-3 > div:nth-child(2) > div:nth-child(2) { margin-top: 64px !important; }
-  html body #section-3 > div:nth-child(2) > div:nth-child(3) { margin-top: 64px !important; margin-bottom: 0px !important; }
-  html body #section-4 { padding-top: 96px !important; padding-bottom: 96px !important; row-gap: 0px !important; }
-  html body #section-4 > header:nth-child(1) { margin-top: 0px !important; margin-bottom: 0px !important; padding-top: 0px !important; padding-bottom: 0px !important; }
+  html body #section-3 > div:nth-child(2) > div:nth-child(3) { margin-bottom: 0px !important; }
+  html body #section-4 { padding-top: 96px !important; padding-bottom: 96px !important; }
+  html body #section-4 > header:nth-child(1) { margin-top: 0px !important; padding-top: 0px !important; }
   html body #section-4 > header:nth-child(1) > div:nth-child(1) { margin-top: 0px !important; padding-top: 0px !important; row-gap: 0px !important; }
   html body #section-4 > header:nth-child(1) > div:nth-child(1) > div:nth-child(1) { margin-top: 0px !important; margin-bottom: 0px !important; }
   html body #commerce-title { margin-top: 24px !important; }
-  html body #section-4 > header:nth-child(1) > p:nth-child(2) { margin-bottom: 0px !important; }
-  html body #section-4 > div:nth-child(2) { margin-top: 0px !important; margin-bottom: 0px !important; padding-top: 0px !important; padding-bottom: 0px !important; border-top-width: 0px !important; }
-  html body #section-4 > div:nth-child(2) > div:nth-child(1) { margin-top: 64px !important; }
+  html body #section-4 > div:nth-child(2) { margin-bottom: 0px !important; padding-bottom: 0px !important; }
   html body #section-4 > div:nth-child(2) > div:nth-child(3) { margin-top: 64px !important; margin-bottom: 0px !important; }
   html body #section-5 { padding-top: 96px !important; padding-bottom: 96px !important; row-gap: 0px !important; }
   html body #section-5 > div:nth-child(1) { margin-top: 0px !important; margin-bottom: 0px !important; padding-top: 0px !important; padding-bottom: 0px !important; }
@@ -442,6 +487,10 @@
   html body #marketplace-results > div:nth-child(1) { margin-top: 0px !important; margin-bottom: 0px !important; padding-top: 0px !important; padding-bottom: 0px !important; row-gap: 0px !important; }
   html body #results-title { margin-top: 0px !important; margin-bottom: 0px !important; }
   html body #marketplace-results > div:nth-child(1) > div:nth-child(2) { margin-top: 64px !important; margin-bottom: 0px !important; }
+  html body #marketplace-activation { padding-top: 96px !important; padding-bottom: 96px !important; }
+  html body #marketplace-activation > div:nth-child(1) { margin-top: 0px !important; margin-bottom: 0px !important; padding-top: 0px !important; padding-bottom: 0px !important; row-gap: 0px !important; }
+  html body #act-label { margin-top: 0px !important; margin-bottom: 0px !important; }
+  html body #marketplace-activation > div:nth-child(1) > div:nth-child(2) { margin-top: 24px !important; margin-bottom: 0px !important; }
   html body #faq { padding-top: 96px !important; padding-bottom: 96px !important; }
   html body #faq > div:nth-child(1) { margin-top: 0px !important; margin-bottom: 0px !important; padding-top: 0px !important; padding-bottom: 0px !important; }
   html body #faq > div:nth-child(1) > h2:nth-child(1) { margin-top: 0px !important; margin-bottom: 0px !important; }
@@ -461,34 +510,57 @@
   html body div:nth-child(4) > section:nth-child(1) > div:nth-child(1) > div:nth-child(3) { margin-top: 48px !important; margin-bottom: 0px !important; row-gap: 16px !important; column-gap: 16px !important; }
 }
 @media (min-width: 1024px) and (max-width: 1151px) {
-  html body #section-2 > div:nth-child(1) > header:nth-child(1) > p:nth-child(2) { margin-top: 42.9349px !important; }
-  html body #section-2 > div:nth-child(1) > section:nth-child(2) > nav:nth-child(1) { margin-top: -75px !important; }
-  html body #section-3 > header:nth-child(1) > p:nth-child(2) { margin-top: 43.4929px !important; }
-  html body #section-4 > header:nth-child(1) > p:nth-child(2) { margin-top: 43.6089px !important; }
+  html body #section-2 > div:nth-child(1) > header:nth-child(1) > p:nth-child(2) { margin-top: -120.253px !important; }
+  html body #section-3 > header:nth-child(1) > p:nth-child(2) { margin-top: 43.5289px !important; }
+  html body #section-3 > div:nth-child(2) > div:nth-child(2) { margin-top: 106.667px !important; }
+  html body #section-3 > div:nth-child(2) > div:nth-child(3) { margin-top: 106.667px !important; }
+  html body #section-4 { row-gap: 0px !important; }
+  html body #section-4 > header:nth-child(1) { margin-bottom: 0px !important; padding-bottom: 0px !important; }
+  html body #section-4 > header:nth-child(1) > p:nth-child(2) { margin-top: 43.6089px !important; margin-bottom: 0px !important; }
+  html body #section-4 > div:nth-child(2) { margin-top: 0px !important; padding-top: 0px !important; border-top-width: 0px !important; }
+  html body #section-4 > div:nth-child(2) > div:nth-child(1) { margin-top: 64px !important; }
   html body #section-5 > div:nth-child(1) > p:nth-child(2) { margin-top: 44.5449px !important; }
   html body #build-or-buy > header:nth-child(1) > p:nth-child(2) { margin-top: 43.6089px !important; }
 }
 @media (min-width: 1152px) and (max-width: 1359px) {
-  html body #section-2 > div:nth-child(1) > header:nth-child(1) > p:nth-child(2) { margin-top: 42.9009px !important; }
-  html body #section-2 > div:nth-child(1) > section:nth-child(2) > nav:nth-child(1) { margin-top: -45px !important; }
+  html body #section-2 > div:nth-child(1) > header:nth-child(1) > p:nth-child(2) { margin-top: -79.4898px !important; }
   html body #section-3 > header:nth-child(1) > p:nth-child(2) { margin-top: 43.8033px !important; }
-  html body #section-4 > header:nth-child(1) > p:nth-child(2) { margin-top: 43.9217px !important; }
+  html body #section-3 > div:nth-child(2) > div:nth-child(2) { margin-top: 106.667px !important; }
+  html body #section-3 > div:nth-child(2) > div:nth-child(3) { margin-top: 106.667px !important; }
+  html body #section-4 > header:nth-child(1) { row-gap: 0px !important; }
+  html body #section-4 > header:nth-child(1) > div:nth-child(1) { margin-bottom: 0px !important; padding-bottom: 0px !important; }
+  html body #commerce-title { margin-bottom: 0px !important; }
+  html body #section-4 > header:nth-child(1) > p:nth-child(2) { margin-top: -89.0315px !important; }
+  html body #section-4 > div:nth-child(2) { row-gap: 0px !important; }
+  html body #section-4 > div:nth-child(2) > div:nth-child(1) { margin-bottom: 0px !important; }
   html body #section-5 > div:nth-child(1) > p:nth-child(2) { margin-top: 44.9201px !important; }
   html body #build-or-buy > header:nth-child(1) > p:nth-child(2) { margin-top: 43.9217px !important; }
 }
 @media (min-width: 1360px) and (max-width: 1679px) {
-  html body #section-2 > div:nth-child(1) > header:nth-child(1) > p:nth-child(2) { margin-top: 44.4241px !important; }
-  html body #section-2 > div:nth-child(1) > section:nth-child(2) > nav:nth-child(1) { margin-top: -45px !important; }
+  html body #section-2 > div:nth-child(1) > header:nth-child(1) > p:nth-child(2) { margin-top: -100.06px !important; }
   html body #section-3 > header:nth-child(1) > p:nth-child(2) { margin-top: 44.4241px !important; }
-  html body #section-4 > header:nth-child(1) > p:nth-child(2) { margin-top: 44.5473px !important; }
+  html body #section-3 > div:nth-child(2) > div:nth-child(2) { margin-top: 91.4286px !important; }
+  html body #section-3 > div:nth-child(2) > div:nth-child(3) { margin-top: 91.4286px !important; }
+  html body #section-4 > header:nth-child(1) { row-gap: 0px !important; }
+  html body #section-4 > header:nth-child(1) > div:nth-child(1) { margin-bottom: 0px !important; padding-bottom: 0px !important; }
+  html body #commerce-title { margin-bottom: 0px !important; }
+  html body #section-4 > header:nth-child(1) > p:nth-child(2) { margin-top: -99.9371px !important; }
+  html body #section-4 > div:nth-child(2) { row-gap: 0px !important; }
+  html body #section-4 > div:nth-child(2) > div:nth-child(1) { margin-bottom: 0px !important; }
   html body #section-5 > div:nth-child(1) > p:nth-child(2) { margin-top: 45.6705px !important; }
   html body #build-or-buy > header:nth-child(1) > p:nth-child(2) { margin-top: 44.5473px !important; }
 }
 @media (min-width: 1680px) {
-  html body #section-2 > div:nth-child(1) > header:nth-child(1) > p:nth-child(2) { margin-top: 44.8609px !important; }
-  html body #section-2 > div:nth-child(1) > section:nth-child(2) > nav:nth-child(1) { margin-top: -45px !important; }
+  html body #section-2 > div:nth-child(1) > header:nth-child(1) > p:nth-child(2) { margin-top: -101.53px !important; }
   html body #section-3 > header:nth-child(1) > p:nth-child(2) { margin-top: 44.8609px !important; }
-  html body #section-4 > header:nth-child(1) > p:nth-child(2) { margin-top: 44.9849px !important; }
+  html body #section-3 > div:nth-child(2) > div:nth-child(2) { margin-top: 64px !important; }
+  html body #section-3 > div:nth-child(2) > div:nth-child(3) { margin-top: 64px !important; }
+  html body #section-4 > header:nth-child(1) { row-gap: 0px !important; }
+  html body #section-4 > header:nth-child(1) > div:nth-child(1) { margin-bottom: 0px !important; padding-bottom: 0px !important; }
+  html body #commerce-title { margin-bottom: 0px !important; }
+  html body #section-4 > header:nth-child(1) > p:nth-child(2) { margin-top: -101.406px !important; }
+  html body #section-4 > div:nth-child(2) { row-gap: 0px !important; }
+  html body #section-4 > div:nth-child(2) > div:nth-child(1) { margin-bottom: 0px !important; }
   html body #section-5 > div:nth-child(1) > p:nth-child(2) { margin-top: 46.1289px !important; }
   html body #build-or-buy > header:nth-child(1) > p:nth-child(2) { margin-top: 44.9849px !important; }
 }

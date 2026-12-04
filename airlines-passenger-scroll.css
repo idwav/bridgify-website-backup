@@ -19,3 +19,23 @@ html body #section-3 .al-loyalty{border:0;border-top:1px solid #f4664930;padding
 #section-3 .jp-preview .al-phone-panel>h3{margin:12px 0 8px}
 #section-3 .jp-preview .al-phone-panel>p{margin:0 0 10px}
 #section-3 .jp-preview .touch-email-note{margin-bottom:10px}
+
+/* Seven touchpoints (Copy v4 Moments, Dec 2026): desktop rows are tighter so the list, the loyalty note and its link fit one screen, and the scroll story is longer so each step keeps its dwell time */
+@media(min-width:901px) and (min-height:741px){
+html body #section-3.jp-scroll:not(#x){height:450vh}
+html body #section-3 .al-touchpoints:not(#x):not(#y){gap:2px!important}
+html body #section-3 .al-touchpoints button:not(#x):not(#y){min-height:40px!important;padding-top:6px!important;padding-bottom:6px!important}
+html body #section-3 .al-loyalty:not(#x):not(#y){margin-top:16px!important;padding-top:16px!important}
+}
+@media(min-width:901px) and (min-height:741px) and (max-height:880px){
+html body #section-3 .al-touchpoints button:not(#x):not(#y){min-height:32px!important;padding-top:2px!important;padding-bottom:2px!important}
+html body #section-3 .al-touchpoints:not(#x):not(#y){gap:0!important}
+html body #section-3 .al-loyalty:not(#x):not(#y){margin-top:4px!important;padding-top:8px!important}
+}
+/* Short desktop-layout screens (iPad landscape, 768px tall): the heading and the list tighten once more so the loyalty note and its link stay on screen */
+@media(min-width:901px) and (min-height:741px) and (max-height:800px){
+html body #section-3 .jp-copy .al-journey-heading:not(#x):not(#y){margin-bottom:12px!important}
+html body #section-3 .jp-copy .al-journey-heading h2:not(#x):not(#y){margin:12px 0 12px!important}
+html body #section-3 .al-touchpoints button:not(#x):not(#y){min-height:29px!important;padding-top:1px!important;padding-bottom:1px!important}
+html body #section-3 .al-loyalty:not(#x):not(#y){margin-top:2px!important;padding-top:8px!important}
+}

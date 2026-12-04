@@ -2,12 +2,12 @@
 
 /* One start line on mobile and tablet. */
 @media (max-width:1023px){
-  html body :is(#section-1,#section-2,#section-3,#section-4,#section-5,#build-or-buy,#marketplace-audiences,#marketplace-results,#faq){padding-left:var(--ad-gutter)!important;padding-right:var(--ad-gutter)!important}
-  html body :is(#marketplace-audiences .ma-inner,#marketplace-results .results-inner,#faq .copy-inner){width:auto!important;max-width:none!important;margin-inline:0!important;padding-inline:0!important}
+  html body :is(#section-1,#section-2,#section-3,#section-4,#section-5,#build-or-buy,#marketplace-audiences,#marketplace-results,#marketplace-activation,#faq){padding-left:var(--ad-gutter)!important;padding-right:var(--ad-gutter)!important}
+  html body :is(#marketplace-audiences .ma-inner,#marketplace-results .results-inner,#marketplace-activation .act-inner,#faq .copy-inner){width:auto!important;max-width:none!important;margin-inline:0!important;padding-inline:0!important}
 }
 
 @media (max-width:599px){
-  html body :is(#section-2,#section-3,#section-4,#section-5,#build-or-buy,#marketplace-audiences,#marketplace-results,#faq){padding-top:48px!important;padding-bottom:48px!important}
+  html body :is(#section-2,#section-3,#section-4,#section-5,#build-or-buy,#marketplace-audiences,#marketplace-results,#marketplace-activation,#faq){padding-top:48px!important;padding-bottom:48px!important}
 
   /* 1 · Hero fills the first screen. */
   html body #section-1{min-height:100svh!important;padding-top:calc(var(--ad-header-h) + 28px)!important;padding-bottom:24px!important;box-sizing:border-box}
@@ -182,7 +182,7 @@
 
 /* ---------- Mobile rhythm (shared numbers, see WORKFLOW.md) on this page's own selectors ---------- */
 @media (max-width:599px){
-  html body :is(#section-2,#section-3,#section-4,#section-5,#build-or-buy,#marketplace-audiences,#marketplace-results,#faq):not(#ad-x){padding-top:64px!important;padding-bottom:64px!important}
+  html body :is(#section-2,#section-3,#section-4,#section-5,#build-or-buy,#marketplace-audiences,#marketplace-results,#marketplace-activation,#faq):not(#ad-x){padding-top:64px!important;padding-bottom:64px!important}
   html body #section-1.page-hero:not(#ad-x){padding-top:calc(var(--ad-header-h) + 8px + 48px)!important;padding-bottom:64px!important}
   html body section#section-5 h2:not(#ad-x){font-size:28px!important;line-height:1.15!important}
   html body #section-5 .launch-heading p{font-size:15px!important;line-height:24px!important}
