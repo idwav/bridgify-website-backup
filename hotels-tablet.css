@@ -21,6 +21,14 @@
   html body #section-3 .hs-sticky:not(#x){position:static!important;height:auto!important;min-height:0!important;width:100%!important;align-self:stretch!important;max-width:none!important;box-sizing:border-box!important}
   html body #section-3 .hs-steps:not(#x){display:grid!important;grid-template-columns:1fr 1fr 1.5fr!important;gap:8px!important;height:auto!important;margin:24px 0 24px!important}
   html body #section-3 .hs-steps>button:not(#x){letter-spacing:.12em!important;text-transform:uppercase!important;display:flex!important;justify-content:center!important;align-items:center!important;gap:10px!important;height:48px!important;min-height:0!important;padding:0 12px!important;border:1px solid #f6c8b555!important;border-radius:999px!important;background:#160e0b!important;color:#EEE9DE!important;font:700 13px/1 Sofia,sans-serif!important;text-align:center!important;white-space:nowrap!important}
+  /* seven moments (Copy v4): rows of 3, 2 and 2 on one 42-column grid; long names take two lines instead of running off the screen */
+  html body #section-3 .hs-steps-7:not(#x):not(#y){grid-template-columns:repeat(42,minmax(0,1fr))!important}
+  html body #section-3 .hs-steps-7>button:not(#x):not(#y){grid-column:span 14!important;height:auto!important;min-height:48px!important;padding:6px 12px!important;border-radius:24px!important}
+  html body #section-3 .hs-steps-7>button:nth-child(n+4):not(#x):not(#y){grid-column:span 21!important}
+  html body #section-3 .hs-steps-7>button:nth-child(-n+3):not(#x):not(#y){grid-column:span 14!important}
+  html body #section-3 .hs-steps-7>button:nth-child(n+6):not(#x):not(#y){grid-column:span 21!important}
+  html body #section-3 .hs-steps-7>button>span:not(.hs-number):not(#x):not(#y){flex:0 1 auto!important;min-width:0!important}
+  html body #section-3 .hs-steps-7>button strong:not(#x):not(#y){white-space:normal!important;line-height:1.25!important;text-wrap:balance;text-align:center}
   html body #section-3 .hs-steps>button[aria-selected=true]:not(#x){background:linear-gradient(105deg,#ff9862,#f46649)!important;border-color:transparent!important;color:#180F10!important}
   html body #section-3 .hs-steps>button:not(#x)::before,html body #section-3 .hs-steps>button:not(#x)::after{display:none!important}
   html body #section-3 .hs-steps>button strong:not(#x){font:inherit!important;letter-spacing:inherit!important;color:inherit!important;line-height:1!important}

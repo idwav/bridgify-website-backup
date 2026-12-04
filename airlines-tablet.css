@@ -18,6 +18,14 @@
   html body #section-3 .al-touchpoints>button:not(#x)::before,html body #section-3 .al-touchpoints>button:not(#x)::after{display:none!important}
   html body #section-3 .al-touchpoints>button .jp-number:not(#x),html body #section-3 .al-touchpoints>button[aria-selected=true] .jp-number:not(#x),html body #section-3 .al-touchpoints>button.is-active .jp-number:not(#x){width:auto!important;min-width:0!important;margin:0!important;padding:0!important;font:700 11px/1 Sofia,sans-serif!important;letter-spacing:.06em!important;color:inherit!important;-webkit-text-fill-color:currentColor!important;opacity:.75;position:static!important;display:block!important;border:0!important;background:none!important}
   html body #section-3 .al-touchpoints>button>span:not(.jp-number):not(#x){display:block!important;width:auto!important;font:inherit!important;color:inherit!important;letter-spacing:inherit!important;text-align:center!important}
+  /* seven touchpoints (Dec 2026): four pills on the first row (the two long labels wider), three on the second, both rows the full content width */
+  html body #section-3 .al-touchpoints:not(#x):not(#y){grid-template-columns:repeat(42,minmax(0,1fr))!important}
+  html body #section-3 .al-touchpoints>button:not(#x):not(#y){grid-column:span 9!important}
+  html body #section-3 .al-touchpoints>button:nth-child(3):not(#x):not(#y),html body #section-3 .al-touchpoints>button:nth-child(4):not(#x):not(#y){grid-column:span 12!important}
+  html body #section-3 .al-touchpoints>button:nth-child(n+5):not(#x):not(#y){grid-column:span 14!important}
+  /* longer tab label ("Pre-departure emails at 30, 14 and 7 days"): the label may take two lines, all four pills stay the same height */
+  html body #section-3 .al-touchpoints>button:not(#x){height:auto!important;min-height:48px!important;padding:6px 12px!important;border-radius:24px!important}
+  html body #section-3 .al-touchpoints>button>span:not(.jp-number):not(#x){white-space:normal!important;line-height:1.25!important;text-wrap:balance}
   html body #section-3 .jp-preview:not(#x){grid-column:2!important;grid-row:3!important;width:100%!important;max-width:none!important}
   html body #section-3 .al-loyalty:not(#x){grid-column:1!important;grid-row:3!important;width:100%!important;height:auto!important;align-self:center!important;border:0!important;padding-top:0!important;margin:0!important}
   html body #section-3 .al-loyalty:not(#x)::before,html body #section-3 .al-loyalty:not(#x)::after,html body #section-3 .al-miles>div+div:not(#x)::before{display:none!important;content:none!important}
