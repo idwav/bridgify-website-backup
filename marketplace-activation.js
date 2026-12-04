@@ -15,7 +15,7 @@ function tick(now){raf=0;if(!running()){last=0;return}if(last)t+=Math.min(64,now
   items[cur].style.setProperty('--f',Math.min(1,t/DUR));if(t>=DUR)open(cur+1);raf=requestAnimationFrame(tick)}
 function go(){stage.classList.toggle('is-paused',paused);if(running()&&!raf){last=0;raf=requestAnimationFrame(tick)}}
 items.forEach(function(it,k){it.querySelector('.act-head').addEventListener('click',function(){open(k);go()})});
-pause.addEventListener('click',function(){paused=!paused;pause.setAttribute('aria-pressed',paused);pause.textContent=paused?'Play animation':'Pause animation';go()});
+if(pause)pause.addEventListener('click',function(){paused=!paused;pause.setAttribute('aria-pressed',paused);pause.textContent=paused?'Play animation':'Pause animation';go()});
 var acc=s.querySelector('.act-acc');['mouseenter','focusin'].forEach(function(e){acc.addEventListener(e,function(){held=true;go()})});['mouseleave','focusout'].forEach(function(e){acc.addEventListener(e,function(){held=false;go()})});
 document.addEventListener('visibilitychange',go);
 if('IntersectionObserver' in window){new IntersectionObserver(function(e){var was=seen;seen=e[0].isIntersecting;if(seen&&!was&&t===0)open(cur);go()},{threshold:.15}).observe(stage)}else{seen=true;go()}

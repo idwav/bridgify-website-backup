@@ -86,3 +86,13 @@
 @media (min-width: 1024px) {
   html body:not(#bf-lab) #why-bridgify .wy-sticky { box-sizing: border-box !important; padding-top: 64px !important; }
 }
+
+/* Why Bridgify on tablets (owner, 4 Dec 2026): the baked spacing pulled each step's title 96px up, onto the
+   Aggregate / Normalize / Distribute / Personalize tab bar (600-900px) and onto the section above (901-1023px).
+   The title sits 24px under the tab bar (the bar's own bottom margin) and 8px under the tabs above 900px, as on main. */
+@media (min-width: 600px) and (max-width: 900px) {
+  html body #why-bridgify .wy-step .wy-copy > h4:not(#x) { margin-top: 0 !important; }
+}
+@media (min-width: 901px) and (max-width: 1023px) {
+  html body #why-bridgify .wy-step .wy-copy > h4:not(#x) { margin-top: 8px !important; }
+}
