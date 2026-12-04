@@ -40,18 +40,6 @@
         "8130"
       ],
       "port": 8130
-    },
-    {
-      "name": "unbroken-compare",
-      "runtimeExecutable": "python3",
-      "runtimeArgs": [
-        "-m",
-        "http.server",
-        "8140",
-        "--directory",
-        "output/unbroken-en-qa/compare"
-      ],
-      "port": 8140
     }
   ]
 }
