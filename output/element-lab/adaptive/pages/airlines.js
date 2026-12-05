@@ -28,7 +28,11 @@
     if (ar && arh) A.pin([arh, ar, ar.nextElementSibling && ar.nextElementSibling.classList.contains('ad-dots') ? ar.nextElementSibling : null].filter(Boolean),
       {steps: ar.children.length, per: .9, className: 'ad-ar-pin',
        top: () => { const st = ar.closest('.ad-pin-stage'); return Math.round(Math.min(hh() + 12, innerHeight - (st ? st.offsetHeight : 0) - 8)); },
-       onProgress: p => { const q = Math.min(1, Math.max(0, (p - .2) / .6)); ar.scrollLeft = q * q * (3 - 2 * q) * (ar.scrollWidth - ar.clientWidth); }});   // held on the trip, moves, held on the bookings
+       onProgress: p => { const q = Math.min(1, Math.max(0, (p - .2) / .6)); const e = q * q * (3 - 2 * q);
+         if (ar.closest('.ad-pin.is-on')) { /* (6 Dec 2026) not a scroll box while held (its glow was cut): slide until the last card's right edge is on the content line */
+           const cur = parseFloat(ar.style.getPropertyValue('--ar-x')) || 0, max = Math.max(0, Math.round(ar.lastElementChild.getBoundingClientRect().right + cur - (innerWidth - 24)));
+           ar.scrollLeft = 0; ar.style.setProperty('--ar-x', (e * max) + 'px'); }
+         else ar.scrollLeft = e * (ar.scrollWidth - ar.clientWidth); }});   // held on the trip, moves, held on the bookings
     /* (6 Dec 2026, owner) Read more inside these two held blocks opens like everywhere else: the text stays where it
        is and everything under it moves down, and the scroll still plays the block. With the text open the block is
        taller than the screen, so it is held by its bottom edge instead of its top (the top functions above): the page
