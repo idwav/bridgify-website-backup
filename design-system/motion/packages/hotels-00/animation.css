@@ -1,0 +1,345 @@
+/* hotels-00: every rule from the page's stylesheets that applies to this package, in the page's order. */
+@font-face { font-family: Chillax; src: url("../../../../Chillax_Complete/Fonts/OTF/Chillax-Light.otf"); font-weight: 300; }
+@font-face { font-family: Chillax; src: url("../../../../Chillax_Complete/Fonts/OTF/Chillax-Medium.otf"); font-weight: 500; }
+@font-face { font-family: Sofia; src: url("../../../../Sofia_Sans/SofiaSans-VariableFont_wght.ttf"); font-weight: 100 900; }
+@font-face { font-family: Chillax; src: url("../../../../Chillax_Complete/Fonts/OTF/Chillax-Light.otf"); font-style: normal; font-weight: 300; font-display: swap; }
+@font-face { font-family: Sofia; src: url("../../../../Sofia_Sans/SofiaSans-VariableFont_wght.ttf"); font-style: normal; font-weight: 100 900; font-display: swap; }
+@font-face { font-family: Chillax; src: url("../../../../Chillax_Complete/Fonts/OTF/Chillax-Light.otf"); font-weight: 300; font-display: swap; }
+@font-face { font-family: Sofia; src: url("../../../../Sofia_Sans/SofiaSans-VariableFont_wght.ttf"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: ChoiceSofia; src: url("../../../../assets/fonts/sofia-regular.ttf") format("truetype"); font-weight: 400; font-display: swap; }
+@font-face { font-family: Chillax; src: url("../../../../Chillax_Complete/Fonts/WEB/fonts/Chillax-Regular.woff2") format("woff2"), url("../../../../Chillax_Complete/Fonts/OTF/Chillax-Regular.otf") format("opentype"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Sofia Sans"; src: url("../../../../Sofia_Sans/SofiaSans-VariableFont_wght.ttf") format("truetype"); font-weight: 100 900; font-display: swap; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0px; background: rgb(238, 233, 222); color: rgb(24, 15, 16); font-family: Sofia, Arial, sans-serif; }
+:is(h1, [data-copy-display]), h2, h3 { font-family: Chillax, Arial, sans-serif; font-weight: 300; }
+a { color: inherit; }
+.eyebrow { color: rgb(166, 71, 52); font-size: 11px; font-weight: 700; letter-spacing: 2px; display: flex; gap: 10px; align-items: center; }
+.eyebrow::before { content: ""; width: 6px; height: 6px; background: rgb(244, 102, 73); border-radius: 50%; }
+:is(h1, [data-copy-display]) { font-size: clamp(42px, 4.8vw, 76px); line-height: 1.08; letter-spacing: -0.045em; margin: 26px 0px; }
+.btn { display: inline-flex; padding: 15px 20px; border-radius: 8px; background: rgb(24, 15, 16); color: rgb(255, 248, 241); text-decoration: none; font-weight: 650; font-size: 14px; }
+@media (prefers-reduced-motion: reduce){html { scroll-behavior: auto; }}
+body[data-copy-page="personalization"] #faq :is(.copy-inner, h2, details, p) { max-width: none; }
+html body .hotel-journey .hj-paper :is(h4, p, b, small), html body .hotel-journey .hj-mail-bottom > span { color: rgb(24, 15, 16) !important; -webkit-text-fill-color: rgb(24, 15, 16); }
+body[data-copy-page="hotels"] { --hotel-glass: radial-gradient(ellipse at 100% 0%,#ff89623d,transparent 19%),radial-gradient(ellipse at 0% 100%,#ff785334,transparent 18%),radial-gradient(ellipse at 0 0,#ffd4bb12,transparent 26%),linear-gradient(115deg,#fff8f10c,transparent 36%,#fff8f106 74%,#fff8f110); --hotel-glass-inner: radial-gradient(ellipse at 0 0,#ffac8b20,transparent 50%),linear-gradient(135deg,#fff8f10b,#180f1026 55%,#fff8f10a); --hotel-glass-edge: #f6c8b594; --hotel-glass-shadow: inset 0 1px 1px #fff1da94,inset 1px 0 1px #ffb6a32d,inset 0 -1px 1px #ff997b75,0 0 2px #ffb09b33,0 15px 36px #0002; --hotel-inner-shadow: inset 0 1px 1px #ffe4ce4d,inset 0 -1px 1px #f466492c,0 5px 18px #0002; background: rgb(24, 15, 16); color: rgb(238, 233, 222); }
+body[data-copy-page="hotels"] .eyebrow { color: rgb(245, 141, 115); }
+body:is([data-copy-page="hotels"], [data-copy-page="personalization"], [data-copy-page="marketplace"]), body[data-brand-material="ai-hero"] { --brand-glass: radial-gradient(ellipse at 100% 0,#ff89623d,transparent 19%),radial-gradient(ellipse at 0 100%,#ff785334,transparent 18%),linear-gradient(115deg,#fff8f10c,transparent 36%,#fff8f106 74%,#fff8f110); --brand-inner: radial-gradient(ellipse at 0 0,#ffac8b20,transparent 50%),linear-gradient(135deg,#fff8f10b,transparent 55%,#fff8f10a); --brand-floor: #211719; --brand-edge: #f6c8b594; --brand-bevel: inset 0 1px 1px #fff1da94,inset 1px 0 1px #ffb6a32d,inset 0 -1px 1px #ff997b75,0 0 2px #ffb09b33,0 15px 36px #0002; --brand-inner-bevel: inset 0 1px 1px #ffe4ce4d,inset 0 -1px 1px #f466492c,0 5px 18px #0002; }
+body:is([data-copy-page="hotels"], [data-copy-page="personalization"], [data-copy-page="marketplace"]) :is(.brand-coral-ink, .eyebrow, .product-gradient-ink, .copy-footer-navigation h4, .hi-managed h3 > span, .hi-connection > span, .hi-hotel header > span, .hj-step header > span, .hj-tabs .selected, .hgi-kicker, .hgi-mini-heading, .hgi-text-action, .hgi-footer a, .intent-field:not([data-field="context"]) strong, .intent-ink, .match-control.resolved label, .embed-plan > span, .embed-rec-label, .day-period > span, .day-progress, .journey-step-label, .journey-rating, .journey-result small, .journey-discover-list small, .mr-number, .commerce-margin dd, .launch-brand, .bb-task small, .ma-number, .ma-arrow, .hc-tab.is-active > .brand-control-label, .hi-tabs button[aria-pressed="true"] > .brand-control-label, .hj-tabs button[aria-selected="true"] > .brand-control-label, .embed-switch button[aria-pressed="true"] > .brand-control-label), body[data-brand-material="ai-hero"] :is(.eyebrow, .prompt em, .detected span, .result-grid article > small, .frame-chrome b) { color: rgb(244, 139, 115); background-image: linear-gradient(110deg, rgb(244, 102, 73) 0%, rgb(255, 150, 123) 23%, rgb(255, 226, 198) 43%, rgb(248, 139, 114) 60%, rgb(244, 102, 73) 78%, rgb(255, 180, 154) 100%); background-size: 240% 100%; background-clip: text; -webkit-text-fill-color: transparent; animation: 5s ease-in-out 0s infinite alternate none running brand-coral-flow; }
+body:is([data-copy-page="hotels"], [data-copy-page="personalization"], [data-copy-page="marketplace"]) :is(.commerce-paid, .commerce-module summary, .hgi-search-action, .hgi-app-nav > span:nth-child(2), .hgi-cta > span, .hgi-ready > span) > .brand-coral-ink { display: inline; background-clip: text; }
+@media (prefers-reduced-motion: reduce){body:is([data-copy-page="hotels"], [data-copy-page="personalization"], [data-copy-page="marketplace"]) :is(.brand-coral-ink, .eyebrow, .product-gradient-ink, .copy-footer-navigation h4, .hi-managed h3 > span, .hi-connection > span, .hi-hotel header > span, .hj-step header > span, .hj-tabs .selected, .hgi-kicker, .hgi-mini-heading, .hgi-text-action, .hgi-footer a, .intent-field strong, .intent-ink, .match-control.resolved label, .embed-plan > span, .embed-rec-label, .day-period > span, .day-progress, .journey-step-label, .journey-rating, .journey-result small, .journey-discover-list small, .mr-number, .commerce-margin dd, .launch-brand, .bb-task small, .ma-number, .ma-arrow, .brand-control-label), body[data-brand-material="ai-hero"] :is(.eyebrow, .prompt em, .detected span, .result-grid article > small, .frame-chrome b) { animation: auto ease 0s 1 normal none running none; }}
+:root { --type-hero: clamp(40px,3.6vw,60px); --type-section: clamp(36px,3vw,44px); --type-card: clamp(24px,1.9vw,28px); --type-lead: 16px; --type-body: 16px; --type-small: 15px; --type-cta: 16px; --type-eyebrow: 12px; }
+html body :is(h1:not(.copy-seo), .hero-copy > h2, .page-hero .block-copy > h2, .hc-heading h2) { font-family: Chillax, sans-serif !important; font-size: var(--type-hero) !important; font-weight: 300 !important; line-height: 1.16 !important; letter-spacing: -0.025em !important; }
+@media (max-width: 760px){:root { --type-hero: clamp(34px,8.8vw,42px); --type-section: clamp(30px,7.6vw,34px); --type-card: clamp(22px,5.8vw,24px); --type-lead: 16px; --type-body: 16px; --type-eyebrow: 12px; }}
+html body.brand-inner-page[data-copy-page] { --type-body: 16px; --type-lead: 16px; --inner-prose-size: 16px; }
+@media (max-width: 760px){html body.brand-inner-page[data-copy-page] { --type-body: 16px; --type-lead: 16px; --inner-prose-size: 16px; }}
+html body .brand-section-label { align-items: center; text-transform: uppercase; display: flex !important; gap: 12px !important; font: 550 12px / 1.4 Sofia, sans-serif !important; letter-spacing: 0.16em !important; background: linear-gradient(105deg, rgb(255, 216, 189), rgb(255, 177, 148) 42%, rgb(244, 102, 73)) text !important; color: transparent !important; -webkit-text-fill-color: transparent !important; padding-left: 0px !important; }
+html body .brand-section-label::before { content: "" !important; position: static !important; display: block !important; width: 7px !important; height: 7px !important; flex: 0 0 7px !important; border: 0px !important; border-radius: 50% !important; background: linear-gradient(135deg, rgb(255, 177, 148), rgb(244, 102, 73)) !important; box-shadow: rgba(244, 102, 73, 0.2) 0px 0px 8px !important; transform: none !important; }
+html body .brand-section-label::after { display: none !important; }
+@media (max-width: 760px){html body .brand-section-label { font-size: 12px !important; }}
+html body .brand-coral-frame { border-color: rgb(244, 102, 73) !important; }
+html body .brand-action, html body .brand-action-primary { --brand-button-start: #513029; --brand-button-end: #241718; --brand-button-angle: 135deg; background: linear-gradient(var(--brand-button-angle),var(--brand-button-start),var(--brand-button-end)) !important; color: rgb(255, 248, 241) !important; -webkit-text-fill-color: currentcolor !important; border: 1px solid rgb(244, 102, 73) !important; border-radius: 11px !important; box-shadow: rgba(255, 177, 148, 0.333) 0px 1px 1px inset, rgba(24, 15, 16, 0.125) 0px 5px 18px !important; text-decoration: none !important; font-family: Sofia, sans-serif !important; font-weight: 550 !important; transition: --brand-button-start 0.48s cubic-bezier(0.16, 1, 0.3, 1), --brand-button-end 0.48s cubic-bezier(0.16, 1, 0.3, 1), --brand-button-angle 0.48s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.48s cubic-bezier(0.16, 1, 0.3, 1), color 0.48s cubic-bezier(0.16, 1, 0.3, 1) !important; }
+html body .brand-action:hover, html body .brand-action:focus-visible { --brand-button-start: #ff9862; --brand-button-end: #f46649; --brand-button-angle: 105deg; color: rgb(24, 15, 16) !important; -webkit-text-fill-color: currentcolor !important; box-shadow: rgba(255, 216, 189, 0.4) 0px 1px 1px inset, rgba(244, 102, 73, 0.19) 0px 0px 18px !important; }
+html body .brand-action * { color: inherit; -webkit-text-fill-color: inherit; }
+html body .brand-coral-frame.brand-outer-frame { border-color: rgba(244, 102, 73, 0.32) !important; }
+@media (prefers-reduced-motion: reduce){html body .brand-action { transition: none !important; }}
+html body .brand-action.brand-action-primary { --brand-button-start: #ff9862; --brand-button-end: #f46649; --brand-button-angle: 105deg; color: rgb(24, 15, 16) !important; border-color: rgb(244, 102, 73) !important; box-shadow: rgba(255, 216, 189, 0.533) 0px 1px 1px inset, rgba(244, 102, 73, 0.133) 0px 8px 22px !important; }
+html body .brand-action.brand-action-primary:hover, html body .brand-action.brand-action-primary:focus-visible { --brand-button-start: #ffad80; --brand-button-end: #f7704f; color: rgb(24, 15, 16) !important; box-shadow: rgba(255, 227, 204, 0.6) 0px 1px 1px inset, rgba(244, 102, 73, 0.25) 0px 12px 28px !important; }
+html body .brand-action.brand-action-secondary { --brand-button-start: #f4664900; --brand-button-end: #f4664900; color: rgb(255, 248, 241) !important; border-color: rgb(244, 102, 73) !important; box-shadow: none !important; }
+html body .brand-action.brand-action-secondary:hover, html body .brand-action.brand-action-secondary:focus-visible { --brand-button-start: #f466491f; --brand-button-end: #f4664914; color: rgb(255, 248, 241) !important; box-shadow: none !important; }
+html body[data-copy-page="hotels"] { --hotel-edge: #f486659e; --hotel-quiet: #f4664947; }
+body[data-copy-page="hotels"] main :is(h2, h3, h4) { font-family: Chillax, sans-serif; font-weight: 300; }
+body[data-copy-page="hotels"] main h2 { font-size: clamp(32px, 3vw, 44px); line-height: 1.22; }
+body[data-copy-page="hotels"] main :is(p, button, a, li, small, figcaption) { font-family: Sofia, sans-serif; }
+body[data-copy-page="hotels"] main h3 { font-size: clamp(22px, 2vw, 28px); }
+body[data-copy-page="hotels"] main :is(.eyebrow, .hgi-kicker) { font: 500 12px Sofia, sans-serif; letter-spacing: 0.18em; }
+.hotel-polish-icon { width: 20px; height: 20px; display: inline-block; vertical-align: middle; flex-shrink: 0; fill: none; stroke: currentcolor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; color: rgb(244, 134, 101); }
+@media (prefers-reduced-motion: reduce){body[data-copy-page="hotels"] * { scroll-behavior: auto !important; }}
+.shared-choice .ch-icon :is(path, rect, circle) { vector-effect: non-scaling-stroke; }
+.hm-hero { max-width: 1440px; margin: auto; padding: 46px 4% 64px; color: rgb(238, 233, 222); font-family: Sofia, sans-serif; }
+.hm-heading { display: grid; grid-template-columns: 1fr 1fr; gap: 5%; align-items: center; margin-bottom: 40px; }
+.hm-heading h1 { font: 300 var(--type-hero)/1.16 Chillax,sans-serif; letter-spacing: -0.025em; margin: 18px 0px 0px; }
+.hm-heading h1 span { color: rgb(249, 155, 128); }
+.hm-intro { border-left: 1px solid rgba(244, 102, 73, 0.44); padding-left: 32px; }
+.hm-intro p { font-size: 16px; line-height: 1.55; margin: 0px 0px 12px; }
+.hm-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 22px; }
+.hm-hero .btn { font: 550 16px / 1.25 Sofia, sans-serif; min-height: 46px; padding: 13px 20px; display: inline-flex; align-items: center; justify-content: center; gap: 10px; text-decoration: none; cursor: pointer; color: rgb(255, 248, 241); border: 1px solid rgb(244, 102, 73); border-radius: 12px; background: linear-gradient(135deg, rgba(83, 48, 41, 0.6), rgba(40, 27, 28, 0.6)); box-shadow: rgba(255, 175, 144, 0.25) 0px 1px 2px inset; }
+.hm-hero .btn:hover { background: rgb(84, 51, 44); }
+.hm-hero :is(button, a):focus-visible { outline: rgb(255, 224, 201) solid 2px; outline-offset: 4px; }
+.hm-layout { display: grid; grid-template-columns: minmax(0px, 30fr) 56px minmax(0px, 70fr); align-items: center; }
+.hm-stay, .hm-email { border: 1px solid rgba(171, 118, 100, 0.38); border-radius: 18px; overflow: hidden; background: linear-gradient(125deg, rgba(73, 48, 42, 0.6), rgba(38, 26, 28, 0.5)); box-shadow: rgba(0, 0, 0, 0.133) 0px 16px 40px; }
+.hm-stay { border-color: rgba(244, 102, 73, 0.5); }
+.hm-room { height: 230px; overflow: hidden; }
+.hm-room img { width: 100%; height: 100%; object-fit: cover; object-position: left center; transform: scale(1.35); transform-origin: left center; }
+.hm-stay-copy { padding: 24px; }
+.hm-stay h2 { font: 300 28px / 1.3 Chillax, sans-serif; margin: 0px 0px 6px; display: flex; align-items: center; gap: 12px; }
+.hm-location { margin: 0px 0px 22px; padding-left: 40px; font-size: 16px; color: rgb(203, 186, 177); }
+.hm-stay ul { border-top: 1px solid rgba(189, 141, 114, 0.314); padding: 22px 0px 0px; margin: 0px; list-style: none; display: grid; gap: 19px; }
+.hm-stay li { display: flex; gap: 16px; align-items: center; font-size: 18px; }
+.hm-stay li > span { width: 24px; color: rgb(244, 102, 73); }
+.hm-stay svg { width: 24px; height: 24px; fill: none; stroke: currentcolor; stroke-width: 1.5; flex-shrink: 0; }
+.hm-stay h2 svg { stroke: rgb(244, 102, 73); }
+.hm-connection svg { width: 100%; fill: none; stroke: rgb(244, 102, 73); stroke-width: 1.5; }
+.hm-connection circle { fill: rgb(255, 224, 201); animation: 3.8s ease-in-out 0s infinite normal none running hm-travel; }
+.hm-dialog { background: rgb(36, 25, 27); color: rgb(238, 233, 222); border: 1px solid rgb(244, 102, 73); border-radius: 18px; padding: 0px; max-width: 560px; width: calc(100% - 40px); }
+.hm-dialog::backdrop { background: rgba(8, 5, 5, 0.733); }
+.hm-dialog > img { width: 100%; height: 230px; object-fit: cover; }
+.hm-dialog > div { padding: 24px; }
+.hm-dialog h2 { font: 300 30px Chillax, sans-serif; }
+.hm-dialog p { font: 400 16px / 1.55 Sofia, sans-serif; }
+.hm-close { position: absolute; right: 12px; top: 12px; border: 1px solid rgb(244, 102, 73); background: rgb(24, 15, 16); color: rgb(238, 233, 222); border-radius: 50%; width: 36px; height: 36px; font-size: 24px; cursor: pointer; }
+@media (max-width: 1000px){.hm-layout { grid-template-columns: minmax(0px, 32fr) 36px minmax(0px, 68fr); }}
+@media (max-width: 1000px){.hm-heading { gap: 24px; }}
+@media (max-width: 1000px){.hm-intro { padding-left: 24px; }}
+@media (max-width: 1000px){.hm-stay-copy { padding: 20px; }}
+@media (max-width: 1000px){.hm-stay li { font-size: 16px; }}
+@media (max-width: 700px){.hm-hero { padding: 32px 6% 40px; }}
+@media (max-width: 700px){.hm-heading { grid-template-columns: 1fr; gap: 24px; margin-bottom: 28px; }}
+@media (max-width: 700px){.hm-intro { border-left: 0px; padding: 0px; }}
+@media (max-width: 700px){.hm-heading h1 { font-size: var(--type-hero); }}
+@media (max-width: 700px){.hm-layout { grid-template-columns: 1fr; }}
+@media (max-width: 700px){.hm-room { height: 170px; }}
+@media (max-width: 700px){.hm-stay-copy { padding: 20px; }}
+@media (max-width: 700px){.hm-stay ul { gap: 12px; }}
+@media (max-width: 700px){.hm-connection { height: 45px; display: flex; justify-content: center; align-items: center; }}
+@media (max-width: 700px){.hm-connection svg { width: 38px; transform: rotate(90deg); }}
+@media (prefers-reduced-motion: reduce){.hm-connection circle { animation: auto ease 0s 1 normal none running none; }}
+html body .hm-hero { padding-top: 145px; }
+html body .hm-hero .hm-stay h2 { font: 300 28px / 1.3 Chillax, sans-serif !important; }
+html body .hm-hero p { font-family: Sofia, sans-serif !important; font-weight: 400 !important; }
+.hm-room img { transform: scale(2); transform-origin: left center; }
+@media (max-width: 700px){html body .hm-hero { padding-top: 125px; }}
+html body .hm-hero .hm-heading h1 { font-family: Chillax, sans-serif !important; font-size: var(--type-hero,52px) !important; font-weight: 300 !important; line-height: 1.16 !important; letter-spacing: -0.025em !important; }
+@media (max-width: 700px){html body .hm-hero { padding-top: 160px; }}
+html body .hm-hero { max-width: 1560px; padding: 128px 4% 36px; }
+.hm-heading { margin-bottom: 28px; }
+.hm-layout { grid-template-columns: minmax(220px, 27fr) 44px minmax(0px, 73fr); align-items: stretch; }
+.hm-connection { display: flex; align-items: center; }
+.hm-room { height: 185px; }
+.hm-room img { transform: none; object-position: center center; }
+.hm-stay-copy { padding: 20px 24px; }
+.hm-stay ul { gap: 12px; padding-top: 16px; }
+.hm-location { margin-bottom: 16px; }
+.hm-stay li { font-size: 16px; }
+.hm-map { min-width: 0px; overflow: hidden; border: 1px solid rgba(166, 110, 81, 0.333); border-radius: 18px; background: rgb(33, 24, 25); }
+.hm-map-heading { display: flex; align-items: center; justify-content: space-between; padding: 18px 22px 12px; gap: 16px; }
+.hm-map-heading > div > span { font-size: 10px; letter-spacing: 0.15em; color: rgb(246, 164, 134); }
+html body .hm-map-heading h2 { margin: 5px 0px 0px; font: 300 27px / 1.25 Chillax, sans-serif !important; }
+.hm-map-location { font-size: 13px; color: rgb(188, 170, 160); }
+.hm-map-filters { display: flex; gap: 7px; padding: 0px 22px 14px; flex-wrap: wrap; }
+html body .hm-map-filters button { cursor: pointer; font: 400 13px / 1 Sofia, sans-serif !important; border: 1px solid rgba(151, 102, 79, 0.333) !important; border-radius: 20px !important; background: transparent !important; color: rgb(202, 187, 176) !important; padding: 8px 12px !important; box-shadow: none !important; }
+html body .hm-map-filters button[aria-pressed="true"] { background: rgb(244, 102, 73) !important; color: rgb(24, 15, 16) !important; border-color: rgb(244, 102, 73) !important; }
+.hm-map-stage { height: 340px; position: relative; overflow: hidden; border-top: 1px solid rgba(166, 110, 81, 0.19); }
+.hm-city-map { position: absolute; width: 100%; height: 100%; inset: 0px; }
+.hm-pin, .hm-hotel-pin { position: absolute; left: var(--x); top: var(--y); transform: translate(-50%, -100%); z-index: 2; }
+html body .hm-hero .hm-pin { display: flex; align-items: center; justify-content: center; width: 31px; height: 34px; cursor: pointer; transition: opacity 0.25s, background 0.25s, scale 0.25s; padding: 0px !important; border-radius: 12px 12px 12px 2px !important; border: 1px solid rgb(239, 139, 104) !important; background: rgb(53, 37, 34) !important; color: rgb(255, 217, 191) !important; box-shadow: rgba(0, 0, 0, 0.533) 0px 3px 10px !important; font: 20px Sofia, sans-serif !important; }
+.hm-pin small { position: absolute; bottom: 42px; left: 50%; transform: translateX(-50%); white-space: nowrap; background: rgb(24, 15, 16); padding: 6px 10px; border: 1px solid rgb(177, 124, 91); border-radius: 6px; font: 12px Sofia, sans-serif; opacity: 0; pointer-events: none; }
+.hm-pin:hover, .hm-pin:focus-visible { z-index: 5; }
+.hm-pin:hover small, .hm-pin:focus-visible small { opacity: 1; }
+html body .hm-hero .hm-pin.is-active { background: rgb(244, 102, 73) !important; color: rgb(24, 15, 16) !important; box-shadow: rgba(244, 102, 73, 0.125) 0px 0px 0px 7px !important; }
+.hm-hotel-pin { display: flex; align-items: center; gap: 6px; color: rgb(255, 240, 223); background: rgb(84, 54, 44); border: 1px solid rgb(252, 166, 129); border-radius: 8px; padding: 7px 10px; box-shadow: rgba(244, 102, 73, 0.07) 0px 0px 0px 7px; font-size: 13px; white-space: nowrap; }
+.hm-hotel-pin span { color: rgb(251, 164, 129); }
+.hm-map-preview { position: absolute; right: 16px; bottom: 27px; z-index: 4; display: flex; align-items: center; gap: 12px; background: rgba(36, 25, 27, 0.96); border: 1px solid rgba(191, 128, 96, 0.34); border-radius: 12px; padding: 10px; min-width: 275px; box-shadow: rgba(0, 0, 0, 0.333) 0px 10px 30px; }
+.hm-map-preview > img { width: 69px; height: 67px; border-radius: 7px; object-fit: cover; }
+.hm-map-preview > div > span { font-size: 11px; color: rgb(186, 169, 158); }
+.hm-map-preview .hm-preview-category { font-size: 9px; letter-spacing: 0.12em; color: rgb(255, 163, 131); }
+html body .hm-map-preview h3 { margin: 5px 0px; font: 500 18px / 1.25 Sofia, sans-serif !important; }
+.hm-view { margin-left: auto; width: 33px; height: 33px; cursor: pointer; border: 1px solid rgb(244, 102, 73) !important; border-radius: 50% !important; background: rgb(57, 35, 31) !important; color: rgb(255, 227, 205) !important; padding: 0px !important; box-shadow: none !important; }
+@media (min-width: 1000px) and (max-height: 850px){html body .hm-hero { padding-top: 115px; }}
+@media (min-width: 1000px) and (max-height: 850px){.hm-heading { margin-bottom: 22px; }}
+@media (min-width: 1000px) and (max-height: 850px){.hm-map-stage { height: 275px; }}
+@media (min-width: 1000px) and (max-height: 850px){.hm-room { height: 145px; }}
+@media (min-width: 1000px) and (max-height: 850px){.hm-actions { margin-top: 14px; }}
+@media (min-width: 1000px) and (max-height: 850px){.hm-stay-copy { padding: 16px 22px; }}
+@media (max-width: 900px){.hm-layout { grid-template-columns: 240px 28px minmax(0px, 1fr); }}
+@media (max-width: 900px){.hm-map-location { display: none; }}
+@media (max-width: 900px){.hm-map-heading { padding: 15px; }}
+@media (max-width: 900px){.hm-map-filters { padding: 0px 15px 12px; }}
+@media (max-width: 900px){.hm-map-preview { min-width: 0px; left: 12px; right: 12px; }}
+@media (max-width: 900px){.hm-map-stage { height: 350px; }}
+@media (max-width: 900px){.hm-map-preview h3 { font-size: 16px !important; }}
+@media (max-width: 700px){html body .hm-hero { padding-top: 160px; }}
+@media (max-width: 700px){.hm-layout { grid-template-columns: 1fr; }}
+@media (max-width: 700px){.hm-stay { display: grid; grid-template-columns: 36% 1fr; }}
+@media (max-width: 700px){.hm-room { height: 100%; min-height: 210px; }}
+@media (max-width: 700px){.hm-room img { height: 100%; object-fit: cover; }}
+@media (max-width: 700px){.hm-stay-copy { padding: 18px 14px; }}
+@media (max-width: 700px){html body .hm-hero .hm-stay h2 { font-size: 22px !important; }}
+@media (max-width: 700px){.hm-stay li { font-size: 14px; gap: 8px; }}
+@media (max-width: 700px){.hm-location { padding-left: 0px; }}
+@media (max-width: 700px){.hm-map-stage { height: 380px; }}
+@media (max-width: 700px){.hm-map-preview { bottom: 28px; }}
+@media (max-width: 700px){.hm-map-heading h2 { font-size: 24px !important; }}
+@media (max-width: 700px){.hm-map-filters { gap: 5px; }}
+@media (max-width: 700px){html body .hm-map-filters button { padding: 7px 10px !important; font-size: 12px !important; }}
+@media (max-width: 700px){.hm-hotel-pin { font-size: 11px; padding: 6px; }}
+@media (max-width: 700px){.hm-map-stage .hm-pin { scale: 0.9; }}
+@media (min-width: 1000px) and (min-height: 700px){html body .hm-hero { box-sizing: border-box; height: min(100svh, 860px); padding-top: 116px; padding-bottom: 28px; display: grid; grid-template-rows: auto minmax(0px, 1fr); row-gap: 24px; }}
+@media (min-width: 1000px) and (min-height: 700px){.hm-heading { margin: 0px; gap: 4%; }}
+@media (min-width: 1000px) and (min-height: 700px){.hm-intro { padding-left: 26px; }}
+@media (min-width: 1000px) and (min-height: 700px){.hm-actions { margin-top: 14px; gap: 10px; }}
+@media (min-width: 1000px) and (min-height: 700px){.hm-hero .hm-actions .btn { padding: 12px 16px; }}
+@media (min-width: 1000px) and (min-height: 700px){.hm-layout { min-height: 0px; grid-template-columns: minmax(220px, 26fr) 40px minmax(0px, 74fr); }}
+@media (min-width: 1000px) and (min-height: 700px){.hm-stay { display: flex; flex-direction: column; min-height: 0px; }}
+@media (min-width: 1000px) and (min-height: 700px){.hm-room { height: auto; min-height: 110px; flex: 1 1 0%; }}
+@media (min-width: 1000px) and (min-height: 700px){.hm-stay-copy { flex: 0 0 auto; padding: 16px 22px; }}
+@media (min-width: 1000px) and (min-height: 700px){.hm-stay ul { padding-top: 12px; gap: 10px; }}
+@media (min-width: 1000px) and (min-height: 700px){.hm-location { margin-bottom: 12px; }}
+@media (min-width: 1000px) and (min-height: 700px){.hm-map { display: flex; flex-direction: column; min-height: 0px; }}
+@media (min-width: 1000px) and (min-height: 700px){.hm-map-heading { padding: 14px 20px 10px; }}
+@media (min-width: 1000px) and (min-height: 700px){.hm-map-filters { padding: 0px 20px 12px; }}
+@media (min-width: 1000px) and (min-height: 700px){.hm-map-stage { height: auto; min-height: 0px; flex: 1 1 0%; }}
+@media (min-width: 1000px){html body .hm-hero { height: auto; min-height: 0px; display: block; padding-top: 126px; padding-bottom: 64px; }}
+@media (min-width: 1000px){.hm-heading { margin-bottom: 32px; }}
+@media (min-width: 1000px){.hm-layout { height: clamp(360px, 42vh, 410px); grid-template-columns: minmax(220px, 25fr) 44px minmax(0px, 75fr); }}
+@media (min-width: 1000px){.hm-stay { display: flex; flex-direction: column; min-height: 0px; }}
+@media (min-width: 1000px){.hm-room { flex: 1 1 0%; min-height: 100px; height: auto; }}
+@media (min-width: 1000px){.hm-stay-copy { flex: 0 0 auto; padding: 15px 22px; }}
+@media (min-width: 1000px){.hm-stay ul { gap: 9px; padding-top: 10px; }}
+@media (min-width: 1000px){.hm-location { margin-bottom: 10px; }}
+@media (min-width: 1000px){.hm-map { display: flex; flex-direction: column; min-height: 0px; }}
+@media (min-width: 1000px){.hm-map-stage { flex: 1 1 0%; min-height: 0px; height: auto; }}
+@media (min-width: 1000px){.hm-map-heading { padding: 13px 20px 9px; }}
+@media (min-width: 1000px){.hm-map-filters { padding: 0px 20px 12px; }}
+@media (min-width: 1000px) and (max-height: 800px){html body .hm-hero { padding-top: 112px; padding-bottom: 28px; }}
+@media (min-width: 1000px) and (max-height: 800px){.hm-heading { margin-bottom: 24px; }}
+@media (min-width: 1000px) and (max-height: 800px){.hm-layout { height: 360px; }}
+@media (min-width: 1000px){html body .hm-hero { min-height: 100svh; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; padding-top: 118px; padding-bottom: 38px; }}
+@media (min-width: 1000px){.hm-heading { flex: 0 0 auto; margin-bottom: 32px; }}
+@media (min-width: 1000px){.hm-layout { flex: 0 0 auto; width: 100%; height: clamp(360px, 42vh, 410px); }}
+@media (min-width: 1000px) and (max-height: 800px){html body .hm-hero { padding-top: 112px; padding-bottom: 28px; }}
+@media (min-width: 1000px) and (max-height: 800px){.hm-heading { margin-bottom: 24px; }}
+@media (min-width: 1000px) and (max-height: 800px){.hm-layout { height: 360px; }}
+html body .hm-hero { max-width: none; }
+.hs-panel .hj-paper :is(h4, p, b, small) { color: rgb(238, 233, 222) !important; -webkit-text-fill-color: rgb(238, 233, 222) !important; }
+html body:not(#bf-lab) #section-1 :is(.hm-stay, .hm-map) { border: 1px solid rgba(246, 200, 181, 0.58) !important; background-image: radial-gradient(at 100% 0%, rgba(255, 137, 98, 0.22), transparent 48%), linear-gradient(115deg, rgba(255, 248, 241, 0.08), transparent 60%) !important; box-shadow: rgba(255, 241, 218, 0.333) 0px 1px 1px inset, rgba(255, 153, 123, 0.2) 0px -1px 1px inset, rgba(0, 0, 0, 0.4) 0px 18px 40px, rgba(244, 102, 73, 0.15) 0px 0px 32px !important; }
+html body:not(#bf-lab) #section-1 .hm-map-preview { border-color: rgba(246, 200, 181, 0.48) !important; box-shadow: rgba(255, 241, 218, 0.25) 0px 1px 1px inset, rgba(0, 0, 0, 0.267) 0px 8px 20px !important; }
+html body:not(#bf-lab) #section-1 .hm-stay { background: radial-gradient(at 100% 0%, rgba(255, 137, 98, 0.18), rgba(0, 0, 0, 0) 24%), radial-gradient(at 0% 100%, rgba(255, 120, 83, 0.17), rgba(0, 0, 0, 0) 22%), linear-gradient(115deg, rgba(255, 248, 241, 0.047), rgba(0, 0, 0, 0) 40%, rgba(255, 248, 241, 0.03)), rgba(20, 13, 11, 0.95) !important; border: 1px solid rgba(246, 200, 181, 0.58) !important; box-shadow: rgba(255, 241, 218, 0.58) 0px 1px 1px inset, rgba(255, 153, 123, 0.46) 0px -1px 1px inset, rgba(255, 176, 155, 0.333) 0px 0px 2px, rgba(244, 102, 73, 0.2) 0px 0px 46px, rgba(0, 0, 0, 0.4) 0px 24px 60px !important; border-radius: 24px !important; }
+html body:not(#bf-lab) #section-1 .hm-stay .hm-stay-copy { background: none !important; }
+html body:not(#bf-lab) #section-1 .hm-stay :is(ul, ul li, .hm-stay-copy > *) { border-color: rgba(246, 200, 181, 0.18) !important; }
+html body .hm-hero .hm-map-stage { background: rgb(21, 14, 13); border-top-color: rgba(246, 200, 181, 0.18) !important; }
+html body .hm-hero .hm-pin { backdrop-filter: blur(8px); transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s; width: 36px !important; height: 36px !important; border-radius: 50% !important; border: 1px solid rgba(246, 200, 181, 0.55) !important; background: radial-gradient(at 30% 20%, rgba(255, 241, 218, 0.18), transparent 55%), rgba(36, 24, 22, 0.72) !important; color: rgb(255, 177, 148) !important; box-shadow: rgba(255, 241, 218, 0.3) 0px 1px 1px inset, rgba(0, 0, 0, 0.45) 0px 6px 16px !important; }
+html body .hm-hero .hm-pin:hover { transform: translate(-50%, -100%) scale(1.08); }
+html body .hm-hero .hm-pin.is-active { background: linear-gradient(135deg, rgb(255, 177, 148), rgb(244, 102, 73)) !important; color: rgb(24, 15, 16) !important; border-color: rgb(255, 216, 189) !important; box-shadow: rgba(244, 102, 73, 0.18) 0px 0px 0px 6px, rgba(244, 102, 73, 0.55) 0px 0px 24px !important; }
+html body .hm-hero .hm-pin small { backdrop-filter: blur(8px); background: rgba(24, 15, 16, 0.86) !important; border: 1px solid rgba(246, 200, 181, 0.4) !important; border-radius: 8px !important; }
+html body .hm-hero .hm-hotel-pin { backdrop-filter: blur(8px); border-radius: 999px !important; padding: 8px 14px !important; border: 1px solid rgba(246, 200, 181, 0.6) !important; background: radial-gradient(at 100% 0%, rgba(255, 137, 98, 0.28), transparent 55%), rgba(36, 24, 22, 0.78) !important; color: rgb(255, 248, 241) !important; box-shadow: rgba(255, 241, 218, 0.35) 0px 1px 1px inset, rgba(244, 102, 73, 0.1) 0px 0px 0px 6px, rgba(0, 0, 0, 0.45) 0px 10px 24px !important; }
+html body .hm-hero .hm-hotel-pin span { color: rgb(255, 177, 148) !important; }
+@media (max-width: 599px){@layer tokens{:root { --bf-space-4: 4px; --bf-space-8: 8px; --bf-space-12: 12px; --bf-space-16: 16px; --bf-space-20: 20px; --bf-space-24: 24px; --bf-space-32: 32px; --bf-space-48: 48px; --bf-space-64: 64px; }}}
+@media (max-width: 599px){@layer tokens{@media (max-width: 599px){:root { --bf-gutter: var(--bf-space-24); --bf-section-y: var(--bf-space-64); --bf-hero-top: var(--bf-space-48); --bf-gap-label-title: var(--bf-space-16); --bf-gap-title-text: var(--bf-space-24); --bf-gap-title-sub: var(--bf-space-8); --bf-gap-to-foot: var(--bf-space-24); --bf-gap-text-text: var(--bf-space-16); --bf-gap-text-more: var(--bf-space-8); --bf-gap-to-actions: var(--bf-space-32); --bf-gap-to-link: var(--bf-space-16); --bf-gap-actions-inner: var(--bf-space-12); --bf-gap-to-control: var(--bf-space-32); --bf-gap-control-content: var(--bf-space-16); --bf-gap-to-content: var(--bf-space-32); --bf-gap-to-visual: var(--bf-space-48); --bf-card-gap: var(--bf-space-16); --bf-card-pad: var(--bf-space-20); }}}}
+@media (max-width: 599px){:root { --ad-gutter: calc(3vw + 10px); --ad-header-h: 78px; --ad-touch: 44px; --ad-section-y: clamp(64px,8vw,96px); }}
+@media (max-width: 599px){@media (max-width: 1023px){:root { --ad-gutter: 40px; --ad-header-h: 64px; --ad-section-y: 72px; }}}
+@media (max-width: 599px){@media (max-width: 1023px){html body { --home-gutter: var(--ad-gutter) !important; }}}
+@media (max-width: 599px){@media (max-width: 599px){:root { --ad-gutter: 24px; --ad-header-h: 52px; --ad-section-y: 56px; --ad-title: 28px; }}}
+@media (max-width: 599px){@media (max-width: 1023px){html, body { overflow-x: clip; }}}
+@media (max-width: 599px){@media (max-width: 1023px){html body main > section, html body > section { overflow-x: clip; }}}
+@media (max-width: 599px){@media (max-width: 1023px){html body :is(h1, h2, h3, h4, summary) { text-wrap: balance; }}}
+@media (max-width: 599px){@media (max-width: 1023px){html body :is(p, li, figcaption, dd) { text-wrap: pretty; }}}
+@media (max-width: 599px){@media (max-width: 599px){html body :is(main > section, body > section):not(:first-of-type):not(.page-hero):not(.brand-cta) { padding-top: 64px !important; padding-bottom: 64px !important; }}}
+@media (max-width: 599px){@media (max-width: 599px){html body .ad-hero-title:not(#ad-x):not(#ad-y):not(#ad-z) { font-size: var(--ad-title) !important; line-height: 1.15 !important; font-weight: 400 !important; letter-spacing: -0.7px !important; }}}
+@media (max-width: 599px){@media (max-width: 599px){html body .ad-hero-title:not(#ad-x):not(#ad-y):not(#ad-z) :is(span, em, strong, b) { font-size: inherit !important; }}}
+@media (max-width: 599px){@media (max-width: 599px){html body #bf-cta-title:not(#ad-x):not(#ad-y) :is(span, em, strong, b) { font-size: inherit !important; }}}
+@media (max-width: 599px){@media (max-width: 599px){html body section :is(h1, h2) ~ p:not([class*="eyebrow"]):not([class*="kicker"]), html body section header p:not([class*="eyebrow"]):not([class*="kicker"]), html body .block-copy > p { font-size: 15px !important; line-height: 24px !important; }}}
+@media (max-width: 599px){@media (max-width: 599px){html body section :is([class*="eyebrow"], [class*="kicker"], .brand-section-label) { font-size: 11px !important; }}}
+@media (max-width: 599px){@media (max-width: 599px){html body section :is(.btn, .brand-action):not(.ad-seg *):not([role="tab"]) { min-height: 40px !important; height: auto !important; padding-block: 9px !important; padding-inline: 16px !important; font-size: 15px !important; border-radius: 10px !important; }}}
+@media (max-width: 599px){@media (max-width: 599px){html body section:is(#section-1, #section-2, #section-3, #section-4, #market-signal, #we-started-here):not(#ad-x) :is([class*="head"], [class*="heading"], [class*="copy"], header) > p:not([class*="eyebrow"]):not([class*="kicker"]):not([class*="label"]) { font-size: 15px !important; line-height: 24px !important; }}}
+@media (max-width: 599px){@media (max-width: 599px){html body .xc-card .xc-vis :is(span, small, em, b, i, p, div, strong, u) { font-size: max(11px, 1em); }}}
+@media (max-width: 599px){@media (max-width: 599px){html body section :is(h1, h2):not(.copy-seo):not(#ad-x) { font-family: Chillax, sans-serif !important; font-weight: 400 !important; letter-spacing: -0.7px !important; }}}
+@media (max-width: 599px){@media (max-width: 599px){html body :is(h1, h2) .ad-ink:not(#ad-x) { font-family: inherit !important; font-weight: inherit !important; font-style: normal !important; color: rgb(244, 139, 115) !important; background-image: linear-gradient(110deg, rgb(244, 102, 73) 0%, rgb(255, 150, 123) 23%, rgb(255, 226, 198) 43%, rgb(248, 139, 114) 60%, rgb(244, 102, 73) 78%, rgb(255, 180, 154) 100%) !important; background-size: 240% 100% !important; background-clip: text !important; -webkit-text-fill-color: transparent !important; animation: 5s ease-in-out 0s infinite alternate none running v2-ink-flow !important; }}}
+@media (max-width: 599px){@media (max-width: 599px){html body :is(h1, h2) .ad-ink.ad-ink-light:not(#ad-x) { color: rgb(217, 72, 44) !important; background-image: linear-gradient(110deg, rgb(207, 63, 37) 0%, rgb(229, 87, 58) 30%, rgb(232, 96, 63) 50%, rgb(217, 72, 44) 72%, rgb(207, 63, 37) 100%) !important; }}}
+@media (max-width: 599px){@media (prefers-reduced-motion: reduce){html body :is(h1, h2) .ad-ink { animation: auto ease 0s 1 normal none running none !important; }}}
+@media (max-width: 599px){@media (max-width: 1023px){html body :is(#section-1, #section-2, #section-3, #section-4, #we-started-here, #market-signal) { padding-left: var(--ad-gutter) !important; padding-right: var(--ad-gutter) !important; }}}
+@media (max-width: 599px){@media (max-width: 599px){html body #section-1 { padding-top: calc(var(--ad-header-h) + 28px) !important; padding-bottom: 28px !important; min-height: 0px !important; }}}
+@media (max-width: 599px){@media (max-width: 599px){html body #section-1 .hm-heading { gap: 14px !important; margin-bottom: 24px !important; }}}
+@media (max-width: 599px){@media (max-width: 599px){html body #section-1 .hm-layout { gap: 10px !important; }}}
+@media (max-width: 599px){@media (max-width: 599px){html body #section-1 .hm-connection { display: none !important; }}}
+@media (max-width: 599px){@media (max-width: 599px){html body #section-1 .hm-map { margin-inline: auto !important; }}}
+@media (max-width: 599px){@media (max-width: 599px){html body #section-1 .hm-map:not(#ad-x), html body #section-3 .hs-preview:not(#ad-x) { zoom: 1 !important; }}}
+@media (max-width: 599px){@media (max-width: 599px){html body #section-1 .hm-layout :is(span, small, em, b, i, p, div, strong, li, label, a, h4, h5, u) { font-size: max(11px, 1em) !important; }}}
+@media (max-width: 599px){@media (max-width: 599px){html body #section-1.hm-hero:not(#ad-x) { overflow: clip !important; }}}
+@media (max-width: 599px){@media (max-width: 599px){html body #section-1 .hm-heading:not(#ad-x) { top: calc(var(--ad-header-h) + 8px); z-index: 0; transform-origin: 50% 0px; align-self: start; position: sticky !important; }}}
+@media (max-width: 599px){@media (max-width: 599px){html body #section-1 .hm-layout:not(#ad-x) { position: relative; z-index: 1; background: rgb(18, 11, 10); box-shadow: rgba(0, 0, 0, 0.5) 0px -24px 48px; border-radius: 18px; }}}
+@media (max-width: 599px){@media (max-width: 599px) and (prefers-reduced-motion: reduce){html body #section-1 .hm-heading { position: static !important; }}}
+@media (max-width: 599px){@media (max-width: 599px){html body [data-bf-role="actions"]:not(#ad-x):not(#ad-y) :is([data-bf-kind="primary"], [data-bf-kind="secondary"]) { box-sizing: border-box !important; height: 40px !important; min-height: 40px !important; padding: 0px 16px !important; font-size: 15px !important; line-height: 20px !important; border-radius: 10px !important; display: inline-flex !important; align-items: center !important; justify-content: center !important; gap: 8px !important; }}}
+@media (max-width: 599px){@media (max-width: 599px){html body [data-bf-role="actions"]:not(#ad-x):not(#ad-y)[data-bf-stack="column"] { display: flex !important; flex-direction: column !important; align-items: stretch !important; }}}
+@media (max-width: 599px){@media (max-width: 599px){html body [data-bf-role="actions"]:not(#ad-x):not(#ad-y)[data-bf-stack="column"] > * { width: 100% !important; max-width: none !important; }}}
+@media (min-width: 600px){@media (min-width: 600px){:where(html) { --try-margin: 4vw; }}}
+@media (min-width: 600px){@media (min-width: 600px) and (max-width: 1023px){:root { --bf-section-y: 80px; --bf-hero-top: 64px; --bf-gap-label-title: 16px; --bf-gap-title-text: 24px; --bf-gap-title-sub: 8px; --bf-gap-to-foot: 32px; --bf-gap-text-text: 16px; --bf-gap-text-more: 8px; --bf-gap-to-actions: 40px; --bf-gap-to-link: 16px; --bf-gap-actions-inner: 12px; --bf-gap-to-control: 40px; --bf-gap-control-content: 24px; --bf-gap-to-content: 48px; --bf-gap-to-visual: 64px; --bf-card-gap: 24px; --bf-card-pad: 24px; }}}
+@media (min-width: 600px){@media (min-width: 1024px){:root { --bf-section-y: 96px; --bf-hero-top: 80px; --bf-gap-label-title: 24px; --bf-gap-title-text: 32px; --bf-gap-title-sub: 8px; --bf-gap-to-foot: 32px; --bf-gap-text-text: 16px; --bf-gap-text-more: 8px; --bf-gap-to-actions: 48px; --bf-gap-to-link: 24px; --bf-gap-actions-inner: 16px; --bf-gap-to-control: 48px; --bf-gap-control-content: 32px; --bf-gap-to-content: 64px; --bf-gap-to-visual: 64px; --bf-card-gap: 32px; --bf-card-pad: 32px; }}}
+@media (min-width: 600px){@media (min-width: 600px) and (max-width: 1023px){html:root, html body[data-copy-page], html body :is(#products.pr2, #why-bridgify.wy2, #opportunity-study.pb2) { --type-hero: 40px; --type-section: 36px; --type-card: 24px; --type-body: 16px; --type-lead: 16px; --type-cta: 16px; --type-eyebrow: 12px; }}}
+@media (min-width: 600px){@media (min-width: 1024px){html:root, html body[data-copy-page], html body :is(#products.pr2, #why-bridgify.wy2, #opportunity-study.pb2) { --type-hero: clamp(40px, 3.6vw, 60px); --type-section: clamp(36px, 3vw, 44px); --type-card: clamp(24px, 1.9vw, 28px); --type-body: 16px; --type-lead: 16px; --type-cta: 16px; --type-eyebrow: 12px; }}}
+@media (min-width: 600px){@media (min-width: 600px){html body:not(#bf-lab) a:is(.brand-action, .xc-cta, .bf-cta-primary, .bf-cta-secondary):not(header.top a) { box-sizing: border-box !important; display: inline-flex !important; align-items: center !important; height: auto !important; min-height: 52px !important; padding-top: 8px !important; padding-bottom: 8px !important; }}}
+@media (min-width: 600px){@media (min-width: 600px){html body:not(#bf-lab) main a.brand-action { font-size: var(--type-cta) !important; }}}
+@media (min-width: 600px){@media (min-width: 600px){html body:not(#bf-lab) main a.brand-action:not(.brand-action-primary) { --brand-button-start: #f4664900; --brand-button-end: #f4664900; box-shadow: none !important; }}}
+@media (min-width: 600px){:root { --bf-text-on-dark: #D7C9BD; --bf-text-on-light: #544440; }}
+@media (min-width: 600px){@media (min-width: 600px){html body[data-copy-page="about-us"]:not(#bf-lab) #hbx .ab-hbx-grid > p.ab-hbx-p, html body[data-copy-page="about-us"]:not(#bf-lab) #story .ab-pin-copy > p.ab-line, html body[data-copy-page="about-us"]:not(#bf-lab) #story div > p, html body[data-copy-page="about-us"]:not(#bf-lab) #top .ab-hero-copy > p, html body[data-copy-page="airlines"]:not(#bf-lab) #section-2 .ar-bookings > p.ar-summary, html body[data-copy-page="airlines"]:not(#bf-lab) #section-2 .ar-heading > p, html body[data-copy-page="airlines"]:not(#bf-lab) #section-2 .ar-trip > p.ar-promise, html body[data-copy-page="airlines"]:not(#bf-lab) #section-3 .al-journey-heading > p.al-enter, html body[data-copy-page="airlines"]:not(#bf-lab) #section-3 .al-loyalty > p, html body[data-copy-page="airlines"]:not(#bf-lab) #section-4 .xc-body > p.xc-desc, html body[data-copy-page="airlines"]:not(#bf-lab) #section-4 .xc-head > p, html body[data-copy-page="api"]:not(#bf-lab) #api-features .ck-head > p, html body[data-copy-page="api"]:not(#bf-lab) #enterprise .en-l > p, html body[data-copy-page="api"]:not(#bf-lab) #network .an-heading > p, html body[data-copy-page="api"]:not(#bf-lab) #whats-inside .ex-head > p, html body[data-copy-page="careers"]:not(#bf-lab) #open-roles div > p, html body[data-copy-page="careers"]:not(#bf-lab) #problems .cpp3-cell > p, html body[data-copy-page="careers"]:not(#bf-lab) #reach .cr-copy > p, html body[data-copy-page="careers"]:not(#bf-lab) #top .career-hero-copy > p, html body[data-copy-page="developers"]:not(#bf-lab) #access div > p, html body[data-copy-page="developers"]:not(#bf-lab) #performance div > p, html body[data-copy-page="hotels"]:not(#bf-lab) #section-1 .hm-intro > p, html body[data-copy-page="hotels"]:not(#bf-lab) #section-2 .hr-heading > p, html body[data-copy-page="hotels"]:not(#bf-lab) #section-3 .hs-copy > p, html body[data-copy-page="hotels"]:not(#bf-lab) #section-4 .xc > p.xc-note, html body[data-copy-page="hotels"]:not(#bf-lab) #section-4 .xc-head > p, html body[data-copy-page="index"]:not(#bf-lab) #home .bv2-hero-copy > p, html body[data-copy-page="index"]:not(#bf-lab) #home-cta .hc2-copy > p, html body[data-copy-page="index"]:not(#bf-lab) #opportunity-study .pb-intro > p, html body[data-copy-page="index"]:not(#bf-lab) #opportunity-study .pb2 > p.pb-bar, html body[data-copy-page="index"]:not(#bf-lab) #products .pr-head > p.pr-guide, html body[data-copy-page="index"]:not(#bf-lab) #wy-pers .wy-copy > p, html body[data-copy-page="insights"]:not(#bf-lab) main .blog-card-copy > p, html body[data-copy-page="insights"]:not(#bf-lab) main .blog-feature-copy > p, html body[data-copy-page="insights"]:not(#bf-lab) main .blog-intro > p, html body[data-copy-page="insights"]:not(#bf-lab) main div > p, html body[data-copy-page="loyalty-finance"]:not(#bf-lab) #section-1 div > p, html body[data-copy-page="loyalty-finance"]:not(#bf-lab) #section-4 .xc > p.xc-note, html body[data-copy-page="loyalty-finance"]:not(#bf-lab) #section-4 .xc-body > p.xc-desc, html body[data-copy-page="marketplace"]:not(#bf-lab) #build-or-buy .bc-card > p, html body[data-copy-page="marketplace"]:not(#bf-lab) #build-or-buy .bc-heading > p, html body[data-copy-page="marketplace"]:not(#bf-lab) #section-1 .block-copy > p.lead, html body[data-copy-page="marketplace"]:not(#bf-lab) #section-2 header > p, html body[data-copy-page="marketplace"]:not(#bf-lab) #section-5 .launch-heading > p.lead, html body[data-copy-page="otas"]:not(#bf-lab) #section-2 .ms-head > p, html body[data-copy-page="otas"]:not(#bf-lab) #section-2 .ms-head > p.sp-sub, html body[data-copy-page="otas"]:not(#bf-lab) #section-3 div > p, html body[data-copy-page="otas"]:not(#bf-lab) #section-4 .xc-body > p.xc-desc, html body[data-copy-page="personalization"]:not(#bf-lab) #section-2 .intent-heading > p, html body[data-copy-page="personalization"]:not(#bf-lab) #section-3 .match-head > p, html body[data-copy-page="press"]:not(#bf-lab) main .nr-about > p, html body[data-copy-page="press"]:not(#bf-lab) main .nr-card-copy > p, html body[data-copy-page="press"]:not(#bf-lab) main .nr-feature-copy > p, html body[data-copy-page="press"]:not(#bf-lab) main .nr-intro > p, html body[data-copy-page="press"]:not(#bf-lab) main .nr-release > p, html body[data-copy-page="super-apps"]:not(#bf-lab) #section-1 .sc-hero-copy > p, html body[data-copy-page="super-apps"]:not(#bf-lab) #section-3 .sc-foot > p, html body[data-copy-page="super-apps"]:not(#bf-lab) #section-3 .up-story-copy > p, html body[data-copy-page="super-apps"]:not(#bf-lab) #section-4 .xc-head > p, html body[data-copy-page="travel-technology"]:not(#bf-lab) #section-1 .te-intro > p, html body[data-copy-page="travel-technology"]:not(#bf-lab) #section-3 .ad-column > p.ad-copy, html body[data-copy-page="travel-technology"]:not(#bf-lab) #section-4 .xc-head > p { color: var(--bf-text-on-dark) !important; }}}
+@media (min-width: 600px){@media (min-width: 600px){html body:is([data-copy-page="marketplace"], [data-copy-page="personalization"], [data-copy-page="otas"], [data-copy-page="airlines"], [data-copy-page="hotels"], [data-copy-page="travel-technology"], [data-copy-page="super-apps"], [data-copy-page="developers"]):not(#bf-lab) #faq details :is(p, li) { color: var(--bf-text-on-dark) !important; }}}
+@media (min-width: 600px){@media (min-width: 600px) and (max-width: 1023px){html:root { --try-margin: 32px; }}}
+@media (min-width: 600px){@media (min-width: 1024px){html:root { --try-margin: max(clamp(40px, 4vw, 64px), calc((100vw - 1560px) / 2)); }}}
+@media (min-width: 600px){@media (min-width: 600px){html body :is(section#section-1, section#section-2, section#section-4, section#faq) { padding-left: var(--try-margin) !important; padding-right: var(--try-margin) !important; }}}
+@media (min-width: 600px){@media (min-width: 600px){html body :is(#hm-title) { font-size: var(--type-hero) !important; line-height: 1.16 !important; }}}
+@media (min-width: 600px){@media (min-width: 600px) and (max-width: 1023px), (min-width: 1024px) and (max-width: 1366px) and (orientation: portrait){html body :is(section#section-1, section#section-2, section#section-4) { min-height: 0px !important; }}}
+@media (min-width: 600px){@media (min-width: 600px) and (max-width: 1023px), (min-width: 1024px) and (max-width: 1366px) and (orientation: portrait){html body:not(#bf-lab) :is(#hm-title) { font-size: clamp(48px, 5.5vw, 56px) !important; }}}
+@media (min-width: 600px){@media (min-width: 600px) and (max-width: 1023px){html body:not(#bf-lab) section#section-1 { min-height: 0px !important; height: auto !important; justify-content: flex-start !important; padding-top: calc(123px + var(--bf-hero-top)) !important; padding-bottom: var(--bf-section-y) !important; }}}
+@media (min-width: 600px){@media (min-width: 1024px) and (max-width: 1366px) and (orientation: portrait){html body:not(#bf-lab) section#section-1 { min-height: 0px !important; height: auto !important; justify-content: flex-start !important; padding-top: calc(88px + var(--bf-hero-top)) !important; padding-bottom: var(--bf-section-y) !important; }}}
+@media (min-width: 600px){@media (min-width: 1024px){html body:not(#bf-lab) section#section-1 { padding-bottom: var(--bf-section-y) !important; }}}
+@media (min-width: 600px){@media (min-width: 1000px) and (min-height: 760px){html body .hm-hero .hm-stay, html body .hm-hero .hm-map { min-height: clamp(314px, 44vh, 440px) !important; }}}
+@media (min-width: 600px){@media (min-width: 1000px) and (min-height: 760px){html body .hm-hero .hm-map { display: flex; flex-direction: column; }}}
+@media (min-width: 600px){@media (min-width: 1000px) and (min-height: 760px){html body .hm-hero .hm-map .hm-map-stage { flex: 1 1 auto; min-height: 0px; }}}
+@media (min-width: 600px){@media (min-width: 1000px) and (min-height: 760px){html body .hm-hero .hm-stay { display: flex; flex-direction: column; }}}
+@media (min-width: 600px){@media (min-width: 1000px) and (min-height: 760px){html body .hm-hero .hm-stay .hm-room { flex: 1 1 auto; min-height: clamp(109px, 14vh, 150px); height: auto !important; }}}
+@media (min-width: 600px){@media (min-width: 1000px) and (min-height: 760px){html body .hm-hero .hm-stay .hm-room img { height: 100%; object-fit: cover; }}}
+@media (min-width: 600px){@media (min-width: 1000px) and (min-height: 760px){html body .hm-hero .hm-stay .hm-stay-copy { flex: 0 0 auto; }}}
+@media (min-width: 600px){@media (min-width: 600px) and (max-width: 1023px){html body:not(#bf-lab) .hm-hero .hm-heading { display: flex !important; flex-direction: column !important; align-items: flex-start !important; gap: 0px !important; }}}
+@media (min-width: 600px){@media (min-width: 600px) and (max-width: 1023px){html body:not(#bf-lab) .hm-hero .hm-heading > * { width: auto !important; max-width: none !important; grid-column: auto !important; align-self: stretch !important; }}}
+@media (min-width: 600px){@media (min-width: 600px) and (max-width: 1023px){html body:not(#bf-lab) .hm-hero .hm-intro { border-left: 0px !important; padding-left: 0px !important; max-width: 60ch !important; }}}
+@media (min-width: 600px){@media (min-width: 600px) and (max-width: 999px){html body .hm-hero .hm-stay { display: flex !important; flex-direction: column !important; }}}
+@media (min-width: 600px){@media (min-width: 600px) and (max-width: 999px){html body .hm-hero .hm-stay .hm-room { min-height: 140px; flex: 1 1 auto !important; height: auto !important; }}}
+@media (min-width: 600px){@media (min-width: 600px) and (max-width: 999px){html body .hm-hero .hm-stay .hm-room img { height: 100%; object-fit: cover; }}}
+@media (min-width: 600px){@media (min-width: 600px) and (max-width: 999px){html body .hm-hero .hm-stay .hm-stay-copy { flex: 0 0 auto !important; }}}
+@media (min-width: 600px){@media (min-width: 1024px){html body:not(#bf-lab) .hm-hero .hm-heading { align-items: start !important; }}}
+@media (min-width: 600px){@media (min-width: 1024px){html body:not(#bf-lab) #section-1 .hm-heading > .hm-intro { border-left: 0px !important; padding-left: 0px !important; }}}
+@media (min-width: 600px){@media (min-width: 600px){html body[data-copy-page="api"] #top h2 em.api-coral-ink, html body[data-copy-page="api"] #an-title em, html body[data-copy-page="api"] #ak-title em.ex-ink, html body[data-copy-page="api"] #am-title em, html body[data-copy-page="api"] #af-title em.ck-ink, html body[data-copy-page="api"] #ae-title em.en-ink, html body[data-copy-page="api"] #bf-cta-title span, html body[data-copy-page="marketplace"] #section-1 h2 span.brand-coral-ink, html body[data-copy-page="marketplace"] #section-2 h2.tour-title em, html body[data-copy-page="marketplace"] #commerce-title span.brand-coral-ink, html body[data-copy-page="marketplace"] #launch-title span.brand-coral-ink, html body[data-copy-page="marketplace"] #bb-title span.brand-coral-ink, html body[data-copy-page="marketplace"] #bf-cta-title span, html body[data-copy-page="personalization"] #section-2 h2 em.product-gradient-ink, html body[data-copy-page="personalization"] #section-3 h2 em.product-gradient-ink, html body[data-copy-page="personalization"] #bf-cta-title span, html body[data-copy-page="otas"] #ys-title span, html body[data-copy-page="otas"] #ms-title span.ota-text-accent, html body[data-copy-page="otas"] #rc-title span.ota-text-accent, html body[data-copy-page="otas"] #xc-title span, html body[data-copy-page="otas"] #faq h2 span.ota-text-accent, html body[data-copy-page="otas"] #bf-cta-title span, html body[data-copy-page="airlines"] #al-title span.al-gradient, html body[data-copy-page="airlines"] #al-earn-title span.al-gradient, html body[data-copy-page="airlines"] #al-journey-title span.al-gradient, html body[data-copy-page="airlines"] #xc-title span, html body[data-copy-page="airlines"] #bf-cta-title span, html body[data-copy-page="hotels"] #hm-title span.brand-coral-ink, html body[data-copy-page="hotels"] #hr-title span.brand-coral-ink, html body[data-copy-page="hotels"] #hs-title span.brand-coral-ink, html body[data-copy-page="hotels"] #xc-title span, html body[data-copy-page="hotels"] #bf-cta-title span, html body[data-copy-page="loyalty-finance"] #section-1 h1 span.lf-emphasis, html body[data-copy-page="loyalty-finance"] #xc-title span, html body[data-copy-page="loyalty-finance"] #bf-cta-title span, html body[data-copy-page="super-apps"] #section-1 h1 span, html body[data-copy-page="super-apps"] #sc-title span, html body[data-copy-page="super-apps"] #xc-title span, html body[data-copy-page="super-apps"] #faq h2 span, html body[data-copy-page="super-apps"] #bf-cta-title span, html body[data-copy-page="travel-technology"] #te-title span.brand-coral-ink, html body[data-copy-page="travel-technology"] #ad-title span.brand-coral-ink, html body[data-copy-page="travel-technology"] #xc-title span, html body[data-copy-page="travel-technology"] #bf-cta-title span, html body[data-copy-page="api"] #cx-title em.cj-ink, html body[data-copy-page="marketplace"] #section-3 h2 span, html body[data-copy-page="marketplace"] #ma-title span, html body[data-copy-page="marketplace"] #results-title span.brand-coral-ink, html body[data-copy-page="loyalty-finance"] #section-2 h2 span, html body[data-copy-page="loyalty-finance"] #section-3 h2 span, html body[data-copy-page="loyalty-finance"] #we-started-here h2 span, html body[data-copy-page="loyalty-finance"] #market-signal h2 span, html body[data-copy-page="super-apps"] #ma-title span, html body[data-copy-page="travel-technology"] #th-title span.th-emphasis { font-style: normal !important; color: rgb(244, 139, 115) !important; -webkit-text-fill-color: transparent !important; background-image: linear-gradient(110deg, rgb(244, 102, 73) 0%, rgb(255, 150, 123) 23%, rgb(255, 226, 198) 43%, rgb(248, 139, 114) 60%, rgb(244, 102, 73) 78%, rgb(255, 180, 154) 100%) !important; background-size: 240% 100% !important; background-repeat: repeat !important; background-clip: text !important; animation: 5s ease-in-out 0s infinite alternate none running bf-ink-flow !important; }}}
+@media (min-width: 600px){@media (min-width: 600px) and (prefers-reduced-motion: reduce){html body[data-copy-page="api"] #top h2 em.api-coral-ink, html body[data-copy-page="api"] #an-title em, html body[data-copy-page="api"] #ak-title em.ex-ink, html body[data-copy-page="api"] #am-title em, html body[data-copy-page="api"] #af-title em.ck-ink, html body[data-copy-page="api"] #ae-title em.en-ink, html body[data-copy-page="api"] #bf-cta-title span, html body[data-copy-page="marketplace"] #section-1 h2 span.brand-coral-ink, html body[data-copy-page="marketplace"] #section-2 h2.tour-title em, html body[data-copy-page="marketplace"] #commerce-title span.brand-coral-ink, html body[data-copy-page="marketplace"] #launch-title span.brand-coral-ink, html body[data-copy-page="marketplace"] #bb-title span.brand-coral-ink, html body[data-copy-page="marketplace"] #bf-cta-title span, html body[data-copy-page="personalization"] #section-2 h2 em.product-gradient-ink, html body[data-copy-page="personalization"] #section-3 h2 em.product-gradient-ink, html body[data-copy-page="personalization"] #bf-cta-title span, html body[data-copy-page="otas"] #ys-title span, html body[data-copy-page="otas"] #ms-title span.ota-text-accent, html body[data-copy-page="otas"] #rc-title span.ota-text-accent, html body[data-copy-page="otas"] #xc-title span, html body[data-copy-page="otas"] #faq h2 span.ota-text-accent, html body[data-copy-page="otas"] #bf-cta-title span, html body[data-copy-page="airlines"] #al-title span.al-gradient, html body[data-copy-page="airlines"] #al-earn-title span.al-gradient, html body[data-copy-page="airlines"] #al-journey-title span.al-gradient, html body[data-copy-page="airlines"] #xc-title span, html body[data-copy-page="airlines"] #bf-cta-title span, html body[data-copy-page="hotels"] #hm-title span.brand-coral-ink, html body[data-copy-page="hotels"] #hr-title span.brand-coral-ink, html body[data-copy-page="hotels"] #hs-title span.brand-coral-ink, html body[data-copy-page="hotels"] #xc-title span, html body[data-copy-page="hotels"] #bf-cta-title span, html body[data-copy-page="loyalty-finance"] #section-1 h1 span.lf-emphasis, html body[data-copy-page="loyalty-finance"] #xc-title span, html body[data-copy-page="loyalty-finance"] #bf-cta-title span, html body[data-copy-page="super-apps"] #section-1 h1 span, html body[data-copy-page="super-apps"] #sc-title span, html body[data-copy-page="super-apps"] #xc-title span, html body[data-copy-page="super-apps"] #faq h2 span, html body[data-copy-page="super-apps"] #bf-cta-title span, html body[data-copy-page="travel-technology"] #te-title span.brand-coral-ink, html body[data-copy-page="travel-technology"] #ad-title span.brand-coral-ink, html body[data-copy-page="travel-technology"] #xc-title span, html body[data-copy-page="travel-technology"] #bf-cta-title span, html body[data-copy-page="api"] #cx-title em.cj-ink, html body[data-copy-page="marketplace"] #section-3 h2 span, html body[data-copy-page="marketplace"] #ma-title span, html body[data-copy-page="marketplace"] #results-title span.brand-coral-ink, html body[data-copy-page="loyalty-finance"] #section-2 h2 span, html body[data-copy-page="loyalty-finance"] #section-3 h2 span, html body[data-copy-page="loyalty-finance"] #we-started-here h2 span, html body[data-copy-page="loyalty-finance"] #market-signal h2 span, html body[data-copy-page="super-apps"] #ma-title span, html body[data-copy-page="travel-technology"] #th-title span.th-emphasis { animation: auto ease 0s 1 normal none running none !important; }}}
+@media (min-width: 600px){@media (min-width: 600px) and (max-width: 1023px){html body #section-1 { row-gap: 0px !important; }}}
+@media (min-width: 600px){@media (min-width: 600px) and (max-width: 1023px){html body #section-1 > div:nth-child(1) { margin-bottom: 0px !important; padding-bottom: 0px !important; row-gap: 0px !important; }}}
+@media (min-width: 600px){@media (min-width: 600px) and (max-width: 1023px){html body #section-1 > div:nth-child(1) > div:nth-child(1) { margin-bottom: 0px !important; padding-bottom: 0px !important; row-gap: 0px !important; }}}
+@media (min-width: 600px){@media (min-width: 600px) and (max-width: 1023px){html body #section-1 > div:nth-child(1) > div:nth-child(1) > div:nth-child(1) { margin-bottom: 0px !important; }}}
+@media (min-width: 600px){@media (min-width: 600px) and (max-width: 1023px){html body #hm-title { margin-top: 16px !important; margin-bottom: 0px !important; }}}
+@media (min-width: 600px){@media (min-width: 600px) and (max-width: 1023px){html body #section-1 > div:nth-child(1) > div:nth-child(2) { margin-top: 0px !important; margin-bottom: 0px !important; padding-top: 0px !important; padding-bottom: 0px !important; border-top-width: 0px !important; row-gap: 0px !important; }}}
+@media (min-width: 600px){@media (min-width: 600px) and (max-width: 1023px){html body #section-1 > div:nth-child(1) > div:nth-child(2) > p:nth-child(1) { margin-top: 24px !important; margin-bottom: 0px !important; }}}
+@media (min-width: 600px){@media (min-width: 600px) and (max-width: 1023px){html body #section-1 > div:nth-child(1) > div:nth-child(2) > div:nth-child(2) { margin-top: 40px !important; margin-bottom: 0px !important; gap: 12px !important; }}}
+@media (min-width: 600px){@media (min-width: 600px) and (max-width: 1023px){html body #section-1 > div:nth-child(2) { margin-top: 0px !important; padding-top: 0px !important; border-top-width: 0px !important; }}}
+@media (min-width: 600px){@media (min-width: 600px) and (max-width: 1023px){html body #section-1 > div:nth-child(2) > article:nth-child(1) { margin-top: 64px !important; }}}
+@media (min-width: 600px){@media (min-width: 600px) and (max-width: 1023px){html body #section-1 > div:nth-child(2) > article:nth-child(3) { margin-top: 64px !important; }}}
+@media (min-width: 600px){@media (min-width: 1024px){html body #section-1 { row-gap: 0px !important; }}}
+@media (min-width: 600px){@media (min-width: 1024px){html body #section-1 > div:nth-child(1) { margin-bottom: 0px !important; padding-bottom: 0px !important; }}}
+@media (min-width: 600px){@media (min-width: 1024px){html body #section-1 > div:nth-child(1) > div:nth-child(1) { row-gap: 0px !important; }}}
+@media (min-width: 600px){@media (min-width: 1024px){html body #section-1 > div:nth-child(1) > div:nth-child(1) > div:nth-child(1) { margin-bottom: 0px !important; }}}
+@media (min-width: 600px){@media (min-width: 1024px){html body #hm-title { margin-top: 24px !important; }}}
+@media (min-width: 600px){@media (min-width: 1024px){html body #section-1 > div:nth-child(1) > div:nth-child(2) { margin-bottom: 0px !important; padding-bottom: 0px !important; row-gap: 0px !important; }}}
+@media (min-width: 600px){@media (min-width: 1024px){html body #section-1 > div:nth-child(1) > div:nth-child(2) > p:nth-child(1) { margin-bottom: 0px !important; }}}
+@media (min-width: 600px){@media (min-width: 1024px){html body #section-1 > div:nth-child(1) > div:nth-child(2) > div:nth-child(2) { margin-top: 48px !important; margin-bottom: 0px !important; gap: 16px !important; }}}
+@media (min-width: 600px){@media (min-width: 1024px){html body #section-1 > div:nth-child(2) { margin-top: 0px !important; padding-top: 0px !important; border-top-width: 0px !important; }}}
+@media (min-width: 600px){@media (min-width: 1024px){html body #section-1 > div:nth-child(2) > article:nth-child(1) { margin-top: 64px !important; }}}
+@media (min-width: 600px){@media (min-width: 1024px){html body #section-1 > div:nth-child(2) > article:nth-child(3) { margin-top: 64px !important; }}}
+@media (min-width: 600px){@media (min-width: 1024px) and (max-width: 1151px){html body #section-1 > div:nth-child(1) > div:nth-child(2) { margin-top: 43.7969px !important; }}}
+@media (min-width: 600px){@media (min-width: 1152px) and (max-width: 1359px){html body #section-1 > div:nth-child(1) > div:nth-child(2) { margin-top: 44.5226px !important; }}}
+@media (min-width: 600px){@media (min-width: 1360px) and (max-width: 1679px){html body #section-1 > div:nth-child(1) > div:nth-child(2) { margin-top: 46.4734px !important; }}}
+@media (min-width: 600px){@media (min-width: 1680px){html body #section-1 > div:nth-child(1) > div:nth-child(2) { margin-top: 47.7369px !important; }}}
+@keyframes bf-ink-flow { 
+  0% { background-position: 0% 50%; }
+  100% { background-position: 100% 50%; }
+}
+@keyframes brand-coral-flow { 
+  0% { background-position: 0% 50%; }
+  100% { background-position: 100% 50%; }
+}
+@keyframes hm-travel { 
+  0%, 15% { cx: 4; opacity: 0; }
+  25% { opacity: 1; }
+  80% { cx: 58; opacity: 1; }
+  100% { cx: 58; opacity: 0; }
+}
+@keyframes v2-ink-flow { 
+  0% { background-position: 0% 50%; }
+  100% { background-position: 100% 50%; }
+}

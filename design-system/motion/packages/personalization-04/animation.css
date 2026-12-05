@@ -1,0 +1,173 @@
+/* personalization-04: every rule from the page's stylesheets that applies to this package, in the page's order. */
+@font-face { font-family: Chillax; src: url("../../../../Chillax_Complete/Fonts/OTF/Chillax-Light.otf"); font-weight: 300; }
+@font-face { font-family: Chillax; src: url("../../../../Chillax_Complete/Fonts/OTF/Chillax-Medium.otf"); font-weight: 500; }
+@font-face { font-family: Sofia; src: url("../../../../Sofia_Sans/SofiaSans-VariableFont_wght.ttf"); font-weight: 100 900; }
+@font-face { font-family: Chillax; src: url("../../../../Chillax_Complete/Fonts/OTF/Chillax-Light.otf"); font-style: normal; font-weight: 300; font-display: swap; }
+@font-face { font-family: Sofia; src: url("../../../../Sofia_Sans/SofiaSans-VariableFont_wght.ttf"); font-style: normal; font-weight: 100 900; font-display: swap; }
+@font-face { font-family: Chillax; src: url("../../../../Chillax_Complete/Fonts/OTF/Chillax-Light.otf"); font-weight: 300; font-display: swap; }
+@font-face { font-family: Sofia; src: url("../../../../Sofia_Sans/SofiaSans-VariableFont_wght.ttf"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: Chillax; src: url("../../../../Chillax_Complete/Fonts/WEB/fonts/Chillax-Regular.woff2") format("woff2"), url("../../../../Chillax_Complete/Fonts/OTF/Chillax-Regular.otf") format("opentype"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Sofia Sans"; src: url("../../../../Sofia_Sans/SofiaSans-VariableFont_wght.ttf") format("truetype"); font-weight: 100 900; font-display: swap; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0px; background: rgb(238, 233, 222); color: rgb(24, 15, 16); font-family: Sofia, Arial, sans-serif; }
+:is(h1, [data-copy-display]), h2, h3 { font-family: Chillax, Arial, sans-serif; font-weight: 300; }
+@media (prefers-reduced-motion: reduce){html { scroll-behavior: auto; }}
+body { background: rgb(238, 233, 222); }
+body[data-copy-page="personalization"] #faq :is(.copy-inner, h2, details, p) { max-width: none; }
+body[data-copy-page="personalization"] { background: rgb(24, 15, 16); }
+.day-demo { padding: 70px 4%; color: rgb(238, 233, 222); background: none rgb(24, 15, 16) !important; }
+.day-demo header { margin-bottom: 36px; }
+.day-demo h2 { font: 300 clamp(30px, 3.4vw, 60px) / 1.2 Chillax; margin: 0px 0px 18px; }
+.day-demo header p { font-size: 20px; line-height: 1.6; max-width: 1050px; }
+.day-layout { display: grid; grid-template-columns: minmax(0px, 0.9fr) 8% minmax(0px, 1.1fr); align-items: center; }
+.day-start, .day-plan { border: 1px solid rgba(244, 207, 185, 0.376); border-radius: 22px; padding: 24px; background: radial-gradient(at left top, rgba(255, 244, 225, 0.1), transparent 60%), linear-gradient(135deg, rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0.008)); box-shadow: rgba(255, 255, 255, 0.333) 0px 1px 1px inset, rgba(0, 0, 0, 0.2) 0px 15px 35px; }
+.day-demo h3 { font: 400 24px / 1.3 Chillax; margin: 0px 0px 10px; }
+.day-context, .day-meta { color: rgb(201, 185, 177); }
+.day-context { margin-bottom: 18px; }
+.day-demo svg { width: 30px; height: 30px; fill: none; stroke: rgb(249, 148, 117); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.day-museum { background: linear-gradient(145deg, rgba(73, 50, 44, 0.333), rgb(24, 15, 16)); border-radius: 14px; display: grid; place-items: center; min-height: 140px; }
+.day-start > .day-museum { height: 240px; }
+.day-museum svg { width: 85%; height: 85%; max-height: 220px; stroke-width: 1; }
+.day-period { display: flex; align-items: center; gap: 10px; color: rgb(255, 172, 141); margin: 14px 0px 8px; }
+.day-period time { margin-left: auto; color: rgb(238, 233, 222); }
+.day-select, .day-reset { background: transparent; border: 1px solid rgb(244, 102, 73); border-radius: 30px; color: rgb(238, 233, 222); padding: 12px 20px; cursor: pointer; }
+.day-select { width: 100%; display: flex; justify-content: space-between; background: linear-gradient(120deg, rgba(244, 102, 73, 0.44), rgba(244, 102, 73, 0.082)); margin-top: 20px; }
+.day-stop { display: grid; grid-template-columns: 33% minmax(0px, 1fr); gap: 18px; padding: 12px; margin-top: 12px; border: 1px solid rgba(238, 220, 204, 0.25); border-radius: 16px; background: linear-gradient(135deg, rgba(255, 255, 255, 0.133), transparent 70%); transition: opacity 0.7s, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.6s; }
+.day-stop img { width: 100%; height: 100%; min-height: 150px; object-fit: cover; border-radius: 10px; }
+.day-stop h3 { font-size: 21px; }
+.day-stop p { font-size: 15px; line-height: 1.45; margin: 7px 0px; }
+.day-stop .day-period { margin-top: 0px; }
+.day-stop.is-waiting { opacity: 0.12; transform: translateY(18px); visibility: hidden; }
+.day-stop.is-active { border-color: rgb(249, 148, 117); box-shadow: rgba(244, 102, 73, 0.125) 0px 0px 22px; }
+.day-branches svg { width: 100%; height: 520px; stroke: rgb(244, 102, 73); stroke-width: 1.8; overflow: visible; }
+.day-branches path { stroke-dasharray: 1000; stroke-dashoffset: 1000; transition: stroke-dashoffset 1.4s; }
+.day-demo.is-selected .day-branches path { stroke-dashoffset: 0; filter: drop-shadow(rgb(244, 102, 73) 0px 0px 4px); }
+.day-progress { color: rgb(228, 180, 161); font-size: 16px; }
+.day-demo::before, .day-demo::after { display: none !important; }
+@media (max-width: 850px){.day-layout { grid-template-columns: 1fr; gap: 25px; }}
+@media (max-width: 850px){.day-branches { display: none; }}
+@media (max-width: 850px){.day-demo header p { font-size: 18px; }}
+@media (max-width: 850px){.day-start > .day-museum { height: 180px; }}
+@media (max-width: 850px){.day-stop { grid-template-columns: 28% 1fr; }}
+@media (max-width: 450px){.day-start, .day-plan { padding: 16px; }}
+@media (max-width: 450px){.day-stop { grid-template-columns: 1fr; }}
+@media (max-width: 450px){.day-stop img, .day-stop .day-museum { height: 150px; }}
+@media (max-width: 450px){.day-stop h3 { font-size: 20px; }}
+@media (prefers-reduced-motion: reduce){.day-stop, .day-branches path { transition: none; }}
+.day-museum { overflow: hidden; }
+.day-museum > img { display: block; width: 100%; height: 100%; min-height: 0px; object-fit: cover; border-radius: inherit; }
+body:is([data-copy-page="hotels"], [data-copy-page="personalization"], [data-copy-page="marketplace"]), body[data-brand-material="ai-hero"] { --brand-glass: radial-gradient(ellipse at 100% 0,#ff89623d,transparent 19%),radial-gradient(ellipse at 0 100%,#ff785334,transparent 18%),linear-gradient(115deg,#fff8f10c,transparent 36%,#fff8f106 74%,#fff8f110); --brand-inner: radial-gradient(ellipse at 0 0,#ffac8b20,transparent 50%),linear-gradient(135deg,#fff8f10b,transparent 55%,#fff8f10a); --brand-floor: #211719; --brand-edge: #f6c8b594; --brand-bevel: inset 0 1px 1px #fff1da94,inset 1px 0 1px #ffb6a32d,inset 0 -1px 1px #ff997b75,0 0 2px #ffb09b33,0 15px 36px #0002; --brand-inner-bevel: inset 0 1px 1px #ffe4ce4d,inset 0 -1px 1px #f466492c,0 5px 18px #0002; }
+body:is([data-copy-page="hotels"], [data-copy-page="personalization"], [data-copy-page="marketplace"]) :is(.brand-coral-ink, .eyebrow, .product-gradient-ink, .copy-footer-navigation h4, .hi-managed h3 > span, .hi-connection > span, .hi-hotel header > span, .hj-step header > span, .hj-tabs .selected, .hgi-kicker, .hgi-mini-heading, .hgi-text-action, .hgi-footer a, .intent-field:not([data-field="context"]) strong, .intent-ink, .match-control.resolved label, .embed-plan > span, .embed-rec-label, .day-period > span, .day-progress, .journey-step-label, .journey-rating, .journey-result small, .journey-discover-list small, .mr-number, .commerce-margin dd, .launch-brand, .bb-task small, .ma-number, .ma-arrow, .hc-tab.is-active > .brand-control-label, .hi-tabs button[aria-pressed="true"] > .brand-control-label, .hj-tabs button[aria-selected="true"] > .brand-control-label, .embed-switch button[aria-pressed="true"] > .brand-control-label), body[data-brand-material="ai-hero"] :is(.eyebrow, .prompt em, .detected span, .result-grid article > small, .frame-chrome b) { color: rgb(244, 139, 115); background-image: linear-gradient(110deg, rgb(244, 102, 73) 0%, rgb(255, 150, 123) 23%, rgb(255, 226, 198) 43%, rgb(248, 139, 114) 60%, rgb(244, 102, 73) 78%, rgb(255, 180, 154) 100%); background-size: 240% 100%; background-clip: text; -webkit-text-fill-color: transparent; animation: 5s ease-in-out 0s infinite alternate none running brand-coral-flow; }
+body[data-copy-page="personalization"] :is(.match-controls, .embed-shell, .day-start, .day-plan) { background: var(--brand-glass),var(--brand-floor); border-color: var(--brand-edge); box-shadow: var(--brand-bevel); backdrop-filter: blur(14px); }
+body[data-copy-page="personalization"] .match-card[data-position="0"], body[data-copy-page="personalization"] .day-stop.is-active { border-color: rgb(255, 155, 119); box-shadow: var(--brand-bevel),0 0 18px #f4664920; }
+body[data-copy-page="personalization"] :is(.embed-view, .embed-pause, .day-select, .day-reset, .day-pause, .match-nav button, .intent-pause) { background: var(--brand-inner),#2b1c1b; border-color: rgba(246, 159, 130, 0.65); box-shadow: var(--brand-inner-bevel); color: rgb(238, 233, 222); }
+body:is([data-copy-page="hotels"], [data-copy-page="personalization"], [data-copy-page="marketplace"]) :is(.commerce-paid, .commerce-module summary, .hgi-search-action, .hgi-app-nav > span:nth-child(2), .hgi-cta > span, .hgi-ready > span) > .brand-coral-ink { display: inline; background-clip: text; }
+body:is([data-copy-page="personalization"], [data-copy-page="marketplace"]) .final-cta { background: rgb(24, 15, 16); }
+body:is([data-copy-page="personalization"], [data-copy-page="marketplace"]) .final-cta-panel { background: var(--brand-glass),#180f10; box-shadow: var(--brand-bevel); }
+@media (prefers-reduced-motion: reduce){body:is([data-copy-page="hotels"], [data-copy-page="personalization"], [data-copy-page="marketplace"]) :is(.brand-coral-ink, .eyebrow, .product-gradient-ink, .copy-footer-navigation h4, .hi-managed h3 > span, .hi-connection > span, .hi-hotel header > span, .hj-step header > span, .hj-tabs .selected, .hgi-kicker, .hgi-mini-heading, .hgi-text-action, .hgi-footer a, .intent-field strong, .intent-ink, .match-control.resolved label, .embed-plan > span, .embed-rec-label, .day-period > span, .day-progress, .journey-step-label, .journey-rating, .journey-result small, .journey-discover-list small, .mr-number, .commerce-margin dd, .launch-brand, .bb-task small, .ma-number, .ma-arrow, .brand-control-label), body[data-brand-material="ai-hero"] :is(.eyebrow, .prompt em, .detected span, .result-grid article > small, .frame-chrome b) { animation: auto ease 0s 1 normal none running none; }}
+@media (prefers-reduced-motion: reduce), print{[data-scroll-enter] { opacity: 1 !important; translate: none !important; will-change: auto !important; }}
+body[data-copy-page] .brand-light-section :is(.mr-heading, .mr-copy, .intent-heading, .embed-heading) :is(h2, h3, p) { color: rgb(24, 15, 16) !important; }
+:root { --type-hero: clamp(40px,3.6vw,60px); --type-section: clamp(36px,3vw,44px); --type-card: clamp(24px,1.9vw,28px); --type-lead: 16px; --type-body: 16px; --type-small: 15px; --type-cta: 16px; --type-eyebrow: 12px; }
+html body :is(.an-heading h2, .ak-heading h2, .am-heading h2, .ae-heading h2, .af-heading h2, .cx-copy h2, .copy-inner > h2, .journey-heading h2, .mr-heading h2, .commerce-heading h2, .launch-heading h2, .bb-section > header h2, .ma-inner > h2, .results-inner > h2, .intent-heading h2, .match-head h2, .embed-heading h2, .day-demo > header h2, .hi-heading h2, .hotel-journey > h2, .hgi-heading h2, .ms-head h2, .rc-head h2, .eo-head h2, .ha-head h2, .sc-heading h2, .ch-section > h2, .th-section > h2, .ad-head h2, .lf-heading h2, .lf-give > div > h2, .lf-origin > div > h2, .origin-section > h2, .mission-head h2, .hbx-content h2, .team-head h2, .lt-head h2, .lt-topics h2, .al-section > h2, .al-section header h2, .al-section-title h2, .al-journey-heading h2, .al-faq > div > h2, .bv2-hero-copy h1, .v2c-heading h2, .opx-heading h2, .home-intent-heading h2, .v2p-heading h2, .audiences-head h2, .v2e-copy h2, .bv2-partners-heading h2, .bf-recurring-cta h2, .bf-footer-top h2) { font-family: Chillax, sans-serif !important; font-size: var(--type-section) !important; font-weight: 300 !important; line-height: 1.2 !important; letter-spacing: -0.025em !important; }
+@media (max-width: 760px){:root { --type-hero: clamp(34px,8.8vw,42px); --type-section: clamp(30px,7.6vw,34px); --type-card: clamp(22px,5.8vw,24px); --type-lead: 16px; --type-body: 16px; --type-eyebrow: 12px; }}
+html body.brand-inner-page[data-copy-page] { --type-body: 16px; --type-lead: 16px; --inner-prose-size: 16px; }
+@media (max-width: 760px){html body.brand-inner-page[data-copy-page] { --type-body: 16px; --type-lead: 16px; --inner-prose-size: 16px; }}
+html body[data-copy-page] :is(.trust-footnote > p, .pb-intro > p, .wy-copy > p, .home-intent-copy > p, .pr-guide, .audiences-intro, .v2e-copy > p, .hc2-copy > p, .market-product-tour > header > p, .wl-heading > p, .wo-heading > p, .launch-heading > p, .bc-heading > p, .bc-card > p, .intent-heading > p, .match-head > p, .embed-heading > p, .day-demo > header > p, .ms-head > p, .rc-head p, .rc-step p, .xc-head > p, .xc-desc, .earn-heading > p, .earn-bottom > p, .al-loyalty > p, .al-faq-answer > p, .hi-heading > p, .hj-intro, .lf-heading p, .lf-hero p, .lu-explanation-inner > p, .lp-origin > header > p, .lm-need > p, .lm-body, .te-intro > p, .th-intro > p, .th-comparison > p, .ad-copy, .ad-foot > p, .sc-hero-copy > p, .sc-how-intro, .sc-step-description, .up-story-copy > p, .copy-faq p, .dev-intro, .dev-docs p, .lt-head > p, .lt-topics p, .press-intro > p, .press-feature-copy > p, .press-grid p, .team-head > p) { font-family: Sofia, sans-serif !important; font-size: 16px !important; font-weight: 400 !important; line-height: 1.55 !important; }
+html body .brand-coral-frame { border-color: rgb(244, 102, 73) !important; }
+html body .brand-action, html body .brand-action-primary { --brand-button-start: #513029; --brand-button-end: #241718; --brand-button-angle: 135deg; background: linear-gradient(var(--brand-button-angle),var(--brand-button-start),var(--brand-button-end)) !important; color: rgb(255, 248, 241) !important; -webkit-text-fill-color: currentcolor !important; border: 1px solid rgb(244, 102, 73) !important; border-radius: 11px !important; box-shadow: rgba(255, 177, 148, 0.333) 0px 1px 1px inset, rgba(24, 15, 16, 0.125) 0px 5px 18px !important; text-decoration: none !important; font-family: Sofia, sans-serif !important; font-weight: 550 !important; transition: --brand-button-start 0.48s cubic-bezier(0.16, 1, 0.3, 1), --brand-button-end 0.48s cubic-bezier(0.16, 1, 0.3, 1), --brand-button-angle 0.48s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.48s cubic-bezier(0.16, 1, 0.3, 1), color 0.48s cubic-bezier(0.16, 1, 0.3, 1) !important; }
+html body .brand-action:hover, html body .brand-action:focus-visible { --brand-button-start: #ff9862; --brand-button-end: #f46649; --brand-button-angle: 105deg; color: rgb(24, 15, 16) !important; -webkit-text-fill-color: currentcolor !important; box-shadow: rgba(255, 216, 189, 0.4) 0px 1px 1px inset, rgba(244, 102, 73, 0.19) 0px 0px 18px !important; }
+html body .brand-action * { color: inherit; -webkit-text-fill-color: inherit; }
+html body .brand-coral-frame.brand-outer-frame { border-color: rgba(244, 102, 73, 0.32) !important; }
+@media (prefers-reduced-motion: reduce){html body .brand-action { transition: none !important; }}
+body[data-page="personalization"] section h2 { font-family: Chillax, sans-serif !important; font-weight: 300 !important; font-size: clamp(36px, 3vw, 44px) !important; line-height: 1.2 !important; }
+body[data-page="personalization"] section h3 { font-size: clamp(24px, 2vw, 28px); line-height: 1.25; font-family: Chillax, sans-serif !important; font-weight: 300 !important; }
+body[data-page="personalization"] section p { font-size: 18px; line-height: 1.55; font-family: Sofia, "Sofia Sans", sans-serif !important; font-weight: 400 !important; }
+body[data-page="personalization"] section button, body[data-page="personalization"] section .btn { font-family: Sofia, sans-serif; font-weight: 400; font-size: 16px; }
+@media (max-width: 700px){body[data-page="personalization"] section h2 { font-size: 32px !important; }}
+@media (max-width: 599px){@layer tokens{:root { --bf-space-4: 4px; --bf-space-8: 8px; --bf-space-12: 12px; --bf-space-16: 16px; --bf-space-20: 20px; --bf-space-24: 24px; --bf-space-32: 32px; --bf-space-48: 48px; --bf-space-64: 64px; }}}
+@media (max-width: 599px){@layer tokens{@media (max-width: 599px){:root { --bf-gutter: var(--bf-space-24); --bf-section-y: var(--bf-space-64); --bf-hero-top: var(--bf-space-48); --bf-gap-label-title: var(--bf-space-16); --bf-gap-title-text: var(--bf-space-24); --bf-gap-title-sub: var(--bf-space-8); --bf-gap-to-foot: var(--bf-space-24); --bf-gap-text-text: var(--bf-space-16); --bf-gap-text-more: var(--bf-space-8); --bf-gap-to-actions: var(--bf-space-32); --bf-gap-to-link: var(--bf-space-16); --bf-gap-actions-inner: var(--bf-space-12); --bf-gap-to-control: var(--bf-space-32); --bf-gap-control-content: var(--bf-space-16); --bf-gap-to-content: var(--bf-space-32); --bf-gap-to-visual: var(--bf-space-48); --bf-card-gap: var(--bf-space-16); --bf-card-pad: var(--bf-space-20); }}}}
+@media (max-width: 599px){:root { --ad-gutter: calc(3vw + 10px); --ad-header-h: 78px; --ad-touch: 44px; --ad-section-y: clamp(64px,8vw,96px); }}
+@media (max-width: 599px){@media (max-width: 1023px){:root { --ad-gutter: 40px; --ad-header-h: 64px; --ad-section-y: 72px; }}}
+@media (max-width: 599px){@media (max-width: 1023px){html body { --home-gutter: var(--ad-gutter) !important; }}}
+@media (max-width: 599px){@media (max-width: 599px){:root { --ad-gutter: 24px; --ad-header-h: 52px; --ad-section-y: 56px; --ad-title: 28px; }}}
+@media (max-width: 599px){@media (max-width: 1023px){html, body { overflow-x: clip; }}}
+@media (max-width: 599px){@media (max-width: 1023px){html body main > section, html body > section { overflow-x: clip; }}}
+@media (max-width: 599px){@media (max-width: 1023px){html body :is(h1, h2, h3, h4, summary) { text-wrap: balance; }}}
+@media (max-width: 599px){@media (max-width: 1023px){html body :is(p, li, figcaption, dd) { text-wrap: pretty; }}}
+@media (max-width: 599px){@media (max-width: 599px){html body :is(main > section, body > section):not(:first-of-type):not(.page-hero):not(.brand-cta) { padding-top: 64px !important; padding-bottom: 64px !important; }}}
+@media (max-width: 599px){@media (max-width: 599px){html body .ad-hero-title:not(#ad-x):not(#ad-y):not(#ad-z) { font-size: var(--ad-title) !important; line-height: 1.15 !important; font-weight: 400 !important; letter-spacing: -0.7px !important; }}}
+@media (max-width: 599px){@media (max-width: 599px){html body section :is(h1, h2) ~ p:not([class*="eyebrow"]):not([class*="kicker"]), html body section header p:not([class*="eyebrow"]):not([class*="kicker"]), html body .block-copy > p { font-size: 15px !important; line-height: 24px !important; }}}
+@media (max-width: 599px){@media (max-width: 599px){html body section:is(#section-1, #section-2, #section-3, #section-4, #market-signal, #we-started-here):not(#ad-x) :is([class*="head"], [class*="heading"], [class*="copy"], header) > p:not([class*="eyebrow"]):not([class*="kicker"]):not([class*="label"]) { font-size: 15px !important; line-height: 24px !important; }}}
+@media (max-width: 599px){@media (max-width: 599px){html body .xc-card .xc-vis :is(span, small, em, b, i, p, div, strong, u) { font-size: max(11px, 1em); }}}
+@media (max-width: 599px){@media (max-width: 1023px){html body :is(#section-2, #section-3, #section-4, #day-itinerary, #faq) { padding-left: var(--ad-gutter) !important; padding-right: var(--ad-gutter) !important; }}}
+@media (max-width: 599px){@media (max-width: 599px){html body :is(#section-2, #section-3, #section-4, #day-itinerary, #faq) { padding-top: 48px !important; padding-bottom: 48px !important; }}}
+@media (max-width: 599px){@media (max-width: 599px){html body #day-itinerary > header { gap: 12px !important; margin-bottom: 20px !important; }}}
+@media (max-width: 599px){@media (max-width: 599px){html body #day-itinerary .day-layout { gap: 14px !important; height: auto !important; }}}
+@media (max-width: 599px){@media (max-width: 599px){html body #day-itinerary :is(.day-start, .day-plan) { box-sizing: border-box; width: auto !important; max-width: 100% !important; min-width: 0px !important; }}}
+@media (max-width: 599px){@media (max-width: 599px){html body #day-itinerary .day-start > * { min-width: 0px !important; width: auto !important; }}}
+@media (max-width: 599px){@media (max-width: 599px){html body #day-itinerary .day-start { grid-template-columns: 112px 1fr; column-gap: 14px; align-items: start; display: grid !important; padding: 16px !important; height: auto !important; }}}
+@media (max-width: 599px){@media (max-width: 599px){html body #day-itinerary .day-start > * { grid-column: 2; margin: 0px !important; }}}
+@media (max-width: 599px){@media (max-width: 599px){html body #day-itinerary .day-start > h3:first-child, html body #day-itinerary .day-start > .day-context { grid-column: 1 / -1; }}}
+@media (max-width: 599px){@media (max-width: 599px){html body #day-itinerary .day-start > .day-context { margin-bottom: 12px !important; }}}
+@media (max-width: 599px){@media (max-width: 599px){html body #day-itinerary .day-start > .day-museum { grid-area: 3 / 1 / span 3; height: 112px !important; }}}
+@media (max-width: 599px){@media (max-width: 599px){html body #day-itinerary .day-start > .day-museum img { height: 112px !important; object-fit: cover; }}}
+@media (max-width: 599px){@media (max-width: 599px){html body #day-itinerary .day-start > .day-select { grid-column: 1 / -1; margin-top: 14px !important; }}}
+@media (max-width: 599px){@media (max-width: 599px){html body #day-itinerary .day-plan { padding: 16px 0px 16px 16px !important; height: auto !important; min-height: 0px !important; }}}
+@media (max-width: 599px){@media (max-width: 599px){html body #day-itinerary .day-plan > h3, html body #day-itinerary .day-plan > .day-progress { padding-right: 16px; }}}
+@media (max-width: 599px){@media (max-width: 599px){html body #day-itinerary .ad-day-track { display: flex; gap: 10px; padding-right: 16px; }}}
+@media (max-width: 599px){@media (max-width: 599px){html body #day-itinerary .ad-day-track .day-stop { margin: 0px !important; height: auto !important; }}}
+@media (max-width: 599px){@media (max-width: 599px){html body #day-itinerary .ad-day-track .day-stop .day-museum, html body #day-itinerary .ad-day-track .day-stop > img { height: 120px !important; }}}
+@media (max-width: 599px){@media (max-width: 599px){html body #day-itinerary .ad-day-track .day-stop img { height: 120px !important; object-fit: cover; }}}
+@media (max-width: 599px){@media (max-width: 599px){html body #day-itinerary .ad-day-track .day-stop { grid-template-columns: 96px minmax(0px, 1fr); column-gap: 12px; align-items: start; display: grid !important; padding: 12px !important; }}}
+@media (max-width: 599px){@media (max-width: 599px){html body #day-itinerary .ad-day-track .day-stop .day-museum { height: 96px !important; width: 96px !important; margin: 0px !important; }}}
+@media (max-width: 599px){@media (max-width: 599px){html body #day-itinerary .ad-day-track .day-stop .day-museum :is(img, svg) { object-fit: cover; width: 96px !important; height: 96px !important; }}}
+@media (max-width: 599px){@media (max-width: 599px){html body #day-itinerary .ad-day-track .day-stop-copy { min-width: 0px; padding: 0px !important; }}}
+@media (max-width: 599px){@media (max-width: 599px){html body #day-itinerary .ad-day-track .day-stop-copy h3 { font-size: 19px !important; margin: 4px 0px 2px !important; line-height: 1.2 !important; }}}
+@media (max-width: 599px){@media (max-width: 599px){html body #day-itinerary .ad-day-track .day-stop-copy p { font-size: 14px !important; line-height: 1.4 !important; margin: 2px 0px 0px !important; }}}
+@media (max-width: 599px){@media (max-width: 599px){html body #day-itinerary .day-plan > h3 { margin-bottom: 4px !important; }}}
+@media (max-width: 599px){@media (max-width: 599px){html body #day-itinerary .day-plan > .day-progress { margin-bottom: 12px !important; }}}
+@media (max-width: 599px){@media (max-width: 599px){html body #day-itinerary .day-start { padding: 14px !important; }}}
+@media (max-width: 599px){@media (max-width: 599px){html body #day-itinerary :is(.day-start, .day-plan) > h3 { font-size: 22px !important; line-height: 1.2 !important; }}}
+@media (max-width: 599px){@media (max-width: 599px){html body #day-itinerary .day-start > .day-museum, html body #day-itinerary .day-start > .day-museum img { height: 92px !important; }}}
+@media (max-width: 599px){@media (max-width: 599px){html body #day-itinerary .day-start { grid-template-columns: 92px 1fr; }}}
+@media (max-width: 599px){@media (max-width: 599px){html body #day-itinerary .day-plan > .day-progress { font-size: 16px !important; line-height: 1.35 !important; }}}
+@media (max-width: 599px){@media (max-width: 599px){html body #day-itinerary .ad-day-track { flex-direction: column !important; padding-right: 16px !important; overflow: visible !important; }}}
+@media (max-width: 599px){@media (max-width: 599px){html body #day-itinerary .ad-day-track .day-stop { width: 100% !important; flex: 0 0 auto !important; }}}
+@media (max-width: 599px){@media (max-width: 599px){html body #section-3 .match-workspace :is(span, small, em, b, i, p, label, strong, div) { font-size: max(11px, 1em) !important; }}}
+@media (max-width: 599px){@media (max-width: 599px){html body #day-itinerary .day-start:not(#ad-x) { top: calc(var(--ad-header-h) + 12px); z-index: 1; position: sticky !important; }}}
+@media (max-width: 599px){@media (max-width: 599px){html body #day-itinerary .day-plan:not(#ad-x) { position: relative; z-index: 2; background-color: rgb(29, 19, 18) !important; box-shadow: rgba(0, 0, 0, 0.55) 0px -20px 44px !important; }}}
+@media (max-width: 599px){@media (max-width: 599px) and (prefers-reduced-motion: reduce){html body #day-itinerary .day-start { position: static !important; }}}
+@media (max-width: 599px){@media (max-width: 599px){html body #day-itinerary .day-museum:not(#ad-x) { align-self: stretch; overflow: hidden !important; }}}
+@media (max-width: 599px){@media (max-width: 599px){html body #day-itinerary .day-museum img:not(#ad-x) { border-radius: inherit; width: 100% !important; height: 100% !important; object-fit: cover !important; margin: 0px !important; }}}
+@media (min-width: 600px){@media (min-width: 600px){:where(html) { --try-margin: 4vw; }}}
+@media (min-width: 600px){@media (min-width: 600px) and (max-width: 1023px){:root { --bf-section-y: 80px; --bf-hero-top: 64px; --bf-gap-label-title: 16px; --bf-gap-title-text: 24px; --bf-gap-title-sub: 8px; --bf-gap-to-foot: 32px; --bf-gap-text-text: 16px; --bf-gap-text-more: 8px; --bf-gap-to-actions: 40px; --bf-gap-to-link: 16px; --bf-gap-actions-inner: 12px; --bf-gap-to-control: 40px; --bf-gap-control-content: 24px; --bf-gap-to-content: 48px; --bf-gap-to-visual: 64px; --bf-card-gap: 24px; --bf-card-pad: 24px; }}}
+@media (min-width: 600px){@media (min-width: 1024px){:root { --bf-section-y: 96px; --bf-hero-top: 80px; --bf-gap-label-title: 24px; --bf-gap-title-text: 32px; --bf-gap-title-sub: 8px; --bf-gap-to-foot: 32px; --bf-gap-text-text: 16px; --bf-gap-text-more: 8px; --bf-gap-to-actions: 48px; --bf-gap-to-link: 24px; --bf-gap-actions-inner: 16px; --bf-gap-to-control: 48px; --bf-gap-control-content: 32px; --bf-gap-to-content: 64px; --bf-gap-to-visual: 64px; --bf-card-gap: 32px; --bf-card-pad: 32px; }}}
+@media (min-width: 600px){@media (min-width: 600px) and (max-width: 1023px){html:root, html body[data-copy-page], html body :is(#products.pr2, #why-bridgify.wy2, #opportunity-study.pb2) { --type-hero: 40px; --type-section: 36px; --type-card: 24px; --type-body: 16px; --type-lead: 16px; --type-cta: 16px; --type-eyebrow: 12px; }}}
+@media (min-width: 600px){@media (min-width: 1024px){html:root, html body[data-copy-page], html body :is(#products.pr2, #why-bridgify.wy2, #opportunity-study.pb2) { --type-hero: clamp(40px, 3.6vw, 60px); --type-section: clamp(36px, 3vw, 44px); --type-card: clamp(24px, 1.9vw, 28px); --type-body: 16px; --type-lead: 16px; --type-cta: 16px; --type-eyebrow: 12px; }}}
+@media (min-width: 600px){:root { --bf-text-on-dark: #D7C9BD; --bf-text-on-light: #544440; }}
+@media (min-width: 600px){@media (min-width: 600px){html body:is([data-copy-page="marketplace"], [data-copy-page="personalization"], [data-copy-page="otas"], [data-copy-page="airlines"], [data-copy-page="hotels"], [data-copy-page="travel-technology"], [data-copy-page="super-apps"], [data-copy-page="developers"]):not(#bf-lab) #faq details :is(p, li) { color: var(--bf-text-on-dark) !important; }}}
+@media (min-width: 600px){@media (min-width: 600px) and (max-width: 1023px){html:root { --try-margin: 32px; }}}
+@media (min-width: 600px){@media (min-width: 1024px){html:root { --try-margin: max(clamp(40px, 4vw, 64px), calc((100vw - 1560px) / 2)); }}}
+@media (min-width: 600px){@media (min-width: 600px){html body :is(#section-2 .intent-heading h2, #section-3 .match-head h2, #section-4 .embed-heading h2, #day-itinerary header h2, #faq .copy-inner > h2) { font-size: var(--type-section) !important; line-height: 1.2 !important; }}}
+@media (min-width: 600px){@media (min-width: 600px){html body :is(#section-4 .embed-shell h3, #day-itinerary :is(.day-start, .day-plan) h3) { font-size: var(--type-card) !important; line-height: 1.25 !important; }}}
+@media (min-width: 600px){@media (min-width: 600px){html body :is(#day-itinerary header > p, #section-4 .embed-heading > p) { font-size: var(--type-lead) !important; }}}
+@media (min-width: 600px){@media (min-width: 600px){html body #day-itinerary .day-layout { align-items: start !important; }}}
+@media (min-width: 600px){@media (min-width: 600px) and (max-width: 1023px){html body #day-itinerary { padding-top: 80px !important; padding-bottom: 80px !important; row-gap: 0px !important; }}}
+@media (min-width: 600px){@media (min-width: 600px) and (max-width: 1023px){html body #day-itinerary > header:nth-child(1) { margin-top: 0px !important; margin-bottom: 0px !important; padding-top: 0px !important; padding-bottom: 0px !important; row-gap: 0px !important; }}}
+@media (min-width: 600px){@media (min-width: 600px) and (max-width: 1023px){html body #day-itinerary > header:nth-child(1) > h2:nth-child(1) { margin-top: 0px !important; margin-bottom: 0px !important; }}}
+@media (min-width: 600px){@media (min-width: 600px) and (max-width: 1023px){html body #day-itinerary > header:nth-child(1) > p:nth-child(2) { margin-top: 24px !important; margin-bottom: 0px !important; }}}
+@media (min-width: 600px){@media (min-width: 600px) and (max-width: 1023px){html body #day-itinerary > div:nth-child(2) { margin-top: 0px !important; margin-bottom: 0px !important; padding-top: 0px !important; padding-bottom: 0px !important; border-top-width: 0px !important; row-gap: 0px !important; }}}
+@media (min-width: 600px){@media (min-width: 600px) and (max-width: 1023px){html body #day-itinerary > div:nth-child(2) > div:nth-child(1) { margin-top: 48px !important; margin-bottom: 0px !important; }}}
+@media (min-width: 600px){@media (min-width: 600px) and (max-width: 1023px){html body #day-itinerary > div:nth-child(2) > div:nth-child(3) { margin-top: 48px !important; margin-bottom: 0px !important; }}}
+@media (min-width: 600px){@media (min-width: 1024px){html body #day-itinerary { padding-top: 96px !important; padding-bottom: 96px !important; row-gap: 0px !important; }}}
+@media (min-width: 600px){@media (min-width: 1024px){html body #day-itinerary > header:nth-child(1) { margin-top: 0px !important; margin-bottom: 0px !important; padding-top: 0px !important; padding-bottom: 0px !important; row-gap: 0px !important; }}}
+@media (min-width: 600px){@media (min-width: 1024px){html body #day-itinerary > header:nth-child(1) > h2:nth-child(1) { margin-top: 0px !important; margin-bottom: 0px !important; }}}
+@media (min-width: 600px){@media (min-width: 1024px){html body #day-itinerary > header:nth-child(1) > p:nth-child(2) { margin-top: 32px !important; margin-bottom: 0px !important; }}}
+@media (min-width: 600px){@media (min-width: 1024px){html body #day-itinerary > div:nth-child(2) { margin-top: 0px !important; margin-bottom: 0px !important; padding-top: 0px !important; padding-bottom: 0px !important; border-top-width: 0px !important; }}}
+@media (min-width: 600px){@media (min-width: 1024px){html body #day-itinerary > div:nth-child(2) > div:nth-child(1) { margin-top: 64px !important; }}}
+@media (min-width: 600px){@media (min-width: 1024px){html body #day-itinerary > div:nth-child(2) > div:nth-child(3) { margin-top: 64px !important; margin-bottom: 0px !important; }}}
+@keyframes brand-coral-flow { 
+  0% { background-position: 0% 50%; }
+  100% { background-position: 100% 50%; }
+}
