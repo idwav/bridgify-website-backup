@@ -1,5 +1,5 @@
 {
- "$description": "Every live page, section by section: the pattern it uses and today's screenshots (img/pages/<page>-<nn>-1440.jpg and -390.jpg). Copy comes from the live page, which follows Copy v4. Generated 21 Nov 2026 from the live site; check marks \"check\" where the pattern assignment should be confirmed.",
+ "$description": "Every live page, section by section: the pattern it uses and today's screenshots (img/pages/<page>-<nn>-1440.jpg and -390.jpg). Copy comes from the live page, which follows Copy v4. Generated 21 Nov 2026 from the live site, brought up to date with main on 5 Dec 2026 (new pages and sections marked \"added\"); check marks \"check\" where the pattern assignment should be confirmed.",
  "pages": {
   "index-v2": {
    "name": "Home",
@@ -139,7 +139,7 @@
     },
     {
      "id": "section-5",
-     "title": "Live in 3 days",
+     "title": "Live in 3 business days",
      "pattern": "timeline"
     },
     {
@@ -156,6 +156,12 @@
      "id": "marketplace-results",
      "title": "What White-Label Marketplace partners see",
      "pattern": "stats"
+    },
+    {
+     "id": "marketplace-activation",
+     "title": "Activation and growth",
+     "pattern": "tabs-preview",
+     "added": "2026-12-05"
     },
     {
      "id": "faq",
@@ -495,11 +501,6 @@
      "check": true
     },
     {
-     "id": "hbx",
-     "title": "Startup speed, HBX Group scale",
-     "pattern": "text"
-    },
-    {
      "id": "",
      "title": "See how Bridgify could work for your business.",
      "pattern": "closing-cta"
@@ -636,6 +637,98 @@
      "pattern": "closing-cta"
     }
    ]
+  },
+  "demo": {
+   "name": "Book a demo",
+   "url": "https://bridgify-website.vercel.app/demo.html",
+   "sections": [
+    {
+     "id": "",
+     "title": "Book a demo (industry tabs, side panel and form)",
+     "pattern": "form"
+    },
+    {
+     "id": "",
+     "title": "What happens next (steps)",
+     "pattern": "timeline",
+     "check": true
+    }
+   ],
+   "added": "2026-12-05"
+  },
+  "login": {
+   "name": "Log in",
+   "url": "https://bridgify-website.vercel.app/login.html",
+   "sections": [
+    {
+     "id": "",
+     "title": "Welcome back.",
+     "pattern": "form"
+    },
+    {
+     "id": "",
+     "title": "Tell us who your customers are.",
+     "pattern": "closing-cta"
+    }
+   ],
+   "added": "2026-12-05"
+  },
+  "job": {
+   "name": "Job (one role)",
+   "url": "https://bridgify-website.vercel.app/job.html?role=senior-backend-engineer",
+   "sections": [
+    {
+     "id": "",
+     "title": "Apply for this role",
+     "pattern": "form"
+    },
+    {
+     "id": "",
+     "title": "(role details)",
+     "pattern": "text",
+     "check": true
+    },
+    {
+     "id": "",
+     "title": "Don't see your role?",
+     "pattern": "closing-cta"
+    }
+   ],
+   "added": "2026-12-05"
+  },
+  "blog-aggregation": {
+   "name": "Blog article (aggregation)",
+   "url": "https://bridgify-website.vercel.app/blog-aggregation.html",
+   "sections": [
+    {
+     "id": "",
+     "title": "Keep reading.",
+     "pattern": "article-list"
+    },
+    {
+     "id": "",
+     "title": "Have an experiences project in mind?",
+     "pattern": "closing-cta"
+    }
+   ],
+   "added": "2026-12-05"
+  },
+  "blog-infrastructure": {
+   "name": "Blog article (infrastructure)",
+   "url": "https://bridgify-website.vercel.app/blog-infrastructure.html",
+   "sections": [
+    {
+     "id": "",
+     "title": "Keep reading.",
+     "pattern": "article-list"
+    },
+    {
+     "id": "",
+     "title": "Have an experiences project in mind?",
+     "pattern": "closing-cta"
+    }
+   ],
+   "added": "2026-12-05"
   }
  }
 }

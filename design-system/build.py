@@ -319,7 +319,7 @@ def motion_section():
         anims = ''.join(f'<div class="dim">{esc(a)}</div>' for a in it['css_animations'][:4])
         rows.append(f'<tr><td><b class="st-t">{esc(it["page_name"])}</b><div class="dim">{esc(it["title"][:70])}</div></td>'
                     f'<td>{esc(it["desktop"])}</td><td>{esc(it["phone"])}</td><td>{esc("; ".join(it["behaviour"]))}{anims}</td><td>{files}</td>'
-                    f'<td class="nowrap"><a href="{esc(it["view"])}">Run alone</a><br><a href="{esc(it["live"])}">Live ↗</a></td></tr>')
+                    f'<td class="nowrap"><a href="{esc(it["view"])}">Run alone</a><br><a href="motion/packages/{esc(it["id"])}/">Package</a><br><a href="{esc(it["live"])}">Live ↗</a>{("<div class=dim>added " + esc(it["added"]) + "</div>") if it.get("added") else ""}{("<div class=dim>updated " + esc(it["updated"][:10]) + "</div>") if it.get("updated") else ""}</td></tr>')
     return (f'<h3>Across the site</h3><div class="tw"><table><thead><tr><th>Effect</th><th>What happens</th><th>Timing</th><th>Code</th><th>Reduced motion</th></tr></thead><tbody>{g}</tbody></table></div>'
             f'<h3>Every animation ({len(MOTION["items"])})</h3><p class="lead">"Run alone" opens the viewer: the section runs by itself with the site\'s own HTML, CSS and JavaScript, at desktop, tablet or phone width (serve the repo root, for example <code>python3 -m http.server</code>). Phone behaviour comes from the phone layer (<code>output/element-lab/adaptive/pages/&lt;page&gt;.js</code>).</p>'
             f'<div class="tw"><table class="mo-t"><thead><tr><th>Section</th><th>Desktop</th><th>Phone</th><th>Behaviour and measured CSS animations</th><th>Source files</th><th>Open</th></tr></thead><tbody>{"".join(rows)}</tbody></table></div>'
@@ -328,15 +328,16 @@ def motion_section():
 
 def assets_section():
     sm = ASSETS['summary']
-    rows = ''.join(f'<tr><td><code>{esc(f["path"][:80])}</code></td><td>{esc(f["kind"])}</td><td class="num">{esc(f.get("size", ""))}</td><td class="num">{f.get("kb", "")}</td><td class="dim">{esc(", ".join(f["pages"][:6]))}</td></tr>'
-                   for f in ASSETS['files'] if f['kind'] != 'external')
-    icons = ''.join(f'<figure class="ic"><img src="{esc(i["file"].replace("design-system/", ""))}" alt="" width="28" height="28"><figcaption>{esc(i["id"])}</figcaption></figure>' for i in ASSETS['icons'])
+    rows = ''.join(f'<tr><td><code>{esc(f["path"][:80])}</code></td><td>{esc(f["kind"])}</td><td class="num">{esc(f.get("size", ""))}</td><td class="num">{f.get("kb", "")}</td><td class="dim">{esc(", ".join(f["pages"][:6]))}{('<div><b>' + esc(f["status"]) + '</b></div>') if f.get("status") else ''}{(' · added ' + esc(f["added"])) if f.get("added") else ''}</td></tr>'
+                   for f in ASSETS['files'] if f['kind'] != 'external' and not f.get('external') and not f['path'].startswith('http'))
+    icons = ''.join(f'<figure class="ic"><img src="{esc(i["file"].replace("design-system/", ""))}" alt="" width="28" height="28"><figcaption>{esc(i["id"])}{('<br><span class="dim">= ' + esc(i["same_as"]) + '</span>') if i.get("same_as") else ''}</figcaption></figure>' for i in ASSETS['icons'])
     rules = ''.join(f'<li>{esc(r)}</li>' for r in ASSETS['rules'])
     fonts = ''.join(f'<li><b>{esc(k)}:</b> {esc(v)}</li>' for k, v in ASSETS['fonts'].items())
     return (f'<p class="lead">{sm["images"]} photos and images, {sm["vectors"]} vector files, {sm["fonts"]} font files and {sm["icons"]} icons, '
             f'taken from what the pages actually load. {sm["external"]} files come from outside services (press and blog images).</p>'
+            f'<p class="note"><b>Library:</b> every image, film, logo, font, icon and page illustration, to look at and download, is in <a href="library.html">library.html</a>. {esc(ASSETS.get("logo_note", ""))}</p>'
             f'<h3>Rules</h3><ul class="plain">{rules}</ul><h3>Fonts</h3><ul class="plain">{fonts}</ul>'
-            f'<h3>Icons ({sm["icons"]})</h3><p class="lead">Each one is a separate SVG in <code>design-system/assets/icons/</code>.</p><div class="icons">{icons}</div>'
+            f'<h3>Icons ({sm["icons"]})</h3><p class="lead">Each one is a separate SVG in <code>design-system/assets/icons/</code>. {esc(ASSETS.get("icon_note", ""))}</p><div class="icons">{icons}</div>'
             f'<h3>Files</h3><div class="tw"><table><thead><tr><th>Path</th><th>Kind</th><th>Size</th><th>KB</th><th>Pages</th></tr></thead><tbody>{rows}</tbody></table></div>')
 
 
@@ -346,7 +347,13 @@ def handoff_section():
     forms = ''.join(f'<tr><th scope="row">{esc(k)}</th><td>{esc(", ".join(v["fields"]))}</td><td>{esc(v["submits_to"])}</td></tr>' for k, v in HANDOFF['forms'].items())
     qs = ''.join(f'<li><b>{esc(q["topic"])}:</b> {esc(q["question"])}</li>' for q in HANDOFF['open_questions'])
     lst = lambda k: ''.join(f'<li>{esc(x)}</li>' for x in HANDOFF[k])
+    sd = HANDOFF.get('site_differences', {'items': [], '$description': ''})
+    diffs = ''.join(f'<tr><th scope="row">{esc(d["what"])}</th><td>{esc(d["doc"])}</td><td>{esc(d["site"])}</td></tr>' for d in sd['items'])
+    changes = ''.join(f'<li>{esc(x)}</li>' for x in HANDOFF.get('changes_5_dec_2026', []))
     return (f'<p class="lead">{esc(HANDOFF["copy"])}</p>'
+            f'<h3>What changed on 5 Dec 2026</h3><ul class="plain">{changes}</ul>'
+            f'<h3>Where the site differs from the design system</h3><p class="lead">{esc(sd["$description"])}</p>'
+            f'<div class="tw"><table><thead><tr><th>What</th><th>Design system (build this)</th><th>Live site today</th></tr></thead><tbody>{diffs}</tbody></table></div>'
             f'<h3>Open questions for the team</h3><ul class="plain qs">{qs}</ul>'
             f'<h3>SEO per page</h3><div class="tw"><table><thead><tr><th>Page</th><th>Title and description</th><th>Canonical</th><th>Structured data</th><th>Open Graph</th></tr></thead><tbody>{seo}</tbody></table></div>'
             f'<h3>Routes (from vercel.json)</h3><div class="tw"><table><thead><tr><th>From</th><th>To</th><th>Type</th></tr></thead><tbody>{routes}</tbody></table></div>'
@@ -548,6 +555,7 @@ ul.qs li{{margin-bottom:4px}}
   <a href="#pages">Pages</a>
   <a href="#motion">Motion</a>
   <a href="#assets">Assets</a>
+  <a href="library.html">Library ↗</a>
   <a href="#build">Build notes</a>
   <a href="#acceptance">Acceptance</a>
   <a href="#files">Files</a>
@@ -688,6 +696,8 @@ ul.qs li{{margin-bottom:4px}}
     <li><code>design-system/tokens.json</code>: every value in this chapter (W3C design tokens format). The single source.</li>
     <li><code>design-system/tokens.css</code>: the same values as CSS custom properties, switching at 600 and 1024.</li>
     <li><code>design-system/motion.json</code> and <code>design-system/motion/view.html</code>: every animation, its files and timings, and the viewer.</li>
+    <li><code>design-system/motion/packages/&lt;id&gt;/</code>: each animation as a standalone package (markup, the CSS that applies to it, its scripts, a README).</li>
+    <li><code>design-system/library.html</code>: the library of every image, film, logo, font, icon and page illustration (<code>assets/elements/</code> as SVG, <code>img/elements/</code> as WebP), built by <code>library.py</code>.</li>
     <li><code>design-system/assets.json</code> and <code>design-system/assets/icons/</code>: every file the pages load, and the 52 icons as SVG.</li>
     <li><code>design-system/handoff.json</code>: SEO, routes, forms, analytics, accessibility, performance and open questions.</li>
     <li><code>design-system/acceptance.json</code>: the checks every page passes.</li>

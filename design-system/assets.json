@@ -1,12 +1,13 @@
 {
- "$description": "Every file the 16 pages load (network log at 1440 and 390, scrolled to the end), plus the icon set and logos. Paths are relative to the repo root.",
+ "$description": "Every file the 21 public pages load (network log at 1440 and 390, scrolled to the end; first made 21 Nov 2026, files added on 5 Dec 2026 are marked \"added\"), plus the icon set and logos. Paths are relative to the repo root. Files no longer loaded carry a \"status\" note.",
  "summary": {
-  "files": 76,
-  "images": 47,
-  "vectors": 4,
+  "files": 103,
+  "images": 70,
+  "vectors": 5,
   "fonts": 7,
-  "external": 18,
-  "icons": 52
+  "external": 22,
+  "icons": 52,
+  "videos": 3
  },
  "files": [
   {
@@ -18,12 +19,17 @@
     "about-us",
     "airlines",
     "api",
+    "blog-aggregation",
+    "blog-infrastructure",
     "careers",
     "contact",
+    "demo",
     "developers",
     "hotels",
     "index-v2",
     "insights",
+    "job",
+    "login",
     "loyalty-finance",
     "marketplace",
     "otas",
@@ -65,7 +71,8 @@
    "kb": 39,
    "pages": [
     "index-v2"
-   ]
+   ],
+   "status": "Not loaded by any page on 5 Dec 2026 (replaced); keep only for reference."
   },
   {
    "path": "Chillax_Complete/Fonts/WEB/fonts/Chillax-Regular.woff2",
@@ -76,11 +83,16 @@
     "about-us",
     "airlines",
     "api",
+    "blog-aggregation",
+    "blog-infrastructure",
+    "careers",
     "contact",
     "developers",
     "hotels",
     "index-v2",
     "insights",
+    "job",
+    "login",
     "loyalty-finance",
     "marketplace",
     "otas",
@@ -99,12 +111,17 @@
     "about-us",
     "airlines",
     "api",
+    "blog-aggregation",
+    "blog-infrastructure",
     "careers",
     "contact",
+    "demo",
     "developers",
     "hotels",
     "index-v2",
     "insights",
+    "job",
+    "login",
     "loyalty-finance",
     "marketplace",
     "otas",
@@ -183,7 +200,8 @@
     "super-apps",
     "travel-technology"
    ],
-   "size": "2000×678"
+   "size": "2000×678",
+   "status": "Not loaded by any page on 5 Dec 2026 (replaced); keep only for reference."
   },
   {
    "path": "assets/bridgify-octopus-line.svg",
@@ -223,7 +241,8 @@
    "pages": [
     "index-v2"
    ],
-   "size": "1556×1011"
+   "size": "1556×1011",
+   "status": "Not loaded by any page on 5 Dec 2026 (replaced); keep only for reference."
   },
   {
    "path": "assets/hero-food.jpg",
@@ -231,6 +250,7 @@
    "format": "jpg",
    "kb": 86,
    "pages": [
+    "about-us",
     "personalization"
    ],
    "size": "900×506"
@@ -286,6 +306,7 @@
    "pages": [
     "about-us",
     "airlines",
+    "index-v2",
     "loyalty-finance",
     "marketplace",
     "personalization"
@@ -303,6 +324,7 @@
     "hotels",
     "index-v2",
     "loyalty-finance",
+    "marketplace",
     "travel-technology"
    ],
    "size": "480×320"
@@ -313,6 +335,8 @@
    "format": "jpg",
    "kb": 360,
    "pages": [
+    "airlines",
+    "hotels",
     "personalization"
    ],
    "size": "960×640"
@@ -328,6 +352,7 @@
     "api",
     "hotels",
     "index-v2",
+    "marketplace",
     "personalization"
    ],
    "size": "480×320"
@@ -363,6 +388,7 @@
    "format": "jpg",
    "kb": 69,
    "pages": [
+    "index-v2",
     "personalization"
    ],
    "size": "480×320"
@@ -399,6 +425,7 @@
    "format": "jpg",
    "kb": 212,
    "pages": [
+    "index-v2",
     "marketplace",
     "personalization"
    ],
@@ -411,6 +438,8 @@
    "kb": 71,
    "pages": [
     "api",
+    "demo",
+    "developers",
     "index-v2",
     "loyalty-finance",
     "otas",
@@ -424,6 +453,7 @@
    "format": "jpg",
    "kb": 243,
    "pages": [
+    "airlines",
     "index-v2",
     "loyalty-finance",
     "marketplace"
@@ -436,6 +466,7 @@
    "format": "jpg",
    "kb": 73,
    "pages": [
+    "developers",
     "index-v2",
     "travel-technology"
    ],
@@ -515,8 +546,10 @@
    "format": "jpg",
    "kb": 65,
    "pages": [
+    "demo",
     "hotels",
     "index-v2",
+    "marketplace",
     "otas",
     "travel-technology"
    ],
@@ -530,6 +563,8 @@
    "pages": [
     "api",
     "index-v2",
+    "loyalty-finance",
+    "marketplace",
     "otas"
    ],
    "size": "480×320"
@@ -551,6 +586,7 @@
    "kb": 69,
    "pages": [
     "index-v2",
+    "marketplace",
     "otas",
     "super-apps"
    ],
@@ -563,6 +599,7 @@
    "kb": 144,
    "pages": [
     "airlines",
+    "demo",
     "index-v2",
     "loyalty-finance",
     "marketplace",
@@ -589,7 +626,8 @@
    "format": "jpg",
    "kb": 160,
    "pages": [
-    "index-v2"
+    "index-v2",
+    "marketplace"
    ],
    "size": "960×640"
   },
@@ -624,7 +662,8 @@
    "kb": 147,
    "pages": [
     "careers",
-    "index-v2"
+    "index-v2",
+    "marketplace"
    ],
    "size": "960×640"
   },
@@ -645,6 +684,8 @@
    "format": "jpg",
    "kb": 299,
    "pages": [
+    "blog-aggregation",
+    "blog-infrastructure",
     "insights"
    ],
    "size": "1200×800"
@@ -655,6 +696,8 @@
    "format": "jpg",
    "kb": 299,
    "pages": [
+    "blog-aggregation",
+    "blog-infrastructure",
     "insights"
    ],
    "size": "1200×800"
@@ -721,6 +764,7 @@
    "kb": 180,
    "pages": [
     "api",
+    "developers",
     "index-v2"
    ],
    "size": "960×640"
@@ -859,6 +903,301 @@
    "pages": [
     "press"
    ]
+  },
+  {
+   "path": "assets/hero-world/poster.jpg",
+   "kind": "image",
+   "format": "jpg",
+   "kb": 68,
+   "pages": [
+    "index-v2"
+   ],
+   "added": "2026-12-05"
+  },
+  {
+   "path": "assets/bridgify-logo-hbx-cream.webp",
+   "kind": "image",
+   "format": "webp",
+   "kb": 79,
+   "pages": [
+    "about-us",
+    "airlines",
+    "api",
+    "blog-aggregation",
+    "blog-infrastructure",
+    "careers",
+    "contact",
+    "demo",
+    "developers",
+    "hotels",
+    "index-v2",
+    "insights",
+    "job",
+    "login",
+    "loyalty-finance",
+    "marketplace",
+    "otas",
+    "personalization",
+    "press",
+    "super-apps",
+    "travel-technology"
+   ],
+   "added": "2026-12-05"
+  },
+  {
+   "path": "assets/hero-world/loop.mp4",
+   "kind": "video",
+   "format": "mp4",
+   "kb": 828,
+   "pages": [
+    "index-v2"
+   ],
+   "added": "2026-12-05"
+  },
+  {
+   "path": "assets/hero-world/take-d.mp4",
+   "kind": "video",
+   "format": "mp4",
+   "kb": 3401,
+   "pages": [
+    "index-v2"
+   ],
+   "added": "2026-12-05"
+  },
+  {
+   "path": "assets/hero-world/take-m.mp4",
+   "kind": "video",
+   "format": "mp4",
+   "kb": 2649,
+   "pages": [
+    "index-v2"
+   ],
+   "added": "2026-12-05"
+  },
+  {
+   "path": "assets/v2/hotel-in-room-tv.jpg",
+   "kind": "image",
+   "format": "jpg",
+   "kb": 205,
+   "pages": [
+    "hotels"
+   ],
+   "added": "2026-12-05"
+  },
+  {
+   "path": "assets/v2/hotel-lobby-screen.jpg",
+   "kind": "image",
+   "format": "jpg",
+   "kb": 212,
+   "pages": [
+    "hotels"
+   ],
+   "added": "2026-12-05"
+  },
+  {
+   "path": "assets/v2/hotel-reception-sign.jpg",
+   "kind": "image",
+   "format": "jpg",
+   "kb": 184,
+   "pages": [
+    "hotels"
+   ],
+   "added": "2026-12-05"
+  },
+  {
+   "path": "assets/v2/hotel-in-room-card.jpg",
+   "kind": "image",
+   "format": "jpg",
+   "kb": 177,
+   "pages": [
+    "hotels"
+   ],
+   "added": "2026-12-05"
+  },
+  {
+   "path": "assets/v2/hotel-key-card-sleeve.jpg",
+   "kind": "image",
+   "format": "jpg",
+   "kb": 168,
+   "pages": [
+    "hotels"
+   ],
+   "added": "2026-12-05"
+  },
+  {
+   "path": "assets/api-card-colosseum.jpg",
+   "kind": "image",
+   "format": "jpg",
+   "kb": 121,
+   "pages": [
+    "about-us"
+   ],
+   "added": "2026-12-05"
+  },
+  {
+   "path": "assets/api-card-florence.jpg",
+   "kind": "image",
+   "format": "jpg",
+   "kb": 140,
+   "pages": [
+    "about-us"
+   ],
+   "added": "2026-12-05"
+  },
+  {
+   "path": "assets/hero-sailing.jpg",
+   "kind": "image",
+   "format": "jpg",
+   "kb": 63,
+   "pages": [
+    "about-us"
+   ],
+   "added": "2026-12-05"
+  },
+  {
+   "path": "assets/hero-santorini.jpg",
+   "kind": "image",
+   "format": "jpg",
+   "kb": 255,
+   "pages": [
+    "about-us",
+    "blog-aggregation",
+    "blog-infrastructure"
+   ],
+   "added": "2026-12-05"
+  },
+  {
+   "path": "assets/api-card-alps.jpg",
+   "kind": "image",
+   "format": "jpg",
+   "kb": 102,
+   "pages": [
+    "about-us",
+    "blog-aggregation",
+    "blog-infrastructure"
+   ],
+   "added": "2026-12-05"
+  },
+  {
+   "path": "assets/api-card-maldives.jpg",
+   "kind": "image",
+   "format": "jpg",
+   "kb": 123,
+   "pages": [
+    "about-us"
+   ],
+   "added": "2026-12-05"
+  },
+  {
+   "path": "assets/louvre-cour-napoleon.jpg",
+   "kind": "image",
+   "format": "jpg",
+   "kb": 336,
+   "pages": [
+    "about-us"
+   ],
+   "added": "2026-12-05"
+  },
+  {
+   "path": "https://www.traveldailynews.com/wp-content/uploads/2026/05/HBX-Group-1-1200x580.jpg",
+   "kind": "image",
+   "format": "jpg",
+   "external": true,
+   "pages": [
+    "press"
+   ],
+   "added": "2026-12-05"
+  },
+  {
+   "path": "https://hotelbusiness.com/wp-content/uploads/2026/05/HBXBridgify-crop.jpg",
+   "kind": "image",
+   "format": "jpg",
+   "external": true,
+   "pages": [
+    "press"
+   ],
+   "added": "2026-12-05"
+  },
+  {
+   "path": "https://www.travolution.com/dynamic-images/32000-32999/32293/32293_c=(197,0,508,267)_w=1200_h=630.png?v=20230522122229",
+   "kind": "image",
+   "format": "png",
+   "external": true,
+   "pages": [
+    "press"
+   ],
+   "added": "2026-12-05"
+  },
+  {
+   "path": "https://www.traveldailynews.com/wp-content/uploads/2025/12/digital-travel-solutions.jpg",
+   "kind": "image",
+   "format": "jpg",
+   "external": true,
+   "pages": [
+    "press"
+   ],
+   "added": "2026-12-05"
+  },
+  {
+   "path": "assets/bridgify-favicon.svg",
+   "kind": "vector",
+   "format": "svg",
+   "kb": 9,
+   "pages": [
+    "demo"
+   ],
+   "added": "2026-12-05"
+  },
+  {
+   "path": "assets/login-octopus.webp",
+   "kind": "image",
+   "format": "webp",
+   "kb": 90,
+   "pages": [
+    "login"
+   ],
+   "added": "2026-12-05"
+  },
+  {
+   "path": "assets/login-octopus-shy.webp",
+   "kind": "image",
+   "format": "webp",
+   "kb": 287,
+   "pages": [
+    "login"
+   ],
+   "added": "2026-12-05"
+  },
+  {
+   "path": "assets/v2/23-infrastructure-1600.jpg",
+   "kind": "image",
+   "format": "jpg",
+   "kb": 457,
+   "pages": [
+    "blog-aggregation"
+   ],
+   "added": "2026-12-05"
+  },
+  {
+   "path": "assets/v2/29-blog-infrastructure-1536.jpg",
+   "kind": "image",
+   "format": "jpg",
+   "kb": 534,
+   "pages": [
+    "blog-infrastructure"
+   ],
+   "added": "2026-12-05"
+  },
+  {
+   "path": "assets/hero-world/end.jpg",
+   "kind": "image",
+   "format": "jpg",
+   "kb": 45,
+   "pages": [
+    "index-v2"
+   ],
+   "added": "2026-12-05",
+   "note": "Homepage hero still frame, loaded only with prefers-reduced-motion."
   }
  ],
  "icons": [
@@ -993,7 +1332,8 @@
    "file": "design-system/assets/icons/fn-i-aggregator.svg",
    "pages": [
     "index-v2"
-   ]
+   ],
+   "same_as": "i-network"
   },
   {
    "id": "fn-i-app",
@@ -1014,14 +1354,16 @@
    "file": "design-system/assets/icons/fn-i-direct.svg",
    "pages": [
     "index-v2"
-   ]
+   ],
+   "same_as": "i-link"
   },
   {
    "id": "fn-i-marketplace",
    "file": "design-system/assets/icons/fn-i-marketplace.svg",
    "pages": [
     "index-v2"
-   ]
+   ],
+   "same_as": "i-cart"
   },
   {
    "id": "fn-i-site",
@@ -1042,14 +1384,16 @@
    "file": "design-system/assets/icons/fn-i-supplier.svg",
    "pages": [
     "index-v2"
-   ]
+   ],
+   "same_as": "i-store"
   },
   {
    "id": "i-cart",
    "file": "design-system/assets/icons/i-cart.svg",
    "pages": [
     "index-v2"
-   ]
+   ],
+   "same_as": "fn-i-marketplace"
   },
   {
    "id": "i-check",
@@ -1084,7 +1428,8 @@
    "file": "design-system/assets/icons/i-link.svg",
    "pages": [
     "index-v2"
-   ]
+   ],
+   "same_as": "fn-i-direct"
   },
   {
    "id": "i-lock",
@@ -1098,7 +1443,8 @@
    "file": "design-system/assets/icons/i-network.svg",
    "pages": [
     "index-v2"
-   ]
+   ],
+   "same_as": "fn-i-aggregator"
   },
   {
    "id": "i-solo",
@@ -1119,7 +1465,8 @@
    "file": "design-system/assets/icons/i-store.svg",
    "pages": [
     "index-v2"
-   ]
+   ],
+   "same_as": "fn-i-supplier"
   },
   {
    "id": "i-ticket",
@@ -1228,6 +1575,7 @@
   }
  ],
  "logos": [
+  "assets/bridgify-logo-hbx-cream.webp",
   "assets/bridgify-favicon.svg",
   "assets/bridgify-logo-coral.svg",
   "assets/bridgify-logo-full.svg",
@@ -1241,5 +1589,7 @@
   "Photos: serve WebP or AVIF with a JPEG fallback, at 1x and 2x of the largest size they are shown at; lazy-load below the first screen.",
   "Icons: one SVG sprite or inline SVG, stroke 1.5, coral 500, with the light dot (component.icon).",
   "Every image needs alt text from Copy v4; decorative images get alt=\"\"."
- ]
+ ],
+ "logo_note": "Header logo on every V2 page since 30 Nov 2026 (owner): assets/bridgify-logo-hbx-cream.webp, the cream lockup with the octopus, Bridgify and \"Part of HBX Group\". assets/bridgify-logo-tagline.webp is no longer used.",
+ "icon_note": "Four pairs are the same drawing under two names (same_as). Build each as one icon and use it in both places."
 }

@@ -365,5 +365,42 @@
    "topic": "Real devices",
    "question": "Phone and tablet work is checked in desktop Chromium and WebKit at 320 to 1920px and in the iOS Simulator, not on a physical iPhone or iPad. Check on real devices before launch."
   }
+ ],
+ "site_differences": {
+  "$description": "Measured on main on 5 Dec 2026 (Chromium at 1440, 768 and 390). Where the live site differs from the design system, the design system is the target; these are listed so nobody copies the site value by mistake. Values were not changed in this update.",
+  "items": [
+   {
+    "what": "Button height on tablets",
+    "doc": "48px (component.button)",
+    "site": "52px on every page at 768"
+   },
+   {
+    "what": "Hero title, desktop",
+    "doc": "clamp(40px, 3.6vw, 60px), 52px at 1440",
+    "site": "52px on most pages; API 55px, AIyelet (personalization) 69px"
+   },
+   {
+    "what": "Hero title, tablet",
+    "doc": "40px",
+    "site": "40px on Developers, OTAs, About, Careers, Press, Insights; 42-48px on the homepage, API, Marketplace, AIyelet, Airlines, Hotels, Loyalty, Travel tech, Super apps"
+   },
+   {
+    "what": "Hero title, phone",
+    "doc": "28px Chillax 400",
+    "site": "28px on most pages; homepage 30px (four-line title, PR #144), API 38px, Marketplace 40px, AIyelet 42px (Chillax 300)"
+   },
+   {
+    "what": "Supporting text in some sections on phones",
+    "doc": "type.body 16px",
+    "site": "15px in places (the type.small role) next to 16px body"
+   }
+  ]
+ },
+ "changes_5_dec_2026": [
+  "Assets: 27 files the site loads since 22 Nov added (3D-world hero films and frames, the cream HBX header logo, Hotels in-stay photos, About photos, Login octopus, blog images); 3 files no longer loaded are marked",
+  "Motion: 3D-world hero (index-v2-00) rewritten from the site; About globe added to about-us-00; new marketplace-08 (Activation and growth) and demo-00 (Book a demo); packages regenerated for these four",
+  "Pages: Demo, Login, Job and both blog articles added; Marketplace gains Activation and growth and \"Live in 3 business days\"; About loses \"Startup speed, HBX Group scale\" (removed from the site); every screenshot retaken",
+  "Library: library.html with every image, video, logo, font, icon and page illustration (assets/elements as SVG, img/elements as PNG)",
+  "No colour, type, spacing or component value was changed."
  ]
 }

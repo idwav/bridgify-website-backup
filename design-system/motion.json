@@ -55,19 +55,22 @@
    "phone": "moves",
    "behaviour": [
     "JavaScript-driven loop",
-    "phone: the hero scene opens after the copy, in order: the 1M+ line, the map, the pins, Bridgify, the three partner tiles, the caption"
+    "phone: the hero scene opens after the copy, in order: the 1M+ line, the map, the pins, Bridgify, the three partner tiles, the caption",
+    "a slowly turning dotted globe behind the scene (about-globe.js); land is a soft texture, no country is readable"
    ],
    "css_animations": [],
    "files": [
     "about.css",
-    "about-motion.js"
+    "about-motion.js",
+    "about-globe.js"
    ],
    "phone_files": [
     "output/element-lab/adaptive/pages/about-us.js",
     "output/element-lab/adaptive/pages/about-us.css"
    ],
    "live": "https://bridgify-website.vercel.app/about-us.html?version=2#top",
-   "view": "motion/view.html?page=about-us&i=0"
+   "view": "motion/view.html?page=about-us&i=0",
+   "updated": "2026-12-05: globe added (PR #140)"
   },
   {
    "id": "about-us-02",
@@ -415,6 +418,32 @@
    "view": "motion/view.html?page=careers&i=4"
   },
   {
+   "id": "demo-00",
+   "page": "demo",
+   "page_name": "Book a demo",
+   "index": 0,
+   "section_id": "",
+   "title": "Book a demo",
+   "pattern": "form",
+   "desktop": "moves",
+   "phone": "moves",
+   "behaviour": [
+    "the industry tabs set the hidden industry field and swap the side panel, whose copy comes from each solution page"
+   ],
+   "css_animations": [],
+   "files": [
+    "demo-booking.css",
+    "demo-booking.js"
+   ],
+   "phone_files": [
+    "output/element-lab/adaptive/pages/demo.js",
+    "output/element-lab/adaptive/pages/demo.css"
+   ],
+   "live": "https://bridgify-website.vercel.app/demo.html?version=2",
+   "view": "motion/view.html?page=demo&i=0",
+   "added": "2026-12-05"
+  },
+  {
    "id": "developers-00",
    "page": "developers",
    "page_name": "Developers",
@@ -620,7 +649,10 @@
    "desktop": "moves",
    "phone": "moves",
    "behaviour": [
-    "subtle motion",
+    "Scroll drives one continuous film (assets/hero-world/take-d.mp4 on desktop and tablet, take-m.mp4 on phones): storm, grid, cable, the camera follows the cable to a phone",
+    "the White-Label store comes on inside the phone once the camera stops (screen position tracked frame by frame in hero-world.js), and the page holds on the hero until it has built",
+    "a short loop (loop.mp4) plays while waiting; a thin coral line shows how much of the film has arrived on a slow connection",
+    "reduce motion: one screen with the last frame (end.jpg) and the store already on; no video loads and the scroll is never held",
     "phone: the Hub sorts itself from the tangle into order, then the buttons rise in (label, title and intro, tangle, sort, buttons)"
    ],
    "css_animations": [],
@@ -632,14 +664,17 @@
     "home-glass.css",
     "hero-v2.js",
     "hero-stack-v3.js",
-    "homepage-v2.css"
+    "homepage-v2.css",
+    "hero-world.css",
+    "hero-world.js"
    ],
    "phone_files": [
     "output/element-lab/adaptive/pages/index-v2.js",
     "output/element-lab/adaptive/pages/index-v2.css"
    ],
    "live": "https://bridgify-website.vercel.app/?version=2#home",
-   "view": "motion/view.html?page=index-v2&i=0"
+   "view": "motion/view.html?page=index-v2&i=0",
+   "updated": "2026-12-05: the 3D-world hero (PR #142-#144) replaced the earlier hero visual; the hero copy is unchanged"
   },
   {
    "id": "index-v2-01",
@@ -1301,6 +1336,34 @@
    ],
    "live": "https://bridgify-website.vercel.app/marketplace.html?version=2#marketplace-results",
    "view": "motion/view.html?page=marketplace&i=7"
+  },
+  {
+   "id": "marketplace-08",
+   "page": "marketplace",
+   "page_name": "Marketplace",
+   "index": 8,
+   "section_id": "marketplace-activation",
+   "title": "Activation and growth",
+   "pattern": "tabs-preview",
+   "desktop": "moves",
+   "phone": "moves",
+   "behaviour": [
+    "numbered accordion beside a stage: the open item's scene plays and its coral bar fills over 7s, then the next item opens",
+    "stops out of view, on hover or focus, and with Pause",
+    "reduce motion: bars full, no autoplay; without JavaScript the first item is open with its scene shown"
+   ],
+   "css_animations": [],
+   "files": [
+    "marketplace-activation.css",
+    "marketplace-activation.js"
+   ],
+   "phone_files": [
+    "output/element-lab/adaptive/pages/marketplace.js",
+    "output/element-lab/adaptive/pages/marketplace.css"
+   ],
+   "live": "https://bridgify-website.vercel.app/marketplace.html?version=2#marketplace-activation",
+   "view": "motion/view.html?page=marketplace&i=8",
+   "added": "2026-12-05"
   },
   {
    "id": "otas-00",
