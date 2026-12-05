@@ -23,6 +23,7 @@
 
 /* the White-Label store on the lit screen, pinned to the film */
 .hw-app{position:absolute;z-index:2;left:0;top:0;overflow:hidden;clip-path:inset(0 0 100% 0);transition:clip-path .55s cubic-bezier(.65,0,.35,1)}
+.hw-app.hw-out{opacity:0;transition:opacity .3s ease,clip-path 0s .32s}   /* scrolling back: fade out, then close unseen */
 .hw-app.on{clip-path:inset(0 0 0 0)}
 .hw-ui{position:absolute;left:0;top:0;width:300px;height:634px;transform-origin:0 0;padding:48px 16px 0;color:#fff8f1;font-family:Sofia,sans-serif;text-align:left;
   background:radial-gradient(ellipse at 100% 0,#f466493d,transparent 38%),linear-gradient(160deg,#2c1d1c,#180f10 55%,#21151a)}

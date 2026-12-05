@@ -248,8 +248,8 @@
   const pinEnd = () => track.offsetTop + baseH + extra - innerHeight;   // the hero unpins after this
   const progress = () => clamp((scrollY - track.offsetTop) / filmSpan());
   const LOOP_OUT = .9;
-  const KEEP_LO = PATH[0][0], KEEP_HI = PATH[0][0] + .3;
-  let seenStore = false, lastKeep = 1, hdrMini = false;
+  const BACK_BY = .25;                                       // how far back (film seconds) counts as scrolling back
+  let peak = 0, hiding = false, hdrMini = false;
   const hdr = document.querySelector("header.site-header-common");
   let leftTopAt = 0, lastLoop = 1;
   var cur = still ? DUR : 0; let vel = 0, last = performance.now(), onAt = 0, ready = still;
@@ -301,16 +301,20 @@
       const dk = clamp((cur - 19) / 3.5), e = dk * dk * (3 - 2 * dk);
       if (Math.abs(e - lastDk) > .002) { lastDk = e; hero.style.setProperty("--hw-dk", e.toFixed(3)); }
     }
-    // the store comes on while the camera is still approaching, and rides the screen in. Once it has come on it stays
-    // (owner, 6 Dec 2026): scrolling back it keeps riding the screen and only fades out where the film's screen is no
-    // longer tracked (below PATH's first time); it builds again only after the visitor has gone back near the start.
+    // the store comes on while the camera is still approaching and rides the screen in. Scrolling back (owner, 6 Dec
+    // 2026): it does not try to follow the phone in reverse; as soon as the visitor moves back it fades out and stays
+    // out, and it builds again when they come forward to the phone. A quick fade first, then the wipe closes unseen.
+    if (cur > peak) peak = cur;
     const was = app.classList.contains("on");
-    if (!was && cur > REVEAL_AT) { app.classList.add("on"); onAt = now; seenStore = true; }
-    if (seenStore && cur < 15) { seenStore = false; app.classList.remove("on"); }
-    const keep = seenStore ? clamp((cur - KEEP_LO) / (KEEP_HI - KEEP_LO)) : 1;
-    if (keep !== lastKeep && (Math.abs(keep - lastKeep) > .004 || keep === 0 || keep === 1)) { lastKeep = keep; app.style.opacity = keep < 1 ? keep.toFixed(3) : ""; app.style.visibility = keep <= 0 ? "hidden" : ""; }
-    const on = app.classList.contains("on") && keep > 0;
-    if (on || cur > HIDE_AT - .3) place(storeT());
+    if (!was && !hiding) peak = cur;
+    if (!was && !hiding && cur > REVEAL_AT) { app.classList.add("on"); onAt = now; }
+    if (was && !hiding && peak - cur > BACK_BY) {
+      hiding = true; app.classList.add("hw-out");
+      setTimeout(() => { app.classList.remove("on"); }, 320);
+      setTimeout(() => { app.classList.remove("hw-out"); hiding = false; }, 950);
+    }
+    const on = app.classList.contains("on") && !hiding;
+    if (on || hiding || cur > HIDE_AT - .3) place(storeT());
     // desktop and tablet: while the film plays, the header steps back to the logo alone; it opens again with the store
     if (hdr) {
       const mini = innerWidth >= 600 && p > .004 && cur < REVEAL_AT && scrollY < pinEnd();
