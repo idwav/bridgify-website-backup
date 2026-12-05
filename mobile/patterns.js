@@ -247,18 +247,66 @@
     const steps = o.steps || 2, per = () => Math.round(VH() * (o.per || .5));
     const head = () => parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--ad-header-h')) || 64;
     let last = -1, raf = 0, top = 0;
+    /* o.title (owner, 5 Dec 2026): the section's tag and title stay on screen above the held block while the scroll
+       steps through it. The title's block (the ancestor that sits beside the pin) sticks under the header, and a tag
+       just before it sticks with it. The text that follows the title (intro, buttons) is not held: it goes on moving
+       with the page and slides out under the title's line (a soft mask), so it is readable until it gets there. At
+       the end the title leaves with the block. Only when tag/title + block fit the screen; otherwise as before.
+       o.titleGap: space between title and block (default 16; negative when the block has its own space on top). */
+    let T = null;
+    if (o.title) { let el = o.title; while (el.parentElement && !el.parentElement.contains(w)) el = el.parentElement;
+      if (el.parentElement) { const after = [], pre = [], mid = [];
+        for (let e = o.title; e !== el; e = e.parentElement) {
+          for (let n = e.nextElementSibling; n; n = n.nextElementSibling) after.push(n);
+          for (let q = e.previousElementSibling; q; q = q.previousElementSibling) pre.push(q); }
+        for (let n = el.nextElementSibling; n && !n.contains(w); n = n.nextElementSibling) mid.push(n);
+        const pv = el.previousElementSibling, tag = pv && /eyebrow|section-label/.test(String(pv.className)) ? pv : null;
+        T = {el, t: o.title, after, pre, mid, tag, on: false, keepPre: true, keepTag: false, Dn: 0, stick: 0}; } }
+    const clearText = e => { ['translate', 'visibility', 'pointer-events', 'mask-image', '-webkit-mask-image'].forEach(k => e.style.removeProperty(k)); };
+    const unstick = e => { ['position', 'top', 'transform'].forEach(k => e.style.removeProperty(k)); };
+    const titleOff = () => { if (!T) return; T.on = false; T.el.classList.remove('ad-kept-title'); unstick(T.el); if (T.tag) unstick(T.tag); T.after.concat(T.pre, T.mid).forEach(clearText); };
+    const titleFit = () => { if (!T) return;
+      unstick(T.el); if (T.tag) unstick(T.tag); T.after.forEach(e => e.style.removeProperty('translate'));
+      /* layout positions, not painted ones: reveal animations move the heading while it enters, and a measurement
+         taken then would bake that offset into the held gap (tag and title drifting apart) */
+      const lt = e => { let y = 0; for (; e; e = e.offsetParent) y += e.offsetTop; return y; };
+      const elY = lt(T.el), tH = T.t.offsetHeight, off = lt(T.t) - elY, tagOff = T.tag ? elY - lt(T.tag) : 0;
+      const gap = o.titleGap == null ? 16 : o.titleGap, room = VH() - st.offsetHeight - 24, base = head() + 8;
+      T.Dn = lt(w) - elY;
+      let B = tagOff + off + tH; T.keepPre = true; T.keepTag = !!T.tag;
+      if (base + B + gap > room) { B = off + tH; T.keepTag = false; }
+      if (base + B + gap > room) { B = tH; T.keepPre = false; }
+      if (base + B + gap > room) { titleOff(); return; }
+      top = Math.max(top, base + B + gap); T.on = true; T.el.classList.add('ad-kept-title'); T.stick = top - gap - tH - off;
+      T.el.style.setProperty('position', 'sticky', 'important'); T.el.style.setProperty('top', T.stick + 'px', 'important');
+      if (T.tag && T.keepTag) { T.tag.style.setProperty('position', 'sticky', 'important'); T.tag.style.setProperty('top', (T.stick - tagOff) + 'px', 'important'); } };
+    const titleTick = () => { if (!T || !T.on) return;
+      const wr = w.getBoundingClientRect(), ex = Math.min(0, Math.round(wr.bottom - (top + st.offsetHeight)));
+      const tf = ex ? `translate3d(0,${ex}px,0)` : ''; T.el.style.transform = tf; if (T.tag && T.keepTag) T.tag.style.transform = tf;
+      /* how far the title's block has been held back: the text after the title is moved on by that much */
+      const s = Math.max(0, Math.round(T.stick - (wr.top - T.Dn))), line = T.t.getBoundingClientRect().bottom + 6;
+      const out = e => { const r = e.getBoundingClientRect(), y = line - r.top;
+        if (y <= -28) { e.style.removeProperty('mask-image'); e.style.removeProperty('-webkit-mask-image'); e.style.visibility = ''; e.style.pointerEvents = ''; return; }
+        if (y >= r.height) { e.style.visibility = 'hidden'; return; }
+        const m = `linear-gradient(to bottom,transparent ${Math.round(y)}px,#000 ${Math.round(y) + 28}px)`;
+        e.style.visibility = ''; e.style.pointerEvents = y > 0 ? 'none' : ''; e.style.setProperty('-webkit-mask-image', m, 'important'); e.style.setProperty('mask-image', m, 'important'); };
+      T.after.forEach(e => { if (s) e.style.setProperty('translate', `0 ${-s}px`, 'important'); else e.style.removeProperty('translate'); out(e); });
+      T.mid.forEach(out);
+      if (!T.keepPre) T.pre.forEach(e => { e.style.visibility = e.getBoundingClientRect().top < head() + 4 ? 'hidden' : ''; }); };
     const layout = () => {
       const on = MQ.mobile.matches && !reduced.matches;
       w.classList.toggle('is-on', on);
-      if (!on) { w.style.height = ''; st.style.top = ''; return; }
+      if (!on) { w.style.height = ''; st.style.top = ''; titleOff(); return; }
       /* o.top: a page can say where the held block starts under the header (Why Bridgify on the homepage) */
       top = o.top ? o.top() : Math.max(head() + 12, Math.round((VH() - st.offsetHeight) / 2));
+      titleFit();
       st.style.top = top + 'px';
       w.style.height = (st.offsetHeight + per() * (steps - 1)) + 'px';
       tick();
     };
     const tick = () => {
       raf = 0; if (!w.classList.contains('is-on')) return;
+      titleTick();
       const run = Math.max(1, w.offsetHeight - st.offsetHeight);
       const p = Math.max(0, Math.min(1, (top - w.getBoundingClientRect().top) / run));
       if (o.onProgress) o.onProgress(p);
@@ -268,6 +316,10 @@
     addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(tick); }, {passive: true});
     addEventListener('resize', layout); MQ.mobile.addEventListener('change', layout); reduced.addEventListener('change', layout);
     if (window.ResizeObserver) new ResizeObserver(() => requestAnimationFrame(layout)).observe(st);
+    /* the kept title is measured again whenever the heading or its section changes size (spacing is applied to the
+       page after this runs), and once more after load, so the held gaps are the page's real ones */
+    if (T) { if (window.ResizeObserver) { const ro = new ResizeObserver(() => requestAnimationFrame(layout)); ro.observe(T.el); ro.observe(T.el.parentElement); }
+      addEventListener('load', () => setTimeout(layout, 60)); [300, 1200].forEach(ms => setTimeout(layout, ms)); }
     layout();
     return {wrap: w, stage: st, go: i => scrollTo({top: w.getBoundingClientRect().top + scrollY - top + per() * i, behavior: 'smooth'})};
   }

@@ -35,7 +35,7 @@
     const tp = $('#section-3 .al-touchpoints'), ph = $('#section-3 .al-phone');
     if (tp && ph) {
       const tabs = [...tp.querySelectorAll('button')];
-      A.pin([tp, ph], {steps: tabs.length, per: .5, className: 'ad-jp-pin', onStep: i => {
+      A.pin([tp, ph], {steps: tabs.length, per: .5, className: 'ad-jp-pin', title: document.querySelector('#section-3 h2'), titleGap: -16, onStep: i => {
         tabs[i].click();
         const c = tabs[i]; tp.scrollTo({left: c.offsetLeft - tp.offsetLeft - (tp.clientWidth - c.offsetWidth) / 2, behavior: 'smooth'});
       }});

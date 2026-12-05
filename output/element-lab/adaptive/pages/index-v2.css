@@ -554,9 +554,9 @@
   html body #products .pr-grid.ad-scroller:not(#ad-z){display:block!important;overflow:visible!important;scroll-snap-type:none!important;padding:0!important;margin:0!important;gap:0!important;mask-image:none!important;-webkit-mask-image:none!important}
   html body #products .pr-grid:not(#ad-z)>.pr-card{position:sticky!important;width:auto!important;max-width:none!important;margin:0 0 16px!important;transform-origin:50% 0;
     background:#1A120F!important;box-shadow:0 -12px 32px #0009}
-  html body #products .pr-grid:not(#ad-z)>.pr-card:nth-child(1){top:calc(var(--ad-header-h) + 8px + 12px)!important}
-  html body #products .pr-grid:not(#ad-z)>.pr-card:nth-child(2){top:calc(var(--ad-header-h) + 8px + 24px)!important}
-  html body #products .pr-grid:not(#ad-z)>.pr-card:nth-child(3){top:calc(var(--ad-header-h) + 8px + 36px)!important;margin-bottom:0!important}
+  html body #products .pr-grid:not(#ad-z)>.pr-card:nth-child(1){top:calc(var(--ad-header-h) + 8px + var(--pr-keep,0px) + 12px)!important}
+  html body #products .pr-grid:not(#ad-z)>.pr-card:nth-child(2){top:calc(var(--ad-header-h) + 8px + var(--pr-keep,0px) + 24px)!important}
+  html body #products .pr-grid:not(#ad-z)>.pr-card:nth-child(3){top:calc(var(--ad-header-h) + 8px + var(--pr-keep,0px) + 36px)!important;margin-bottom:0!important}
   html body #products .pr-grid+.ad-dots{display:none!important}
 }
 

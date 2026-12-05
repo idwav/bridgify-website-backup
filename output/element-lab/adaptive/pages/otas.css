@@ -128,3 +128,7 @@
   html body #section-2 .sc-exp:not(#ad-x){aspect-ratio:3/2!important;height:auto!important}
   html body #section-2 .sc-count:not(#ad-x):not(#ad-y):not(#ad-z){margin-top:12px!important}
 }
+
+/* rc-clear-5dec · Recommend on phones (owner note): the held block had its own darker ground, visible as a rectangle
+   behind it now that the title stays above. The block is clear. */
+@media (max-width:599px){ html body #section-3 .ad-rc-pin .ad-pin-stage:not(#ad-x):not(#ad-y){background:transparent!important} }

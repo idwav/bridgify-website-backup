@@ -28,22 +28,19 @@
       head.style.setProperty('scale', String(1 - cov * .06)); head.style.setProperty('filter', `brightness(${1 - cov * .5})`); };
     addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(paint); }, {passive: true}); paint();
   }
-  /* Owner, 4 Dec 2026: the hero card (Your hotel + map) is a held screen, like the other pinned sections: it stops in the
-     middle of the screen and the scroll moves from one experience to the next (the timer is off while it is held). */
-  const hmPins = $$('#section-1 .hm-map-stage .hm-pin');
-  if (lay && hmPins.length) {
-    window.__hmScroll = true;
+  /* Owner, 5 Dec 2026: the map moves from one experience to the next by itself (the page's own timer), not with the
+     scroll. The tag and title stay while the card passes; the card is held only for a moment, then the page goes on. */
+  if (lay) {
     const hh = () => parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--ad-header-h')) || 52;
-    A.pin([lay], {steps: hmPins.length, per: .28, className: 'ad-hm-pin',
-      top: () => { const st = lay.closest('.ad-pin-stage'), h = st ? st.offsetHeight : 0; return Math.round(Math.max(hh() + 8 - 48, hh() + (innerHeight - hh() - h - 48) / 2)); },
-      onStep: i => { if (hmPins[i]) hmPins[i].click(); }});
+    A.pin([lay], {steps: 2, per: .3, className: 'ad-hm-pin', title: document.querySelector('#section-1 h1'), titleGap: -32,
+      top: () => { const st = lay.closest('.ad-pin-stage'), h = st ? st.offsetHeight : 0; return Math.round(Math.max(hh() + 8 - 48, hh() + (innerHeight - hh() - h - 48) / 2)); }});
   }
   /* Make experiences part of the stay: the three moments are stations. The preview leads and stays on screen; the
      steps run above it as one row, and the page's scroll moves from one to the next. */
   const steps = $('#section-3 .hs-steps'), prev = $('#section-3 .hs-preview');
   if (steps && prev) {
     const tabs = $$('button', steps);
-    A.pin([steps, prev], {steps: tabs.length, per: .5, className: 'ad-hs-pin', onStep: i => {
+    A.pin([steps, prev], {steps: tabs.length, per: .5, className: 'ad-hs-pin', title: document.querySelector('#section-3 h2'), onStep: i => {
       tabs[i].click();
       steps.scrollTo({left: tabs[i].offsetLeft - steps.offsetLeft - (steps.clientWidth - tabs[i].offsetWidth) / 2, behavior: 'smooth'});
     }});

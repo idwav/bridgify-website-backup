@@ -280,6 +280,10 @@
 /* Pinned stations (patterns.js pin): the stage sticks while its stations scroll by. */
 @media (max-width:599px){
   .ad-pin.is-on>.ad-pin-stage{position:sticky;z-index:1}
+  /* kept title (pin o.title): above the held block so its buttons can be pressed; nothing else in it takes taps */
+  .ad-kept-title{z-index:2}
+  .ad-kept-title,.ad-kept-title *{pointer-events:none}
+  .ad-kept-title :is(a,button){pointer-events:auto}
   .ad-pin.is-on .ad-scroller{scroll-snap-type:none!important}
 }
 

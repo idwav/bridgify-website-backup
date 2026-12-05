@@ -3,8 +3,7 @@
   const A = window.BridgifyAdaptive; if (!A) return;
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
   if (A.MQ.mobile.matches) {
-    A.fold($('#section-1 .lf-heading > div > p'), 3);
-    $$('#section-2 .lp-copy > p').forEach(p => A.fold(p, 3));
+    /* Owner, 5 Dec 2026: no Read more on the hero intro; the whole paragraph shows. */
     A.scroller($('#section-2 .lp-demo'), {card: '88%'});
     $$('#section-3 .lu-explanation p').forEach(p => A.fold(p, 3));
     A.fold($('#we-started-here > header > p'), 3);
@@ -22,25 +21,29 @@
   /* Hero, as OTAs and White-Label: the copy stays and steps back; the rewards demo rises over it, then the page goes on. */
   const copy = $('#section-1 .lf-heading'), demo = $('#section-1 .lr-demo');
   if (copy && demo) {
-    /* Owner, 5 Dec 2026: the demo used to slide over the sticky copy and the texts collided. Now the hero is one held
-       screen: the title stays, the intro and buttons step out as the rewards demo rises into their place. Nothing overlaps. */
-    const hh = () => parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--ad-header-h')) || 52;
-    const body = copy.querySelector(':scope > div:not(.eyebrow)'), h1 = copy.querySelector('h1'), eb = copy.querySelector('.eyebrow');
-    A.pin([copy, demo], {steps: 2, per: .55, className: 'ad-lf-pin', top: () => Math.round(hh() + 8),
-      onProgress: p => {
-        const st = demo.parentElement, sh = st.clientHeight, y0 = demo.offsetTop, dh = demo.offsetHeight;
-        const under = (h1 ? h1.offsetTop + h1.offsetHeight : 0) + 24, fit = sh - dh - 8;
-        const to = Math.max(8, Math.min(under, fit)), k = p * p * (3 - 2 * p);
-        demo.style.transform = `translate3d(0,${Math.round((to - y0) * k)}px,0)`;
-        if (body) { const o = Math.max(0, 1 - p * 2.4); body.style.opacity = o; body.style.pointerEvents = o < .4 ? 'none' : ''; body.style.visibility = o ? '' : 'hidden'; }
-        const t = to < under ? Math.max(0, 1 - Math.max(0, p - .3) * 2.4) : 1; if (h1) h1.style.opacity = t; if (eb) eb.style.opacity = t;
-      }});
+    /* Owner, 5 Dec 2026: the tag and title stay; the intro and buttons move up with the page and slide out under the
+       title (not a fade, so they stay readable); the rewards demo arrives under the title and is held a moment. */
+    A.pin([demo], {steps: 2, per: .35, className: 'ad-lf-pin', title: copy.querySelector('h1')});
   }
   /* The redemption problem: points leave the ledger and become a reward. The two cards are a sequence, so the page's
      scroll carries the reader from one to the other (pinned), instead of a sideways swipe. */
   const lp = $('#section-2 .lp-demo');
-  if (lp) { const dots = lp.nextElementSibling && lp.nextElementSibling.classList.contains('ad-dots') ? lp.nextElementSibling : null;
-    A.pin([lp, dots], {steps: 2, per: .55, className: 'ad-lp-pin', onProgress: p => { lp.scrollLeft = p * (lp.scrollWidth - lp.clientWidth); }}); }
+  if (lp) {
+    /* Owner, 5 Dec 2026: the tag and title stay; the two paragraphs move up and slide out under the title; the demo is
+       held under it and the scroll carries the ledger card to the reward card. Points redeemed / Outstanding points
+       sit inside the ledger card, as on iPad and desktop. The cards take the height the screen leaves. */
+    const sec = lp.closest('section'), h2 = $('#section-2 h2'), tag = $('#section-2 .eyebrow');
+    const res = $('#section-2 .lp-result'), bal = $('#section-2 .lp-ledger [data-balance]');
+    if (res && bal && res.parentElement !== bal.parentElement) bal.after(res);
+    const dots = lp.nextElementSibling && lp.nextElementSibling.classList.contains('ad-dots') ? lp.nextElementSibling : null;
+    const hh = () => parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--ad-header-h')) || 52;
+    const size = () => { const head = (h2 ? h2.offsetHeight : 0) + (tag ? tag.offsetHeight + 16 : 0);
+      sec.style.setProperty('--lp-h', Math.round(Math.max(300, Math.min(580, innerHeight - hh() - 8 - head - 16 - 38 - 52))) + 'px'); };
+    size(); addEventListener('resize', size);
+    const sm = x => { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); };
+    A.pin([lp, dots], {steps: 2, per: .7, className: 'ad-lp-pin', title: h2,
+      onProgress: p => { lp.scrollLeft = sm((p - .15) / .7) * (lp.scrollWidth - lp.clientWidth); }});
+  }
 })();
 
 /* Round 20 (17 Nov 2026), phones */
