@@ -58,3 +58,8 @@ html body .hotel-responsibility .hr-columns :is(h3,h4){font-family:Chillax,sans-
 
 /* Bridgify column: Supply, Content and Payments are plain white text (no coral ink), sizes stay on the type scale */
 html body .hotel-responsibility .hr-managed strong,html body .hotel-responsibility .hr-managed li.is-current strong{color:#fff!important;background:none!important;-webkit-text-fill-color:#fff!important}
+
+/* hr-fake-4dec · Owner, 4 Dec 2026: "Explore experience" is an illustration, not a control (every width): no pointer, no
+   hover, no focus. The closing line's divider takes the site's quiet divider colour instead of saturated coral. */
+html body .hotel-responsibility [data-hr-preview]:not(#x):not(#y){pointer-events:none!important;cursor:default!important;-webkit-user-select:none;user-select:none}
+html body .hotel-responsibility .hr-footer:not(#x):not(#y){border-top-color:#eee9de2e!important}

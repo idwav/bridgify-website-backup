@@ -97,3 +97,7 @@ body[data-copy-page="login"] .top .connect{background:#eee9de;color:#180f10}
 .login-mascot[data-arm=up] :is(.login-eye,.login-arms){visibility:hidden;transition:visibility 0s linear .14s}
 .login-mascot[data-arm=up] .login-body{clip-path:polygon(0 0,100% 0,100% 52.6%,58% 52.6%,58% 100%,0 100%);transition:clip-path 0s linear .14s}
 @media(prefers-reduced-motion:reduce){.login-flip,.login-mascot[data-arm=up] .login-flip{transition:none}}
+
+/* login-ipad-5dec · iPad upright (owner, 5 Dec 2026): the intro and the card sit in the middle of the screen's height
+   (they hung from the top with an empty lower half). */
+@media(min-width:600px) and (max-width:900px){.login-page{align-items:center;padding-top:96px;padding-bottom:48px}}

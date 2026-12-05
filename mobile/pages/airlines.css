@@ -51,7 +51,7 @@
   html body #section-3 .ad-jp-pin .al-touchpoints:not(#ad-x){flex-wrap:nowrap!important;scroll-behavior:smooth}
   html body #section-3 .ad-jp-pin .al-touchpoints>button:not(#ad-x){flex-direction:row!important;opacity:.55;transition:opacity .3s,border-color .3s}
   html body #section-3 .ad-jp-pin .al-touchpoints>button[aria-selected="true"]{opacity:1}
-  html body #section-3 .ad-jp-pin .al-phone:not(#ad-x){height:clamp(380px,calc(100svh - var(--ad-header-h) - 120px),600px)!important;overflow:hidden!important;width:100%!important;max-width:342px!important}
+  html body #section-3 .ad-jp-pin .al-phone:not(#ad-x){height:clamp(380px,calc(100svh - var(--ad-header-h) - 250px),600px)!important;overflow:hidden!important;width:100%!important;max-width:342px!important}
   html body #section-3 .ad-jp-pin .al-phone-panels{min-height:0!important;flex:1 1 auto;overflow:hidden}
 }
 
@@ -67,4 +67,51 @@
 /* Hero journey card: "View experience ↗" / "View ticket ↗" stay on one line on narrow phones (QA 22 Nov 2026, broke at 360). */
 @media (max-width:599px){
   html body .aj-action:not(#ad-x):not(#ad-y){white-space:nowrap!important;min-height:40px!important;padding:0 12px!important;font-size:15px!important;line-height:20px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important}
+}
+
+/* Hero on phones (owner note 4 Dec 2026): one full screen. The three trip cards are the same height (the middle one
+   was 40px taller) and a little lower, so label, title, intro, buttons, the card and the dots all fit under the header. */
+@media (max-width:599px){
+  html body #section-1 .aj-journey>li>article:not(#ad-x):not(#ad-y):not(#ad-z):not(#ad-w){height:252px!important;min-height:252px!important;max-height:252px!important;flex:0 0 252px!important;align-self:stretch!important;box-sizing:border-box!important}
+  html body #section-1 .aj-journey>li>article.aj-surface:not(#ad-x):not(#ad-y):not(#ad-z):not(#ad-w){padding:16px 24px!important;display:flex!important;flex-direction:column!important;justify-content:space-between!important}
+  html body #section-1 .aj-ticket>.aj-confirmed:not(#ad-x):not(#ad-y){margin-top:12px!important}
+  html body #section-1 .aj-ticket>.aj-ticket-bottom:not(#ad-x):not(#ad-y){margin-top:12px!important;padding-top:12px!important}
+  html body #section-1 .aj-pass>.aj-route:not(#ad-x):not(#ad-y){margin-block:20px!important}
+  html body #section-1 .ad-aj-pin .ad-pin-stage{padding-block:0!important}
+}
+
+/* Earn beyond the flight on phones (owner note 4 Dec 2026): one held screen; the trip card and the bookings list are
+   the same height, and the list is a little tighter so the pair fits under the heading. */
+@media (max-width:599px){
+  html body #section-2 .ad-ar-pin .ad-pin-stage{padding-block:0!important;background:transparent!important}
+  html body #section-2 .ar-layout:not(#ad-x):not(#ad-y){align-items:stretch!important}
+  html body #section-2 .ar-trip:not(#ad-x):not(#ad-y){justify-content:space-between!important}
+  html body #section-2 .ar-bookings:not(#ad-x):not(#ad-y){justify-content:space-between!important}
+  html body #section-2 .ar-bookings>h3:not(#ad-x):not(#ad-y){padding-bottom:12px!important}
+  html body #section-2 .ar-bookings .ar-row:not(#ad-x):not(#ad-y){padding-block:6px!important}
+  html body #section-2 .ar-bookings .ar-summary:not(#ad-x):not(#ad-y){padding-block:12px!important}
+  html body #section-2 .ar-trip>:is(h3,.ar-airline):not(#ad-x):not(#ad-y){margin-bottom:16px!important}
+  html body #section-2 .ar-trip>.ar-promise:not(#ad-x):not(#ad-y){margin-block:16px!important}
+  html body #section-2 .ar-bookings .ar-summary:not(#ad-x):not(#ad-y){margin-top:12px!important}
+}
+
+/* Owner, 4 Dec 2026 (second note): the bookings panel sits in the same glass card as the trip card, same height, and
+   its closing line is a plain line under a divider (like Site / App / Email in the trip card), not a box in a box. */
+@media (max-width:599px){
+  html body #section-2 .ar-bookings:not(#ad-x):not(#ad-y):not(#ad-z){padding:20px 16px!important;border-radius:16px!important;border:1px solid var(--g-edge,#f6c8b594)!important;background:radial-gradient(at 100% 0%,#ff89622e,#0000 24%),radial-gradient(at 0% 100%,#ff78532b,#0000 22%),linear-gradient(115deg,#fff8f10c,#0000 40%,#fff8f108),#120b0aa8!important;box-shadow:var(--g-rim,0 0 0 #0000),0 0 46px #f466493d,0 24px 60px #0008!important;box-sizing:border-box!important}
+  html body #section-2 .ar-trip:not(#ad-x):not(#ad-y):not(#ad-z){padding:20px 16px!important}
+  html body #section-2 .ar-bookings .ar-row:not(#ad-x):not(#ad-y):not(#ad-z){grid-template-columns:68px minmax(0,1fr) 56px!important;gap:8px!important;padding-block:6px!important}
+  html body #section-2 .ar-bookings .ar-row>img:not(#ad-x):not(#ad-y){height:80px!important}
+  html body #section-2 .ar-bookings .ar-name h3:not(#ad-x):not(#ad-y):not(#ad-z){white-space:nowrap!important}
+  html body #section-2 .ar-bookings .ar-name h3:not(#ad-x):not(#ad-y){font-size:16px!important;line-height:1.25!important}
+  html body #section-2 .ar-bookings .ar-summary:not(#ad-x):not(#ad-y):not(#ad-z){background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;padding:12px 0 0!important;margin-top:auto!important}
+}
+
+/* ar-glow-6dec (6 Dec 2026, owner) phones: Earn beyond the flight. The sideways row is a scroll box, and a scroll box
+   cuts whatever leaves it: the cards' glow was cut in a straight line above and below them, so a rectangle showed
+   behind "One trip to Paris". While the section is held the row is not a scroll box: the hold slides the two cards
+   itself (airlines.js sets --ar-x), so the glow is whole. The section still clips sideways. */
+@media (max-width:599px){
+  html body #section-2 .ad-ar-pin.is-on .ar-layout:not(#ad-x):not(#ad-y):not(#ad-z):not(#ad-w){overflow:visible!important}
+  html body #section-2 .ad-ar-pin.is-on .ar-layout>*:not(#ad-x):not(#ad-y):not(#ad-z):not(#ad-w){transform:translate3d(calc(var(--ar-x,0px) * -1),0,0)!important}
 }

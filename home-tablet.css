@@ -5,9 +5,9 @@
    Opportunity's panels sit side by side; Security + FAQ share a screen; Results is a half section, not pinned. Desktop and phone are untouched. */
 .ht-tabs{display:none}
 @media (min-width:600px) and (max-width:900px){
-  /* one screen = viewport minus header, content centred, section padding 80 above and below */
+  /* one screen = the whole viewport (owner, 4 Dec 2026: with 'minus header' the next section showed as a strip at the edge), content centred, section padding 80 above and below */
   html body #personalization:not(#x),html body #audiences:not(#x),html body #opportunity-study:not(#x),html body #why-bridgify:not(#x),html body #products:not(#x),html body .ht-merge:not(#x){
-    min-height:calc(100svh - 64px)!important;display:flex!important;flex-direction:column!important;justify-content:center!important;box-sizing:border-box!important;padding-top:80px!important;padding-bottom:80px!important}
+    min-height:100svh!important;display:flex!important;flex-direction:column!important;justify-content:center!important;box-sizing:border-box!important;padding-top:80px!important;padding-bottom:80px!important}
   /* 1 · Hero */
   html body #home.hero:not(#x){padding-top:128px!important;padding-bottom:32px!important;min-height:100svh!important}  /* 64 header + 64 hero-top (Tom) */
   /* 3 · Opportunity: the two panels side by side */
@@ -27,6 +27,12 @@
   html body #why-bridgify .wy-step .wy-copy:not(#x){margin-bottom:24px!important;min-height:var(--ht-copy-h,0)!important}
   html body #why-bridgify .wy-copy h4:not(#x){margin-bottom:16px!important}
   html body #why-bridgify .wy-visual:not(#x){width:100%!important;max-width:none!important;justify-self:stretch!important}
+  /* every step's diagram starts on the same line (owner, 4 Dec 2026): the first step's diagram carried an extra 48px above it and sat lower than the other three */
+  html body #why-bridgify .wy-step .wy-visual>.hm-stage:not(#x):not(#y){margin-top:0!important}
+  /* Normalize: the one product the three listings close into sits in the middle of the frame's height, over the status line (owner, 4 Dec 2026: it sat low) */
+  html body #why-bridgify .nm-final:not(#x):not(#y){top:0!important;bottom:6cqw!important;height:fit-content!important;margin-block:auto!important}
+  /* the three source listings sit on that same middle line, so the outer two close sideways into the middle one and nothing travels down */
+  html body #why-bridgify .nm-card:not(#x):not(#y){top:0!important;bottom:6cqw!important;height:fit-content!important;margin-block:auto!important}
   /* 3 · Personalization: on the content line (32px), full width; the two cards under the words keep a gap */
   html body #personalization:not(#x){padding-left:32px!important;padding-right:32px!important}
   html body #personalization > *:not(#x){width:100%!important;max-width:none!important;margin-left:0!important;margin-right:0!important;box-sizing:border-box!important}

@@ -50,6 +50,11 @@
   /* 3 · Recommend */
   html body #section-3:not(#x){min-height:calc(100svh - 64px)!important;display:flex!important;flex-direction:column!important;justify-content:center!important;box-sizing:border-box!important;padding-top:80px!important;padding-bottom:80px!important}
   html body #section-3 .rc-panel:not(#x){zoom:.94}
+  /* Pinned on tablets too (owner, 4 Dec 2026): the page's scroll steps through the six moments as on desktop and phone.
+     While pinned the section is exactly the screen under the header; the stage takes the height that is left. */
+  html body .rc-pinwrap>#section-3:not(#x):not(#y){justify-content:flex-start!important;padding-top:40px!important;padding-bottom:32px!important;overflow:hidden!important}
+  html body .rc-pinwrap>#section-3 .rc-panel:not(#x):not(#y){flex:1 1 auto!important;min-height:0!important;display:flex!important;flex-direction:column!important}
+  html body .rc-pinwrap>#section-3 .rc-six .rc-stage:not(#x):not(#y){flex:1 1 auto!important;min-height:0!important;height:auto!important}
   /* 4 · Embed: one product at a time, the box keeps the size of the taller card */
   html body #section-4:not(#x){min-height:calc(100svh - 64px)!important;display:flex!important;flex-direction:column!important;justify-content:center!important;box-sizing:border-box!important;padding-top:80px!important;padding-bottom:80px!important}
   html body #section-4 .xc-grid:not(#x){display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:0!important}

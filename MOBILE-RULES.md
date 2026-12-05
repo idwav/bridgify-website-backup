@@ -76,7 +76,8 @@ behind content).
 
 How it is measured, so the numbers mean what the eye sees: a button row by its buttons (not its box), a text link and
 Read more by their text (their 44px tap area does not count), heading text by its letters. A hero that fills the screen
-keeps its content at the top; the extra height goes below it.
+keeps its content at the top; the extra height goes below it. Exception (owner, 4 Dec 2026): the homepage hero (`"center": true` in
+its role map) splits the extra height evenly above and below its content.
 
 ## 5 · Buttons and links
 

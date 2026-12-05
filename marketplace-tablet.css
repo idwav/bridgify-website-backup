@@ -8,6 +8,19 @@
   html body #marketplace-audiences:not(#x){min-height:calc(100svh - 64px)!important;display:flex!important;flex-direction:column!important;justify-content:center!important;box-sizing:border-box!important;padding-top:80px!important;padding-bottom:80px!important}
   /* 1 · Hero */
   html body #section-1:not(#x){padding-top:128px!important;padding-bottom:24px!important;min-height:100svh!important}
+  /* (5 Dec 2026, owner) Brand settings: one fixed place, the lower right corner of the store as on desktop; smaller
+     parts; it only fades in and out, and neither it nor the store tilts, lifts or changes size while it plays. */
+  html body #section-1 .market-demo :is(.market-window,.brand-settings):not(#x),html body #section-1 .market-demo.settings-open :is(.market-window,.brand-settings):not(#x){transform:none!important;animation:none!important;translate:none!important;scale:none!important;rotate:none!important}
+  html body #section-1 .market-demo .brand-settings:not(#x){left:auto!important;top:auto!important;right:20px!important;bottom:-16px!important;width:188px!important;padding:14px!important;border-radius:16px!important;opacity:1!important;visibility:visible!important;transition:none!important}
+  /* always open, as on desktop: the brand keeps changing in view */
+  html body #section-1 .brand-settings .settings-colors i:not(#x){transform:none!important;scale:none!important}
+  html body #section-1 .brand-settings .settings-heading:not(#x){font-size:13px!important;margin:0 0 10px!important}
+  html body #section-1 .brand-settings>small:not(#x){font-size:8px!important;margin:0 0 6px!important}
+  html body #section-1 .brand-settings .settings-name:not(#x){font-size:11px!important;padding:8px 10px!important;margin:0 0 12px!important;border-radius:10px!important}
+  html body #section-1 .brand-settings .settings-colors:not(#x){display:flex!important;justify-content:space-between!important;gap:0!important;padding:0 14px!important;margin:0 0 12px!important}
+  html body #section-1 .brand-settings .settings-colors i:not(#x){width:18px!important;height:18px!important}
+  html body #section-1 .brand-settings .settings-mode:not(#x){font-size:11px!important;margin:0 0 12px!important}
+  html body #section-1 .brand-settings .settings-apply:not(#x){font-size:11px!important;padding:9px 10px!important;margin:0!important;border-radius:10px!important}
   html body #section-1 .market-demo:not(#x){zoom:.86}
   html body #section-1 .market-demo .mp-weather:not(#x){border-radius:min(calc(var(--shape)/4 + 6px),18px)!important}
   /* 3 · Your brand, your markets, your currencies: settings in one row, a preview container of fixed size */
@@ -61,4 +74,35 @@
   html body:not(#bf-lab) #section-2 .presentation:not(#x){width:100%!important}
   html body:not(#bf-lab) #section-2 .stages button:not(#x)::before,html body:not(#bf-lab) #section-2 .stages button:not(#x)::after{display:none!important}
   html body:not(#bf-lab) #section-2 :is(.presentation,.screens,.screen):not(#x){height:464px!important;min-height:0!important}  /* the frame is as tall as its tallest scene, so the animation sits snugly inside */
+}
+
+/* act-tab-5dec (5 Dec 2026, owner) iPad: Activation and growth. 01-04 pills on top, one item at a time: title, its
+   scene, its text. The scroll walks through the four items (marketplace-activation.js). */
+@media(min-width:600px) and (max-width:1023px){
+  html body #marketplace-activation .act-nums:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5){display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:8px!important;margin:20px 0 0!important;padding:0!important}
+  html body #marketplace-activation .act-nums button:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5){display:flex!important;align-items:center!important;justify-content:center!important;height:44px!important;min-height:0!important;width:auto!important;padding:0!important;border:1px solid #f6c8b555!important;border-radius:999px!important;background:#160e0b!important;box-shadow:none!important;color:#EEE9DE!important;font:600 13px/1 "Sofia Sans",Sofia,sans-serif!important;letter-spacing:.08em!important;cursor:pointer!important;transition:background .4s,color .4s,border-color .4s!important}
+  html body #marketplace-activation .act-nums button.is-on:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5){background:linear-gradient(105deg,#ff9862,#f46649)!important;border-color:#ffb69b!important;color:#180F10!important}
+  html body #marketplace-activation .act-body:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5){display:grid!important;grid-template-columns:minmax(0,1fr)!important;row-gap:0!important;column-gap:0!important;margin-top:20px!important;align-items:start!important}
+  html body #marketplace-activation .act-acc:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5){display:contents!important}
+  html body #marketplace-activation .act-item:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5){display:none!important}
+  html body #marketplace-activation .act-item.is-open:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5){display:contents!important}
+  html body #marketplace-activation .act-item::before,html body #marketplace-activation .act-item::after{display:none!important}
+  html body #marketplace-activation .act-item h3:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5){order:1!important;margin:0!important}
+  html body #marketplace-activation .act-stagewrap:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5){order:2!important;margin:16px 0 0!important}
+  html body #marketplace-activation .act-item .act-panel:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5){order:3!important;margin:16px 0 0!important;display:block!important}
+  html body #marketplace-activation .act-head:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5){display:block!important;padding:0!important;cursor:default!important;pointer-events:none!important}
+  html body #marketplace-activation .act-head b:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5){display:none!important}
+  html body #marketplace-activation .act-panel p:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5){margin:0!important;opacity:1!important}
+  html body #marketplace-activation .act-link:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5){margin:16px 0 0!important}
+  
+  /* tighter (5 Dec 2026, owner): every title is one line, so the window sits right under it and never moves */
+  html body #marketplace-activation .act-nums:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5){margin:16px 0 0!important}
+  html body #marketplace-activation .act-body:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5){margin-top:24px!important}
+  html body #marketplace-activation .act-item.is-open .act-h:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5){font-size:28px!important;line-height:1.2!important}
+  html body #marketplace-activation .act-h span:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5){display:inline!important}
+  html body #marketplace-activation .act-item h3:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5){min-height:34px!important}
+  html body #marketplace-activation .act-stagewrap:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5){margin:12px 0 0!important}
+  html body #marketplace-activation .act-item .act-panel:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5){margin:14px 0 0!important}
+  html body #marketplace-activation .act-panel p:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5){max-width:none!important;min-height:100px!important}
+  html body #marketplace-activation .act-link:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5){margin:12px 0 0!important}
 }

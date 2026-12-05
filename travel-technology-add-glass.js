@@ -13,3 +13,7 @@
 
 /* illustration buttons are not focusable */
 document.querySelectorAll('#section-3 .ad-window button, #section-3 .ad-phone button').forEach(function(b){b.setAttribute('tabindex','-1');b.setAttribute('aria-hidden','true')});
+
+/* (5 Dec 2026, owner) the three previews, the wires and the Experiences API box are one drawing: the page's scroll
+   entrance (scroll-reveal-all.js) moved the box and the previews apart from the wires, so they are left out of it. */
+document.querySelectorAll('#section-3 .ad-columns, #section-3 .ad-network').forEach(function(e){e.style.translate='0px 0px'});

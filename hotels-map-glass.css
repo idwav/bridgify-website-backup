@@ -8,3 +8,38 @@ html body .hm-hero .hm-pin.is-active{background:linear-gradient(135deg,#ffb194,#
 html body .hm-hero .hm-pin small{background:rgba(24,15,16,.86)!important;border:1px solid rgba(246,200,181,.4)!important;border-radius:8px!important;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 html body .hm-hero .hm-hotel-pin{border-radius:999px!important;padding:8px 14px!important;border:1px solid rgba(246,200,181,.6)!important;background:radial-gradient(at 100% 0%,rgba(255,137,98,.28),transparent 55%),rgba(36,24,22,.78)!important;color:#fff8f1!important;box-shadow:inset 0 1px 1px rgba(255,241,218,.35),0 0 0 6px rgba(244,102,73,.1),0 10px 24px rgba(0,0,0,.45)!important;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 html body .hm-hero .hm-hotel-pin span{color:#ffb194!important}
+
+/* The map, redrawn as a real street map (owner, 4 Dec 2026, fifth note: no dot matrix; it must look like a map and the
+   wires must run on roads). Dark warm land, a network of small streets in four districts, main roads as light lines,
+   the Thames as a wide band of water with bridges and two boats, parks with their lakes. The route from the hotel runs
+   along the main roads only (same lines: ROADS in hotels-mail-hero.js). */
+.hm-city-map path{vector-effect:non-scaling-stroke;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.hm-city-map{--k:1}
+.hm-city-map .hm-park{fill:#2c3524;stroke:#4d5c3a;stroke-width:1px}
+.hm-city-map .hm-minor{stroke:#3d2c28;stroke-width:calc(var(--k)*1.2px);stroke-linecap:butt}
+.hm-city-map .hm-water-bank{stroke:#120b0a;stroke-width:calc(var(--k)*40px)}
+.hm-city-map .hm-water{stroke:#8a3a26;stroke-width:calc(var(--k)*34px)}
+.hm-city-map .hm-water-shine{stroke:#f46649;stroke-opacity:.35;stroke-width:calc(var(--k)*14px)}
+.hm-city-map .hm-lake{stroke:#8a3a26;stroke-width:calc(var(--k)*9px)}
+.hm-city-map .hm-road-case{stroke:#120b0a;stroke-width:calc(var(--k)*8px)}
+.hm-city-map .hm-road{stroke:#6e5046;stroke-width:calc(var(--k)*3.4px)}
+.hm-city-map .hm-road-a{stroke:#927064;stroke-width:calc(var(--k)*4.6px)}
+.hm-city-map .hm-bridge{stroke:#d9c3b4;stroke-width:calc(var(--k)*5px);stroke-linecap:butt}
+.hm-city-map .hm-boat circle{fill:#fff8f1;stroke:#f46649;stroke-width:1px;filter:drop-shadow(0 0 4px #ffb194)}
+@media (prefers-reduced-motion:reduce){.hm-city-map .hm-boat{display:none}}
+.hm-map-stage .hm-area{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);z-index:1;pointer-events:none;white-space:nowrap;font:550 10px/1 Sofia,sans-serif;letter-spacing:.22em;color:#eee9deb0;background:none;text-shadow:0 0 5px #1b1211,0 0 5px #1b1211,0 0 5px #1b1211,0 0 5px #1b1211}
+
+.hm-map-stage .hm-area-rv{color:#ffd9c7;background:none;font-weight:600;letter-spacing:.34em;font-size:9px}
+@media (max-width:1023px){.hm-city-map{--k:.8}.hm-map-stage .hm-area-rv{left:76%!important;top:63%!important}html body .hm-hero .hm-map-stage .hm-pin[data-place="walk"]{--x:12%!important;--y:63%!important}}
+@media (max-width:599px){.hm-city-map{--k:.62}.hm-map-stage .hm-area-rv{display:none}html body .hm-hero .hm-map-stage .hm-area:not(#x):not(#y){font-size:8px!important;line-height:1!important;letter-spacing:.14em!important}.hm-map-stage .hm-area-w{display:none}}
+
+/* Fourth note (4 Dec 2026): it has to read as a map at first glance. City blocks (fine street grid), main roads as
+   clear light lines with three street names, and a map key: north, scale, "Central London". Not shown on phones. */
+.hm-map-stage .hm-st{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%) rotate(var(--r,0deg));z-index:1;pointer-events:none;white-space:nowrap;font:500 10px/1 Sofia,sans-serif;letter-spacing:.06em;color:#f6d9c8;opacity:.75;text-shadow:0 0 4px #150e0d,0 0 4px #150e0d,0 0 4px #150e0d}
+.hm-map-stage .hm-map-key{position:absolute;left:14px;bottom:12px;z-index:1;pointer-events:none;display:flex;align-items:center;gap:12px;padding:6px 10px 6px 6px;border:1px solid #f6c8b540;border-radius:999px;background:#150e0dd9;font:550 10px/1 Sofia,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#eee9deb8}
+.hm-map-stage .hm-compass{display:grid;place-items:center;width:22px;height:22px;border:1px solid #f46649;border-radius:50%;font:700 10px/1 Sofia,sans-serif;font-style:normal;letter-spacing:0;color:#ffb194;position:relative}
+.hm-map-stage .hm-compass::before{content:"";position:absolute;top:-5px;left:50%;translate:-50% 0;border:3px solid transparent;border-bottom:5px solid #f46649;border-top:0}
+.hm-map-stage .hm-scale{display:flex;align-items:center;gap:6px}
+.hm-map-stage .hm-scale b{display:block;width:34px;height:5px;border:1px solid #eee9de99;border-top:0}
+@media (max-width:599px){.hm-map-stage .hm-st,.hm-map-stage .hm-map-key{display:none}}
+@media (max-width:1023px){.hm-map-stage .hm-map-key{display:none}}

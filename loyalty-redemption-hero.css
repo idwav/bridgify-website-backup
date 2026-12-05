@@ -24,3 +24,5 @@ html body #section-1 .lr-product:not(#x){border:1px solid #f6c8b57a!important;bo
 html body #section-1 .lr-product.lr-bought:not(#x){border-color:#f6c8b5!important}
 html body #section-1 :is(.lr-bar,.lr-payment,.lr-checkout):not(#x){border-color:#f6c8b52e!important}
 html body #section-1 .lr-checkout button:not(#x){border:1px solid #f6c8b57a!important}
+/* Owner, 5 Dec 2026: Redeem is part of the animation, not a real button. Not clickable at any width. */
+html body #section-1 #lr-redeem:not(#x){pointer-events:none!important;cursor:default!important;-webkit-tap-highlight-color:transparent}

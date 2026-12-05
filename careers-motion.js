@@ -67,7 +67,8 @@
     function update() {
       ticking = false;
       if (reduced.matches) { shifts.forEach(s => s.classList.add('on')); fill.style.setProperty('--p', '100%'); return; }
-      const line = innerHeight * .62, top = spine.getBoundingClientRect().top;
+      /* tablets show the whole list in one screen: the reading line sits lower there, so the last step lights while the list is in view (owner, 5 Dec 2026) */
+      const line = innerHeight * (innerWidth >= 600 && innerWidth <= 1100 ? .86 : .62), top = spine.getBoundingClientRect().top;
       shifts.forEach(s => s.classList.toggle('on', s.getBoundingClientRect().top + 28 < line));
       const first = shifts[0].getBoundingClientRect().top + 28, last = shifts[shifts.length - 1].getBoundingClientRect().top + 28;
       fill.style.setProperty('--p', Math.max(0, Math.min(100, (line - first) / (last - first) * 100)) + '%');
@@ -92,7 +93,8 @@
   // ---- Culture: on desktop the stage is sticky and scrolling changes the statement; elsewhere it auto-advances or follows taps.
   document.querySelectorAll('[data-cm]').forEach(root => {
     const items = [...root.querySelectorAll('.cm-list li')], section = root.closest('section');
-    const wide = matchMedia('(min-width:1101px)');
+    /* iPad upright also follows the scroll (owner, 5 Dec 2026; the hold is in careers-tablet.css) */
+    const wide = matchMedia('(min-width:1101px), (min-width:600px) and (max-width:900px) and (min-height:701px)');
     let step = 1, timer = 0, visible = false, manual = false;
     const set = n => { step = n; root.dataset.step = n; };
     const span = () => Math.max(1, section.offsetHeight - innerHeight);

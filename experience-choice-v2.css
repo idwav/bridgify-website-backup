@@ -131,3 +131,26 @@
 
 /* A page whose Copy v4 section names one product shows one card: visual and copy side by side across the row. */
 @media(min-width:901px){#section-4 .xc-grid>.xc-card:only-child{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:stretch}#section-4 .xc-grid>.xc-card:only-child>.xc-vis{border-bottom:0}#section-4 .xc-grid>.xc-card:only-child>.xc-body{justify-content:center;align-items:flex-start;border-left:1px solid #EEE9DE1f;padding:clamp(28px,3vw,48px)}}
+
+/* Owner, 4 Dec 2026 · White-Label card: the four brand colours sit inside the browser's address bar, on its right,
+   on every width (on desktop they floated above the window's corner and looked detached from the demo). */
+@media (min-width:901px){
+  html body #section-4.xc .xc-swatches:not(#x){top:7cqw!important;right:9.5cqw!important;z-index:4!important}
+  html body #section-4.xc .xc-swatches i:not(#x){border:2px solid #f1ebe2!important;box-shadow:0 0 0 1px #18101026!important}
+  html body #section-4.xc .xc-swatches i.is-on:not(#x){box-shadow:0 0 0 1.5px #180f10!important}
+}
+/* Owner, 4 Dec 2026 · Tablets (600-900): the two products are one above the other and pile up as on phones (each card
+   sticks, the next slides over it; experience-choice-v2.js sets --xc-top so the first card stops in the middle of the
+   screen). Replaces the side-by-side pair of 22 Nov. */
+@media (min-width:600px) and (max-width:900px){
+  html body #section-4.xc:not(#x):not(#y):not(#z){min-height:0!important;display:block!important;padding-top:80px!important;padding-bottom:80px!important}
+  html body #section-4.xc .xc-grid:not(#x):not(#y):not(#z){display:block!important}
+  html body #section-4.xc .xc-head:not(#x):not(#y):not(#z){position:sticky!important;top:var(--xc-top,auto)!important;z-index:3}
+  html body #section-4.xc .xc-grid>.xc-card:not(#x):not(#y):not(#z){position:sticky!important;top:var(--xc-top,96px)!important;margin:0 0 24px!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important;transform-origin:50% 0;background:#1A120F!important;box-shadow:0 -12px 32px #0009!important;overflow:hidden!important}
+  html body #section-4.xc .xc-grid>.xc-card:nth-child(2):not(#x):not(#y):not(#z){margin-bottom:0!important}
+  html body #section-4.xc .xc-vis:not(#x):not(#y):not(#z){height:auto!important;aspect-ratio:2/1!important;zoom:1!important}
+  html body #section-4.xc .xc-vis>:is(.xc-code,.xc-link,.xc-app,.xc-badge):not(#x):not(#y):not(#z){translate:none!important}
+  html body #section-4.xc .xc-swatches:not(#x):not(#y):not(#z){top:7cqw!important;right:9.5cqw!important;gap:1.1cqw!important;z-index:4!important}
+  html body #section-4.xc .xc-swatches i:not(#x):not(#y):not(#z){width:2.6cqw!important;height:2.6cqw!important;border:2px solid #f1ebe2!important;box-shadow:0 0 0 1px #18101026!important}
+  html body #section-4.xc .xc-swatches i.is-on:not(#x):not(#y):not(#z){box-shadow:0 0 0 1.5px #180f10!important}
+}

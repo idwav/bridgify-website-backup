@@ -3,8 +3,7 @@
   const A = window.BridgifyAdaptive; if (!A) return;
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
   if (A.MQ.mobile.matches) {
-    A.fold($('#section-1 .lf-heading > div > p'), 3);
-    $$('#section-2 .lp-copy > p').forEach(p => A.fold(p, 3));
+    /* Owner, 5 Dec 2026: no Read more on the hero intro; the whole paragraph shows. */
     A.scroller($('#section-2 .lp-demo'), {card: '88%'});
     $$('#section-3 .lu-explanation p').forEach(p => A.fold(p, 3));
     A.fold($('#we-started-here > header > p'), 3);
@@ -22,18 +21,29 @@
   /* Hero, as OTAs and White-Label: the copy stays and steps back; the rewards demo rises over it, then the page goes on. */
   const copy = $('#section-1 .lf-heading'), demo = $('#section-1 .lr-demo');
   if (copy && demo) {
-    clip(copy); let raf = 0;
-    const paint = () => { raf = 0;
-      if (reduced.matches) { copy.style.removeProperty('scale'); copy.style.removeProperty('filter'); return; }
-      const c = copy.getBoundingClientRect(), d = demo.getBoundingClientRect(), cov = Math.max(0, Math.min(1, (c.bottom - d.top) / c.height));
-      copy.style.setProperty('scale', String(1 - cov * .06)); copy.style.setProperty('filter', `brightness(${1 - cov * .5})`); };
-    addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(paint); }, {passive: true}); paint();
+    /* Owner, 5 Dec 2026: the tag and title stay; the intro and buttons move up with the page and slide out under the
+       title (not a fade, so they stay readable); the rewards demo arrives under the title and is held a moment. */
+    A.pin([demo], {steps: 2, per: .35, className: 'ad-lf-pin', title: copy.querySelector('h1')});
   }
   /* The redemption problem: points leave the ledger and become a reward. The two cards are a sequence, so the page's
      scroll carries the reader from one to the other (pinned), instead of a sideways swipe. */
   const lp = $('#section-2 .lp-demo');
-  if (lp) { const dots = lp.nextElementSibling && lp.nextElementSibling.classList.contains('ad-dots') ? lp.nextElementSibling : null;
-    A.pin([lp, dots], {steps: 2, per: .55, className: 'ad-lp-pin', onProgress: p => { lp.scrollLeft = p * (lp.scrollWidth - lp.clientWidth); }}); }
+  if (lp) {
+    /* Owner, 5 Dec 2026: the tag and title stay; the two paragraphs move up and slide out under the title; the demo is
+       held under it and the scroll carries the ledger card to the reward card. Points redeemed / Outstanding points
+       sit inside the ledger card, as on iPad and desktop. The cards take the height the screen leaves. */
+    const sec = lp.closest('section'), h2 = $('#section-2 h2'), tag = $('#section-2 .eyebrow');
+    const res = $('#section-2 .lp-result'), bal = $('#section-2 .lp-ledger [data-balance]');
+    if (res && bal && res.parentElement !== bal.parentElement) bal.after(res);
+    const dots = lp.nextElementSibling && lp.nextElementSibling.classList.contains('ad-dots') ? lp.nextElementSibling : null;
+    const hh = () => parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--ad-header-h')) || 52;
+    const size = () => { const head = (h2 ? h2.offsetHeight : 0) + (tag ? tag.offsetHeight + 16 : 0);
+      sec.style.setProperty('--lp-h', Math.round(Math.max(300, Math.min(580, innerHeight - hh() - 8 - head - 16 - 38 - 52))) + 'px'); };
+    size(); addEventListener('resize', size);
+    const sm = x => { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); };
+    A.pin([lp, dots], {steps: 2, per: .7, className: 'ad-lp-pin', title: h2,
+      onProgress: p => { lp.scrollLeft = sm((p - .15) / .7) * (lp.scrollWidth - lp.clientWidth); }});
+  }
 })();
 
 /* Round 20 (17 Nov 2026), phones */
@@ -68,5 +78,33 @@
     const exps = choices.map(c => { const e = $('.lu-explanation', c); if (e) { const k = document.createElement('div'); k.className = 'lu-explanation ad-stand-in'; k.hidden = true; e.before(k); box.append(e); } return e; });
     const sync = () => choices.forEach((c, i) => exps[i] && exps[i].classList.toggle('ad-on', c.classList.contains('is-active')));
     sync(); choices.forEach(c => new MutationObserver(sync).observe(c, {attributes: true, attributeFilter: ['class']}));
+  }
+  /* Banks are building travel brands (owner, 5 Dec 2026): on phones the three cases (travel sites, apps, cards) were
+     one long column. The tag and title stay, the intro moves up and slides out under the title, and the three cases
+     are three separate cards at full size: the scroll brings each one up over the one before (the earlier card's edge
+     stays visible above it). Each card plays its own short story as it arrives. The closing strip follows the hold. */
+  const msSec = $('#market-signal'), msBox = $('#market-signal .lm4-cols'), msCols = $$('#market-signal .lm4-col'), msStage = $('#market-signal .lm4-stage');
+  if (msSec && msBox && msStage && msCols.length > 1 && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const h2 = $('#market-signal h2'), n = msCols.length;
+    const hh = () => parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--ad-header-h')) || 52;
+    /* the cards are drawn as large as the screen leaves under the tag and title (full size on a tall phone) */
+    const size = () => msSec.style.setProperty('--ms-z', Math.max(.7, Math.min(1, (innerHeight - hh() - 8 - (h2 ? h2.offsetHeight + 35 : 0) - 16 - 24 - 30) / 520)).toFixed(3));
+    size(); addEventListener('resize', size);
+    const sm = x => { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); };
+    let cur = -1, tm = [], seen = false;
+    /* the page's own script tells one 9s story across the three; here each card tells its part when it is the one on top */
+    const story = i => { const S = window.__lm4; if (!S) return; tm.forEach(clearTimeout); tm = []; const at = (ms, f) => tm.push(setTimeout(f, ms)); S.aim();
+      if (i === 0) { S.reset(''); at(300, () => S.set('site-move')); at(1000, () => S.set('site-click')); at(1150, () => S.set('site-done')); }
+      if (i === 1) { S.reset('site-move site-done'); at(300, () => S.set('app-tap')); at(550, () => S.set('app-done')); }
+      if (i === 2) { S.reset('site-move site-done app-done'); at(450, () => S.set('card-toast')); at(850, () => { S.set('card-pay'); S.count(84000, 72000, 900); }); } };
+    const place = p => { let on = 0; msCols.forEach((c, i) => {
+        const t = i ? sm((p * n - (i - .55)) / .5) : 1, h = c.offsetHeight + 80;
+        c.style.setProperty('transform', `translate3d(0,${Math.round(i * 14 + (1 - t) * h)}px,0)`, 'important');
+        c.classList.toggle('ad-ms-in', t > .02); if (t > .55) on = i; });
+      if (on !== cur) { cur = on; if (seen) story(on); } };
+    msStage.dataset.manual = '1';
+    place(0);
+    A.pin([msBox], {steps: n, per: .55, className: 'ad-ms-pin', title: h2, onProgress: place});
+    new IntersectionObserver(([e]) => { const was = seen; seen = e.isIntersecting; if (seen && !was) story(Math.max(0, cur)); }, {threshold: .4}).observe(msBox);
   }
 })();

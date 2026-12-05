@@ -1,7 +1,8 @@
 (()=>{
  const root=document.querySelector('.hotel-responsibility');if(!root)return;
  const dialog=root.querySelector('dialog');
- root.querySelector('[data-hr-preview]').addEventListener('click',()=>dialog.showModal());
+ /* Owner, 4 Dec 2026: "Explore experience" is part of the illustration, not a real button: it opens nothing and cannot be focused. */
+ const fake=root.querySelector('[data-hr-preview]');if(fake){fake.tabIndex=-1;fake.setAttribute('aria-hidden','true');fake.addEventListener('click',e=>{e.preventDefault();e.stopImmediatePropagation()},true)}
  dialog.querySelector('.hm-close').addEventListener('click',()=>dialog.close());
  const reduce=matchMedia('(prefers-reduced-motion: reduce)'),rows=[...root.querySelectorAll('.hr-managed li')],card=root.querySelector('.hr-experience');
  let visible=false,timer=null,index=0,entered=false,animations=[];

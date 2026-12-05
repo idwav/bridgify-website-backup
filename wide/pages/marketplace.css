@@ -197,6 +197,133 @@
   html body:not(#bf-lab) #section-3 header.wl-heading { grid-template-columns: minmax(580px, 5fr) minmax(0, 7fr) !important; }
 }
 
+/* ma-like-docs (5 Dec 2026, owner): Who it's for follows Developers "Find what you need", the reference for this kind
+   of section on every screen. Three columns by two rows from 600px up, the same cell height, the icon box in the
+   lighter coral line, no repeated name link at the bottom of a cell (the whole cell is the link). The section fits
+   one screen. On touch screens a cell no longer turns into its dark photo while the page is scrolled under a finger. */
+@media (min-width: 600px) {
+  html body #marketplace-audiences .ma-industry-grid:not(#x):not(#y) { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+  html body #marketplace-audiences .ma-industry-card:not(#x):not(#y) { min-height: clamp(220px, 26vh, 280px) !important; border-left: 1px solid #b95d3833 !important; border-top: 0 !important; }
+  html body #marketplace-audiences .ma-industry-card:nth-child(3n+1):not(#x):not(#y) { border-left: 0 !important; }
+  html body #marketplace-audiences .ma-industry-card:nth-child(n+4):not(#x):not(#y) { border-top: 1px solid #b95d3833 !important; }
+  html body #marketplace-audiences .ma-industry-icon:not(#x):not(#y) { border-color: rgba(244, 102, 73, .5) !important; }
+  html body #marketplace-audiences .ma-industry-more:not(#x):not(#y) { display: none !important; }
+  html body #marketplace-audiences .ma-industry-card h3:not(#x):not(#y) { margin-bottom: 0 !important; }
+}
+@media (min-width: 600px) and (max-width: 1023px) {
+  html body #marketplace-audiences .ma-industry-card:not(#x):not(#y) { min-height: 280px !important; }
+}
+@media (min-width: 600px) and (hover: none) {
+  html body #marketplace-audiences .ma-industry-card .ma-industry-photo:not(#x):not(#y) { opacity: 0 !important; }
+  html body #marketplace-audiences .ma-industry-card:not(#x):not(#y)::after { opacity: 0 !important; }
+  html body #marketplace-audiences .ma-industry-card:not(#x):not(#y), html body #marketplace-audiences .ma-industry-card .ma-industry-number:not(#x):not(#y) { color: inherit !important; background: none !important; }
+  html body #marketplace-audiences .ma-industry-card .ma-industry-icon:not(#x):not(#y) { background: none !important; color: #cf5035 !important; border-color: rgba(244, 102, 73, .5) !important; }
+}
+
+/* tour-pills (5 Dec 2026, owner) desktop: the four steps use our numbering: open pills (number and name) in one row
+   under the text, the current one in the brand gradient. The thin rail is gone. The store window is as tall as the
+   text column, top to bottom, so it belongs to the block instead of floating beside it. */
+@media (min-width: 1024px) {
+  html body:not(#bf-lab) #section-2.market-product-tour .mpt-sticky .stages:not(#x):not(#y):not(#z) { border-top: 0 !important; width: auto !important; max-width: none !important; margin: 32px 0 0 !important; padding: 0 !important; display: flex !important; flex-direction: row !important; flex-wrap: nowrap !important; gap: 8px !important; position: relative !important; justify-self: start !important; align-self: start !important; }
+  html body:not(#bf-lab) #section-2.market-product-tour .mpt-sticky .stages button:not(#x):not(#y):not(#z) { display: flex !important; align-items: center !important; justify-content: center !important; gap: 8px !important; height: 44px !important; min-height: 0 !important; width: auto !important; padding: 0 18px !important; border: 1px solid #f6c8b555 !important; border-radius: 999px !important; background: #160e0b !important; box-shadow: none !important; color: #EEE9DE !important; font: 600 13px/1 Sofia, sans-serif !important; letter-spacing: .08em !important; text-transform: uppercase !important; white-space: nowrap !important; transition: background .4s, color .4s, border-color .4s !important; }
+  html body:not(#bf-lab) #section-2.market-product-tour .mpt-sticky .stages button b:not(#x):not(#y):not(#z) { color: inherit !important; opacity: .7 !important; font: inherit !important; }
+  html body:not(#bf-lab) #section-2.market-product-tour .mpt-sticky .stages button[aria-pressed=true]:not(#x):not(#y):not(#z) { background: linear-gradient(105deg, #ff9862, #f46649) !important; border-color: #ffb69b !important; color: #180F10 !important; }
+  html body:not(#bf-lab) #section-2.market-product-tour .mpt-sticky .stages button[aria-pressed=true] b:not(#x):not(#y):not(#z) { opacity: 1 !important; }
+  html body:not(#bf-lab) #section-2.market-product-tour .mpt-sticky .stages button:not(#x):not(#y):not(#z)::before, html body:not(#bf-lab) #section-2.market-product-tour .mpt-sticky .stages button:not(#x):not(#y):not(#z)::after { display: none !important; content: none !important; }
+  html body:not(#bf-lab) #section-2.market-product-tour .mpt-sticky .stages .contact:not(#x):not(#y):not(#z), html body:not(#bf-lab) #section-2.market-product-tour .mpt-sticky .stages .tour-flow:not(#x):not(#y):not(#z) { display: none !important; }
+  html body:not(#bf-lab) #section-2.market-product-tour .mpt-sticky .presentation:not(#x):not(#y):not(#z) { align-self: center !important; height: 504px !important; min-height: 0 !important; transform: none !important; width: 100% !important; max-width: 100% !important; min-width: 0 !important; margin-left: 0 !important; margin-right: 0 !important; justify-self: stretch !important; }
+  html body:not(#bf-lab) #section-2.market-product-tour .mpt-sticky .presentation .screens:not(#x):not(#y):not(#z) { height: 100% !important; min-height: 0 !important; }
+}
+/* tour-ipad-held (5 Dec 2026, owner) iPad: the same arrangement as before (title, text, the four tabs, the store),
+   now held at one screen while the page's scroll plays the four steps, like desktop. */
+@media (min-width: 600px) and (max-width: 1023px) {
+  html body:not(#bf-lab) section#section-2.market-product-tour:not(#x):not(#y):not(#z) { display: block !important; min-height: 0 !important; overflow: clip !important; padding-top: 0 !important; padding-bottom: 0 !important; }
+  html body:not(#bf-lab) section#section-2.market-product-tour:not(#x):not(#y):not(#z)::after { content: "" !important; display: block !important; height: 140vh !important; }
+  html body:not(#bf-lab) #section-2.market-product-tour .mpt-sticky:not(#x):not(#y):not(#z) { position: sticky !important; padding: 0 !important; }
+}
+
+/* wo-chips-row (5 Dec 2026, owner): "You bring" is one tidy row: icon, name and its tick together, three items spread
+   across the line. The names were cut and the ticks sat at uneven distances. On iPad the same row replaces the
+   three stacked lines and the gaps tighten, so the section fits one screen. */
+@media (min-width: 600px) {
+  html body:not(#bf-lab) #section-4.brand-light-section .wo-chips:not(#x):not(#y):not(#z) { display: flex !important; flex-wrap: nowrap !important; justify-content: space-between !important; gap: 24px !important; margin-top: 12px !important; width: 100% !important; }
+  html body:not(#bf-lab) #section-4.brand-light-section .wo-chip:not(#x):not(#y):not(#z) { display: flex !important; flex: none !important; align-items: center !important; gap: 10px !important; width: auto !important; min-width: 0 !important; padding: 0 !important; border: 0 !important; background: none !important; box-shadow: none !important; }
+  html body:not(#bf-lab) #section-4.brand-light-section .wo-chip:not(#x):not(#y):not(#z)::after, html body:not(#bf-lab) #section-4.brand-light-section .wo-chip:not(#x):not(#y):not(#z)::before { position: static !important; flex: none !important; margin: 0 !important; transform: none !important; inset: auto !important; }
+  html body:not(#bf-lab) #section-4.brand-light-section .wo-chip span:not(#x):not(#y):not(#z) { font-size: 18px !important; white-space: nowrap !important; }
+}
+@media (min-width: 600px) and (max-width: 1023px) {
+  html body:not(#bf-lab) #section-4.brand-light-section > header.wo-heading:not(#x):not(#y):not(#z) { margin-bottom: 32px !important; }
+  html body:not(#bf-lab) #section-4.brand-light-section > .wo-stack > .wo-you:not(#x):not(#y):not(#z) { padding-top: 24px !important; padding-bottom: 24px !important; }
+  html body:not(#bf-lab) #section-4.brand-light-section > .wo-stack > .wo-us:not(#x):not(#y):not(#z) { padding-top: 24px !important; padding-bottom: 0 !important; }
+  html body:not(#bf-lab) #section-4.brand-light-section .wo-chip span:not(#x):not(#y):not(#z) { font-size: 16px !important; }
+}
+
+/* mr-half (5 Dec 2026, owner) desktop: What partners see takes about half a screen. Each figure sits beside its
+   picture instead of above it, so the three cards are half as tall. */
+@media (min-width: 1024px) {
+  html body section#marketplace-results:not(#x):not(#y):not(#z) { padding-top: 64px !important; padding-bottom: 64px !important; }
+  html body #marketplace-results h2:not(#x):not(#y):not(#z) { margin-bottom: 32px !important; }
+  html body #marketplace-results .results-panel>article:not(#x):not(#y):not(#z) { display: grid !important; grid-template-columns: auto minmax(0, 1fr) !important; grid-template-areas: "h h" "n v" !important; grid-template-rows: auto auto !important; column-gap: 24px !important; row-gap: 12px !important; align-items: center !important; padding: 28px 32px !important; min-height: 0 !important; }
+  html body #marketplace-results .results-panel>article>h3:not(#x):not(#y):not(#z) { grid-area: h !important; margin: 0 !important; }
+  html body #marketplace-results .results-panel>article>.results-value:not(#x):not(#y):not(#z) { grid-area: n !important; margin: 0 !important; font-size: clamp(56px, 4.6vw, 72px) !important; line-height: 1 !important; }
+  html body #marketplace-results .results-panel>article>.results-visual:not(#x):not(#y):not(#z) { grid-area: v !important; height: 112px !important; min-width: 0 !important; justify-content: flex-end !important; }
+}
+
+/* tour-buy (5 Dec 2026, owner) desktop: on the Experience step the Read reviews button is one long line, not a
+   wrapped square. The tour stays held and scroll-driven. */
+@media (min-width: 1024px) {
+  html body:not(#bf-lab) #section-2.market-product-tour .detail .buy:not(#x):not(#y):not(#z) { flex: none !important; display: flex !important; flex-direction: column !important; align-items: flex-end !important; gap: 10px !important; width: auto !important; }
+  html body:not(#bf-lab) #section-2.market-product-tour .detail .buy small:not(#x):not(#y):not(#z) { white-space: nowrap !important; }
+  html body:not(#bf-lab) #section-2.market-product-tour .detail .buy button:not(#x):not(#y):not(#z) { white-space: nowrap !important; width: auto !important; min-width: max-content !important; height: 44px !important; padding: 0 22px !important; }
+}
+
+/* tour-screen (5 Dec 2026, owner) desktop: the held tour is one full screen under the menu, its content centred, so
+   the hero is fully gone when it holds. The seam between the two dark sections is soft: the hero's glow fades into
+   the page colour at its bottom edge, and the tour carries the same faint warm light instead of a flat cut. */
+@media (min-width: 1024px) {
+  html body:not(#bf-lab) #section-2.market-product-tour .mpt-sticky:not(#x):not(#y):not(#z) { min-height: calc(100vh - 88px) !important; align-content: center !important; background: radial-gradient(ellipse at 76% 50%, rgba(244, 102, 73, .06), rgba(244, 102, 73, 0) 62%), #180f10 !important; }
+  html body section#section-1.page-hero:not(#x):not(#y):not(#z) { position: relative !important; }
+  html body section#section-1.page-hero:not(#x):not(#y):not(#z)::after { content: "" !important; display: block !important; position: absolute !important; left: 0 !important; right: 0 !important; bottom: 0 !important; top: auto !important; width: auto !important; height: 160px !important; background: linear-gradient(to bottom, rgba(24, 15, 16, 0), #180f10) !important; pointer-events: none !important; z-index: 3 !important; }
+}
+
+/* wo-pills (5 Dec 2026, owner): "You bring" was three loose icon-name-tick groups spread over a line and read as odd.
+   The three items are now our pills (icon, name, small tick) in one row, and the space between "You bring" and
+   "Bridgify runs" is one 24px step with no divider. */
+@media (min-width: 600px) {
+  html body:not(#bf-lab) #section-4.brand-light-section .wo-chips:not(#x):not(#y):not(#z) { display: flex !important; flex-wrap: wrap !important; justify-content: flex-start !important; gap: 8px !important; margin-top: 12px !important; width: 100% !important; }
+  html body:not(#bf-lab) #section-4.brand-light-section .wo-chip:not(#x):not(#y):not(#z) { display: flex !important; flex: none !important; align-items: center !important; gap: 8px !important; width: auto !important; min-width: 0 !important; height: 44px !important; min-height: 0 !important; padding: 0 12px 0 14px !important; border: 1px solid rgba(244, 102, 73, .45) !important; border-radius: 999px !important; background: #fff8f199 !important; box-shadow: none !important; box-sizing: border-box !important; }
+  html body:not(#bf-lab) #section-4.brand-light-section .wo-chip svg:not(#x):not(#y):not(#z) { width: 20px !important; height: 20px !important; flex: none !important; }
+  html body:not(#bf-lab) #section-4.brand-light-section .wo-chip span:not(#x):not(#y):not(#z) { font-size: 16px !important; line-height: 1.2 !important; white-space: nowrap !important; }
+  html body:not(#bf-lab) #section-4.brand-light-section .wo-chip:not(#x):not(#y):not(#z)::after { position: static !important; flex: none !important; margin: 0 0 0 2px !important; transform: none !important; inset: auto !important; width: 18px !important; height: 18px !important; min-width: 0 !important; font-size: 11px !important; line-height: 18px !important; background-size: contain !important; }
+  html body:not(#bf-lab) #section-4.brand-light-section .wo-stack > .wo-you:not(#x):not(#y):not(#z) { padding-top: 0 !important; padding-bottom: 24px !important; margin: 0 !important; border-bottom: 0 !important; }
+  html body:not(#bf-lab) #section-4.brand-light-section .wo-stack > .wo-us:not(#x):not(#y):not(#z) { padding-top: 0 !important; margin-top: 0 !important; border-top: 0 !important; }
+}
+
+/* launch-screen (5 Dec 2026, owner) desktop: Live in 3 business days fits one screen. The store window and the
+   timeline share one height taken from the screen; the store is shown as a browser view (its lower rows run under
+   the window's edge) and the three days share the timeline's height. */
+@media (min-width: 1024px) {
+  html body:not(#bf-lab) #section-5 .launch-workspace:not(#x):not(#y):not(#z) { height: clamp(440px, calc(100vh - 440px), 690px) !important; min-height: 0 !important; align-items: stretch !important; }
+  html body:not(#bf-lab) #section-5 .launch-store:not(#x):not(#y):not(#z) { height: 100% !important; min-height: 0 !important; overflow: hidden !important; }
+  html body:not(#bf-lab) #section-5 .launch-store .launch-cover:not(#x):not(#y):not(#z) { height: calc(100% - 85px - 76px - 6px - 64px) !important; min-height: 200px !important; }
+  html body:not(#bf-lab) #section-5 .launch-setup:not(#x):not(#y):not(#z) { height: 100% !important; min-height: 0 !important; padding: 20px 24px !important; gap: 8px !important; box-sizing: border-box !important; overflow: hidden !important; }
+  html body:not(#bf-lab) #section-5 .launch-setup h3:not(#x):not(#y):not(#z) { margin: 0 !important; }
+  html body:not(#bf-lab) #section-5 .launch-days:not(#x):not(#y):not(#z) { flex: 1 1 0 !important; min-height: 0 !important; gap: 8px !important; grid-auto-rows: minmax(0, 1fr) !important; margin: 0 !important; }
+  html body:not(#bf-lab) #section-5 .launch-days > button:not(#x):not(#y):not(#z) { min-height: 0 !important; height: auto !important; padding: 8px 14px !important; }
+  html body:not(#bf-lab) #section-5 .launch-live:not(#x):not(#y):not(#z) { flex: none !important; display: flex !important; align-items: center !important; justify-content: center !important; gap: 10px !important; height: 44px !important; min-height: 0 !important; margin: 0 !important; padding: 0 16px !important; }
+  html body:not(#bf-lab) #section-5 .launch-live > span:not(#x):not(#y):not(#z) { position: static !important; margin: 0 !important; line-height: 1 !important; }
+}
+
+/* launch-stroke-5dec (5 Dec 2026, owner) Live in 3 business days: the site's stroke on the day cards and the product cards. One soft
+   cream hairline (they were solid orange or full-strength cream outlines that read as thick); the current day is
+   told by a brighter hairline, a soft coral fill and glow, not by an orange outline. */
+@media (min-width:600px){
+  html body #section-5 .launch-days>button:not(#o1):not(#o2):not(#o3):not(#o4):not(#o5):not(#o6):not(#o7){border:1px solid rgba(246,200,181,.2)!important;box-shadow:none!important;outline:0!important}
+  html body #section-5 .launch-days>button.complete:not(#o1):not(#o2):not(#o3):not(#o4):not(#o5):not(#o6):not(#o7){border-color:rgba(246,200,181,.34)!important;box-shadow:none!important}
+  html body #section-5 .launch-days>button.active:not(#o1):not(#o2):not(#o3):not(#o4):not(#o5):not(#o6):not(#o7){border-color:rgba(246,200,181,.6)!important;background:linear-gradient(120deg,#f4664926,#160e0b 70%)!important;box-shadow:0 0 24px #f4664933!important}
+  html body #section-5 .launch-products article:not(#o1):not(#o2):not(#o3):not(#o4):not(#o5):not(#o6):not(#o7){border-color:rgba(120,130,150,.22)!important;box-shadow:none!important}
+}
+
 /* ---- ink-fonts.css ---- */
 /* Title ink and font faces, tablet and desktop (19 Nov 2026, owner: "colours on the font, something in the gradient
    and the weight"). Measured in type-audit/ (accents.py, faces.py) at 1440: only 21 of 86 emphasised title words used
@@ -410,7 +537,7 @@
   html body #marketplace-activation { padding-top: 80px !important; padding-bottom: 80px !important; }
   html body #marketplace-activation > div:nth-child(1) { margin-top: 0px !important; margin-bottom: 0px !important; padding-top: 0px !important; padding-bottom: 0px !important; row-gap: 0px !important; }
   html body #act-label { margin-top: 0px !important; margin-bottom: 0px !important; }
-  html body #marketplace-activation > div:nth-child(1) > div:nth-child(2) { margin-top: 16px !important; margin-bottom: 0px !important; }
+  html body #marketplace-activation > div:nth-child(1) > div:nth-child(3) { margin-top: -44px !important; margin-bottom: 0px !important; }
   html body #faq { padding-top: 80px !important; padding-bottom: 80px !important; }
   html body #faq > div:nth-child(1) { margin-top: 0px !important; margin-bottom: 0px !important; padding-top: 0px !important; padding-bottom: 0px !important; }
   html body #faq > div:nth-child(1) > h2:nth-child(1) { margin-top: 0px !important; margin-bottom: 0px !important; }
@@ -444,7 +571,6 @@
   html body #section-2 > div:nth-child(1) > header:nth-child(1) > div:nth-child(1) > h2:nth-child(2) { margin-top: 24px !important; margin-bottom: 0px !important; }
   html body #section-2 > div:nth-child(1) > header:nth-child(1) > p:nth-child(2) { margin-bottom: 0px !important; }
   html body #section-2 > div:nth-child(1) > section:nth-child(2) { margin-top: 0px !important; margin-bottom: 0px !important; padding-top: 0px !important; padding-bottom: 0px !important; border-top-width: 0px !important; }
-  html body #section-2 > div:nth-child(1) > section:nth-child(2) > nav:nth-child(1) { margin-top: 64px !important; }
   html body #section-2 > div:nth-child(1) > section:nth-child(2) > div:nth-child(2) { margin-bottom: 0px !important; }
   html body #section-3 { padding-top: 96px !important; padding-bottom: 96px !important; row-gap: 0px !important; }
   html body #section-3 > header:nth-child(1) { margin-top: 0px !important; margin-bottom: 0px !important; padding-top: 0px !important; padding-bottom: 0px !important; }
@@ -490,7 +616,7 @@
   html body #marketplace-activation { padding-top: 96px !important; padding-bottom: 96px !important; }
   html body #marketplace-activation > div:nth-child(1) { margin-top: 0px !important; margin-bottom: 0px !important; padding-top: 0px !important; padding-bottom: 0px !important; row-gap: 0px !important; }
   html body #act-label { margin-top: 0px !important; margin-bottom: 0px !important; }
-  html body #marketplace-activation > div:nth-child(1) > div:nth-child(2) { margin-top: 24px !important; margin-bottom: 0px !important; }
+  html body #marketplace-activation > div:nth-child(1) > div:nth-child(3) { margin-top: 24px !important; margin-bottom: 0px !important; }
   html body #faq { padding-top: 96px !important; padding-bottom: 96px !important; }
   html body #faq > div:nth-child(1) { margin-top: 0px !important; margin-bottom: 0px !important; padding-top: 0px !important; padding-bottom: 0px !important; }
   html body #faq > div:nth-child(1) > h2:nth-child(1) { margin-top: 0px !important; margin-bottom: 0px !important; }
@@ -511,6 +637,7 @@
 }
 @media (min-width: 1024px) and (max-width: 1151px) {
   html body #section-2 > div:nth-child(1) > header:nth-child(1) > p:nth-child(2) { margin-top: -120.253px !important; }
+  html body #section-2 > div:nth-child(1) > section:nth-child(2) > nav:nth-child(1) { margin-top: 64px !important; }
   html body #section-3 > header:nth-child(1) > p:nth-child(2) { margin-top: 43.5289px !important; }
   html body #section-3 > div:nth-child(2) > div:nth-child(2) { margin-top: 106.667px !important; }
   html body #section-3 > div:nth-child(2) > div:nth-child(3) { margin-top: 106.667px !important; }
@@ -524,6 +651,7 @@
 }
 @media (min-width: 1152px) and (max-width: 1359px) {
   html body #section-2 > div:nth-child(1) > header:nth-child(1) > p:nth-child(2) { margin-top: -79.4898px !important; }
+  html body #section-2 > div:nth-child(1) > section:nth-child(2) > nav:nth-child(1) { margin-top: 54px !important; }
   html body #section-3 > header:nth-child(1) > p:nth-child(2) { margin-top: 43.8033px !important; }
   html body #section-3 > div:nth-child(2) > div:nth-child(2) { margin-top: 106.667px !important; }
   html body #section-3 > div:nth-child(2) > div:nth-child(3) { margin-top: 106.667px !important; }
@@ -538,6 +666,7 @@
 }
 @media (min-width: 1360px) and (max-width: 1679px) {
   html body #section-2 > div:nth-child(1) > header:nth-child(1) > p:nth-child(2) { margin-top: -100.06px !important; }
+  html body #section-2 > div:nth-child(1) > section:nth-child(2) > nav:nth-child(1) { margin-top: 64px !important; }
   html body #section-3 > header:nth-child(1) > p:nth-child(2) { margin-top: 44.4241px !important; }
   html body #section-3 > div:nth-child(2) > div:nth-child(2) { margin-top: 91.4286px !important; }
   html body #section-3 > div:nth-child(2) > div:nth-child(3) { margin-top: 91.4286px !important; }
@@ -552,6 +681,7 @@
 }
 @media (min-width: 1680px) {
   html body #section-2 > div:nth-child(1) > header:nth-child(1) > p:nth-child(2) { margin-top: -101.53px !important; }
+  html body #section-2 > div:nth-child(1) > section:nth-child(2) > nav:nth-child(1) { margin-top: 53px !important; }
   html body #section-3 > header:nth-child(1) > p:nth-child(2) { margin-top: 44.8609px !important; }
   html body #section-3 > div:nth-child(2) > div:nth-child(2) { margin-top: 64px !important; }
   html body #section-3 > div:nth-child(2) > div:nth-child(3) { margin-top: 64px !important; }

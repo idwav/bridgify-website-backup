@@ -6,7 +6,7 @@
   const aboutPs = [...document.querySelectorAll('.blog-about div > p')]; if (aboutPs.length) A.fold(aboutPs[aboutPs.length - 1], 3, {always: true});
   /* the Latest article's summary shows two lines, so the whole hero fits the first screen (owner, 22 Nov 2026) */
   const fp = document.querySelector('.blog-feature .blog-feature-copy > p'); if (fp) A.fold(fp, 2, {always: true});
-  document.querySelectorAll('.blog-card .blog-card-copy > p').forEach(p => A.fold(p, 2, {always: true}));
+  /* (5 Dec 2026) cards like Press: the intro is two lines by CSS, no Read more */
 })();
 
 /* Owner, 22 Nov 2026 (phones): the Latest article's author line and "Read article" sit on one row. */

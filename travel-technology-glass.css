@@ -19,3 +19,9 @@ html body:not(#bf-lab) #section-1 .te-code-content code{color:#FFF8F1!important}
 }
 /* Hero (owner note, 21 Nov 2026): no frame around the API demo; the windows sit straight on the page. */
 html body:not(#bf-lab) #section-1 .te-visual.nt-stage{border:0!important;box-shadow:none!important;background:none!important;padding-left:0!important;padding-right:0!important}
+
+/* ti-glass-5dec (owner, 5 Dec 2026): the supplier comparison in the site's near-black glass on every screen: dark
+   base, thin peach edge, small warm corner lights, rim light. The chosen way and "Your product" carry the inner recipe. */
+html body #section-2 .ti:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5){background:radial-gradient(at 100% 0%,#ff89622e,#0000 24%),radial-gradient(at 0% 100%,#ff78532b,#0000 22%),linear-gradient(115deg,#fff8f10c,#0000 40%,#fff8f108),#120b0a!important;border:1px solid #f6c8b594!important;box-shadow:inset 0 1px 1px #fff1da94,inset 0 -1px 1px #ff997b75,0 0 2px #ffb09b55,0 0 46px #f466493d,0 24px 60px #0008!important}
+html body #section-2 .ti :is(.ti-opt[aria-pressed="true"],.ti-app):not(#g1):not(#g2):not(#g3):not(#g4):not(#g5){background:radial-gradient(at 100% 0%,#ff896238,#0000 48%),radial-gradient(at 0% 100%,#ff78532e,#0000 42%),linear-gradient(115deg,#fff8f114,#0000 60%),#160e0b88!important;border:1px solid #f6c8b57a!important;box-shadow:inset 0 1px 1px #fff1da55,inset 0 -1px 1px #ff997b33,0 6px 18px #0002!important}
+html body #section-2 .ti .ti-opt[aria-pressed="false"]:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5){background:#fff8f106!important;border:1px solid #f6c8b533!important;box-shadow:none!important}

@@ -44,3 +44,43 @@
   html body #what-makes-bridgify .ad-cm-text.is-swap{opacity:0}
   html body #what-makes-bridgify .cm-stage:not(#ad-x):not(#ad-y){margin-top:16px!important}
 }
+
+/* cr-phone-5dec · owner, 5 Dec 2026 (phones) */
+@media (max-width:599px){
+  /* Your work reaches millions: exactly one screen, content centred */
+  html body #reach.cr:not(#ad-x):not(#ad-y){min-height:calc(100svh + 8px)!important;display:flex!important;flex-direction:column!important;justify-content:center!important;box-sizing:border-box!important}
+
+  /* What makes Bridgify Bridgify: held while the scroll moves through the three statements (tag and title stay, see
+     the page script). The statements are three glass buttons in one row, no sideways scroll; the picture takes the
+     height the screen leaves (--cm-h). */
+  html body #what-makes-bridgify .ad-cm-pin>.ad-pin-stage{background:transparent!important}
+  html body #what-makes-bridgify .ad-cm-pin .cm-list:not(#ad-x):not(#ad-y):not(#ad-z){display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important;overflow:visible!important;margin:0!important;padding:0!important}
+  html body #what-makes-bridgify .ad-cm-pin .cm-list>li:not(#ad-x):not(#ad-y):not(#ad-z){display:flex!important;flex-direction:column!important;align-items:flex-start!important;justify-content:flex-start!important;gap:6px!important;height:auto!important;min-height:76px!important;padding:10px 10px 12px!important;border:1px solid #f6c8b5!important;border-radius:14px!important;background:linear-gradient(115deg,#fffdf9d9,#fff8f166)!important;box-shadow:inset 0 1px 1px #fff,0 6px 14px #4a2a1a0f!important;box-sizing:border-box!important}
+  html body #what-makes-bridgify .ad-cm-pin .cm-list>li h3:not(#ad-x):not(#ad-y){white-space:normal!important;font:550 13px/1.25 Sofia,sans-serif!important}
+  html body #what-makes-bridgify .ad-cm-pin .cm-list>li.ad-cm-on:not(#ad-x):not(#ad-y):not(#ad-z){border-color:#F46649!important;background:radial-gradient(at 100% 0%,#ff896230,#0000 52%),linear-gradient(115deg,#fffdf9,#fff1e7)!important;box-shadow:inset 0 1px 1px #fff,0 0 0 3px #f4664914,0 8px 20px #f4664926!important}
+  html body #what-makes-bridgify .ad-cm-pin .ad-cm-text:not(#ad-x):not(#ad-y){margin-top:12px!important}
+  html body #what-makes-bridgify .ad-cm-pin .cm-stage:not(#ad-x):not(#ad-y):not(#ad-z){margin-top:16px!important;height:var(--cm-h,360px)!important;min-height:0!important}
+
+  /* The problems you'd work on: the Bridgify card is centred like the tree on desktop, and the four problems are
+     compact glass rows (icon beside the words) instead of tall cards with an empty middle. */
+  html body #problems .cpp3-hub:not(#ad-x):not(#ad-y){flex-direction:column!important;flex-wrap:nowrap!important;align-items:center!important;justify-content:center!important;text-align:center!important;gap:12px!important;padding:20px 16px!important}
+  html body #problems .cpp3-grid:not(#ad-x):not(#ad-y){row-gap:12px!important}
+  html body #problems .cpp3-cell:not(#ad-x):not(#ad-y){display:grid!important;grid-template-columns:48px minmax(0,1fr)!important;column-gap:16px!important;align-items:center!important;padding:16px!important;min-height:0!important;border-radius:18px!important}
+  html body #problems .cpp3-cell>.cpp3-ic:not(#ad-x){grid-row:1/3!important;align-self:center!important}
+  html body #problems .cpp3-cell h3:not(#ad-x):not(#ad-y){grid-column:2!important;padding-top:0!important;min-height:0!important;margin:0!important;font-size:20px!important;line-height:1.25!important;align-self:end!important}
+  html body #problems .cpp3-cell p:not(#ad-x):not(#ad-y){grid-column:2!important;margin-top:4px!important;align-self:start!important}
+}
+
+/* cm-pills-5dec · What makes Bridgify Bridgify on phones (owner, 5 Dec 2026): 01, 02, 03 are the site's step pills
+   (as on Super apps): one row of three, outlined, the chosen one filled. */
+@media (max-width:599px){
+  html body #what-makes-bridgify .ad-cm-pin .cm-list:not(#ad-x):not(#ad-y):not(#ad-z){gap:6px!important}
+  html body #what-makes-bridgify .ad-cm-pin .cm-list>li:not(#ad-x):not(#ad-y):not(#ad-z){flex-direction:row!important;align-items:center!important;justify-content:center!important;gap:5px!important;height:48px!important;min-height:48px!important;padding:0 6px!important;border:1px solid #f4664966!important;border-radius:999px!important;background:linear-gradient(115deg,#fffdf9d9,#fff8f166)!important;box-shadow:inset 0 1px 1px #fff,0 4px 10px #4a2a1a0f!important}
+  html body #what-makes-bridgify .ad-cm-pin .cm-list>li>i:not(#ad-x):not(#ad-y){font:700 10.5px/1 Sofia,sans-serif!important;letter-spacing:.06em!important;flex:none!important}
+  html body #what-makes-bridgify .ad-cm-pin .cm-list>li h3:not(#ad-x):not(#ad-y):not(#ad-z){font:600 10.5px/1.2 Sofia,sans-serif!important;white-space:normal!important;text-align:left!important}
+  html body #what-makes-bridgify .ad-cm-pin .cm-list>li.ad-cm-on:not(#ad-x):not(#ad-y):not(#ad-z){background:linear-gradient(105deg,#ff9862,#f46649)!important;border-color:transparent!important;box-shadow:0 6px 16px #f4664940!important}
+  html body #what-makes-bridgify .ad-cm-pin .cm-list>li.ad-cm-on>i:not(#ad-x):not(#ad-y),html body #what-makes-bridgify .ad-cm-pin .cm-list>li.ad-cm-on h3:not(#ad-x):not(#ad-y):not(#ad-z){color:#180F10!important;-webkit-text-fill-color:#180F10!important}
+}
+
+/* Why now on phones (owner, 5 Dec 2026): the line that runs down sat 6px right of the numbered circles' centre. */
+@media (max-width:599px){ html body #why-now .cw-rail:not(#ad-x):not(#ad-y){left:21px!important} }

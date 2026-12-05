@@ -9,7 +9,11 @@
      and the store keeps its natural size. No zoom. */
 
   /* Round 2 · the hero lead folds so the store demo gets the rest of the screen. */
-  if (A.MQ.mobile.matches) A.fold($('#section-1 .block-copy > p.lead'), 4);
+  /* Owner, 5 Dec 2026: the hero works like the other held sections. The tag and title stay; the intro (open, no
+     Read more) and the buttons move up with the page and slide out under the title; the store arrives under the
+     title and is held a moment. */
+  { const demo = $('#section-1 .market-demo'), t = $('#section-1 .block-copy [data-copy-display]') || $('#section-1 .block-copy h1');
+    if (demo && t && A.MQ.mobile.matches) A.pin([demo], {steps: 2, per: .35, className: 'ad-mk-pin', title: t}); }
 
   /* 2 · Discovery to checkout: intro folds; the four-stage store fits a 420px budget. */
   A.fold($('#section-2 header > p'), 3);
@@ -36,19 +40,7 @@
 (() => {
   const A = window.BridgifyAdaptive; if (!A) return;
   const $ = (s, r = document) => r.querySelector(s);
-  /* Hero: the copy behind the rising store steps back (down to 94%, dimmer) by how much of it is covered. */
-  const copy = $('#section-1 .block-copy'), demo = $('#section-1 .market-demo');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  if (copy && demo) {
-    let raf = 0;
-    const paint = () => { raf = 0;
-      if (!A.MQ.mobile.matches || reduced.matches) { copy.style.removeProperty('scale'); copy.style.removeProperty('filter'); return; }
-      const c = copy.getBoundingClientRect(), d = demo.getBoundingClientRect();
-      const cov = Math.max(0, Math.min(1, (c.bottom - d.top) / c.height));
-      copy.style.setProperty('scale', String(1 - cov * .06)); copy.style.setProperty('filter', `brightness(${1 - cov * .5})`);
-    };
-    addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(paint); }, {passive: true}); paint();
-  }
   /* Live in 3 days: the timeline overlaps half of the store, whatever the store's height. */
   const store = $('#section-5 .launch-store');
   if (store) { const set = () => document.documentElement.style.setProperty('--ad-store-h', store.offsetHeight + 'px'); set();
@@ -121,4 +113,68 @@
   };
   const fit = () => { tourFit(); stageFit(); };
   fit(); addEventListener('load', () => setTimeout(fit, 300)); addEventListener('resize', fit);
+})();
+
+/* (5 Dec 2026, owner) phones: From discovery to checkout is held; the scroll plays Search, Experience, Reviews,
+   Checkout (marketplace-journey.js takes the progress). The pill row slides to the current step. */
+(() => {
+  const A = window.BridgifyAdaptive; if (!A || !A.MQ.mobile.matches || !A.pin) return;
+  const sec = document.querySelector('#section-2'), tour = sec && sec.querySelector('.tour'), h2 = sec && sec.querySelector('.tour-title'), nav = tour && tour.querySelector('.stages');
+  if (!tour || !h2 || !nav || !window.BridgifyTour) return;
+  A.pin([tour], {steps: 4, per: .7, className: 'ad-tour-pin', title: h2, onProgress: p => window.BridgifyTour.drive(p)});
+  new MutationObserver(() => { const b = nav.querySelector('[aria-pressed="true"]'); if (b) nav.scrollTo({left: b.offsetLeft - (nav.clientWidth - b.offsetWidth) / 2, behavior: 'smooth'}); })
+    .observe(nav, {subtree: true, attributes: true, attributeFilter: ['aria-pressed']});
+})();
+
+/* (5 Dec 2026, owner) phones: You bring the brand is held at one screen: tag and title stay, the intro slides out
+   under the title, and the two lists (You bring, Bridgify runs) sit together under it. */
+(() => {
+  const A = window.BridgifyAdaptive; if (!A || !A.MQ.mobile.matches || !A.pin) return;
+  const sec = document.querySelector('#section-4'), stack = sec && sec.querySelector('.wo-stack'), h2 = sec && sec.querySelector('#commerce-title');
+  if (!stack || !h2) return;
+  A.pin([stack], {steps: 2, per: .35, className: 'ad-wo-pin', title: h2});
+})();
+
+/* (5 Dec 2026, owner) phones: Your brand, your markets is held for a short stretch under its kept tag and title, so
+   the settings card and the store are read as one screen. The settings keep changing by themselves. */
+(() => {
+  const A = window.BridgifyAdaptive; if (!A || !A.MQ.mobile.matches || !A.pin) return;
+  const sec = document.querySelector('#section-3'), lay = sec && sec.querySelector('.wl-layout'), h2 = sec && sec.querySelector('.wl-heading h2');
+  if (!lay || !h2) return;
+  A.pin([lay], {steps: 2, per: .35, className: 'ad-wl-pin', title: h2});
+})();
+
+/* (5 Dec 2026, owner) phones: Live in 3 business days is held as one screen under its kept tag and title */
+(() => {
+  const A = window.BridgifyAdaptive; if (!A || !A.MQ.mobile.matches || !A.pin) return;
+  const sec = document.querySelector('#section-5'), ws = sec && sec.querySelector('.launch-workspace'), h2 = sec && sec.querySelector('#launch-title');
+  if (!ws || !h2) return;
+  A.pin([ws], {steps: 2, per: .35, className: 'ad-launch-pin', title: h2});
+})();
+
+/* (5 Dec 2026, owner) phones: Activation and growth is held like the other sections. The tag stays, the 01-04 pills
+   sit on top and the page's scroll walks through the four items (marketplace-activation.js opens them). Each item
+   shows three lines of its text. Read more opens the full text and its link under the scene, which stays: while it
+   is open the block is let go of the hold (the page is moved by exactly what was scrolled inside it, so nothing
+   jumps) and scrolls like ordinary content; Read less, or a pill, puts it back at the same item. */
+(() => {
+  const A = window.BridgifyAdaptive, Act = window.BridgifyAct; if (!A || !A.MQ.mobile.matches || !A.pin || !Act) return;
+  const sec = document.querySelector('#marketplace-activation'), nums = sec && sec.querySelector('.act-nums'), body = sec && sec.querySelector('.act-body');
+  if (!nums || !body) return;
+  const pills = [...nums.children], n = pills.length, PER = .55; let pin = null, st = null, cur = 0;
+  const jumpTo = (y, smooth) => scrollTo({top: Math.round(y), behavior: smooth ? 'smooth' : 'instant'});
+  const stepY = i => pin.getBoundingClientRect().top + scrollY - (parseFloat(st.style.top) || 0) + Math.round(innerHeight * PER) * i;
+  const more = document.createElement('button'); more.type = 'button'; more.className = 'ad-more act-more';
+  const label = on => { more.setAttribute('aria-expanded', on); more.innerHTML = (on ? 'Read less ' : 'Read more ') + '<span aria-hidden="true">+</span>'; };
+  const isOpen = () => sec.classList.contains('act-more-open');
+  const set = on => { if (on === isOpen() || !pin) return;
+    if (!on) { sec.classList.remove('act-more-open'); label(false); void pin.offsetHeight; jumpTo(stepY(cur)); } };
+  /* opening: keep the top of the block where it was */
+  const openMore = () => { const y = st.getBoundingClientRect().top; sec.classList.add('act-more-open'); label(true); jumpTo(scrollY + st.getBoundingClientRect().top - y); };
+  more.addEventListener('click', () => { if (!pin) return; if (isOpen()) set(false); else openMore(); }); label(false); body.append(more);
+  pills.forEach((b, i) => b.addEventListener('click', e => { if (!pin) return; e.stopImmediatePropagation();
+    if (isOpen()) { sec.classList.remove('act-more-open'); label(false); void pin.offsetHeight; }
+    jumpTo(stepY(i), true); }, true));
+  A.pin([nums, body], {steps: n, per: PER, className: 'ad-act-pin', title: sec.querySelector('.ma-eyebrow'), onStep: i => { if (isOpen()) return; cur = i; Act.open(i); }});
+  pin = sec.querySelector('.ad-act-pin'); st = pin && pin.querySelector('.ad-pin-stage'); Act.open(0);
 })();
