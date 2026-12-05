@@ -20,16 +20,33 @@
   hero.appendChild(chip);
   const chipName = chip.querySelector("b"), chipDots = [...chip.querySelectorAll("button")];
   const mk = () => { try { return embed && embed.contentWindow && embed.contentWindow.__mk; } catch (e) { return null; } };
-  chipDots.forEach((d, i) => d.addEventListener("click", () => {
-    const m = mk(); if (m) m.theme(i);
+  let brandAt = 0, autoTimer = 0, autoHeld = 0;
+  const pick = i => {
+    brandAt = i; const m = mk(); if (m) m.theme(i);
     chipDots.forEach((x, j) => x.setAttribute("aria-pressed", String(j === i))); chipName.textContent = BRANDS[i][1];
-    chip.classList.add("hw-bc-used");
+  };
+  // the colours press themselves (owner, 6 Dec 2026): every few seconds the next one is pressed, visibly, and the
+  // store in the phone changes brand; a visitor's own click pauses this for a while
+  const AUTO_MS = 3200, HOLD_MS_AFTER_CLICK = 9000;
+  const autoStep = () => {
+    clearTimeout(autoTimer);
+    if (!chip.classList.contains("on")) return;
+    if (performance.now() < autoHeld) { autoTimer = setTimeout(autoStep, autoHeld - performance.now() + 50); return; }
+    const next = (brandAt + 1) % BRANDS.length, dot = chipDots[next];
+    dot.classList.add("is-pressing"); setTimeout(() => dot.classList.remove("is-pressing"), 420);
+    setTimeout(() => pick(next), 180);
+    autoTimer = setTimeout(autoStep, AUTO_MS);
+  };
+  const startAuto = () => { clearTimeout(autoTimer); if (!still) autoTimer = setTimeout(autoStep, 1600); };
+  chipDots.forEach((d, i) => d.addEventListener("click", e => {
+    pick(i); chip.classList.add("hw-bc-used");
+    if (e.isTrusted) { autoHeld = performance.now() + HOLD_MS_AFTER_CLICK; startAuto(); }
   }));
   let chipTimer = 0;
   const showChip = on => {
     clearTimeout(chipTimer);
-    if (on) chipTimer = setTimeout(() => chip.classList.add("on"), 5600);   // after the search has landed on the results
-    else chip.classList.remove("on");
+    if (on) chipTimer = setTimeout(() => { chip.classList.add("on"); startAuto(); }, 5600);   // after the search has landed on the results
+    else { chip.classList.remove("on"); clearTimeout(autoTimer); if (brandAt) pick(0); }
   };
   const placeChip = () => {
     if (!chip.classList.contains("on") && !chip.classList.contains("pending")) return;
