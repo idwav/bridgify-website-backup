@@ -189,3 +189,24 @@
 .hw-embed.is-ready{opacity:1}
 .hw-ui:has(.hw-embed){padding:0}
 
+/* Brand chip beside the phone (owner, 6 Dec 2026, a first look): a small glass pill, "Try a brand" and four colours;
+   it rises in once the store in the phone shows its results. Desktop and tablet only. */
+.hw-brandchip{position:absolute;z-index:6;display:flex;flex-direction:column;gap:10px;padding:14px 16px;border-radius:16px;
+  background:linear-gradient(115deg,rgba(255,248,241,.07),transparent 45%),rgba(20,13,11,.62);backdrop-filter:blur(14px) saturate(1.2);-webkit-backdrop-filter:blur(14px) saturate(1.2);
+  border:1px solid rgba(246,200,181,.22);box-shadow:inset 0 1px 1px rgba(255,241,218,.18),0 18px 40px rgba(0,0,0,.35);
+  opacity:0;transform:translateY(10px);pointer-events:none;transition:opacity .5s cubic-bezier(.22,1,.36,1),transform .6s cubic-bezier(.22,1,.36,1)}
+.hw-brandchip.on{opacity:1;transform:none;pointer-events:auto}
+.hw-bc-label{font:600 11px/1.2 "Sofia Sans",Sofia,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#B9A99F;display:flex;flex-direction:column;gap:4px}
+.hw-bc-label b{font:300 18px/1.1 Chillax,sans-serif;letter-spacing:0;text-transform:none;color:#EEE9DE}
+.hw-bc-dots{display:flex;gap:10px}
+.hw-bc-dots button{width:26px;height:26px;padding:0;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:var(--c);cursor:pointer;
+  box-shadow:inset 0 1px 2px rgba(255,255,255,.45),inset 0 -2px 3px rgba(0,0,0,.25);outline:1px solid transparent;outline-offset:4px;transition:transform .25s,outline-color .25s}
+.hw-bc-dots button:hover{transform:scale(1.12)}
+.hw-bc-dots button[aria-pressed="true"]{outline-color:rgba(238,233,222,.7)}
+.hw-bc-dots button:focus-visible{outline-color:#F46649}
+/* a quiet invitation until the visitor tries one: the next colour breathes */
+.hw-brandchip.on:not(.hw-bc-used) .hw-bc-dots button:nth-child(2){animation:hw-bc-hint 2.4s ease-in-out 1s infinite}
+@keyframes hw-bc-hint{0%,100%{box-shadow:inset 0 1px 2px rgba(255,255,255,.45),inset 0 -2px 3px rgba(0,0,0,.25),0 0 0 0 rgba(57,116,219,0)}50%{box-shadow:inset 0 1px 2px rgba(255,255,255,.45),inset 0 -2px 3px rgba(0,0,0,.25),0 0 0 7px rgba(57,116,219,.22)}}
+@media (max-width:760px){.hw-brandchip{display:none}}
+@media (prefers-reduced-motion:reduce){.hw-brandchip{transition:none}.hw-brandchip .hw-bc-dots button{animation:none!important}}
+

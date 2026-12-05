@@ -12,7 +12,32 @@
   const fx = [...ui.querySelectorAll(".hw-fx")];
   // the phone screen: the Marketplace page's own hero demo, loaded once the film is under way (or at once with reduce motion)
   const embed = document.getElementById("hw-embed");
-  const loadEmbed = () => { if (embed && !embed.src && embed.dataset.src) { embed.addEventListener("load", () => embed.classList.add("is-ready"), { once: true }); embed.src = embed.dataset.src; } };
+  // Brand chip beside the phone (owner, 6 Dec 2026, a first look): once the store has searched and shows its results,
+  // four colours appear beside the phone; each one rebrands the store in the phone (the Marketplace demo's own themes).
+  const BRANDS = [["#f46649", "Your brand"], ["#3974db", "Horizon"], ["#24816d", "Roam"], ["#8558bc", "Afterhours"]];
+  const chip = document.createElement("div"); chip.className = "hw-brandchip"; chip.setAttribute("role", "group"); chip.setAttribute("aria-label", "Try a brand");
+  chip.innerHTML = `<span class="hw-bc-label">Try a brand <b>Your brand</b></span><span class="hw-bc-dots">${BRANDS.map(([c, n], i) => `<button type="button" style="--c:${c}" aria-label="${n}" aria-pressed="${i === 0}"></button>`).join("")}</span>`;
+  hero.appendChild(chip);
+  const chipName = chip.querySelector("b"), chipDots = [...chip.querySelectorAll("button")];
+  const mk = () => { try { return embed && embed.contentWindow && embed.contentWindow.__mk; } catch (e) { return null; } };
+  chipDots.forEach((d, i) => d.addEventListener("click", () => {
+    const m = mk(); if (m) m.theme(i);
+    chipDots.forEach((x, j) => x.setAttribute("aria-pressed", String(j === i))); chipName.textContent = BRANDS[i][1];
+    chip.classList.add("hw-bc-used");
+  }));
+  let chipTimer = 0;
+  const showChip = on => {
+    clearTimeout(chipTimer);
+    if (on) chipTimer = setTimeout(() => chip.classList.add("on"), 5600);   // after the search has landed on the results
+    else chip.classList.remove("on");
+  };
+  const placeChip = () => {
+    if (!chip.classList.contains("on") && !chip.classList.contains("pending")) return;
+    const a = app.getBoundingClientRect(), h = hero.getBoundingClientRect();
+    chip.style.left = Math.round(a.left - h.left - chip.offsetWidth - 28) + "px";
+    chip.style.top = Math.round(a.top - h.top + a.height * .5 - chip.offsetHeight * .5) + "px";
+  };
+  const loadEmbed = () => { if (embed && !embed.src && embed.dataset.src) { embed.addEventListener("load", () => { embed.classList.add("is-ready"); if (app.classList.contains("on")) { const m = mk(); if (m) m.replay(); } }, { once: true }); embed.src = embed.dataset.src; } };
   fx.forEach((el, i) => el.style.transitionDelay = `${.32 + i * .07}s`);
 
   const DUR = 23.0;                                        // take length (s)
@@ -325,14 +350,14 @@
     if (cur > peak) peak = cur;
     const was = app.classList.contains("on");
     if (!was && !hiding) peak = cur;
-    if (!was && !hiding && cur > REVEAL_AT) { app.classList.add("on"); onAt = now; }
+    if (!was && !hiding && cur > REVEAL_AT) { app.classList.add("on"); onAt = now; const m = mk(); if (m) m.replay(); chip.classList.add("pending"); showChip(true); }
     if (was && !hiding && peak - cur > BACK_BY) {
-      hiding = true; app.classList.add("hw-out");
+      hiding = true; app.classList.add("hw-out"); chip.classList.remove("pending"); showChip(false);
       setTimeout(() => { app.classList.remove("on"); }, 320);
       setTimeout(() => { app.classList.remove("hw-out"); hiding = false; }, 950);
     }
     const on = app.classList.contains("on") && !hiding;
-    if (on || hiding || cur > HIDE_AT - .3) place(storeT());
+    if (on || hiding || cur > HIDE_AT - .3) { place(storeT()); if (!mobile()) placeChip(); }
     // desktop and tablet: while the film plays, the header steps back to the logo alone; it opens again with the store
     if (hdr) {
       const mini = innerWidth >= 600 && p > .004 && cur < REVEAL_AT && scrollY < pinEnd();
