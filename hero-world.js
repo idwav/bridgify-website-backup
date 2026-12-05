@@ -210,7 +210,8 @@
     if (reflCss) { reflCss = ""; RF = null; refl.style.display = "none"; }
     if (reflTCss) { reflTCss = ""; RT = null; reflT.style.display = "none"; }
     if (sideCss) { sideCss = ""; SD = null; sideL.style.display = sideR.style.display = "none"; }
-    const r = film.getBoundingClientRect(), s = Math.max(r.width / VW, r.height / VH);
+    // the film's own size, not its on-screen box: the slow "breathing" scale would otherwise push the store off the phone screen
+    const r = { width: film.offsetWidth, height: film.offsetHeight }, s = Math.max(r.width / VW, r.height / VH);
     const over = r.width - VW * s;
     const dx = over * .3;                                  // desktop: keep the scene off the headline
     film.style.setProperty("--hw-pos", `${dx}px 50%`);
