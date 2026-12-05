@@ -1,7 +1,9 @@
-/* 3D-world hero, used only by index-v2-hero-world.html.
+/* 3D-world hero of the homepage (index-v2.html).
    Scroll drives one continuous film (storm → grid → cable → camera follows the cable → phone).
    The White-Label store comes on in the phone once the camera has stopped, and the page holds
-   on the hero until it has built. */
+   on the hero until it has built.
+   With "reduce motion" on, none of that runs: the hero is one screen with the film's last frame
+   (end.jpg) and the store already on the phone; no video loads and the scroll is never held. */
 (() => {
   const $ = id => document.getElementById(id);
   const track = $("hw-track"), take = $("hw-take"), loop = $("hw-loop"), film = $("hw-film"), app = $("hw-app"), ui = $("hw-ui");
@@ -67,15 +69,27 @@
 
   // The film streams (phones get a lighter cut). It never runs ahead of what has arrived: on a slow connection the
   // hero stays pinned and the camera moves on as the film comes in, instead of the page passing a frozen frame.
-  take.preload = "auto";
-  take.src = mobile() ? "assets/hero-world/take-m.mp4" : "assets/hero-world/take-d.mp4";
-  take.load();
-  // iOS loads little more than metadata until a video has played once; a muted play/pause starts the download
-  const prime = () => { const pr = take.play(); if (pr && pr.then) pr.then(() => take.pause()).catch(() => {}); };
-  take.addEventListener("loadedmetadata", prime, { once: true });
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const END_IMG = "assets/hero-world/end.jpg";
+  let endImg = null;
+  if (still) {
+    // reduce motion: the last frame as a still, no film, no storm loop (its download is stopped too)
+    track.classList.add("hw-still");
+    take.preload = "none"; take.poster = END_IMG;
+    loop.pause(); loop.removeAttribute("autoplay"); loop.removeAttribute("src"); loop.load(); loop.style.display = "none";
+    endImg = new Image(); endImg.onload = () => layout(); endImg.src = END_IMG;
+  } else {
+    take.preload = "auto";
+    take.src = mobile() ? "assets/hero-world/take-m.mp4" : "assets/hero-world/take-d.mp4";
+    take.load();
+    // iOS loads little more than metadata until a video has played once; a muted play/pause starts the download
+    const prime = () => { const pr = take.play(); if (pr && pr.then) pr.then(() => take.pause()).catch(() => {}); };
+    take.addEventListener("loadedmetadata", prime, { once: true });
+  }
   // how far the film has arrived; it only grows (the browser briefly reports less while it seeks)
   let haveMax = 0;
   const loadedTo = () => {
+    if (still) return DUR;
     if (take.readyState >= 2) {
       const b = take.buffered;
       for (let i = 0; i < b.length; i++) if (b.start(i) <= .25) { haveMax = Math.max(haveMax, b.end(i) >= DUR - .1 ? DUR : b.end(i)); break; }
@@ -91,9 +105,11 @@
     const acts = hero.querySelector(".bv2-hero-actions"); if (acts) acts.classList.add("hf-acts-in");   // our own entrance replaces the site's delayed one
     // the opening starts once the site's page curtain (.page-wipe) has cleared, the hero is laid out full height and
     // the film has a frame to show
+    if (still) { hero.classList.add("hw-go", "hw-intro-done"); hero.style.setProperty("--hw-dk", "1"); }
     const t0 = performance.now();
     const wipeGone = () => { const w = document.querySelector(".page-wipe"); if (!w) return true; const r = w.getBoundingClientRect(), c = getComputedStyle(w); return r.top >= innerHeight - 1 || r.bottom <= 1 || c.display === "none" || c.visibility === "hidden" || +c.opacity === 0; };
     const go = () => {
+      if (still) return;
       const waited = performance.now() - t0 > 3000;
       if ((wipeGone() || waited) && hero.getBoundingClientRect().height >= innerHeight * .9 && (loop.readyState >= 2 || waited)) {
         hero.classList.add("hw-go"); setTimeout(() => hero.classList.add("hw-intro-done"), 2300);
@@ -172,8 +188,9 @@
   const lctx = sideL.getContext("2d"), rsctx = sideR.getContext("2d");
   const rctx = refl.getContext("2d"), tctx = reflT.getContext("2d");
   function drawRefl(v) {
-    if (v.readyState < 2 || !v.videoWidth) return;
-    const vw = v.videoWidth, vh = v.videoHeight;
+    if (still) v = endImg;   // the still mode draws the continuations from the last frame
+    if (!v || (still ? !v.naturalWidth : v.readyState < 2 || !v.videoWidth)) return;
+    const vw = v.videoWidth || v.naturalWidth, vh = v.videoHeight || v.naturalHeight;
     if (RF && RF.ch) rctx.drawImage(v, 0, vh * STRIP[0], vw, vh * (STRIP[1] - STRIP[0]), 0, 0, refl.width, refl.height);
     if (RT && RT.th) tctx.drawImage(v, 0, vh * STRIP_T[0], vw, vh * (STRIP_T[1] - STRIP_T[0]), 0, 0, reflT.width, reflT.height);
     if (SD && SD.gl) lctx.drawImage(v, vw * .02, 0, vw * .04, vh, 0, 0, 8, 40);
@@ -186,7 +203,7 @@
     hero.classList.toggle("hw-m", mobile());
     hero.classList.toggle("hw-t", tp);
     film.style.top = ""; film.style.height = "";
-    if (m) { frameMobile(cur); place(cur); return; }
+    if (m) { frameMobile(cur); place(cur); if (still) drawRefl(take); return; }
     if (vidCss) { vidCss = ""; for (const v of [take, loop]) Object.assign(v.style, { width: "", height: "", transform: "" }); }
     if (reflCss) { reflCss = ""; RF = null; refl.style.display = "none"; }
     if (reflTCss) { reflTCss = ""; RT = null; reflT.style.display = "none"; }
@@ -220,7 +237,7 @@
   const filmEnd = () => track.offsetTop + filmSpan();
   const pinEnd = () => track.offsetTop + baseH + extra - innerHeight;   // the hero unpins after this
   const progress = () => clamp((scrollY - track.offsetTop) / filmSpan());
-  var cur = 0; let vel = 0, last = performance.now(), onAt = 0, ready = false;
+  var cur = still ? DUR : 0; let vel = 0, last = performance.now(), onAt = 0, ready = still;
   const held = () => !ready && scrollY >= filmEnd() - 2;
   let scrolledAt = 0, touching = false;
   addEventListener("scroll", () => { scrolledAt = performance.now(); }, { passive: true });
@@ -288,6 +305,8 @@
   addEventListener("resize", layout);
   setTimeout(layout, 600); setTimeout(layout, 1600);   // the site's phone layer settles after load
   if (document.fonts) document.fonts.ready.then(layout);
-  layout(); requestAnimationFrame(frame);
+  layout();
+  if (still) app.classList.add("on");   // the store is already on the phone; nothing runs per frame
+  else requestAnimationFrame(frame);
   window.__HW = () => ({ p: progress(), extra, cur, ready: take.readyState, loaded: +loadedTo().toFixed(2), on: app.classList.contains("on") });
 })();

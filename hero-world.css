@@ -1,8 +1,11 @@
-/* 3D-world hero, used only by index-v2-hero-world.html.
+/* 3D-world hero of the homepage (index-v2.html).
    The site's own header and hero copy stay exactly as they are; a scroll-driven film runs behind them,
    ending on the White-Label store inside the phone. */
 html{scrollbar-gutter:stable}
 .hw-track{position:relative;height:470vh}
+/* reduce motion (hero-world.js adds .hw-still): one screen, the last frame with the store on, nothing to scroll through */
+.hw-track.hw-still{height:auto!important}
+.hw-still .hw-cue,.hw-still .hw-load{display:none!important}
 .hw-track #home{position:sticky!important;top:0;height:100vh!important;height:100svh!important;min-height:0!important;max-height:none!important;background:#100d0e!important;overflow:hidden!important}
 #home .bv2-hero-visual{visibility:hidden}
 #home .bv2-hero-layout{position:relative;z-index:3}
@@ -76,7 +79,7 @@ html{scrollbar-gutter:stable}
   html body .hw-track #home.hw-m.bv2-hero .bv2-hero-copy{display:block!important;height:auto!important;min-height:0!important;flex:none!important}
   /* the site's phone visual steps out of the way (kept laid out, invisibly, so its own script can still measure it) */
   .hw-track #home.hw-m .ad-hero-flow{position:absolute!important;left:0!important;right:0!important;top:0!important;visibility:hidden!important;pointer-events:none!important}
-  .hw-track #home.hw-m .bv2-hero-eyebrow{font-size:10px!important;margin-bottom:10px!important}
+  .hw-track #home.hw-m .bv2-hero-eyebrow{margin-bottom:10px!important}   /* size stays the site's (11px on phones) */
   .hw-track #home.hw-m #hero-title{margin:0!important;font-size:clamp(28px,7.7vw,34px)!important;line-height:1.1!important}
   .hw-track #home.hw-m .bv2-hero-copy>p{font-size:13.5px!important;line-height:20px!important;margin:12px 0 0!important;max-height:170px;overflow:hidden;
     transition:opacity .3s ease,max-height .65s cubic-bezier(.65,0,.35,1),margin .65s cubic-bezier(.65,0,.35,1)}
