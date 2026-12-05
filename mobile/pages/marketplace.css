@@ -230,8 +230,6 @@
   /* Hero: the copy stays and steps back; the store rises over it at its own size until it covers the hero, then the
      page goes on. The demo gets the page colour behind it so nothing shows through its gaps. */
   html body #section-1.page-hero:not(#ad-x){overflow:clip!important}
-  html body #section-1 .block-copy{position:sticky!important;top:calc(var(--ad-header-h) + 8px);z-index:0;transform-origin:50% 0}
-  html body #section-1 .market-demo:not(#ad-x){position:relative!important;z-index:1;background:#140d0c;border-radius:18px;box-shadow:0 -24px 48px rgba(0,0,0,.5);padding-block:8px}
   /* Copy first, store under it (owner, 19 Nov 2026): product-skin.css puts the store first up to 900px (order:-1),
      which hid the sticky copy behind the store and left nothing for it to rise over. Phones only; tablets keep it. */
   html body #section-1 .block-copy:not(#ad-x){order:0!important}
@@ -241,7 +239,6 @@
   html body #section-5 .launch-store:not(#ad-x){order:0;position:relative;z-index:1}
   html body #section-5 .launch-timeline:not(#ad-x){order:1;position:relative;z-index:2;margin-top:calc(var(--ad-store-h,480px) * -.5)!important;background:#1a110f!important;box-shadow:0 -22px 44px rgba(0,0,0,.55)!important}
 }
-@media (max-width:599px) and (prefers-reduced-motion:reduce){ html body #section-1 .block-copy{position:static!important} }
 
 /* Round 8 (17 Nov 2026) */
 @media (max-width:599px){
@@ -402,4 +399,19 @@
   html body[data-copy-page] #section-4.brand-light-section .wo-op:not(#ad-z){padding:10px 0!important;row-gap:2px!important}
   html body[data-copy-page] #section-4.brand-light-section .wo-op h3:not(#ad-z){font-size:18px!important;line-height:1.2!important;white-space:nowrap}
   html body[data-copy-page] #section-4.brand-light-section .wo-op .wo-stat:not(#ad-z){margin-top:0!important}
+}
+
+/* mk-stable-5dec (owner, 5 Dec 2026): the brand toolbar holds still. Two equal columns, so neither the name box nor
+   the colours change width when the name or the button's words change; the four colours are spread evenly across
+   their column and the chosen one gets a ring, not a larger size. The store's coral side line is the same thin
+   peach edge as the toolbar, and its chrome has square top corners where it meets the toolbar. */
+@media (max-width:599px){
+  html body #section-1 .market-demo .brand-settings:not(#ad-x):not(#ad-y){grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:10px 12px!important;padding:12px!important}
+  html body #section-1 .brand-settings .settings-name:not(#ad-x){width:auto!important;box-sizing:border-box!important}
+  html body #section-1 .brand-settings .settings-colors:not(#ad-x){justify-content:space-between!important;align-items:center!important;gap:0!important;padding:0 10px!important;box-sizing:border-box!important;width:100%!important}
+  html body #section-1 .brand-settings .settings-colors i:not(#ad-x){width:24px!important;height:24px!important;flex:none!important;margin:0!important;transform:none!important;scale:none!important;transition:outline-color .3s!important;outline:1.5px solid transparent!important;outline-offset:3px!important}
+  html body #section-1 .brand-settings .settings-colors i.selected:not(#ad-x){outline-color:#fff8f1cc!important}
+  html body #section-1 .brand-settings .settings-apply:not(#ad-x){width:auto!important;box-sizing:border-box!important;padding:0 8px!important}
+  html body #section-1 .market-window:not(#ad-x):not(#ad-y){border-color:#f6c8b594!important;border-top:0!important}
+  html body #section-1 .market-window .market-chrome:not(#ad-x){border-radius:0!important}
 }

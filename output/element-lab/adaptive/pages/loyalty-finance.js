@@ -79,4 +79,32 @@
     const sync = () => choices.forEach((c, i) => exps[i] && exps[i].classList.toggle('ad-on', c.classList.contains('is-active')));
     sync(); choices.forEach(c => new MutationObserver(sync).observe(c, {attributes: true, attributeFilter: ['class']}));
   }
+  /* Banks are building travel brands (owner, 5 Dec 2026): on phones the three cases (travel sites, apps, cards) were
+     one long column. The tag and title stay, the intro moves up and slides out under the title, and the three cases
+     are three separate cards at full size: the scroll brings each one up over the one before (the earlier card's edge
+     stays visible above it). Each card plays its own short story as it arrives. The closing strip follows the hold. */
+  const msSec = $('#market-signal'), msBox = $('#market-signal .lm4-cols'), msCols = $$('#market-signal .lm4-col'), msStage = $('#market-signal .lm4-stage');
+  if (msSec && msBox && msStage && msCols.length > 1 && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const h2 = $('#market-signal h2'), n = msCols.length;
+    const hh = () => parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--ad-header-h')) || 52;
+    /* the cards are drawn as large as the screen leaves under the tag and title (full size on a tall phone) */
+    const size = () => msSec.style.setProperty('--ms-z', Math.max(.7, Math.min(1, (innerHeight - hh() - 8 - (h2 ? h2.offsetHeight + 35 : 0) - 16 - 24 - 30) / 520)).toFixed(3));
+    size(); addEventListener('resize', size);
+    const sm = x => { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); };
+    let cur = -1, tm = [], seen = false;
+    /* the page's own script tells one 9s story across the three; here each card tells its part when it is the one on top */
+    const story = i => { const S = window.__lm4; if (!S) return; tm.forEach(clearTimeout); tm = []; const at = (ms, f) => tm.push(setTimeout(f, ms)); S.aim();
+      if (i === 0) { S.reset(''); at(300, () => S.set('site-move')); at(1000, () => S.set('site-click')); at(1150, () => S.set('site-done')); }
+      if (i === 1) { S.reset('site-move site-done'); at(300, () => S.set('app-tap')); at(550, () => S.set('app-done')); }
+      if (i === 2) { S.reset('site-move site-done app-done'); at(450, () => S.set('card-toast')); at(850, () => { S.set('card-pay'); S.count(84000, 72000, 900); }); } };
+    const place = p => { let on = 0; msCols.forEach((c, i) => {
+        const t = i ? sm((p * n - (i - .55)) / .5) : 1, h = c.offsetHeight + 80;
+        c.style.setProperty('transform', `translate3d(0,${Math.round(i * 14 + (1 - t) * h)}px,0)`, 'important');
+        c.classList.toggle('ad-ms-in', t > .02); if (t > .55) on = i; });
+      if (on !== cur) { cur = on; if (seen) story(on); } };
+    msStage.dataset.manual = '1';
+    place(0);
+    A.pin([msBox], {steps: n, per: .55, className: 'ad-ms-pin', title: h2, onProgress: place});
+    new IntersectionObserver(([e]) => { const was = seen; seen = e.isIntersecting; if (seen && !was) story(Math.max(0, cur)); }, {threshold: .4}).observe(msBox);
+  }
 })();

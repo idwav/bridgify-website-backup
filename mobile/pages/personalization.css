@@ -238,3 +238,18 @@
   html body #day-itinerary .day-stop-copy p:not(#ad-x):not(#ad-y){font-size:13px!important;line-height:18px!important;margin:2px 0 0!important}
   html body #day-itinerary .ad-day-track:not(#ad-x){gap:8px!important}
 }
+
+/* hero-height-5dec · AI personalization hero on phones (owner, 5 Dec 2026): the section is as tall as its frame. A
+   fixed pixel height written on the section was shorter than the frame once the held scroll was added, so the next
+   section came up over the chat while it was still on screen. */
+@media (max-width:599px){
+  html body section#section-1.ai-live-hero:not(#ad-x):not(#ad-y){height:auto!important;max-height:none!important;overflow:visible!important}
+}
+
+/* hero-ground-5dec · AI personalization hero on phones (owner, 5 Dec 2026): the hero stands on the page's own ground
+   (#180f10) like every section after it. It had its own near-black fill (#100e0e) with rounded bottom corners, which
+   read as one big box around the hero; on phones there is no box, the page simply goes on. */
+@media (max-width:599px){
+  html body section#section-1.ai-live-hero:not(#ad-x):not(#ad-y){background:transparent!important;border-radius:0!important;box-shadow:none!important}
+  html body section#section-1.ai-live-hero>iframe:not(#ad-x){background:transparent!important}
+}

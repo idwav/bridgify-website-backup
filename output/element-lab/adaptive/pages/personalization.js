@@ -48,6 +48,13 @@
     /* "Finding experiences" and the results take turns in one place, so the chat never changes height */
     .chat-thread>.m-think:not(#ad-x),.chat-thread>.m-results:not(#ad-x){grid-row:4;grid-column:1}
     .chat-thread:has(.m-results.show)>.m-think:not(#ad-x){display:flex!important;visibility:hidden}
+    /* (5 Dec 2026, owner) the chat is open at its full size from the start: every message keeps its place while it is
+       still unseen, so new ones appear inside the window and the window never grows or jumps */
+    .chat-thread>.msg:not(.show):not(#ad-x){display:block!important}
+    .chat-thread>.msg.m-think:not(.show):not(#ad-x){display:flex!important}
+    /* the traveler's message is empty until it is sent: it keeps its two-line height from the start */
+    .chat-thread>.m-user:not(#ad-x){min-height:calc(2.8em + 22px)!important;box-sizing:border-box!important}
+    .ai-chat:not(#ad-x){display:flex!important;flex-direction:column!important}.ai-chat>.chat-thread:not(#ad-x){flex:1 1 auto!important}
     .msg:not(#ad-x){max-width:88%!important;padding:10px 14px!important;font-size:14px!important;line-height:1.4!important;border-radius:14px}
     .m-chips:not(#ad-x){display:block!important}.m-chips small:not(#ad-x){display:block;margin:0 0 8px!important;font-size:11px!important}
     .chat-chips:not(#ad-x){display:flex!important;flex-wrap:wrap!important;gap:6px!important}
@@ -61,9 +68,13 @@
     .chat-cards article div:not(#ad-x){display:grid;gap:2px;min-width:0}
     .chat-cards article small:not(#ad-x){font-size:10px!important;line-height:1.2!important}.chat-cards article b:not(#ad-x){font-size:14px!important;line-height:1.25!important}
     .chat-composer:not(#ad-x){margin:4px 16px 16px!important;min-height:48px!important;padding:4px 4px 4px 16px!important;font-size:14px!important}
-    .chat-composer .chat-send:not(#ad-x){width:40px!important;height:40px!important;min-width:40px!important;font-size:18px!important}}`;
+    .chat-composer .chat-send:not(#ad-x){width:40px!important;height:40px!important;min-width:40px!important;font-size:18px!important}
+    /* (5 Dec 2026, owner) the kept tag and title sit above the text that slides under them; the chat's glass is in product-skin-ai.css */
+    .copy .eyebrow,.copy h1{position:relative;z-index:2}}`;
   let doc = null, main = null, copyEl = null, scene = null;
-  const fit = () => { if (!main || !fr) return; fr.style.setProperty('height', Math.ceil(main.getBoundingClientRect().height) + 'px', 'important'); };
+  const fit = () => { if (!main || !fr) return; fr.style.setProperty('height', Math.ceil(main.getBoundingClientRect().height) + 'px', 'important');
+    /* the page's own script gives the section a fixed height; on phones the section is as tall as the frame */
+    if (A.MQ.mobile.matches) hero.style.setProperty('height', 'auto', 'important'); };
   const tune = () => {
     let d; try { d = fr.contentDocument; } catch (e) { return; }
     if (!d || !d.head || !d.querySelector('main')) return;
@@ -73,23 +84,42 @@
     hero.style.removeProperty('height');
     if (A.MQ.mobile.matches) {
       hero.style.setProperty('min-height', '0', 'important'); hero.style.setProperty('height', 'auto', 'important');
-      fit(); if (window.ResizeObserver && !main.__adRO) { main.__adRO = new ResizeObserver(() => requestAnimationFrame(fit)); main.__adRO.observe(main);  /* next frame: resizing the frame inside the observer looped */ }
+      fit(); if (window.ResizeObserver && !main.__adRO) { main.__adRO = new ResizeObserver(() => requestAnimationFrame(() => { fit(); paint(); })); main.__adRO.observe(main);  /* next frame: resizing the frame inside the observer looped */ }
       paint();
     }
   };
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  /* Owner, 5 Dec 2026: the hero scrolls like the other held sections. The tag and title stay under the header; the
+     intro and the buttons go on moving with the page and slide out under the title's line (soft mask); the chat
+     arrives under the title and is held for half a screen; then title and chat leave together. Everything is inside
+     the frame, so the frame is made taller by the hold and the pieces are carried by `translate`. */
+  let cT = 0, cS = 0, maxH = 0;
   const paint = () => {
-    if (!copyEl || !scene) return;
-    if (!A.MQ.mobile.matches || reduced.matches) { copyEl.style.translate = ''; copyEl.style.scale = ''; copyEl.style.opacity = ''; scene.style.scale = ''; return; }
-    const r = fr.getBoundingClientRect(), head = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--ad-header-h')) || 64;
-    const run = Math.max(1, scene.offsetTop - copyEl.offsetTop);                // scroll it takes the finder to reach the copy's top
-    const y = Math.max(0, Math.min(run, head + 12 - (r.top + copyEl.offsetTop)));  // how far the copy has been carried
-    const p = y / run;
-    copyEl.style.translate = `0 ${y}px`; copyEl.style.scale = String(1 - .06 * p);
-    copyEl.style.opacity = String(1 - .9 * p);
-    const w = scene.offsetWidth || 1, g = Math.min(1.14, (w + 48) / w);       // edge to edge: 24px each side
-    scene.style.scale = String(1 + (g - 1) * p);   // `scale`, not `transform`: the frame's own fitAI() rewrites transform on resize
+    if (!copyEl || !scene || !main) return;
+    const tag = copyEl.querySelector('.eyebrow'), h1 = copyEl.querySelector('h1'), rest = [...copyEl.children].filter(x => x !== tag && x !== h1);
+    copyEl.style.translate = ''; copyEl.style.scale = ''; copyEl.style.opacity = '';
+    const unmask = x => { x.style.removeProperty('mask-image'); x.style.removeProperty('-webkit-mask-image'); x.style.visibility = ''; x.style.pointerEvents = ''; };
+    if (!A.MQ.mobile.matches || reduced.matches || !h1) { [tag, h1, scene].forEach(x => { if (x) { x.style.translate = ''; x.style.scale = ''; } }); rest.forEach(unmask); main.style.removeProperty('padding-bottom'); main.__hold = 0; cT = cS = 0; return; }
+    const head = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--ad-header-h')) || 52, base = head + 8, hold = Math.round(innerHeight * .5);
+    if (main.__hold !== hold) { main.__hold = hold; main.style.setProperty('padding-bottom', hold + 'px', 'important'); }
+    const r = fr.getBoundingClientRect(), first = tag || h1;
+    const tTop = first.getBoundingClientRect().top - cT, headH = h1.getBoundingClientRect().bottom - cT - tTop, sTop = scene.getBoundingClientRect().top - cS;
+    /* a chat taller than the room under the title is drawn smaller, from its top edge */
+    /* sized for the tallest state the chat has shown (the results), so it does not change size while it plays */
+    maxH = Math.max(maxH, scene.offsetHeight || 1);
+    const z = Math.max(.6, Math.min(1, (innerHeight - base - headH - 16 - 24) / maxH));
+    const D = Math.max(0, sTop - tTop - headH - 16);
+    cT = Math.max(0, Math.min(D + hold, base - (r.top + tTop))); cS = Math.max(0, Math.min(hold, base + headH + 16 - (r.top + sTop)));
+    [tag, h1].forEach(x => { if (x) x.style.translate = `0 ${cT}px`; });
+    scene.style.transformOrigin = '50% 0'; scene.style.translate = `0 ${cS}px`; scene.style.scale = z < 1 ? String(z) : '';
+    const line = tTop + cT + headH + 6;
+    rest.forEach(x => { const q = x.getBoundingClientRect(), y = line - q.top;
+      if (y <= -28) { unmask(x); return; }
+      if (y >= q.height) { x.style.visibility = 'hidden'; return; }
+      const m = `linear-gradient(to bottom,transparent ${Math.round(y)}px,#000 ${Math.round(y) + 28}px)`;
+      x.style.visibility = ''; x.style.pointerEvents = y > 0 ? 'none' : ''; x.style.setProperty('-webkit-mask-image', m); x.style.setProperty('mask-image', m); });
   };
+
   let raf = 0; addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; paint(); }); }, {passive: true});
   if (fr) { fr.addEventListener('load', tune); tune(); addEventListener('resize', tune); }
   // the section's padding is set later by the spacing layer: measure again once the page is shown

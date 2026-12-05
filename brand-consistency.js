@@ -38,7 +38,8 @@ function roles(){
  const hero=document.querySelector('main > section, main > div, body > section');
  acts.forEach(el=>{
   const group=acts.filter(o=>o.parentElement===el.parentElement);
-  const primary=group.length>1?group[0]===el:(MAIN.test(el.textContent)||(!!hero&&hero.contains(el)));
+  /* data-brand-primary: a lone action the owner wants drawn like the main buttons beside it (Loyalty use cases, 5 Dec 2026) */
+  const primary=el.hasAttribute('data-brand-primary')||(group.length>1?group[0]===el:(MAIN.test(el.textContent)||(!!hero&&hero.contains(el))));
   el.classList.toggle('brand-action-primary',primary);
   el.classList.toggle('brand-action-secondary',!primary);
   el.classList.toggle('brand-action-on-light',!primary&&lightBehind(el.parentElement));

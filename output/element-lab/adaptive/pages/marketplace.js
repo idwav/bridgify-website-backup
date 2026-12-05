@@ -9,7 +9,11 @@
      and the store keeps its natural size. No zoom. */
 
   /* Round 2 · the hero lead folds so the store demo gets the rest of the screen. */
-  if (A.MQ.mobile.matches) A.fold($('#section-1 .block-copy > p.lead'), 4);
+  /* Owner, 5 Dec 2026: the hero works like the other held sections. The tag and title stay; the intro (open, no
+     Read more) and the buttons move up with the page and slide out under the title; the store arrives under the
+     title and is held a moment. */
+  { const demo = $('#section-1 .market-demo'), t = $('#section-1 .block-copy [data-copy-display]') || $('#section-1 .block-copy h1');
+    if (demo && t && A.MQ.mobile.matches) A.pin([demo], {steps: 2, per: .35, className: 'ad-mk-pin', title: t}); }
 
   /* 2 · Discovery to checkout: intro folds; the four-stage store fits a 420px budget. */
   A.fold($('#section-2 header > p'), 3);
@@ -36,19 +40,7 @@
 (() => {
   const A = window.BridgifyAdaptive; if (!A) return;
   const $ = (s, r = document) => r.querySelector(s);
-  /* Hero: the copy behind the rising store steps back (down to 94%, dimmer) by how much of it is covered. */
-  const copy = $('#section-1 .block-copy'), demo = $('#section-1 .market-demo');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  if (copy && demo) {
-    let raf = 0;
-    const paint = () => { raf = 0;
-      if (!A.MQ.mobile.matches || reduced.matches) { copy.style.removeProperty('scale'); copy.style.removeProperty('filter'); return; }
-      const c = copy.getBoundingClientRect(), d = demo.getBoundingClientRect();
-      const cov = Math.max(0, Math.min(1, (c.bottom - d.top) / c.height));
-      copy.style.setProperty('scale', String(1 - cov * .06)); copy.style.setProperty('filter', `brightness(${1 - cov * .5})`);
-    };
-    addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(paint); }, {passive: true}); paint();
-  }
   /* Live in 3 days: the timeline overlaps half of the store, whatever the store's height. */
   const store = $('#section-5 .launch-store');
   if (store) { const set = () => document.documentElement.style.setProperty('--ad-store-h', store.offsetHeight + 'px'); set();

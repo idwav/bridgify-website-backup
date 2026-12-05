@@ -8,6 +8,19 @@
   html body #marketplace-audiences:not(#x){min-height:calc(100svh - 64px)!important;display:flex!important;flex-direction:column!important;justify-content:center!important;box-sizing:border-box!important;padding-top:80px!important;padding-bottom:80px!important}
   /* 1 · Hero */
   html body #section-1:not(#x){padding-top:128px!important;padding-bottom:24px!important;min-height:100svh!important}
+  /* (5 Dec 2026, owner) Brand settings: one fixed place, the lower right corner of the store as on desktop; smaller
+     parts; it only fades in and out, and neither it nor the store tilts, lifts or changes size while it plays. */
+  html body #section-1 .market-demo :is(.market-window,.brand-settings):not(#x),html body #section-1 .market-demo.settings-open :is(.market-window,.brand-settings):not(#x){transform:none!important;animation:none!important;translate:none!important;scale:none!important;rotate:none!important}
+  html body #section-1 .market-demo .brand-settings:not(#x){left:auto!important;top:auto!important;right:20px!important;bottom:-16px!important;width:188px!important;padding:14px!important;border-radius:16px!important;opacity:1!important;visibility:visible!important;transition:none!important}
+  /* always open, as on desktop: the brand keeps changing in view */
+  html body #section-1 .brand-settings .settings-colors i:not(#x){transform:none!important;scale:none!important}
+  html body #section-1 .brand-settings .settings-heading:not(#x){font-size:13px!important;margin:0 0 10px!important}
+  html body #section-1 .brand-settings>small:not(#x){font-size:8px!important;margin:0 0 6px!important}
+  html body #section-1 .brand-settings .settings-name:not(#x){font-size:11px!important;padding:8px 10px!important;margin:0 0 12px!important;border-radius:10px!important}
+  html body #section-1 .brand-settings .settings-colors:not(#x){display:flex!important;justify-content:space-between!important;gap:0!important;padding:0 14px!important;margin:0 0 12px!important}
+  html body #section-1 .brand-settings .settings-colors i:not(#x){width:18px!important;height:18px!important}
+  html body #section-1 .brand-settings .settings-mode:not(#x){font-size:11px!important;margin:0 0 12px!important}
+  html body #section-1 .brand-settings .settings-apply:not(#x){font-size:11px!important;padding:9px 10px!important;margin:0!important;border-radius:10px!important}
   html body #section-1 .market-demo:not(#x){zoom:.86}
   html body #section-1 .market-demo .mp-weather:not(#x){border-radius:min(calc(var(--shape)/4 + 6px),18px)!important}
   /* 3 · Your brand, your markets, your currencies: settings in one row, a preview container of fixed size */

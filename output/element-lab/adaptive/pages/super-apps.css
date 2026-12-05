@@ -43,3 +43,40 @@
   html body #section-3 .ad-up-pin .up-story-phone:not(#ad-x){height:clamp(300px,calc(100svh - var(--ad-header-h) - 290px),520px)!important;overflow:hidden!important;zoom:1!important}
 }
 @media (max-width:599px) and (prefers-reduced-motion:reduce){ html body #section-1 .sc-hero-copy{position:static!important} }
+
+/* sc-hero-5dec · Super apps hero on phones (owner, 5 Dec 2026): kept title (see the page script). The copy is no longer
+   the old dimming sticky block: the pin holds the tag and title itself, and the phone has no ground of its own. */
+@media (max-width:599px){
+  html body #section-1.sc-consumer-hero:not(#ad-x):not(#ad-y){display:block!important;padding-top:calc(var(--ad-header-h) + 8px)!important}
+  html body #section-1 .sc-hero-copy:not(#ad-x):not(#ad-y){position:static;scale:1!important;filter:none!important;margin-bottom:0!important}
+  html body #section-1 .ad-sc-pin>.ad-pin-stage{background:transparent!important}
+  html body #section-1 .ad-sc-pin .sc-preview:not(#ad-x):not(#ad-y){margin-top:0!important;padding-top:0!important;padding-bottom:0!important;background:none!important}
+}
+
+/* sc-how-5dec · How to add tours and activities, phones (owner, 5 Dec 2026): the section takes one phone screen (under
+   the header) and its content sits in the middle; on a short phone it simply keeps its own height. */
+@media (max-width:599px){
+  html body section#section-2.sc-how:not(#ad-x):not(#ad-y){min-height:100svh!important;display:flex!important;flex-direction:column!important;justify-content:center!important;box-sizing:border-box!important}
+}
+
+/* up-kept-5dec · Connect experiences on phones (owner, 5 Dec 2026): tag and title stay; three steps in one row; the
+   chosen step's words keep one height; the phone is scaled to the screen (--up-z from the page script). */
+@media (max-width:599px){
+  html body #section-3 .ad-up-pin .ad-pin-stage:not(#ad-x){background:transparent!important;padding-block:0!important}
+  html body #section-3 .ad-up-pin .up-story-steps:not(#ad-x):not(#ad-y){display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:6px!important;overflow:visible!important;margin-inline:0!important;padding-inline:0!important;width:100%!important;height:auto!important}
+  html body #section-3 .ad-up-pin .up-story-steps>button:not(#ad-x):not(#ad-y){width:auto!important;min-width:0!important;height:48px!important;min-height:48px!important;padding:0 6px!important;white-space:normal!important;text-align:center!important;justify-content:center!important;line-height:1.2!important}
+  html body #section-3 .ad-up-pin .up-story-steps>button:not(#ad-x):not(#ad-y),html body #section-3 .ad-up-pin .up-story-steps>button:not(#ad-x) *{font-size:10.5px!important;letter-spacing:.06em!important}
+  html body #section-3 .ad-up-pin .up-story-copy:not(#ad-x):not(#ad-y){min-height:132px!important;margin-top:16px!important;box-sizing:border-box!important}
+  html body #section-3 .ad-up-pin .up-story-phone:not(#ad-x):not(#ad-y):not(#ad-z){height:540px!important;zoom:var(--up-z,1)!important;overflow:hidden!important}
+}
+
+/* up-rise-5dec · Connect experiences on phones (owner, 5 Dec 2026): the phone keeps the same gap under the words on
+   every step (it moves up on the short Mobility step, --up-rise from the page script) and the AIyelet line follows it
+   up. The three steps are the pills used on tablets: outlined, the chosen one filled. */
+@media (max-width:599px){
+  html body #section-3 .ad-up-pin .up-story-phone:not(#ad-x):not(#ad-y):not(#ad-z){translate:0 calc(var(--up-rise,0px) / var(--up-z,1) * -1);transition:translate .5s cubic-bezier(.45,0,.2,1)}
+  html body #section-3 .sc-foot:not(#ad-x){position:relative;top:calc(-12px - var(--up-foot-rise,0px));margin-bottom:calc(-12px - var(--up-foot-rise,0px))}
+  html body #section-3 .ad-up-pin .up-story-steps>button:not(#ad-x):not(#ad-y):not(#ad-z){border:1px solid #f6c8b555!important;border-radius:999px!important;background:#160e0b!important;color:#EEE9DE!important;padding:0 10px!important}
+  html body #section-3 .ad-up-pin .up-story-steps>button:is([aria-selected="true"],.is-active,.active):not(#ad-x):not(#ad-y):not(#ad-z){background:linear-gradient(105deg,#ff9862,#f46649)!important;border-color:transparent!important;color:#180F10!important;-webkit-text-fill-color:#180F10!important}
+  html body #section-3 .ad-up-pin .up-story-steps>button:is([aria-selected="true"],.is-active,.active):not(#ad-x)::before,html body #section-3 .ad-up-pin .up-story-steps>button:is([aria-selected="true"],.is-active,.active):not(#ad-x) *{color:#180F10!important;-webkit-text-fill-color:#180F10!important}
+}

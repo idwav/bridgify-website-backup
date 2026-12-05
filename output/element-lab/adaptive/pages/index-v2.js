@@ -246,9 +246,12 @@
     if (!sec || !hd || !h2 || !grid || !A.MQ.mobile.matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const hh = () => parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--ad-header-h')) || 52;
     const lt = e => { let y = 0; for (; e; e = e.offsetParent) y += e.offsetTop; return y; };
-    let stick = 0, nat = 0, keep = 0, raf = 0;
+    let stick = 0, nat = 0, rel = 0, keep = 0, raf = 0;
     const fit = () => { hd.style.removeProperty('position'); hd.style.removeProperty('top'); hd.style.removeProperty('transform');
       nat = lt(hd); keep = lt(h2) + h2.offsetHeight - nat; stick = Math.round(hh() + 8);
+      /* where the header sits inside its parent: its place on screen is read from the parent on every scroll, never from a
+         page offset stored at load (the hero above changes height after load) */
+      rel = nat - lt(hd.parentElement);
       const last = grid.lastElementChild, ok = last && innerHeight - (stick + keep + 16 + 36 + last.offsetHeight) >= 16;
       sec.style.setProperty('--pr-keep', ok ? (keep + 16) + 'px' : '0px'); sec.classList.toggle('ad-pr-keep', !!ok);
       /* the reveal leaves a transition on the guide: the move must follow the scroll at once, or the fade is measured late */
@@ -260,7 +263,7 @@
       const ex = Math.min(0, Math.round(grid.getBoundingClientRect().bottom - (lastTop + last.offsetHeight)));
       hd.style.transform = ''; if (ex) hd.style.transform = `translate3d(0,${Math.round(stick + ex - hd.getBoundingClientRect().top)}px,0)`;
       if (!guide) return;
-      const s = Math.max(0, Math.round(stick - (nat - scrollY)));
+      const s = Math.max(0, Math.round(stick - (hd.parentElement.getBoundingClientRect().top + rel)));
       if (s) guide.style.setProperty('translate', `0 ${-s}px`, 'important'); else guide.style.removeProperty('translate');
       const r = guide.getBoundingClientRect(), y = h2.getBoundingClientRect().bottom + 6 - r.top;
       if (y <= -28) { guide.style.removeProperty('mask-image'); guide.style.removeProperty('-webkit-mask-image'); guide.style.visibility = ''; return; }

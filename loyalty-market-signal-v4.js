@@ -15,7 +15,10 @@
     if (ph && tap && b2) { const P = ph.getBoundingClientRect(), r = b2.getBoundingClientRect(), z = parseFloat(getComputedStyle(ph.closest('.lm4-col')).getPropertyValue('--z')) || 1; tap.style.left = ((r.left - P.left + r.width * .5) / z) + 'px'; tap.style.top = ((r.top - P.top + r.height * .5) / z) + 'px'; }
   };
   addEventListener('resize', aim);
+  /* phones show one card at a time and drive the story card by card (mobile layer): stage.dataset.manual */
+  window.__lm4 = { set, count, aim, reset: k => { timers.forEach(clearTimeout); timers = []; cancelAnimationFrame(raf); stage.dataset.s = k || ''; n.textContent = '84,000'; } };
   function play() {
+    if (stage.dataset.manual) return;
     aim();
     timers.forEach(clearTimeout); timers = []; stage.dataset.s = ''; n.textContent = '84,000';
     at(500, () => set('site-move')); at(1700, () => set('site-click')); at(1900, () => set('site-done'));

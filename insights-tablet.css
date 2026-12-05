@@ -6,4 +6,12 @@
   html body main.blog-main .blog-filters:not(#x):not(#y){align-items:center!important}
   html body main.blog-main .blog-count:not(#x):not(#y){margin:0 0 24px!important}
   html body main.blog-main .blog-grid:not(#x):not(#y){zoom:.82}
+  /* (5 Dec 2026, owner) one section gap (80) between About and the list, not the block's own margin on top of it */
+  html body main.blog-main > .blog-about:not(#x):not(#y){margin-bottom:0!important}
+}
+/* (5 Dec 2026, owner) About the blog: no fade drawn over the text, on tablet and desktop */
+@media (min-width:600px){
+  html body .blog-main .blog-about>.brand-section-fade:not(#x){display:none!important}
+  html body .blog-main .blog-about:not(#x)::before,html body .blog-main .blog-about:not(#x)::after{content:none!important;display:none!important}
+  html body .blog-main .blog-about :is(h2,p):not(#x){opacity:1!important;-webkit-mask-image:none!important;mask-image:none!important}
 }

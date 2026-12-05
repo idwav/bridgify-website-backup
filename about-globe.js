@@ -43,10 +43,10 @@
   xc.forEach(c => { c.dataset.ox = c.style.left; c.dataset.oy = c.style.top; });
   // Phones get their own geometry: a taller stage, a bigger globe, three chips on each side. Wide screens keep the 696 x 294 stage.
   const layout = () => {
-    phone = matchMedia('(max-width:599px)').matches; tablet = !phone && matchMedia('(max-width:1023px)').matches; mode = 'side'; dome = phone; half = tablet;
-    mapEl.classList.toggle('hv-e', phone); mapEl.classList.toggle('hv-t', tablet);
+    phone = matchMedia('(max-width:599px)').matches; tablet = !phone && matchMedia('(max-width:1023px)').matches; mode = 'side'; dome = false; half = phone || tablet; /* (5 Dec 2026, owner) phones: the experiences leave the globe as cards, as on tablets */
+    mapEl.classList.toggle('hv-e', false); mapEl.classList.toggle('hv-t', half); mapEl.classList.toggle('hv-p', phone);
     // phones and tablets (portrait): the top half of the globe across the width, experiences ride its surface, all lines converge on one point that feeds Bridgify
-    if (phone) { W = Math.round(mapEl.clientWidth) || 342; R = Math.round(W / 2 - 6); cx = W / 2; cy = R + 14; H = cy + 4; cardW = cardH = 40; }
+    if (phone) { W = Math.round(mapEl.clientWidth) || 342; R = Math.round(W * .25); cx = W / 2; cy = R + 14; H = Math.max(cy + 4, 164); }
     else if (tablet) { W = Math.round(mapEl.clientWidth) || 770; R = Math.round(Math.min(W * .26, 205)); cx = W / 2; cy = R + 16; H = cy + 4; }
     else { W = 696; H = 294; R = 125; cx = W / 2; cy = H / 2; }
     mapEl.style.height = dome || half ? H + 'px' : '';
@@ -54,11 +54,11 @@
     S = R / 125;
     cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
-    if (pinEl) { pinEl.style.left = (cx / W * 100).toFixed(2) + '%'; pinEl.style.top = (dome || half ? cy / H * 100 : (cy + R) / H * 100).toFixed(2) + '%'; }
+    if (pinEl) { pinEl.style.left = (cx / W * 100).toFixed(2) + '%'; pinEl.style.top = (phone ? 100 : dome || half ? cy / H * 100 : (cy + R) / H * 100).toFixed(2) + '%'; }
     xc.forEach((c, k) => {
       c.style.width = c.style.height = ''; c.style.right = 'auto';
       if (dome) { c.style.left = '0px'; c.style.top = '0px'; c.style.width = cardW + 'px'; c.style.height = cardH + 'px'; return; }
-      if (half) { const col = k < 3 ? 0 : 1, row = k % 3; c.style.left = col ? (W - c.offsetWidth) + 'px' : '0px'; c.style.top = ([4, Math.round((H - 56) / 2), H - 56 - 8][row]) + 'px'; return; }
+      if (half) { const col = k < 3 ? 0 : 1, row = k % 3; c.style.left = col ? (W - c.offsetWidth) + 'px' : '0px'; const ch = phone ? 44 : 56; if (phone) { c.style.width = '112px'; c.style.height = ch + 'px'; c.style.left = col ? (W - 112) + 'px' : '0px'; } c.style.top = ([4, Math.round((H - ch) / 2), H - ch - (phone ? 4 : 8)][row]) + 'px'; return; }
       c.style.left = c.dataset.ox; c.style.top = c.dataset.oy;
     });
     flows.forEach((f, k) => {
