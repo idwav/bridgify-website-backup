@@ -1,7 +1,6 @@
 /* 3D-world hero of the homepage (index-v2.html).
    The site's own header and hero copy stay exactly as they are; a scroll-driven film runs behind them,
    ending on the White-Label store inside the phone. */
-html{scrollbar-gutter:stable}
 .hw-track{position:relative;height:470vh}
 /* reduce motion (hero-world.js adds .hw-still): one screen, the last frame with the store on, nothing to scroll through */
 .hw-track.hw-still{height:auto!important}

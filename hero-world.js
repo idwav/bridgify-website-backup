@@ -76,9 +76,11 @@
     // reduce motion: the last frame as a still, no film, no storm loop (its download is stopped too)
     track.classList.add("hw-still");
     take.preload = "none"; take.poster = END_IMG;
-    loop.pause(); loop.removeAttribute("autoplay"); loop.removeAttribute("src"); loop.load(); loop.style.display = "none";
+    loop.style.display = "none";   // its file is never requested (the page gives it as data-src)
     endImg = new Image(); endImg.onload = () => layout(); endImg.src = END_IMG;
   } else {
+    // the storm loop starts here rather than from the HTML, so a reduce-motion visit never downloads it
+    if (!loop.getAttribute("src") && loop.dataset.src) { loop.src = loop.dataset.src; loop.play().catch(() => {}); }
     take.preload = "auto";
     take.src = mobile() ? "assets/hero-world/take-m.mp4" : "assets/hero-world/take-d.mp4";
     take.load();
