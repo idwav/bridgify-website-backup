@@ -183,6 +183,19 @@ window.BridgifyRoles = {
    ]
   },
   {
+   "section": "#marketplace-activation",
+   "items": [
+    [
+     "label",
+     "div.act-inner > div.ma-eyebrow"
+    ],
+    [
+     "content",
+     "div.act-inner > div.act-body"
+    ]
+   ]
+  },
+  {
    "section": "#faq",
    "items": [
     [

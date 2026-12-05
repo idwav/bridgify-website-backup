@@ -15,13 +15,10 @@ Paths for images and fonts are relative to the repo root (see `<base>` in index.
 
 ## Files
 - `index.html`: the section's markup from the page source, with its wrappers and the SVG symbols it uses.
-- `animation.css`: every CSS rule from the site that can apply to this section (168 rules), with media queries,
+- `animation.css`: every CSS rule from the site that can apply to this section (241 rules), with media queries,
   keyframes and fonts. Values follow the site today; the design system tokens are the target values.
-- `scroll-entrances.js`: from `scroll-entrances.js`.
 - `enterprise-v2.js`: from `enterprise-v2.js`.
 - `wide__pages__index-v2.js`: from `wide/pages/index-v2.js`.
-- `brand-section-labels.js`: from `brand-section-labels.js`.
-- `brand-consistency.js`: from `brand-consistency.js`.
 - `mobile/`: from `mobile/load.js`.
 
 ## Using it in the new site

@@ -8,15 +8,13 @@ From the repo root: `python3 -m http.server`, then open `http://localhost:8000/d
 Paths for images and fonts are relative to the repo root (see `<base>` in index.html).
 
 ## What it does
-- Desktop: moves. Phone: still.
-- scroll-driven (pinned) on desktop.
+- Desktop: moves. Phone: moves.
+- scroll-driven (pinned) on desktop; phone: each chapter is one card with its own diagram, held in the middle of the screen; the next card rises over it; mission: glass on desktop, scroll steps on iPad, a held section with pills on phone (Idan, 5 Dec 2026).
 
 ## Files
 - `index.html`: the section's markup from the page source, with its wrappers and the SVG symbols it uses.
-- `animation.css`: every CSS rule from the site that can apply to this section (227 rules), with media queries,
+- `animation.css`: every CSS rule from the site that can apply to this section (285 rules), with media queries,
   keyframes and fonts. Values follow the site today; the design system tokens are the target values.
-- `brand-section-labels.js`: from `brand-section-labels.js`.
-- `brand-consistency.js`: from `brand-consistency.js`.
 - `brand-flow-motion.js`: from `brand-flow-motion.js`.
 - `about-motion.js`: from `about-motion.js`.
 - `mobile/`: from `mobile/load.js`.

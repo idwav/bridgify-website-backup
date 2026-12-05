@@ -37,20 +37,20 @@
       f.lo = p[0]; f.la = p[1]; f.ok = true; return;
     }
   };
-  const POOL = [['api-card-colosseum.jpg', 'Colosseum entry', 'Attraction'], ['hero-food.jpg', 'Rome food tour', 'Tour'], ['api-card-florence.jpg', 'Florence walk', 'Tour'], ['hero-sailing.jpg', 'Catamaran sail', 'Activity'], ['hero-santorini.jpg', 'Santorini sunset', 'Tour'], ['api-card-alps.jpg', 'Alpine hike', 'Activity'], ['api-card-maldives.jpg', 'Maldives snorkel', 'Activity'], ['louvre-cour-napoleon.jpg', 'Louvre entry', 'Attraction']];
+  const POOL = [['v2/08-colosseum-480.jpg', 'Colosseum entry', 'Attraction'], ['v2/30-rome-food-480.jpg', 'Rome food tour', 'Tour'], ['v2/09-florence-480.jpg', 'Florence walk', 'Tour'], ['v2/11-catamaran-480.jpg', 'Catamaran sail', 'Activity'], ['v2/13-santorini-480.jpg', 'Santorini sunset', 'Tour'], ['v2/10-alps-480.jpg', 'Alpine hike', 'Activity'], ['v2/15-maldives-960.jpg', 'Maldives snorkel', 'Activity'], ['v2/02-louvre-480.jpg', 'Louvre entry', 'Attraction']];
   POOL.forEach(e => { const i = new Image(); i.src = 'assets/' + e[0]; });
   const xc = [...document.querySelectorAll('.wm-xcard')];
   xc.forEach(c => { c.dataset.ox = c.style.left; c.dataset.oy = c.style.top; });
   // Phones get their own geometry: a taller stage, a bigger globe, three chips on each side. Wide screens keep the 696 x 294 stage.
   const layout = () => {
-    phone = matchMedia('(max-width:599px)').matches; tablet = !phone && matchMedia('(max-width:1023px)').matches; mode = 'side'; dome = phone; half = tablet;
-    mapEl.classList.toggle('hv-e', phone); mapEl.classList.toggle('hv-t', tablet);
+    phone = matchMedia('(max-width:599px)').matches; tablet = !phone && matchMedia('(max-width:1023px)').matches; mode = 'side'; dome = false; half = phone || tablet; /* (5 Dec 2026, owner) phones: the experiences leave the globe as cards, as on tablets */
+    mapEl.classList.toggle('hv-e', false); mapEl.classList.toggle('hv-t', half); mapEl.classList.toggle('hv-p', phone);
     // phones and tablets (portrait): the top half of the globe across the width, experiences ride its surface, all lines converge on one point that feeds Bridgify
-    if (phone) { W = Math.round(mapEl.clientWidth) || 342; R = Math.round(W / 2 - 6); cx = W / 2; cy = R + 14; H = cy + 4; cardW = cardH = 40; }
+    if (phone) { W = Math.round(mapEl.clientWidth) || 342; R = Math.round(W * .46); cx = W / 2; cy = R + 14; H = cy + 4; /* a wide half globe, as on tablets */ }
     else if (tablet) { W = Math.round(mapEl.clientWidth) || 770; R = Math.round(Math.min(W * .26, 205)); cx = W / 2; cy = R + 16; H = cy + 4; }
     else { W = 696; H = 294; R = 125; cx = W / 2; cy = H / 2; }
     mapEl.style.height = dome || half ? H + 'px' : '';
-    CYCLE = 9500; DRIFT = (dome ? .0016 : .0045) * 30 * (CYCLE / 1000) + .1;
+    CYCLE = phone ? 5600 : 9500; /* (5 Dec 2026, owner) phones: experiences open sooner and follow one another without a pause */ DRIFT = (dome ? .0016 : .0045) * 30 * (CYCLE / 1000) + .1;
     S = R / 125;
     cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
@@ -58,7 +58,7 @@
     xc.forEach((c, k) => {
       c.style.width = c.style.height = ''; c.style.right = 'auto';
       if (dome) { c.style.left = '0px'; c.style.top = '0px'; c.style.width = cardW + 'px'; c.style.height = cardH + 'px'; return; }
-      if (half) { const col = k < 3 ? 0 : 1, row = k % 3; c.style.left = col ? (W - c.offsetWidth) + 'px' : '0px'; c.style.top = ([4, Math.round((H - 56) / 2), H - 56 - 8][row]) + 'px'; return; }
+      if (half) { const col = k < 3 ? 0 : 1, row = k % 3; c.style.left = col ? (W - c.offsetWidth) + 'px' : '0px'; const ch = phone ? 50 : 56; if (phone) { c.style.width = '122px'; c.style.height = ch + 'px'; c.style.left = col ? (W - 122) + 'px' : '0px'; } c.style.top = ([4, Math.round((H - ch) / 2), H - ch - (phone ? 4 : 8)][row]) + 'px'; return; }
       c.style.left = c.dataset.ox; c.style.top = c.dataset.oy;
     });
     flows.forEach((f, k) => {
@@ -79,7 +79,7 @@
   // Order of one cycle: a dot on the globe lights up, a ripple leaves it, a line grows out of it and an experience opens at the end of the line.
   const flow = t => flows.forEach((f, k) => {
     if (f.off) { f.alpha = 0; f.base.style.opacity = 0; f.node.style.opacity = 0; f.head.style.opacity = 0; if (f.card) f.card.style.visibility = 'hidden'; return; }
-    const raw = t + 2400 + [0, 3100, 5400, 1700, 7300, 4200][k], cyc = Math.floor(raw / CYCLE), local = raw % CYCLE;
+    const raw = t + 2400 + (phone ? [0, 1900, 3700, 900, 4600, 2800] : [0, 3100, 5400, 1700, 7300, 4200])[k], cyc = Math.floor(raw / CYCLE), local = raw % CYCLE;
     if (cyc !== f.cyc) { f.cyc = cyc; pick(f); if (!reduced) setCard(f); }
     if (!f.ok) pick(f);
     if (!f.ok) { f.alpha = 0; f.base.style.opacity = 0; f.node.style.opacity = 0; f.head.style.opacity = 0; f.end.style.opacity = 0; if (f.card) f.card.style.visibility = 'hidden'; return; }
@@ -88,13 +88,13 @@
     f.base.setAttribute('d', d);
     const out = reduced ? 1 : clamp((CYCLE - local) / 500), live = s.cosc > .1 ? 1 : 0;
     f.alpha = reduced ? 1 : clamp(local / 300) * out * live;
-    const p = reduced ? 1 : Math.min(ease(clamp((local - 800) / 1000)), ease(clamp((CYCLE - 900 - local) / 900))), len = f.base.getTotalLength();
+    const p = reduced ? 1 : Math.min(ease(clamp((local - (phone ? 250 : 800)) / (phone ? 600 : 1000))), ease(clamp((CYCLE - 900 - local) / 900))), len = f.base.getTotalLength();
     f.base.style.strokeDasharray = len; f.base.style.strokeDashoffset = len * (1 - p);
     f.base.style.opacity = f.alpha * .55;
     f.node.setAttribute('cx', f.x); f.node.setAttribute('cy', f.y); f.node.setAttribute('r', (4.6 * Math.max(.8, S) * (reduced ? 1 : .8 + .4 * (.5 + .5 * Math.sin(t / 1800 * 2 * Math.PI + k)))).toFixed(2)); f.node.style.opacity = f.alpha;
     f.glow = reduced ? .4 : (local < 900 ? local / 900 : Math.max(.15, 1 - (local - 900) / 2600));
     const q = (local - 100) / 1500; f.ripple = reduced ? -1 : (q >= 0 && q < 1 ? q : -1);
-    if (f.card && !reduced) { const ca = ease(clamp((local - (dome ? 200 : 1500)) / (dome ? 400 : 500))) * clamp((CYCLE - 1400 - local) / 500) * (f.alpha > .2 ? 1 : 0); f.card.style.opacity = ca; f.card.style.visibility = ca > 0 ? 'visible' : 'hidden'; f.card.style.scale = (.92 + .08 * ca).toFixed(3); if (dome) f.card.style.transform = `translate(${(f.x - cardW / 2).toFixed(1)}px,${(f.y - cardH / 2).toFixed(1)}px)`; }
+    if (f.card && !reduced) { const ca = ease(clamp((local - (dome ? 200 : phone ? 700 : 1500)) / (dome ? 400 : phone ? 350 : 500))) * clamp((CYCLE - 1400 - local) / 500) * (f.alpha > .2 ? 1 : 0); f.card.style.opacity = ca; f.card.style.visibility = ca > 0 ? 'visible' : 'hidden'; f.card.style.scale = (.92 + .08 * ca).toFixed(3); if (dome) f.card.style.transform = `translate(${(f.x - cardW / 2).toFixed(1)}px,${(f.y - cardH / 2).toFixed(1)}px)`; }
     if (dome) { f.end.style.opacity = 0; f.node.style.opacity = 0; } else if (phone) { f.end.setAttribute('cx', f.sx); f.end.setAttribute('cy', f.sy); f.end.style.opacity = p > .97 && f.card ? f.card.style.opacity : 0; } else f.end.style.opacity = 0;
     if (reduced) { f.head.style.opacity = 0; return; }
     const hp = f.base.getPointAtLength(len * p); f.head.setAttribute('cx', hp.x); f.head.setAttribute('cy', hp.y); f.head.style.opacity = p > 0 && p < 1 && local < CYCLE / 2 ? f.alpha : 0;
@@ -151,9 +151,9 @@
     svg = document.createElementNS(NS, 'svg'); svg.setAttribute('class', 'wm-pflow'); svg.setAttribute('data-managed-contacts', ''); svg.setAttribute('viewBox', `0 0 ${o.width} ${o.height}`); svg.setAttribute('aria-hidden', 'true');
     const bus = (H.b + B[0].t) / 2, py = (P.t + P.b) / 2, ends = [];
     const defs = [
-      { d: Math.abs(P.x - H.x) < 2 ? `M${H.x} ${py}V${H.t}` : `M${P.x} ${py}V${(py + H.t) / 2}H${H.x}V${H.t}`, t0: 0, t1: .16, hit: () => hub },
-      ...[0, 1, 2].map(i => ({ d: `M${H.x} ${H.b}V${bus}H${B[i].x}V${B[i].t}`, t0: .22, t1: .42, hit: () => brands[i] })),
-      ...[0, 1, 2].map(i => ({ d: `M${B[i].x} ${B[i].b}V${B[i + 3].t}`, t0: .5, t1: .62, hit: () => brands[i + 3] }))
+      { d: Math.abs(P.x - H.x) < 2 ? `M${H.x} ${py}V${H.t}` : `M${P.x} ${py}V${(py + H.t) / 2}H${H.x}V${H.t}`, t0: 0, t1: .24, hit: () => hub },
+      ...[0, 1, 2].map(i => ({ d: `M${H.x} ${H.b}V${bus}H${B[i].x}V${B[i].t}`, t0: .3, t1: .6, hit: () => brands[i] })),
+      ...[0, 1, 2].map(i => ({ d: `M${B[i].x} ${B[i].b}V${B[i + 3].t}`, t0: .68, t1: .86, hit: () => brands[i + 3] }))
     ];
     // the lines are always drawn (connected all the time); only the light travelling along them animates
     segs = defs.map(df => {
@@ -164,7 +164,7 @@
     segs.forEach(s => { s.dot = document.createElementNS(NS, 'circle'); s.dot.setAttribute('r', 3); s.dot.style.opacity = 0; svg.append(s.dot); });
     wm.append(svg);
   };
-  const CYCLE = 8000;
+  const CYCLE = 3800; /* (5 Dec 2026, owner) the light keeps travelling, no idle part of the loop */
   const tick = t => {
     if (svg && on) {
       const u = reduced ? 1 : (t % CYCLE) / CYCLE;

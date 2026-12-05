@@ -9,15 +9,13 @@ Paths for images and fonts are relative to the repo root (see `<base>` in index.
 
 ## What it does
 - Desktop: moves. Phone: moves.
-- scroll-driven (pinned) on phone.
+- scroll-driven (pinned) on phone; phone: the hero is one held screen and the demo rises into the place of the intro and buttons; Redeem in the demo is not clickable (Idan, 5 Dec 2026).
 
 ## Files
 - `index.html`: the section's markup from the page source, with its wrappers and the SVG symbols it uses.
-- `animation.css`: every CSS rule from the site that can apply to this section (211 rules), with media queries,
+- `animation.css`: every CSS rule from the site that can apply to this section (233 rules), with media queries,
   keyframes and fonts. Values follow the site today; the design system tokens are the target values.
 - `loyalty-redemption-hero.js`: from `loyalty-redemption-hero.js`.
-- `brand-section-labels.js`: from `brand-section-labels.js`.
-- `brand-consistency.js`: from `brand-consistency.js`.
 - `brand-flow-motion.js`: from `brand-flow-motion.js`.
 - `loyalty-hero-polish.js`: from `loyalty-hero-polish.js`.
 - `loyalty-hero-motion.js`: from `loyalty-hero-motion.js`.

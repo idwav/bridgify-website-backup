@@ -351,6 +351,7 @@ def handoff_section():
     diffs = ''.join(f'<tr><th scope="row">{esc(d["what"])}</th><td>{esc(d["doc"])}</td><td>{esc(d["site"])}</td></tr>' for d in sd['items'])
     changes = ''.join(f'<li>{esc(x)}</li>' for x in HANDOFF.get('changes_5_dec_2026', []))
     return (f'<p class="lead">{esc(HANDOFF["copy"])}</p>'
+            + (f'<h3>Not on the site yet</h3><p class="lead">{esc(HANDOFF["pending"]["$description"])}</p><div class="tw"><table><thead><tr><th>What</th><th>Where</th></tr></thead><tbody>' + ''.join(f'<tr><td>{esc(x["what"])}</td><td><code>{esc(x["where"])}</code></td></tr>' for x in HANDOFF['pending']['items']) + '</tbody></table></div>' if HANDOFF.get('pending') and HANDOFF['pending']['items'] else '') +
             f'<h3>Where the site differs from the design system</h3><p class="lead">{esc(sd["$description"])}</p>'
             f'<div class="tw"><table><thead><tr><th>What</th><th>Design system (build this)</th><th>Live site today</th></tr></thead><tbody>{diffs}</tbody></table></div>'
             f'<h3>Open questions for the team</h3><ul class="plain qs">{qs}</ul>'

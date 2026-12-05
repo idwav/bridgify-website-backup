@@ -9,16 +9,14 @@ Paths for images and fonts are relative to the repo root (see `<base>` in index.
 
 ## What it does
 - Desktop: moves. Phone: moves.
-- scroll-driven (pinned) on phone.
+- scroll-driven (pinned) on phone; phone: the hero cards are of equal height and the hero is held as one screen, with the title kept above it (Idan, 4-6 Dec 2026).
 
 ## Files
 - `index.html`: the section's markup from the page source, with its wrappers and the SVG symbols it uses.
-- `animation.css`: every CSS rule from the site that can apply to this section (259 rules), with media queries,
+- `animation.css`: every CSS rule from the site that can apply to this section (288 rules), with media queries,
   keyframes and fonts. Values follow the site today; the design system tokens are the target values.
 - `airlines.js`: from `airlines.js`.
 - `airlines-journey-hero.js`: from `airlines-journey-hero.js`.
-- `brand-section-labels.js`: from `brand-section-labels.js`.
-- `brand-consistency.js`: from `brand-consistency.js`.
 - `brand-flow-motion.js`: from `brand-flow-motion.js`.
 - `airlines-polish.js`: from `airlines-polish.js`.
 - `mobile/`: from `mobile/load.js`.

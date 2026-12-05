@@ -76,7 +76,7 @@ window.BridgifyRoles = {
      "div.lu-layout > div.lu-panels"
     ],
     [
-     "content",
+     "foot",
      "div.lu-layout>div.ad-lu-exp"
     ]
    ]

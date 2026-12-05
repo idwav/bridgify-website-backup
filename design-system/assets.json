@@ -1,8 +1,8 @@
 {
  "$description": "Every file the 21 public pages load (network log at 1440 and 390, scrolled to the end; first made 21 Nov 2026, files added on 5 Dec 2026 are marked \"added\"), plus the icon set and logos. Paths are relative to the repo root. Files no longer loaded carry a \"status\" note.",
  "summary": {
-  "files": 103,
-  "images": 70,
+  "files": 105,
+  "images": 72,
   "vectors": 5,
   "fonts": 7,
   "external": 22,
@@ -319,6 +319,7 @@
    "format": "jpg",
    "kb": 53,
    "pages": [
+    "about-us",
     "airlines",
     "api",
     "hotels",
@@ -437,6 +438,7 @@
    "format": "jpg",
    "kb": 71,
    "pages": [
+    "about-us",
     "api",
     "demo",
     "developers",
@@ -466,6 +468,7 @@
    "format": "jpg",
    "kb": 73,
    "pages": [
+    "about-us",
     "developers",
     "index-v2",
     "travel-technology"
@@ -488,6 +491,7 @@
    "format": "jpg",
    "kb": 72,
    "pages": [
+    "about-us",
     "api",
     "index-v2",
     "travel-technology"
@@ -510,6 +514,7 @@
    "format": "jpg",
    "kb": 54,
    "pages": [
+    "about-us",
     "index-v2",
     "otas",
     "super-apps",
@@ -561,6 +566,7 @@
    "format": "jpg",
    "kb": 57,
    "pages": [
+    "about-us",
     "api",
     "index-v2",
     "loyalty-finance",
@@ -1032,7 +1038,8 @@
    "pages": [
     "about-us"
    ],
-   "added": "2026-12-05"
+   "added": "2026-12-05",
+   "status": "Not loaded by any page on 6 Dec 2026 (replaced); keep only for reference."
   },
   {
    "path": "assets/api-card-florence.jpg",
@@ -1042,7 +1049,8 @@
    "pages": [
     "about-us"
    ],
-   "added": "2026-12-05"
+   "added": "2026-12-05",
+   "status": "Not loaded by any page on 6 Dec 2026 (replaced); keep only for reference."
   },
   {
    "path": "assets/hero-sailing.jpg",
@@ -1052,7 +1060,8 @@
    "pages": [
     "about-us"
    ],
-   "added": "2026-12-05"
+   "added": "2026-12-05",
+   "status": "Not loaded by any page on 6 Dec 2026 (replaced); keep only for reference."
   },
   {
    "path": "assets/hero-santorini.jpg",
@@ -1086,7 +1095,8 @@
    "pages": [
     "about-us"
    ],
-   "added": "2026-12-05"
+   "added": "2026-12-05",
+   "status": "Not loaded by any page on 6 Dec 2026 (replaced); keep only for reference."
   },
   {
    "path": "assets/louvre-cour-napoleon.jpg",
@@ -1096,7 +1106,8 @@
    "pages": [
     "about-us"
    ],
-   "added": "2026-12-05"
+   "added": "2026-12-05",
+   "status": "Not loaded by any page on 6 Dec 2026 (replaced); keep only for reference."
   },
   {
    "path": "https://www.traveldailynews.com/wp-content/uploads/2026/05/HBX-Group-1-1200x580.jpg",
@@ -1198,6 +1209,26 @@
    ],
    "added": "2026-12-05",
    "note": "Homepage hero still frame, loaded only with prefers-reduced-motion."
+  },
+  {
+   "path": "assets/v2/30-rome-food-480.jpg",
+   "kind": "image",
+   "format": "jpg",
+   "pages": [
+    "about-us"
+   ],
+   "added": "2026-12-06",
+   "kb": 80
+  },
+  {
+   "path": "assets/v2/15-maldives-960.jpg",
+   "kind": "image",
+   "format": "jpg",
+   "pages": [
+    "about-us"
+   ],
+   "added": "2026-12-06",
+   "kb": 260
   }
  ],
  "icons": [

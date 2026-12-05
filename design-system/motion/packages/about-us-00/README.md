@@ -9,11 +9,11 @@ Paths for images and fonts are relative to the repo root (see `<base>` in index.
 
 ## What it does
 - Desktop: moves. Phone: moves.
-- JavaScript-driven loop; phone: the hero scene opens after the copy, in order: the 1M+ line, the map, the pins, Bridgify, the three partner tiles, the caption; a slowly turning dotted globe behind the scene (about-globe.js); land is a soft texture, no country is readable.
+- JavaScript-driven loop; phone: the hero scene opens after the copy, in order: the 1M+ line, the map, the pins, Bridgify, the three partner tiles, the caption; a slowly turning dotted globe behind the scene (about-globe.js); land is a soft texture, no country is readable; phone: the globe-and-cards scene with the title kept above, no facts row (Idan, 5 Dec 2026).
 
 ## Files
 - `index.html`: the section's markup from the page source, with its wrappers and the SVG symbols it uses.
-- `animation.css`: every CSS rule from the site that can apply to this section (216 rules), with media queries,
+- `animation.css`: every CSS rule from the site that can apply to this section (213 rules), with media queries,
   keyframes and fonts. Values follow the site today; the design system tokens are the target values.
 - `brand-flow-motion.js`: from `brand-flow-motion.js`.
 - `about-globe.js`: from `about-globe.js`.

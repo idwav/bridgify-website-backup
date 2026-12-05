@@ -3,7 +3,7 @@
   const root = document.querySelector('[data-cpp3]'); if (!root) return;
   const F = window.BridgifyFlow, NS = 'http://www.w3.org/2000/svg';
   const cells = [...root.querySelectorAll('.cpp3-cell')], hub = root.querySelector('[data-hub]'), partners = [...root.querySelectorAll('[data-partner]')];
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)'), wide = matchMedia('(min-width:1001px)');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)'), wide = matchMedia('(min-width:1001px), (min-width:600px) and (max-width:900px)');
   const mk = (tag, a, p) => { const e = document.createElementNS(NS, tag); Object.entries(a).forEach(([k, v]) => e.setAttribute(k, v)); p.append(e); return e; };
   let svg = null, runs = [];
   const CYCLE = 9200;
@@ -33,7 +33,7 @@
   if (reduced.matches || !F) { cells.forEach(c => c.classList.add('is-lit')); partners.forEach(p => p.classList.add('is-lit')); return; }
   F.run(root, elapsed => {
     const t = elapsed % CYCLE;
-    cells.forEach((c, i) => c.classList.toggle('is-lit', t >= 2700 + i * 700 + 1100 && t < 8200));
+    cells.forEach((c, i) => c.classList.toggle('is-lit', t >= 2700 + i * 700 + 1100 && t < 7600 + i * 450));
     let arrival = 0;
     runs.forEach(a => {
       a.dots.forEach((d, i) => { const u = (t - a.start - i * F.delay) / a.dur; if (u < 0 || u > 1) { d.setAttribute('opacity', 0); return; } const q = a.path.getPointAtLength(a.len * F.smooth(u)); d.setAttribute('cx', q.x); d.setAttribute('cy', q.y); d.setAttribute('opacity', Math.max(0, Math.min(1, u * 10, (1 - u) * 18)) * (1 - i * .065)); });

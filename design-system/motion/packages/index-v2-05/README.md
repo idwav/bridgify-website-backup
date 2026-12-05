@@ -9,7 +9,7 @@ Paths for images and fonts are relative to the repo root (see `<base>` in index.
 
 ## What it does
 - Desktop: moves. Phone: moves.
-- scroll-driven (pinned) on phone; CSS loop; entrance when it comes into view.
+- scroll-driven (pinned) on phone; CSS loop; entrance when it comes into view; phone: the text is open (no Read more); the tag and title stay while the cards rise (Idan, 5 Dec 2026).
 - CSS animation: transform · 0.5s · once · cubic-bezier(0.16, 1, 0.3, 1)
 - CSS animation: opacity · 0.3s · once · ease
 - CSS animation: opacity · 0.9s · once · cubic-bezier(0.22, 1, 0.36, 1)
@@ -17,17 +17,14 @@ Paths for images and fonts are relative to the repo root (see `<base>` in index.
 
 ## Files
 - `index.html`: the section's markup from the page source, with its wrappers and the SVG symbols it uses.
-- `animation.css`: every CSS rule from the site that can apply to this section (220 rules), with media queries,
+- `animation.css`: every CSS rule from the site that can apply to this section (257 rules), with media queries,
   keyframes and fonts. Values follow the site today; the design system tokens are the target values.
-- `scroll-entrances.js`: from `scroll-entrances.js`.
 - `homepage-v2.js`: from `homepage-v2.js`.
 - `hero-funnel-v2.js`: from `hero-funnel-v2.js`.
 - `home-products-v2.js`: from `home-products-v2.js`.
 - `home-why-v2.js`: from `home-why-v2.js`.
 - `home-cta-v2.js`: from `home-cta-v2.js`.
 - `wide__pages__index-v2.js`: from `wide/pages/index-v2.js`.
-- `brand-section-labels.js`: from `brand-section-labels.js`.
-- `brand-consistency.js`: from `brand-consistency.js`.
 - `mobile/`: from `mobile/load.js`.
 
 ## Using it in the new site

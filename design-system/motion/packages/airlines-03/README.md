@@ -9,17 +9,15 @@ Paths for images and fonts are relative to the repo root (see `<base>` in index.
 
 ## What it does
 - Desktop: moves. Phone: moves.
-- scroll-driven (pinned) on phone; entrance when it comes into view.
+- scroll-driven (pinned) on phone; entrance when it comes into view; Earn beyond the flight: the panels match in size (Idan, 5 Dec 2026).
 - CSS animation: transform · 0.5s · once · cubic-bezier(0.16, 1, 0.3, 1)
 - CSS animation: opacity · 0.3s · once · ease
 
 ## Files
 - `index.html`: the section's markup from the page source, with its wrappers and the SVG symbols it uses.
-- `animation.css`: every CSS rule from the site that can apply to this section (251 rules), with media queries,
+- `animation.css`: every CSS rule from the site that can apply to this section (300 rules), with media queries,
   keyframes and fonts. Values follow the site today; the design system tokens are the target values.
 - `airlines.js`: from `airlines.js`.
-- `brand-section-labels.js`: from `brand-section-labels.js`.
-- `brand-consistency.js`: from `brand-consistency.js`.
 - `brand-flow-motion.js`: from `brand-flow-motion.js`.
 - `airlines-polish.js`: from `airlines-polish.js`.
 - `airlines-phone-hero.js`: from `airlines-phone-hero.js`.

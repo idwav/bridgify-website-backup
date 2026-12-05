@@ -41,17 +41,22 @@
       const probe = document.createElement('div');
       probe.style.cssText = 'position:fixed;top:0;left:0;width:0;height:100svh;visibility:hidden;pointer-events:none';
       document.body.append(probe);
-      const H = () => (probe.offsetHeight || innerHeight) - head() - 24;
+      /* the step row starts 32px under the header bar (owner, 4 Dec 2026: it sat 4px under the bar, too close when the
+         bar is showing), and the stage ends 16px above the bottom of the screen */
+      /* Owner, 5 Dec 2026: the tag and title stay above the held block, so the block is the screen minus the header,
+         the title's block, 16px under it and 24px at the bottom. */
+      const wyHead = document.querySelector('#why-bridgify .wy-head');
+      const TOP = 32, H = () => (probe.offsetHeight || innerHeight) - head() - 8 - (wyHead ? wyHead.offsetHeight : 0) - 16 - 24;
       const FRAME = ['border', 'border-radius', 'background-image', 'background-color', 'box-shadow'];
       const visuals = steps.map(s => $('.wy-visual', s)), stages = visuals.map(v => v && $('.hm-stage', v));
       const copies = steps.map(s => $('.wy-copy', s));
-      let lines = [], measured = false;
+      let lines = [], measured = false, frameH = 0;
       const unframe = () => visuals.forEach((v, i) => {
         if (!v) return; const st = stages[i];
         FRAME.concat(['height', 'display', 'align-items', 'justify-content']).forEach(k => v.style.removeProperty(k));
-        if (copies[i]) copies[i].style.removeProperty('padding-bottom');
+        if (copies[i]) { copies[i].style.removeProperty('padding-bottom'); copies[i].style.removeProperty('margin-bottom'); }
         if (st) {
-          st.classList.remove('ad-wy-bare'); ['scale', 'translate', 'flex'].forEach(k => st.style.removeProperty(k));
+          st.classList.remove('ad-wy-bare'); ['scale', 'translate', 'flex', 'width', 'max-width'].forEach(k => st.style.removeProperty(k)); delete st.dataset.adWide;
           if ('adMt' in st.dataset) { st.style.removeProperty('margin-top'); if (st.dataset.adMt) st.style.setProperty('margin-top', st.dataset.adMt, 'important'); delete st.dataset.adMt; }
         }
         delete v.dataset.adFramed;
@@ -71,10 +76,16 @@
         steps.forEach((s, i) => {
           steps.forEach((t, j) => t.style.setProperty('display', j === i ? 'block' : 'none', 'important'));
           const kids = copies[i] ? [...copies[i].children].filter(e => e.offsetHeight) : [];
-          off[i] = kids.length ? Math.max(...kids.map(e => Y(e) + e.offsetHeight)) - Y(body) : 0;
+          /* the bottom the eye sees (owner, 4 Dec 2026: the gap over the frame looked much larger than 24): a link's
+             44px tap area and the half-leading under a text line do not count */
+          const seen = e => { const g = getComputedStyle(e), fs = parseFloat(g.fontSize) || 16, lh = parseFloat(g.lineHeight) || fs * 1.4;
+            return Y(e) + e.offsetHeight - Math.max(0, ((e.matches('a') ? e.offsetHeight : lh) - fs * 1.2) / 2); };
+          off[i] = kids.length ? Math.max(...kids.map(seen)) - Y(body) : 0;
         });
         steps.forEach(t => t.style.removeProperty('display'));
         lines = off.map(o => o + GAP); measured = true;
+        /* one frame size for all four steps (owner, 4 Dec 2026): the room under the longest text */
+        frameH = Math.floor(Math.min(...lines.map(l => body.offsetHeight - 8 - l)));
       };
       const fitStep = () => {
         const on = p && p.wrap.classList.contains('is-on');
@@ -94,12 +105,16 @@
         /* the spacing script re-applies its own inline gaps on every resize (Safari's toolbar sends one while it moves):
            put the text gap and the diagram's zero margin back first */
         textGap(); stages.forEach(x => x && x.classList.contains('ad-wy-bare') && x.style.setProperty('margin-top', '0px', 'important'));
+        if (c) c.style.setProperty('margin-bottom', '0px', 'important');
         if (c) for (let n = 0; n < 3; n++) { /* move the frame to the shared line (margins may stop collapsing: repeat) */
           const cur = parseFloat(c.style.paddingBottom) || 0, gap = lines[i] - (Y(v) - Y(body));
           if (Math.abs(gap) <= .5) break;
           c.style.setProperty('padding-bottom', Math.max(0, cur + gap) + 'px', 'important');
+          if (cur + gap < 0) c.style.setProperty('margin-bottom', (cur + gap) + 'px', 'important');
         }
-        const h = Math.floor(Y(body) + body.offsetHeight - 8 - Y(v));
+        /* every frame runs from 24px under its own text to the stage's bottom line (owner, 4 Dec 2026: Aggregate's size is
+           the right one; the others were held to one shorter size and can be as large) */
+        const h = Math.max(120, Math.floor(Y(body) + body.offsetHeight - 8 - Y(v)));
         v.style.setProperty('height', h + 'px', 'important');
         v.style.setProperty('display', 'flex', 'important'); v.style.setProperty('align-items', 'flex-start', 'important');
         v.style.setProperty('justify-content', 'center', 'important');
@@ -114,15 +129,23 @@
         hi = (hi - sr.top) / k0; lo = (lo - sr.top) / k0; le = (le - sr.left) / k0; ri = (ri - sr.left) / k0;
         const natH = lo - hi, natW = ri - le, room = h - 2 - PAD * 2, wroom = v.clientWidth - PAD * 4;
         const k = Math.min(1.6, room / natH, wroom / natW);
+        /* Aggregate (owner, 5 Dec 2026): its list is tall and narrow, so fitting it by height left empty sides. It is
+           laid out wider instead (rows stretch, heights stay), so that at the fitted scale it fills the frame's width. */
+        if (st.classList.contains('ag') && !st.dataset.adWide && k < wroom / natW - .03) {
+          st.dataset.adWide = '1'; st.style.setProperty('max-width', 'none', 'important');
+          st.style.setProperty('width', Math.floor(st.offsetWidth * (wroom / natW) / k) + 'px', 'important');
+          requestAnimationFrame(fitStep); return;
+        }
         st.style.setProperty('scale', k.toFixed(3), 'important');
         /* the stage scales from its top centre; move it so the content's box lands centred in the frame */
         const dy = (h - 2 - natH * k) / 2 - hi * k;
-        const cx = (le + ri) / 2, sw = st.offsetWidth, dx = (v.clientWidth / 2 - sw / 2) - (cx - sw / 2) * k;
+        const cx = (le + ri) / 2, sw = st.offsetWidth, dx = (st.dataset.adWide ? 0 : v.clientWidth / 2 - sw / 2) - (cx - sw / 2) * k; /* a widened stage is already centred by the frame */
         st.style.setProperty('translate', dx.toFixed(1) + 'px ' + dy.toFixed(1) + 'px', 'important');
         /* diagrams finish their entrance and fill in (Personalize adds lines to its cards): fit again as they settle */
         if (!fitStep.again) {
           (fitStep.t || []).forEach(clearTimeout);
-          fitStep.t = [700, 1800, 3600].map(ms => setTimeout(() => { fitStep.again = 1; fitStep(); fitStep.again = 0; }, ms));
+          /* the text lines are measured again each time: the first measure can run before the step row has its final height */
+          fitStep.t = [700, 1800, 3600].map(ms => setTimeout(() => { fitStep.again = 1; measured = false; fitStep(); fitStep.again = 0; }, ms));
         }
       };
       /* The frames inside the four diagrams take the site's 30% frame too (owner, 22 Nov 2026): the light line and the
@@ -145,7 +168,7 @@
       });
       let scrollStep = 0, p = null;
       body.style.setProperty('--wy-stage-h', H() + 'px');
-      p = A.pin([body], {steps: tabs.length, per: .5, className: 'ad-wy-pin', vh: () => probe.offsetHeight || innerHeight, onStep: i => {
+      p = A.pin([body], {steps: tabs.length, per: .5, className: 'ad-wy-pin', title: document.querySelector('#why-bridgify .wy-title'), top: () => head() + TOP, vh: () => probe.offsetHeight || innerHeight, onStep: i => {
         scrollStep = i; tabs[i].click(); fitStep();
       }});
       if (p) {
@@ -216,7 +239,41 @@
 
   /* 6 · Products: the guide shows three lines, then a "Read more +" link under it — the same control the
      problem section already uses — so it is clear the text continues and where to tap. */
-  A.fold($('#products .pr-guide'), 3);
+  /* Three products (owner, 5 Dec 2026): the guide text is open (no Read more). While the three cards rise over one
+     another, the tag and title stay on screen above them; the guide moves up with the page and slides out under the
+     title; at the end the title leaves with the last card. */
+  (() => { const sec = $('#products'), hd = $('#products .pr-head'), h2 = $('#products .pr-head h2'), guide = $('#products .pr-guide'), grid = $('#products .pr-grid');
+    if (!sec || !hd || !h2 || !grid || !A.MQ.mobile.matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const hh = () => parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--ad-header-h')) || 52;
+    const lt = e => { let y = 0; for (; e; e = e.offsetParent) y += e.offsetTop; return y; };
+    let stick = 0, nat = 0, rel = 0, keep = 0, raf = 0;
+    const fit = () => { hd.style.removeProperty('position'); hd.style.removeProperty('top'); hd.style.removeProperty('transform');
+      nat = lt(hd); keep = lt(h2) + h2.offsetHeight - nat; stick = Math.round(hh() + 8);
+      /* where the header sits inside its parent: its place on screen is read from the parent on every scroll, never from a
+         page offset stored at load (the hero above changes height after load) */
+      rel = nat - lt(hd.parentElement);
+      const last = grid.lastElementChild, ok = last && innerHeight - (stick + keep + 16 + 36 + last.offsetHeight) >= 16;
+      sec.style.setProperty('--pr-keep', ok ? (keep + 16) + 'px' : '0px'); sec.classList.toggle('ad-pr-keep', !!ok);
+      /* the reveal leaves a transition on the guide: the move must follow the scroll at once, or the fade is measured late */
+      if (guide) guide.style.setProperty('transition', 'none', 'important');
+      if (ok) { hd.style.setProperty('position', 'sticky', 'important'); hd.style.setProperty('top', stick + 'px', 'important'); } tick(); };
+    const tick = () => { raf = 0; if (!sec.classList.contains('ad-pr-keep')) { if (guide) ['translate', 'mask-image', '-webkit-mask-image', 'visibility'].forEach(k => guide.style.removeProperty(k)); return; }
+      const last = grid.lastElementChild, lastTop = parseFloat(getComputedStyle(last).top) || 0;
+      /* at the end the title leaves exactly with the last card (the header's own sticky lets go earlier) */
+      const ex = Math.min(0, Math.round(grid.getBoundingClientRect().bottom - (lastTop + last.offsetHeight)));
+      hd.style.transform = ''; if (ex) hd.style.transform = `translate3d(0,${Math.round(stick + ex - hd.getBoundingClientRect().top)}px,0)`;
+      if (!guide) return;
+      const s = Math.max(0, Math.round(stick - (hd.parentElement.getBoundingClientRect().top + rel)));
+      if (s) guide.style.setProperty('translate', `0 ${-s}px`, 'important'); else guide.style.removeProperty('translate');
+      const r = guide.getBoundingClientRect(), y = h2.getBoundingClientRect().bottom + 6 - r.top;
+      if (y <= -28) { guide.style.removeProperty('mask-image'); guide.style.removeProperty('-webkit-mask-image'); guide.style.visibility = ''; return; }
+      if (y >= r.height) { guide.style.visibility = 'hidden'; return; }
+      const m = `linear-gradient(to bottom,transparent ${Math.round(y)}px,#000 ${Math.round(y) + 28}px)`;
+      guide.style.visibility = ''; guide.style.setProperty('-webkit-mask-image', m, 'important'); guide.style.setProperty('mask-image', m, 'important'); };
+    addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(tick); }, {passive: true});
+    addEventListener('resize', fit); addEventListener('load', () => setTimeout(fit, 80)); [300, 1200].forEach(ms => setTimeout(fit, ms));
+    if (window.ResizeObserver) new ResizeObserver(() => requestAnimationFrame(fit)).observe(hd);
+    fit(); })();
 })();
 
 /* Who it's for (mobile): the six icons are drawn at different sizes inside the same 72×72 box, so the gap to the text

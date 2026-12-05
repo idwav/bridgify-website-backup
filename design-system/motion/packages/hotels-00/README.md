@@ -9,16 +9,14 @@ Paths for images and fonts are relative to the repo root (see `<base>` in index.
 
 ## What it does
 - Desktop: moves. Phone: moves.
-- scroll-driven (pinned) on phone; CSS loop.
+- scroll-driven (pinned) on phone; CSS loop; the hero map is a street map with the routes on the roads; on phones the hero is one held screen and the map cycles on its own (Idan, 5 Dec 2026).
 - CSS animation: brand-coral-flow · 5s · loops · linear
 - CSS animation: hm-travel · 3.8s · loops · linear
 
 ## Files
 - `index.html`: the section's markup from the page source, with its wrappers and the SVG symbols it uses.
-- `animation.css`: every CSS rule from the site that can apply to this section (316 rules), with media queries,
+- `animation.css`: every CSS rule from the site that can apply to this section (420 rules), with media queries,
   keyframes and fonts. Values follow the site today; the design system tokens are the target values.
-- `brand-section-labels.js`: from `brand-section-labels.js`.
-- `brand-consistency.js`: from `brand-consistency.js`.
 - `brand-flow-motion.js`: from `brand-flow-motion.js`.
 - `hotels-polish.js`: from `hotels-polish.js`.
 - `hotels-mail-hero.js`: from `hotels-mail-hero.js`.

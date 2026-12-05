@@ -79,7 +79,7 @@
       out.addEventListener('finish', () => { previous.hidden = previous.dataset.phonePanel !== active; phoneAnimations.delete(out); });
     } else previous.hidden = true;
     if (incoming) { phoneAnimations.add(incoming); incoming.addEventListener('finish', () => phoneAnimations.delete(incoming)); }
-    document.querySelector('.al-phone').dataset.touchpoint = key;
+    document.querySelector('.al-phone').dataset.touchpoint = (next && next.dataset.surface) || key;
   }
   tabs.forEach((tab, index) => {
     tab.addEventListener('click', () => selectTouchpoint(tab.dataset.touchpoint));
@@ -101,7 +101,7 @@
     let height = 0;
     panels.forEach(panel => {
       const clone = phone.cloneNode(true);
-      clone.dataset.touchpoint = panel.dataset.phonePanel;
+      clone.dataset.touchpoint = panel.dataset.surface || panel.dataset.phonePanel;
       clone.removeAttribute('id');
       clone.querySelectorAll('[id]').forEach(node => node.removeAttribute('id'));
       clone.style.cssText = `position:absolute;visibility:hidden;pointer-events:none;width:${phone.getBoundingClientRect().width}px;height:auto;transition:none`;

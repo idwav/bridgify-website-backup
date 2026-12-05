@@ -34,9 +34,10 @@
     slot.classList.toggle('is-on', t >= 5.1);
   };
   const snap = () => { root.classList.add('cj-snap'); apply(); void root.offsetWidth; requestAnimationFrame(() => requestAnimationFrame(() => root.classList.remove('cj-snap'))); };
-  const pinMQ = matchMedia('(min-width:1024px) and (min-height:640px) and (prefers-reduced-motion: no-preference)'), sec = root.closest('section');
+  const pinMQ = matchMedia('(min-width:600px) and (min-height:640px) and (prefers-reduced-motion: no-preference)') /* 5 Dec 2026, owner: iPad upright is held and scroll-played too */, sec = root.closest('section');
   const pinned = () => pinMQ.matches && !reduce;
-  const live = () => playing && visible && !reduce && !document.hidden && !pinned();
+  let ext = false; /* driven from outside (the phone layer's scroll hold) */
+  const live = () => playing && visible && !reduce && !document.hidden && !pinned() && !ext;
   const frame = now => {
     raf = 0; if (!live()) return;
     t += Math.min((now - last) / 1000, .1); last = now;
@@ -69,6 +70,11 @@
     if (p > .9) maxP = 1; if (p < .12 && maxP) { maxP = 0; setBrand(brand + 1); snap(); }
     const nt = p * DUR; if (Math.abs(nt - t) > .001) { t = nt; apply(); }
   };
+  /* (5 Dec 2026) phones: the held section passes its scroll progress (0-1) here; same rules as the pinned desktop story */
+  let extMax = 0;
+  window.BridgifyCJ = {drive(p) { if (reduce) return; if (!ext) { ext = true; cancelAnimationFrame(raf); raf = 0; root.classList.remove('is-paused'); }
+    p = Math.min(.999, Math.max(0, p)); if (p > .9) extMax = 1; if (p < .05 && extMax) { extMax = 0; setBrand(brand + 1); snap(); }
+    const nt = p * DUR; if (Math.abs(nt - t) > .001) { t = nt; apply(); } }};
   addEventListener('scroll', onScroll, {passive: true});
   addEventListener('resize', () => { place(); onScroll(); sync(); });
   pinMQ.addEventListener('change', () => { place(); onScroll(); sync(); });

@@ -9,15 +9,13 @@ Paths for images and fonts are relative to the repo root (see `<base>` in index.
 
 ## What it does
 - Desktop: moves. Phone: moves.
-- scroll-driven (pinned) on desktop; scroll-driven (pinned) on phone.
+- scroll-driven (pinned) on desktop; scroll-driven (pinned) on phone; iPad: scroll steps; phone: the title is kept above, with pills (Idan, 5 Dec 2026).
 
 ## Files
 - `index.html`: the section's markup from the page source, with its wrappers and the SVG symbols it uses.
-- `animation.css`: every CSS rule from the site that can apply to this section (263 rules), with media queries,
+- `animation.css`: every CSS rule from the site that can apply to this section (301 rules), with media queries,
   keyframes and fonts. Values follow the site today; the design system tokens are the target values.
 - `brand-flow-motion.js`: from `brand-flow-motion.js`.
-- `brand-section-labels.js`: from `brand-section-labels.js`.
-- `brand-consistency.js`: from `brand-consistency.js`.
 - `super-apps-planning.js`: from `super-apps-planning.js`.
 - `scroll-entrances.js`: from `scroll-entrances.js`.
 - `mobile/`: from `mobile/load.js`.
