@@ -70,7 +70,7 @@ def card(it):
     links = f'<a href="{esc(rel(p))}" download>{esc(os.path.splitext(p)[1][1:].upper() or "file")}</a>'
     if it.get('png') and it['png'] != p:
         links = f'<a href="{esc(rel(it["png"]))}" download>Image</a> <a href="{esc(rel(p))}" download>SVG layer</a>'
-    return (f'<figure class="it k-{k}" data-kind="{k}" data-pages="{esc(" ".join(it["pages"]))}"><div class="pv{" light" if k == "icon" else ""}">{prev}</div>'
+    return (f'<figure class="it k-{k}" data-kind="{k}" data-pages="{esc(" ".join(it["pages"]))}"><div class="pv">{prev}</div>'
             f'<figcaption><b>{esc(name)}</b><span class="m">{esc(meta)}</span>{("<span class=n>" + esc(it["note"]) + "</span>") if it.get("note") else ""}'
             f'<span class="dl">{links}</span><code>{esc(p)}</code></figcaption></figure>')
 

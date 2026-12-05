@@ -411,6 +411,7 @@ section.ch{{border-top:1px solid var(--line);padding-top:48px;margin-top:64px;sc
 .lead{{max-width:68ch;margin:0 0 20px}}
 .meta{{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 0}}
 .pill{{border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:13px;color:var(--muted)}}
+.howto{{margin:32px 0;padding:24px 28px;border:1px solid rgba(246,200,181,.35);border-radius:16px}}.howto h2{{margin:0 0 12px;font-size:24px}}.howto ol{{margin:0;padding-left:20px;display:grid;gap:8px}}.howto li{{color:#D7C9BD}}.howto b{{color:#EEE9DE}}
 .status-grid{{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px;margin-top:32px}}
 .st{{border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:4px}}
 .st b{{font:300 20px/1.3 var(--display);color:var(--fg)}}
@@ -567,14 +568,23 @@ ul.qs li{{margin-bottom:4px}}
   <p class="lead">The reference for building bridgify.io. Every colour, type style and spacing value the site uses is named here once, with its value on desktop, tablet and phone. The live site is the reference for behaviour and motion; where the site and this guide differ, this guide wins.</p>
   <p class="lead">Every value comes from <code>tokens.json</code>. Import it, or use <code>tokens.css</code>, instead of copying values from the pages.</p>
   <div class="meta"><span class="pill">Version {T['meta']['version']}</span><span class="pill">{T['meta']['date']}</span><span class="pill">Values marked <span class="prov">provisional</span> are decided in a later chapter</span></div>
+  <div class="howto"><h2>How to build from this guide</h2><ol>
+    <li><b>Foundations first.</b> Load <code>tokens.css</code> (or <code>tokens.json</code>): colours, type, spacing, grid, radius, glass. Never copy a value from the live pages; where the site differs, this guide wins (Build notes, "Where the site differs").</li>
+    <li><b>Components.</b> Build the {len([k for k in T['component'] if not k.startswith('$')])} components in <a href="#components">Components</a> (buttons, links, chips, cards, stepper, tabs, FAQ, icons) on top of the tokens.</li>
+    <li><b>Section patterns.</b> Every section of every page is one of {len([k for k in T['pattern'] if not k.startswith('$')])} layouts (<a href="#patterns">Patterns</a>): how it sits on the grid on desktop, tablet and phone. Build each layout once as a template.</li>
+    <li><b>Pages.</b> <a href="#pages">Pages</a> lists every page section by section: which pattern it uses, with today's screenshot at 1440 and 390. Copy comes from the live page (Copy v4).</li>
+    <li><b>Animations and demos.</b> <a href="#motion">Motion</a> lists every animated section. Each has a standalone package in <code>motion/packages/&lt;id&gt;/</code>: its markup, the CSS that applies to it, its scripts and a README. Run it alone, then port it into your component.</li>
+    <li><b>Files.</b> Every image, film, logo, font, icon and page illustration is in the <a href="library.html">Library</a>, ready to download; <code>python3 design-system/library.py --export &lt;folder&gt;</code> copies them all into one folder.</li>
+    <li><b>Done means</b> every check in <a href="#acceptance">Acceptance</a> passes at every width.</li>
+  </ol></div>
   <div class="status-grid">
     <div class="st done"><b>Foundations</b><span>Ready: grid, color, type, spacing</span></div>
     <div class="st done"><b>Components</b><span>Ready: buttons, links, chips, cards, stepper, tabs, FAQ, icons</span></div>
-    <div class="st done"><b>Patterns</b><span>Ready: 15 section types on desktop, tablet and phone</span></div>
-    <div class="st done"><b>Pages</b><span>Ready: 16 pages, 107 sections mapped to patterns</span></div>
-    <div class="st done"><b>Motion</b><span>Ready: 57 animations with their code and a viewer</span></div>
-    <div class="st done"><b>Assets</b><span>Ready: images, icons, logos, fonts</span></div>
-    <div class="st done"><b>Build notes and acceptance</b><span>Ready: SEO, routes, forms, checks; 7 open questions</span></div>
+    <div class="st done"><b>Patterns</b><span>Ready: {len([k for k in T['pattern'] if not k.startswith('$')])} section types on desktop, tablet and phone</span></div>
+    <div class="st done"><b>Pages</b><span>Ready: {len(PAGES['pages'])} pages, {sum(len(v['sections']) for v in PAGES['pages'].values())} sections mapped to patterns</span></div>
+    <div class="st done"><b>Motion</b><span>Ready: {len(MOTION['items'])} animations, each with its code and a standalone package</span></div>
+    <div class="st done"><b>Assets</b><span>Ready: images, films, icons, logos, fonts, page illustrations (<a href="library.html">library</a>)</span></div>
+    <div class="st done"><b>Build notes and acceptance</b><span>Ready: SEO, routes, forms, checks; {len(HANDOFF['open_questions'])} open questions</span></div>
   </div>
 </section>
 
