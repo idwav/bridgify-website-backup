@@ -4,9 +4,11 @@
 // wire (coral line, ring contacts, a light dot) runs along the route to the current attraction.
 const stage=root.querySelector('.hm-map-stage'),hotel=root.querySelector('.hm-hotel-pin');
 if(stage&&hotel){const NS='http://www.w3.org/2000/svg',mk=(t,a,par)=>{const e=document.createElementNS(NS,t);Object.entries(a).forEach(([k,v])=>e.setAttribute(k,v));if(par)par.append(e);return e};
-const ROADS=[[[-40,165],[320,95],[630,125],[1040,40]],[[60,0],[120,200],[270,450]],[[350,-20],[330,180],[460,440]],[[650,-20],[570,230],[660,440]],[[920,-20],[780,160],[850,440]],[[0,405],[330,360],[620,400],[1000,330]]];
-const svg=mk('svg',{class:'hm-wire','data-wire-contacts':'off','aria-hidden':'true'},stage),routesG=mk('g',{},svg),path=mk('path',{fill:'none',stroke:'#f46649','stroke-width':1.6,'stroke-linecap':'round','stroke-linejoin':'round',opacity:.9},svg),r1=mk('circle',{r:3.5,fill:'#eee9de',stroke:'#f46649','stroke-width':1.2},svg),r2=mk('circle',{r:3.5,fill:'#eee9de',stroke:'#f46649','stroke-width':1.2},svg),dot=mk('circle',{r:3,fill:'#fff8f1',stroke:'#f46649','stroke-width':.8,opacity:0},svg);
+const ROADS=[[[-20,118],[200,100],[390,92],[560,108],[720,96],[880,128],[1020,150]],[[-20,250],[150,222],[300,196],[420,186],[520,200],[640,205],[760,214],[880,224],[1020,236]],[[340,-20],[352,95],[372,190],[398,292],[470,345],[540,460]],[[215,-20],[205,100],[180,226],[150,330],[120,460]],[[545,-20],[540,105],[532,200],[525,240],[540,300],[580,460]],[[700,-20],[690,98],[680,208],[676,264],[690,340],[720,460]],[[850,-20],[842,120],[836,220],[832,284],[850,360],[880,460]],[[470,345],[560,322],[690,338],[850,352],[1020,336]],[[-20,30],[300,22],[600,40],[1020,28]],[[450,-20],[445,100],[430,188]],[[205,100],[300,150],[372,190]],[[540,105],[620,150],[680,208]],[[150,330],[280,345],[398,292]],[[760,214],[800,150],[842,120]],[[-20,385],[150,330]],[[280,345],[300,460]],[[940,-20],[950,140],[960,232],[965,290],[985,460]]];
+const svg=mk('svg',{class:'hm-wire','data-wire-contacts':'off','aria-hidden':'true'},stage),routesG=mk('g',{},svg),path=mk('path',{fill:'none',stroke:'#ff8a66','stroke-width':3,'stroke-linecap':'round','stroke-linejoin':'round',opacity:1,style:'filter:drop-shadow(0 0 5px #f46649)'},svg),r1=mk('circle',{r:3.5,fill:'#eee9de',stroke:'#f46649','stroke-width':1.2},svg),r2=mk('circle',{r:3.5,fill:'#eee9de',stroke:'#f46649','stroke-width':1.2},svg),dot=mk('circle',{r:3,fill:'#fff8f1',stroke:'#f46649','stroke-width':.8,opacity:0},svg);
 let routes=new Map(),graphReady=false,raf=0;
+// Owner, 4 Dec 2026: the wire runs on the roads of the map only.
+const cable=pts=>'M'+pts.map(q=>q[0].toFixed(1)+' '+q[1].toFixed(1)).join('L');
 function build(){const W=stage.clientWidth,H=stage.clientHeight;if(!W||!H)return false;const sx=W/1000,sy=H/440,P=(x,y)=>[x*sx,y*sy];
 const anchor=el=>{const b=el.getBoundingClientRect(),st=stage.getBoundingClientRect();return [b.left-st.left+b.width/2,b.bottom-st.top]};
 const segs=[];ROADS.forEach((r,ri)=>{for(let i=0;i<r.length-1;i++)segs.push({a:P(...r[i]),b:P(...r[i+1]),ri,pts:[]})});
@@ -22,9 +24,9 @@ terms.forEach(t=>{t.road=node(t.n.q[0],t.n.q[1]);t.node=nodes.length;nodes.push(
 const dijk=src=>{const dist=nodes.map(()=>1e12),prev=nodes.map(()=>-1),done=nodes.map(()=>false);dist[src]=0;for(;;){let u=-1;nodes.forEach((n,i)=>{if(!done[i]&&dist[i]<1e11&&(u<0||dist[i]<dist[u]))u=i});if(u<0)break;done[u]=true;nodes[u].e.forEach(([v,w])=>{if(dist[u]+w<dist[v]){dist[v]=dist[u]+w;prev[v]=u}})}return prev};
 const prev=dijk(terms[0].node);routes=new Map();
 terms.slice(1).forEach(t=>{const pts=[];for(let v=t.node;v>=0;v=prev[v])pts.push([nodes[v].x,nodes[v].y]);pts.reverse();routes.set(t.id,pts)});
-routesG.innerHTML='';routes.forEach(pts=>mk('path',{d:'M'+pts.map(q=>q.join(' ')).join('L'),fill:'none',stroke:'#f46649','stroke-width':1.2,'stroke-dasharray':'4 7','stroke-linecap':'round','stroke-linejoin':'round',opacity:.5},routesG));
+routesG.innerHTML='';routes.forEach(pts=>mk('path',{d:cable(pts),fill:'none',stroke:'#f46649','stroke-width':1.4,'stroke-linecap':'round','stroke-linejoin':'round',opacity:.38},routesG));
 return true}
-function draw(pin){cancelAnimationFrame(raf);if(!graphReady)graphReady=build();const pts=routes.get(pin);if(!pts)return;const d='M'+pts.map(q=>q.join(' ')).join('L');path.setAttribute('d',d);r1.setAttribute('cx',pts[0][0]);r1.setAttribute('cy',pts[0][1]);const e=pts[pts.length-1];r2.setAttribute('cx',e[0]);r2.setAttribute('cy',e[1]);
+function draw(pin){cancelAnimationFrame(raf);if(!graphReady)graphReady=build();const pts=routes.get(pin);if(!pts)return;const d=cable(pts);path.setAttribute('d',d);r1.setAttribute('cx',pts[0][0]);r1.setAttribute('cy',pts[0][1]);const e=pts[pts.length-1];r2.setAttribute('cx',e[0]);r2.setAttribute('cy',e[1]);
 const len=path.getTotalLength();path.style.strokeDasharray=len;path.style.strokeDashoffset=len;r2.style.opacity=0;dot.setAttribute('opacity',0);const t0=performance.now(),D=Math.max(1200,Math.min(2600,len*3.8)),ease=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
 const tick=now=>{const u=Math.min(1,(now-t0)/D),k=ease(u);path.style.strokeDashoffset=len*(1-k);const q=path.getPointAtLength(len*k);dot.setAttribute('cx',q.x);dot.setAttribute('cy',q.y);dot.setAttribute('opacity',u<1?Math.min(1,u*8,(1-u)*10):0);r2.style.opacity=u>.98?1:0;if(u<1)raf=requestAnimationFrame(tick)};raf=requestAnimationFrame(tick)}
 const orig=select;select=function(pin){orig(pin);draw(pin)};
@@ -33,7 +35,7 @@ draw(selected);addEventListener('resize',rebuild);document.fonts&&document.fonts
 // The map is a picture of the product, not a control: it moves between experiences on its own (no clicks).
 root.querySelectorAll('button').forEach(b=>b.setAttribute('tabindex','-1'));
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');let idx=0,timer=0,visible=false;
-function step(){if(!visible||document.hidden||reduced.matches)return;idx=(idx+1)%pins.length;const pin=pins[idx];preview.classList.add('is-swap');setTimeout(()=>{select(pin);preview.classList.remove('is-swap')},300)}
+function step(){if(!visible||document.hidden||reduced.matches||window.__hmScroll)return;idx=(idx+1)%pins.length;const pin=pins[idx];preview.classList.add('is-swap');setTimeout(()=>{select(pin);preview.classList.remove('is-swap')},300)}
 function start(){clearInterval(timer);if(visible&&!reduced.matches)timer=setInterval(step,4200);else clearInterval(timer)}
 new IntersectionObserver(([e])=>{visible=e.isIntersecting;start()},{threshold:.2}).observe(root);document.addEventListener('visibilitychange',start);reduced.addEventListener('change',start);
 root.querySelector('.hm-view').addEventListener('click',()=>{dialog.querySelector('h2').textContent=selected.getAttribute('aria-label');dialog.querySelector('img').src=images[selected.dataset.category];dialog.querySelector('img').alt=selected.getAttribute('aria-label');dialog.showModal()});dialog.querySelector('.hm-close').addEventListener('click',()=>dialog.close());})();

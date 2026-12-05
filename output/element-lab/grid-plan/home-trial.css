@@ -96,3 +96,52 @@
 @media (min-width: 901px) and (max-width: 1023px) {
   html body #why-bridgify .wy-step .wy-copy > h4:not(#x) { margin-top: 8px !important; }
 }
+/* Products on desktop: one screen, wider intro line so the text is less dense (owner, 4 Dec 2026).
+   The cards keep their size; the height left over is split above and below. */
+@media (min-width: 1200px) and (min-height: 700px) {
+  html body #products.pr2:not(#x):not(#y) { min-height: 100svh !important; box-sizing: border-box !important; display: flex !important; flex-direction: column !important; justify-content: center !important; padding-top: calc(64px + clamp(20px, 4svh, 48px)) !important; padding-bottom: clamp(20px, 4svh, 48px) !important; }
+  html body #products .pr-head:not(#x):not(#y) { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr) !important; margin-bottom: 0 !important; }
+  html body[data-copy-page="index"] #products .pr-head > p.pr-guide:not(#x):not(#y) { max-width: none !important; width: auto !important; }
+}
+/* Built for brands on tablets: the cream fills the whole screen, no dark strip under it (owner, 4 Dec 2026). */
+@media (min-width: 600px) and (max-width: 1023px) {
+  html body #audiences.audiences:not(#x):not(#y) { min-height: 100svh !important; box-sizing: border-box !important; justify-content: center !important; }
+}
+/* The numbers on tablets (owner note 4 Dec 2026): one full screen, stacked like every tablet split (title, intro,
+   then the card at full width with readable numbers), the planes whole under the card. Replaces the scaled-down
+   desktop scene, whose labels fell to about 6px. */
+@media (min-width: 600px) and (max-width: 1023px) {
+  html body:not(#bf-lab) #marketplace-results.v2e-enterprise:not(#x):not(#y) { min-height: 100svh !important; height: auto !important; box-sizing: border-box !important; display: flex !important; flex-direction: column !important; justify-content: center !important; padding: 112px 0 24px !important; overflow: hidden !important; }
+  html body:not(#bf-lab) #marketplace-results .v2e-stage:not(#x):not(#y) { position: relative !important; top: auto !important; width: 100% !important; height: auto !important; min-height: 0 !important; aspect-ratio: auto !important; display: flex !important; flex-direction: column !important; padding: 0 var(--try-margin) !important; box-sizing: border-box !important; }
+  html body:not(#bf-lab) #marketplace-results .v2e-copy:not(#x):not(#y) { position: relative !important; inset: auto !important; display: block !important; width: auto !important; height: auto !important; padding: 0 !important; }
+  html body:not(#bf-lab) #marketplace-results .v2e-copy:not(#x)::after { display: none !important; }
+  html body:not(#bf-lab) #marketplace-results .v2e-copy h2:not(#x):not(#y) { position: static !important; width: auto !important; margin: 0 !important; white-space: normal !important; }
+  html body:not(#bf-lab) #marketplace-results .v2e-copy p:not(#x):not(#y) { position: static !important; width: auto !important; max-width: 560px !important; margin: 24px 0 0 !important; font-size: 18px !important; line-height: 1.55 !important; }
+  html body:not(#bf-lab) #marketplace-results .v2e-proof:not(#x):not(#y) { position: relative !important; inset: auto !important; width: 100% !important; height: 400px !important; margin: 48px 0 0 !important; border-radius: 18px !important; }
+  html body:not(#bf-lab) #marketplace-results .v2e-status:not(#x) { top: 28px !important; left: 32px !important; width: 7px !important; height: 7px !important; }
+  html body:not(#bf-lab) #marketplace-results .nb2-main:not(#x) { left: 32px !important; top: 60px !important; }
+  html body:not(#bf-lab) #marketplace-results .nb2-stats > div:not(#x) { gap: 8px !important; }
+  html body:not(#bf-lab) #marketplace-results .nb2-stats .nb2-main dd:not(#x) { font-size: 128px !important; }
+  html body:not(#bf-lab) #marketplace-results .nb2-stats > div:not(.nb2-main) dd:not(#x) { font-size: 56px !important; }
+  html body:not(#bf-lab) #marketplace-results .nb2-stats dt:not(#x) { font-size: 12px !important; letter-spacing: .12em !important; }
+  html body:not(#bf-lab) #marketplace-results .nb2-stats > div:nth-child(2):not(#x) { left: 32px !important; bottom: 28px !important; width: 40% !important; padding-top: 16px !important; }
+  html body:not(#bf-lab) #marketplace-results .nb2-stats > div:nth-child(3):not(#x) { left: auto !important; right: 32px !important; bottom: 28px !important; width: 40% !important; padding-top: 16px !important; }
+  html body:not(#bf-lab) #marketplace-results .v2e-proof-dots:not(#x) { top: 56px !important; right: 32px !important; left: auto !important; width: 40% !important; height: auto !important; gap: 14px 0 !important; }
+  html body:not(#bf-lab) #marketplace-results .v2e-art:not(#x):not(#y) { flex: 0 0 auto !important; position: relative !important; inset: auto !important; width: 100vw !important; height: calc(100vw * 516 / 1672) !important; margin: 24px 0 0 calc(-1 * var(--try-margin)) !important; overflow: visible !important; -webkit-mask-image: none !important; mask-image: none !important; }
+  html body:not(#bf-lab) #marketplace-results .v2e-layer-scene:not(#x) { bottom: calc(100vw * 135 / 1672) !important; }
+}
+/* Closing CTA on tablets (owner note 4 Dec 2026): one full screen; the box takes the height, the photos are taller,
+   and what is left is split above and below the content. */
+@media (min-width: 600px) and (max-width: 1023px) {
+  html body #home-cta.hc2:not(#x):not(#y) { min-height: 100svh !important; display: flex !important; flex-direction: column !important; box-sizing: border-box !important; }
+  /* Text and button gaps stay on the spacing table; the extra height goes to the demo: taller photos, larger card text. */
+  html body #home-cta .hc2-box:not(#x):not(#y) { flex: 1 1 auto !important; display: flex !important; flex-direction: column !important; align-items: stretch !important; justify-content: center !important; padding: 48px !important; }
+  html body #home-cta .hc2-copy:not(#x):not(#y) { flex: 0 0 auto !important; }
+  html body #home-cta .hc2-demo:not(#x):not(#y) { flex: 0 0 auto !important; width: 100% !important; min-width: 0 !important; box-sizing: border-box !important; padding: 28px !important; }
+  html body #home-cta .hc2-cap:not(#x) { margin-top: 24px !important; margin-bottom: 12px !important; }
+  html body #home-cta .hc2-cards:not(#x) { gap: 16px !important; }
+  html body #home-cta .hc2-card img:not(#x) { aspect-ratio: 2 / 3 !important; height: auto !important; }
+  html body #home-cta .hc2-card div:not(#x) { padding: 16px 16px 18px !important; }
+  html body #home-cta .hc2-card b:not(#x) { font-size: 16px !important; }
+  html body #home-cta .hc2-card small:not(#x) { font-size: 15px !important; margin-top: 6px !important; }
+}

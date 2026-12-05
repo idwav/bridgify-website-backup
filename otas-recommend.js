@@ -7,9 +7,9 @@ const wide=matchMedia('(min-width:600px)'),calm=matchMedia('(prefers-reduced-mot
 const tick=()=>{clearInterval(timer);if(auto&&seen&&wide.matches&&!calm.matches)timer=setInterval(()=>set(on+1),6000)};
 st.forEach((e,i)=>{e.setAttribute('role','button');e.tabIndex=0;const pick=()=>{if(wrap||held())return;auto=false;tick();set(i)};e.addEventListener('click',pick);e.addEventListener('keydown',ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();pick()}})});
 new IntersectionObserver(es=>{seen=es[0].isIntersecting;tick()},{threshold:.3}).observe(s.closest('section'));wide.addEventListener('change',tick);set(0);s.querySelector('.rc-stages').addEventListener('rc-step',e=>set(e.detail));
-/* Desktop with room (901+ wide, 701+ tall): the section pins under the header and the page's scroll steps through the
+/* Desktop and tablet with room (600+ wide since 4 Dec 2026, owner: the iPad did not step with the scroll; 701+ tall): the section pins under the header and the page's scroll steps through the
    six moments, as on Hotels. The wrapper exists only while that holds, so tablet and phone keep their own DOM. */
-const sec=s.closest('section'),pinMQ=matchMedia('(min-width:901px) and (min-height:701px) and (prefers-reduced-motion:no-preference)');
+const sec=s.closest('section'),pinMQ=matchMedia('(min-width:600px) and (min-height:701px) and (prefers-reduced-motion:no-preference)');
 const range=()=>wrap.offsetHeight-sec.offsetHeight;
 const onScroll=()=>{if(!wrap)return;const p=Math.min(1,Math.max(0,(64-wrap.getBoundingClientRect().top)/range()));const i=Math.min(st.length-1,Math.floor(p*st.length));if(i!==on)set(i)};
 const sync=()=>{if(pinMQ.matches&&!wrap){wrap=document.createElement('div');wrap.className='rc-pinwrap';sec.before(wrap);wrap.append(sec);auto=false;tick()}else if(!pinMQ.matches&&wrap){wrap.before(sec);wrap.remove();wrap=null;auto=true;tick()}onScroll()};

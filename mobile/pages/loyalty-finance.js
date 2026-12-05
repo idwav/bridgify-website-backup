@@ -22,12 +22,19 @@
   /* Hero, as OTAs and White-Label: the copy stays and steps back; the rewards demo rises over it, then the page goes on. */
   const copy = $('#section-1 .lf-heading'), demo = $('#section-1 .lr-demo');
   if (copy && demo) {
-    clip(copy); let raf = 0;
-    const paint = () => { raf = 0;
-      if (reduced.matches) { copy.style.removeProperty('scale'); copy.style.removeProperty('filter'); return; }
-      const c = copy.getBoundingClientRect(), d = demo.getBoundingClientRect(), cov = Math.max(0, Math.min(1, (c.bottom - d.top) / c.height));
-      copy.style.setProperty('scale', String(1 - cov * .06)); copy.style.setProperty('filter', `brightness(${1 - cov * .5})`); };
-    addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(paint); }, {passive: true}); paint();
+    /* Owner, 5 Dec 2026: the demo used to slide over the sticky copy and the texts collided. Now the hero is one held
+       screen: the title stays, the intro and buttons step out as the rewards demo rises into their place. Nothing overlaps. */
+    const hh = () => parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--ad-header-h')) || 52;
+    const body = copy.querySelector(':scope > div:not(.eyebrow)'), h1 = copy.querySelector('h1'), eb = copy.querySelector('.eyebrow');
+    A.pin([copy, demo], {steps: 2, per: .55, className: 'ad-lf-pin', top: () => Math.round(hh() + 8),
+      onProgress: p => {
+        const st = demo.parentElement, sh = st.clientHeight, y0 = demo.offsetTop, dh = demo.offsetHeight;
+        const under = (h1 ? h1.offsetTop + h1.offsetHeight : 0) + 24, fit = sh - dh - 8;
+        const to = Math.max(8, Math.min(under, fit)), k = p * p * (3 - 2 * p);
+        demo.style.transform = `translate3d(0,${Math.round((to - y0) * k)}px,0)`;
+        if (body) { const o = Math.max(0, 1 - p * 2.4); body.style.opacity = o; body.style.pointerEvents = o < .4 ? 'none' : ''; body.style.visibility = o ? '' : 'hidden'; }
+        const t = to < under ? Math.max(0, 1 - Math.max(0, p - .3) * 2.4) : 1; if (h1) h1.style.opacity = t; if (eb) eb.style.opacity = t;
+      }});
   }
   /* The redemption problem: points leave the ledger and become a reward. The two cards are a sequence, so the page's
      scroll carries the reader from one to the other (pinned), instead of a sideways swipe. */

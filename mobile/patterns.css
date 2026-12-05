@@ -291,8 +291,10 @@
 @media (max-width:599px){
   html body .xc .xc-grid:not(#ad-z){display:block!important;overflow:visible!important;scroll-snap-type:none!important;padding:0!important;gap:0!important;mask-image:none!important;-webkit-mask-image:none!important}
   html body .xc .xc-grid:not(#ad-z)>.xc-card{position:sticky!important;width:auto!important;max-width:none!important;margin:0 0 16px!important;transform-origin:50% 0;background:#1A120F!important;box-shadow:0 -12px 32px #0009}
-  html body .xc .xc-grid:not(#ad-z)>.xc-card:nth-child(1){top:calc(var(--ad-header-h) + 8px + 12px)!important}
-  html body .xc .xc-grid:not(#ad-z)>.xc-card:nth-child(2){top:calc(var(--ad-header-h) + 8px + 24px)!important;margin-bottom:0!important}
+  /* owner, 4 Dec 2026: the pile starts with the first card in the middle of the screen, not under the header (patterns.js sets --xc-top) */
+  html body .xc .xc-head:not(#ad-z){position:sticky!important;top:var(--xc-top,auto)!important;z-index:3}
+  html body .xc .xc-grid:not(#ad-z)>.xc-card:nth-child(1){top:var(--xc-top,calc(var(--ad-header-h) + 8px + 12px))!important}
+  html body .xc .xc-grid:not(#ad-z)>.xc-card:nth-child(2){top:var(--xc-top,calc(var(--ad-header-h) + 8px + 24px))!important;margin-bottom:0!important}
   html body .xc .xc-grid+.ad-dots,html body .xc .ad-seg{display:none!important}
   html body .xc .xc-body h3:not(#ad-x){font:300 22px/1.2 Chillax,sans-serif!important;letter-spacing:-.44px!important;color:#EEE9DE!important;margin:0!important}
   html body .xc .xc-body .xc-desc:not(#ad-x){font:400 16px/1.55 Sofia,sans-serif!important;letter-spacing:-.3px;color:#D7C9BD!important;margin:12px 0 20px!important}

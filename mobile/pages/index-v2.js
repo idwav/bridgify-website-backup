@@ -41,15 +41,17 @@
       const probe = document.createElement('div');
       probe.style.cssText = 'position:fixed;top:0;left:0;width:0;height:100svh;visibility:hidden;pointer-events:none';
       document.body.append(probe);
-      const H = () => (probe.offsetHeight || innerHeight) - head() - 24;
+      /* the step row starts 32px under the header bar (owner, 4 Dec 2026: it sat 4px under the bar, too close when the
+         bar is showing), and the stage ends 16px above the bottom of the screen */
+      const TOP = 32, H = () => (probe.offsetHeight || innerHeight) - head() - TOP - 16;
       const FRAME = ['border', 'border-radius', 'background-image', 'background-color', 'box-shadow'];
       const visuals = steps.map(s => $('.wy-visual', s)), stages = visuals.map(v => v && $('.hm-stage', v));
       const copies = steps.map(s => $('.wy-copy', s));
-      let lines = [], measured = false;
+      let lines = [], measured = false, frameH = 0;
       const unframe = () => visuals.forEach((v, i) => {
         if (!v) return; const st = stages[i];
         FRAME.concat(['height', 'display', 'align-items', 'justify-content']).forEach(k => v.style.removeProperty(k));
-        if (copies[i]) copies[i].style.removeProperty('padding-bottom');
+        if (copies[i]) { copies[i].style.removeProperty('padding-bottom'); copies[i].style.removeProperty('margin-bottom'); }
         if (st) {
           st.classList.remove('ad-wy-bare'); ['scale', 'translate', 'flex'].forEach(k => st.style.removeProperty(k));
           if ('adMt' in st.dataset) { st.style.removeProperty('margin-top'); if (st.dataset.adMt) st.style.setProperty('margin-top', st.dataset.adMt, 'important'); delete st.dataset.adMt; }
@@ -71,10 +73,16 @@
         steps.forEach((s, i) => {
           steps.forEach((t, j) => t.style.setProperty('display', j === i ? 'block' : 'none', 'important'));
           const kids = copies[i] ? [...copies[i].children].filter(e => e.offsetHeight) : [];
-          off[i] = kids.length ? Math.max(...kids.map(e => Y(e) + e.offsetHeight)) - Y(body) : 0;
+          /* the bottom the eye sees (owner, 4 Dec 2026: the gap over the frame looked much larger than 24): a link's
+             44px tap area and the half-leading under a text line do not count */
+          const seen = e => { const g = getComputedStyle(e), fs = parseFloat(g.fontSize) || 16, lh = parseFloat(g.lineHeight) || fs * 1.4;
+            return Y(e) + e.offsetHeight - Math.max(0, ((e.matches('a') ? e.offsetHeight : lh) - fs * 1.2) / 2); };
+          off[i] = kids.length ? Math.max(...kids.map(seen)) - Y(body) : 0;
         });
         steps.forEach(t => t.style.removeProperty('display'));
         lines = off.map(o => o + GAP); measured = true;
+        /* one frame size for all four steps (owner, 4 Dec 2026): the room under the longest text */
+        frameH = Math.floor(Math.min(...lines.map(l => body.offsetHeight - 8 - l)));
       };
       const fitStep = () => {
         const on = p && p.wrap.classList.contains('is-on');
@@ -94,12 +102,16 @@
         /* the spacing script re-applies its own inline gaps on every resize (Safari's toolbar sends one while it moves):
            put the text gap and the diagram's zero margin back first */
         textGap(); stages.forEach(x => x && x.classList.contains('ad-wy-bare') && x.style.setProperty('margin-top', '0px', 'important'));
+        if (c) c.style.setProperty('margin-bottom', '0px', 'important');
         if (c) for (let n = 0; n < 3; n++) { /* move the frame to the shared line (margins may stop collapsing: repeat) */
           const cur = parseFloat(c.style.paddingBottom) || 0, gap = lines[i] - (Y(v) - Y(body));
           if (Math.abs(gap) <= .5) break;
           c.style.setProperty('padding-bottom', Math.max(0, cur + gap) + 'px', 'important');
+          if (cur + gap < 0) c.style.setProperty('margin-bottom', (cur + gap) + 'px', 'important');
         }
-        const h = Math.floor(Y(body) + body.offsetHeight - 8 - Y(v));
+        /* every frame runs from 24px under its own text to the stage's bottom line (owner, 4 Dec 2026: Aggregate's size is
+           the right one; the others were held to one shorter size and can be as large) */
+        const h = Math.max(120, Math.floor(Y(body) + body.offsetHeight - 8 - Y(v)));
         v.style.setProperty('height', h + 'px', 'important');
         v.style.setProperty('display', 'flex', 'important'); v.style.setProperty('align-items', 'flex-start', 'important');
         v.style.setProperty('justify-content', 'center', 'important');
@@ -122,7 +134,8 @@
         /* diagrams finish their entrance and fill in (Personalize adds lines to its cards): fit again as they settle */
         if (!fitStep.again) {
           (fitStep.t || []).forEach(clearTimeout);
-          fitStep.t = [700, 1800, 3600].map(ms => setTimeout(() => { fitStep.again = 1; fitStep(); fitStep.again = 0; }, ms));
+          /* the text lines are measured again each time: the first measure can run before the step row has its final height */
+          fitStep.t = [700, 1800, 3600].map(ms => setTimeout(() => { fitStep.again = 1; measured = false; fitStep(); fitStep.again = 0; }, ms));
         }
       };
       /* The frames inside the four diagrams take the site's 30% frame too (owner, 22 Nov 2026): the light line and the
@@ -145,7 +158,7 @@
       });
       let scrollStep = 0, p = null;
       body.style.setProperty('--wy-stage-h', H() + 'px');
-      p = A.pin([body], {steps: tabs.length, per: .5, className: 'ad-wy-pin', vh: () => probe.offsetHeight || innerHeight, onStep: i => {
+      p = A.pin([body], {steps: tabs.length, per: .5, className: 'ad-wy-pin', top: () => head() + TOP, vh: () => probe.offsetHeight || innerHeight, onStep: i => {
         scrollStep = i; tabs[i].click(); fitStep();
       }});
       if (p) {

@@ -160,7 +160,10 @@
   html body #opportunity-study .pb-intro>p:first-child{margin-bottom:6px!important}
   html body #opportunity-study .pb-bar{margin-top:18px!important;padding:14px 44px 14px 16px!important}
   html body #opportunity-study .pb-bar:not(.ad-open) span{display:none!important}
-  html body #opportunity-study .pb-bar.ad-open i{transform:rotate(45deg)}
+  /* the plus stays where it is when the bar opens (owner, 4 Dec 2026): it was centred on the bar's height, so it
+     dropped as the bar grew, and the open state replaced the centring transform */
+  html body #opportunity-study .pb-bar i{top:26px!important;transform:none!important;transition:transform .25s ease}
+  html body #opportunity-study .pb-bar.ad-open i{transform:rotate(45deg)!important}
   html body #opportunity-study .ad-seg{margin:16px 0 10px!important}
   html body #opportunity-study .pb-panel{padding-top:14px!important;padding-bottom:14px!important}
   html body #opportunity-study .pb-facts{margin-top:10px!important;gap:0!important}
@@ -275,7 +278,9 @@
 @media (max-width:599px){
   /* 5 · AIyelet request: one compact card. The typed line, then Intent and Destination side by side,
      then the context as a single quiet line. */
-  html body #personalization .intent-stage{padding:16px 16px 14px!important;min-height:0!important;height:auto!important}
+  /* The section is one phone screen under the nav: the demo frame takes the height that is left (owner, 4 Dec 2026) */
+  html body #personalization.home-intent{min-height:100svh!important;display:flex!important;flex-direction:column!important;box-sizing:border-box}
+  html body #personalization .intent-stage{padding:16px 16px 14px!important;min-height:0!important;height:auto!important;flex:1 1 auto!important;display:flex!important;flex-direction:column!important;justify-content:space-between!important;width:100%!important;box-sizing:border-box!important}
   html body #personalization .intent-sentence{font-size:20px!important;padding:6px 0 10px!important;min-height:0!important}
   html body #personalization .intent-sentence :is(.intent-typed,mark,span){font-size:inherit!important}
   html body #personalization .intent-fields{grid-template-columns:1fr 1fr!important;grid-template-rows:auto!important;grid-auto-rows:auto!important;gap:8px!important;padding-top:12px!important;margin:0!important;height:auto!important;min-height:0!important}
@@ -751,34 +756,90 @@
   html.ad-hf-seq body #home .bv2-hero-actions{transition:opacity .75s cubic-bezier(.45,0,.2,1),translate .75s cubic-bezier(.45,0,.2,1)}
 }
 
-/* Why Bridgify on phones (owner, 22 Nov 2026): the diagrams fill the frame's width. Distribute and Personalize were
-   laid out taller than the frame, so they were scaled down to a narrow column in the middle; their phone layouts are
-   now shorter, so index-v2.js scales them up to the frame's width.
-   - Distribute: the same three channels, closer together (the website a little shorter): 122cqw tall instead of 160.
-   - Personalize: the six ranked picks as compact cards, photo beside the name, two per row. */
+/* Why Bridgify on phones: Distribute and Personalize have their own phone layouts, drawn like the iPad's (owner,
+   4 Dec 2026: the compact cards with the photo beside the name were not the site's cards, and the three channels
+   ran into each other). index-v2.js scales each diagram to the frame's width and gives the frame the diagram's height.
+   - Distribute: the feed on top, the mobile app and the tablet side by side on one line, the website under them;
+     every screen shows whole tiles, nothing is cut by its frame. 146cqw tall.
+   - Personalize: the iPad's photo cards (photo on top, rank on the photo, name, place and price, why it fits),
+     two per row; three rows on a tall screen, the top four on a short one. */
 @media (max-width:599px){
-  html body #why-bridgify .hm-stage.ds:not(#ad-x):not(#ad-y){height:122cqw!important}
-  html body #why-bridgify .ds-engine:not(#ad-x):not(#ad-y){top:2cqw!important}
-  html body #why-bridgify .ds-split:not(#ad-x):not(#ad-y){left:47.5cqw!important;top:20cqw!important}
-  html body #why-bridgify .ds-phone:not(#ad-x):not(#ad-y){left:5cqw!important;top:28cqw!important;width:34cqw!important;height:47cqw!important}
-  html body #why-bridgify .ds-phone .ds-screen{overflow:hidden!important}
-  html body #why-bridgify .ds-kiosk:not(#ad-x):not(#ad-y){left:53cqw!important;top:29cqw!important;width:42cqw!important;height:27cqw!important}
-  html body #why-bridgify .ds-web:not(#ad-x):not(#ad-y){left:5cqw!important;top:84cqw!important;width:90cqw!important;height:31cqw!important}
-  html body #why-bridgify .ds-web .ds-screen{overflow:hidden!important}
-  /* the website's two experience tiles: wide, short photos, so the row ends inside the browser frame */
-  html body #why-bridgify .ds-web .ds-tile img:not(#ad-x){aspect-ratio:16/5!important}
-  html body #why-bridgify .ds-web h5:not(#ad-x):not(#ad-y){margin:1.6cqw 2.6cqw 1.4cqw!important}
-  html body #why-bridgify .ds-web .ds-tile small{display:none!important}
+  /* spread over the frame's height (owner, 4 Dec 2026): longer runs between the feed, the two screens and the website,
+     so the wires have room to curve */
+  html body #why-bridgify .hm-stage.ds:not(#ad-x):not(#ad-y){height:164cqw!important}
+  html body #why-bridgify .ds-engine:not(#ad-x):not(#ad-y){top:3cqw!important}
+  /* the split point is 1cqw wide here: centred on the feed above and the website below, so the line runs straight */
+  html body #why-bridgify .ds-split:not(#ad-x):not(#ad-y){left:49.5cqw!important;top:25cqw!important}
+  html body #why-bridgify .ds-phone:not(#ad-x):not(#ad-y){left:5cqw!important;top:40cqw!important;width:40cqw!important;height:51cqw!important}
+  html body #why-bridgify .ds-kiosk:not(#ad-x):not(#ad-y){left:55cqw!important;top:40cqw!important;width:40cqw!important;height:51cqw!important}
+  html body #why-bridgify .ds-kiosk:not(#ad-x):not(#ad-y)::before,html body #why-bridgify .ds-kiosk:not(#ad-x):not(#ad-y)::after{display:none!important}
+  html body #why-bridgify .ds-kiosk .ds-label:not(#ad-x):not(#ad-y){top:calc(100% + 2.2cqw)!important}
+  html body #why-bridgify .ds-web:not(#ad-x):not(#ad-y){left:5cqw!important;top:111cqw!important;width:90cqw!important;height:auto!important}
+  html body #why-bridgify .ds-dev .ds-screen:not(#ad-x):not(#ad-y){overflow:hidden!important}
+  html body #why-bridgify .ds-web .ds-screen:not(#ad-x):not(#ad-y){height:auto!important;padding-bottom:2.6cqw!important}
+  html body #why-bridgify .ds-web h5:not(#ad-x):not(#ad-y){margin:2cqw 2.6cqw 1.6cqw!important}
+  html body #why-bridgify .ds-web .ds-row>.ds-tile:nth-child(3):not(#ad-x):not(#ad-y){display:block!important}
+  html body #why-bridgify .ds-web .ds-row:not(#ad-x):not(#ad-y){grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:1.6cqw!important}
+  html body #why-bridgify .ds-web .ds-tile img:not(#ad-x):not(#ad-y){aspect-ratio:16/9!important}
+  html body #why-bridgify .ds-web .ds-tile small:not(#ad-x):not(#ad-y){display:none!important}
+  html body #why-bridgify .ds-phone .ds-tile~.ds-tile:not(#ad-x):not(#ad-y){display:none!important}
+  html body #why-bridgify .ds-phone .ds-tile img:not(#ad-x):not(#ad-y){aspect-ratio:4/3!important}
+  html body #why-bridgify .ds-kiosk .ds-row:not(#ad-x):not(#ad-y){grid-template-columns:minmax(0,1fr)!important}
+  html body #why-bridgify .ds-kiosk .ds-tile img:not(#ad-x):not(#ad-y){aspect-ratio:16/10!important}
+  html body #why-bridgify .ds-tile span:not(#ad-x):not(#ad-y){font-size:11px!important;line-height:1.3!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;padding:5px 6px 1px!important}
+  html body #why-bridgify .ds-tile small:not(#ad-x):not(#ad-y){font-size:11px!important;line-height:1.3!important;padding:0 6px 5px!important}
 
-  html body #why-bridgify #wy-pers .ps-caption:not(#ad-x):not(#ad-y){font-size:15px!important;line-height:1.4!important;margin:8px 0 10px!important}
-  html body #why-bridgify #wy-pers .ps-grid:not(#ad-x):not(#ad-y){grid-template-columns:1fr 1fr!important;gap:8px!important;height:auto!important}
-  html body #why-bridgify #wy-pers .ps-card:not(#ad-x):not(#ad-y){display:grid!important;grid-template-columns:52px minmax(0,1fr)!important;align-items:center!important;column-gap:8px!important;padding:6px!important;height:auto!important;min-height:0!important}
-  html body #why-bridgify #wy-pers .ps-thumb:not(#ad-x):not(#ad-y){width:52px!important;height:52px!important;aspect-ratio:1!important;border-radius:8px!important;overflow:hidden!important}
+  html body #why-bridgify #wy-pers .ps-caption:not(#ad-x):not(#ad-y){font-size:13px!important;line-height:1.35!important;margin:6px 0 10px!important;min-height:0!important}
+  html body #why-bridgify #wy-pers .ps-grid:not(#ad-x):not(#ad-y){grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important;height:auto!important}
+  html body #why-bridgify #wy-pers .ps-card:not(#ad-x):not(#ad-y){display:block!important;padding:0!important;height:auto!important;min-height:0!important;border-radius:12px!important;overflow:hidden!important}
+  html body #why-bridgify #wy-pers .ps-thumb:not(#ad-x):not(#ad-y){width:100%!important;height:auto!important;aspect-ratio:16/9!important;border-radius:0!important;overflow:hidden!important}
   html body #why-bridgify #wy-pers .ps-thumb img{width:100%!important;height:100%!important;object-fit:cover!important}
-  html body #why-bridgify #wy-pers .ps-rank:not(#ad-x):not(#ad-y){top:3px!important;left:3px!important;font-size:10px!important;padding:1px 4px!important}
-  html body #why-bridgify #wy-pers .ps-body:not(#ad-x):not(#ad-y){padding:0!important;min-width:0!important;gap:2px!important}
-  html body #why-bridgify #wy-pers .ps-body b:not(#ad-x):not(#ad-y){font-size:13px!important;line-height:1.25!important}
-  html body #why-bridgify #wy-pers .ps-body small:not(#ad-x):not(#ad-y),html body #why-bridgify #wy-pers .ps-match:not(#ad-x):not(#ad-y){font-size:11px!important;line-height:1.3!important}
+  html body #why-bridgify #wy-pers .ps-rank:not(#ad-x):not(#ad-y){top:6px!important;left:6px!important;font-size:10px!important;line-height:1!important;padding:3px 6px!important;border-radius:5px!important}
+  html body #why-bridgify #wy-pers .ps-body:not(#ad-x):not(#ad-y){display:block!important;padding:8px 10px 10px!important;min-width:0!important}
+  html body #why-bridgify #wy-pers .ps-body b:not(#ad-x):not(#ad-y){font-size:13px!important;line-height:1.25!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+  html body #why-bridgify #wy-pers .ps-body small:not(#ad-x):not(#ad-y){font-size:11px!important;line-height:1.3!important;margin-top:3px!important}
+  html body #why-bridgify #wy-pers .ps-match:not(#ad-x):not(#ad-y){display:block!important;font-size:11px!important;line-height:1.3!important;height:14px!important;margin-top:3px!important;letter-spacing:.02em!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+}
+/* a short phone screen shows the top four picks, so the cards keep their size; a tall one shows all six */
+@media (max-width:599px) and (max-height:739px){
+  html body #why-bridgify #wy-pers .ps-card:is([style*="order: 4"],[style*="order: 5"]):not(#ad-x):not(#ad-y){display:none!important}
+}
+/* Normalize on phones (owner, 4 Dec 2026): the three source listings sit one above the other, each a row with its
+   photo, and close into the one product in the same place; the frame is the same size as the other steps'. */
+@keyframes bf-nm-v1{0%,35%{translate:0 0;scale:1;filter:opacity(1)}52%,92%{translate:0 100%;scale:.8;filter:opacity(0)}100%{translate:0 0;scale:1;filter:opacity(1)}}
+@keyframes bf-nm-v2{0%,35%{scale:1;filter:opacity(1)}52%,92%{scale:.8;filter:opacity(0)}100%{scale:1;filter:opacity(1)}}
+@keyframes bf-nm-v3{0%,35%{translate:0 0;scale:1;filter:opacity(1)}52%,92%{translate:0 -100%;scale:.8;filter:opacity(0)}100%{translate:0 0;scale:1;filter:opacity(1)}}
+@media (max-width:599px) and (prefers-reduced-motion:no-preference){
+  html body #why-bridgify #wy-norm .hm-stage.nm:not(#ad-x):not(#ad-y):not(#ad-z){grid-template-columns:minmax(0,1fr)!important;grid-template-rows:repeat(3,minmax(128px,auto)) auto!important;gap:10px!important;align-items:stretch!important}
+  html body #why-bridgify #wy-norm .nm-card:not(#ad-x):not(#ad-y):not(#ad-z){grid-column:1!important;margin-top:0!important;display:grid!important;grid-template-columns:112px minmax(0,1fr)!important;grid-template-rows:auto 1fr!important;position:relative!important;left:0!important;top:0!important;align-self:stretch!important;transform-origin:50% 50%!important}
+  html body #why-bridgify #wy-norm .nm-card:nth-of-type(1):not(#ad-x):not(#ad-y):not(#ad-z){grid-row:1!important;animation-name:bf-nm-v1!important}
+  html body #why-bridgify #wy-norm .nm-card:nth-of-type(2):not(#ad-x):not(#ad-y):not(#ad-z){grid-row:2!important;animation-name:bf-nm-v2!important}
+  html body #why-bridgify #wy-norm .nm-card:nth-of-type(3):not(#ad-x):not(#ad-y):not(#ad-z){grid-row:3!important;animation-name:bf-nm-v3!important}
+  html body #why-bridgify #wy-norm .nm-card:not(#ad-x):not(#ad-y):not(#ad-z)>img,html body #why-bridgify #wy-norm .nm-card:not(#ad-x):not(#ad-y):not(#ad-z)>.nm-noimg{grid-column:1!important;grid-row:1/span 2!important;width:112px!important;height:100%!important;min-height:84px!important;aspect-ratio:auto!important;object-fit:cover!important}
+  html body #why-bridgify #wy-norm .nm-card .nm-src:not(#ad-x):not(#ad-y):not(#ad-z){grid-column:2!important;grid-row:1!important;display:block!important;padding:10px 12px 0!important;font-size:10px!important;line-height:1.3!important}
+  html body #why-bridgify #wy-norm .nm-card .nm-flag:not(#ad-x):not(#ad-y):not(#ad-z){position:absolute!important;z-index:2!important;left:6px!important;top:6px!important;margin:0!important;display:block!important;padding:3px 6px!important;border-radius:5px!important;background:#F46649!important;color:#FFF8F1!important;font-size:10px!important;line-height:1!important}
+  html body #why-bridgify #wy-norm .nm-card .nm-body:not(#ad-x):not(#ad-y):not(#ad-z){grid-column:2!important;grid-row:2!important;padding:4px 12px 10px!important}
+  html body #why-bridgify #wy-norm .nm-card .nm-body b:not(#ad-x):not(#ad-y):not(#ad-z){font-size:13px!important;line-height:1.3!important;min-height:0!important}
+  html body #why-bridgify #wy-norm .nm-card .nm-meta:not(#ad-x):not(#ad-y):not(#ad-z){margin-top:4px!important}
+  html body #why-bridgify #wy-norm .nm-final:not(#ad-x):not(#ad-y):not(#ad-z){grid-column:1!important;grid-row:1/span 3!important;align-self:center!important;margin:0!important}
+  html body #why-bridgify #wy-norm .nm-final:not(#ad-x):not(#ad-y):not(#ad-z)>img{height:190px!important}
+  html body #why-bridgify #wy-norm .nm-card .nm-src:not(#ad-x):not(#ad-y):not(#ad-z){padding-top:16px!important;font-size:11px!important}
+  html body #why-bridgify #wy-norm .nm-card .nm-body b:not(#ad-x):not(#ad-y):not(#ad-z){font-size:15px!important}
+  html body #why-bridgify #wy-norm .nm-card .nm-meta:not(#ad-x):not(#ad-y):not(#ad-z){font-size:13px!important;margin-top:8px!important}
+  html body #why-bridgify #wy-norm .nm-status:not(#ad-x):not(#ad-y):not(#ad-z){grid-row:4!important}
+}
+
+/* Aggregate on phones (owner, 4 Dec 2026): the five supply sources are five thin rows, one under the other (photo,
+   name, what it is on the right, a hairline between rows); they were a two-column grid with the fifth left alone. */
+@media (max-width:599px){
+  html body #why-bridgify #wy-agg .hm-stage.ag:not(#ad-x):not(#ad-y):not(#ad-z){row-gap:8px!important}
+  html body #why-bridgify #wy-agg .ag-src:not(#ad-x):not(#ad-y):not(#ad-z){grid-column:1/-1!important;justify-self:stretch!important;width:auto!important;padding-bottom:8px!important;border-bottom:1px solid #EEE9DE1F!important}
+  html body #why-bridgify #wy-agg .ag-src:nth-of-type(5):not(#ad-x):not(#ad-y):not(#ad-z){border-bottom:0!important;padding-bottom:0!important}
+  html body #why-bridgify #wy-agg .ag-src-body:not(#ad-x):not(#ad-y):not(#ad-z){display:flex!important;align-items:center!important;gap:10px!important}
+  html body #why-bridgify #wy-agg .ag-src-body .ad-src-photo:not(#ad-x):not(#ad-y):not(#ad-z){width:24px!important;height:24px!important;border-radius:6px!important}
+  html body #why-bridgify #wy-agg .ag-src-body>div:not(#ad-x):not(#ad-y):not(#ad-z){flex:1 1 auto!important;min-width:0!important;display:flex!important;align-items:baseline!important;justify-content:space-between!important;gap:12px!important}
+  html body #why-bridgify #wy-agg .ag-src-body b:not(#ad-x):not(#ad-y):not(#ad-z){font-size:13px!important;line-height:1.3!important;white-space:nowrap!important}
+  html body #why-bridgify #wy-agg .ag-src-body small:not(#ad-x):not(#ad-y):not(#ad-z){font-size:11px!important;line-height:1.3!important;text-align:right!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
 }
 
 /* Home hero on phones (owner, 22 Nov 2026): Book a demo and See how it works span the content width at equal widths,
@@ -792,4 +853,30 @@
 @media (max-width:359px){
   /* iPhone SE: the pair does not fit one row with room inside each frame, so they stack, both full width (rule B4) */
   html body #home .bv2-hero-actions[data-bf-role=actions]:not(#ad-x):not(#ad-y):not(a):not(button){grid-template-columns:1fr!important}
+}
+
+/* The numbers on phones (owner note 4 Dec 2026): one full screen, parts spaced, and the planes are drawn whole
+   under the card instead of being cut by their box (they reach about 135 scene units below the 941-unit scene). */
+@media (max-width:599px){
+  html body #marketplace-results.v2e-enterprise{min-height:100svh!important;display:flex!important;flex-direction:column!important;box-sizing:border-box!important;overflow:hidden!important}
+  html body #marketplace-results .v2e-stage{flex:1 1 auto!important;display:flex!important;flex-direction:column!important;justify-content:center!important;padding-block:0!important}
+  html body #marketplace-results .v2e-art{flex:0 0 auto!important;position:relative!important;width:116vw!important;height:calc(116vw*516/1672)!important;margin:24px 0 0 calc(50% - 58vw)!important;margin-bottom:0!important;overflow:visible!important;opacity:.85;-webkit-mask-image:none!important;mask-image:none!important}
+  html body #marketplace-results .v2e-layer-scene{bottom:calc(116vw*135/1672)!important}
+  html body #marketplace-results .v2e-proof{height:324px!important}
+  html body #marketplace-results .v2e-art:not(#x):not(#y){margin-bottom:0!important}
+}
+
+/* Closing CTA on phones (owner note 4 Dec 2026): one full screen; the box takes the height, its content sits in the middle. */
+@media (max-width:599px){
+  html body #home-cta.hc2{min-height:100svh!important;display:flex!important;flex-direction:column!important;box-sizing:border-box!important}
+  /* Text and button gaps stay on the spacing table; the extra height goes to the demo, whose card becomes a photo card (owner, 4 Dec 2026). */
+  html body #home-cta .hc2-box{flex:1 1 auto!important;display:flex!important;flex-direction:column!important;align-items:stretch!important}
+  html body #home-cta .hc2-copy{flex:0 0 auto!important}
+  html body #home-cta .hc2-demo{flex:1 1 auto!important;width:100%!important;min-width:0!important;box-sizing:border-box!important;display:flex!important;flex-direction:column!important;padding:20px 16px 16px!important}
+  html body #home-cta .hc2-cap{margin-top:20px!important;margin-bottom:12px!important}
+  html body #home-cta .hc2-cards{flex:1 1 auto!important;min-height:0!important;grid-template-rows:minmax(0,1fr)!important}
+  html body #home-cta .hc2-card{display:flex!important;flex-direction:column!important;align-items:stretch!important;min-height:0!important}
+  html body #home-cta .hc2-card img{flex:1 1 0!important;min-height:72px!important;width:100%!important;height:auto!important;aspect-ratio:auto!important;object-fit:cover!important}
+  html body #home-cta .hc2-card div{flex:0 0 auto!important;display:flex!important;justify-content:space-between!important;align-items:baseline!important;gap:12px;padding:12px 14px!important;width:100%!important;box-sizing:border-box!important;text-align:left!important}
+  html body #home-cta .hc2-card small{margin-top:0!important}
 }

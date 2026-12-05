@@ -9,10 +9,26 @@
     A.scroller(j, {card: '86%'});
     /* Round 6: the trip is pinned and the page's scroll carries the reader from one moment to the next
        (flight confirmed → discover → booked), sideways, as on desktop's journey. */
-    if (j) A.pin([j, j.nextElementSibling && j.nextElementSibling.classList.contains('ad-dots') ? j.nextElementSibling : null],
-      {steps: j.children.length, per: .45, onProgress: p => { j.scrollLeft = p * (j.scrollWidth - j.clientWidth); }});
+    /* Owner, 4 Dec 2026: the whole hero is the held screen (label, title, intro, buttons and the trip), so it stays one
+       full screen while the scroll moves through the three moments; before, only the trip was held and it floated in
+       an empty screen. It is held where it already sits (header + 28); if "Read more" makes it taller than the screen
+       it slides up under the header as far as needed. */
+    const hd = $('#section-1 .aj-heading');
+    const hh = () => parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--ad-header-h')) || 52;
+    if (j) A.pin([hd, j, j.nextElementSibling && j.nextElementSibling.classList.contains('ad-dots') ? j.nextElementSibling : null],
+      {steps: j.children.length, per: .45, className: 'ad-aj-pin',
+       top: () => { const st = j.closest('.ad-pin-stage'); return Math.round(Math.min(hh() + 56, Math.max(hh() + 8, innerHeight - (st ? st.offsetHeight : 0) - 8))); },
+       onProgress: p => { j.scrollLeft = p * (j.scrollWidth - j.clientWidth); }});
     A.fold($('#section-2 .ar-heading > p'), 4);
     A.scroller($('#section-2 .ar-layout'), {card: '90%'});
+    /* Owner, 4 Dec 2026: "Earn beyond the flight" looked odd on phones (taller than the screen, two panels of different
+       heights, a sideways swipe). Same handling as the hero: the section is one held screen and the scroll moves from
+       the trip to the bookings. */
+    const ar = $('#section-2 .ar-layout'), arh = $('#section-2 .ar-heading');
+    if (ar && arh) A.pin([arh, ar, ar.nextElementSibling && ar.nextElementSibling.classList.contains('ad-dots') ? ar.nextElementSibling : null].filter(Boolean),
+      {steps: ar.children.length, per: .9, className: 'ad-ar-pin',
+       top: () => { const st = ar.closest('.ad-pin-stage'); return Math.round(Math.min(hh() + 12, Math.max(hh() + 8, innerHeight - (st ? st.offsetHeight : 0) - 8))); },
+       onProgress: p => { const q = Math.min(1, Math.max(0, (p - .2) / .6)); ar.scrollLeft = q * q * (3 - 2 * q) * (ar.scrollWidth - ar.clientWidth); }});   // held on the trip, moves, held on the bookings
     A.fold($('#section-3 .al-loyalty > p'), 2);
     /* Round 6: Passenger journey as on desktop: the phone leads and stays on screen; the four touchpoints run above it
        and the page's scroll moves from one to the next, the phone showing each in turn. */

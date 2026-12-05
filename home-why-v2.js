@@ -280,6 +280,14 @@
     addEventListener('resize', measureTop);
     addEventListener('scroll', onScroll, {passive: true});
     mode();
+    /* Tablets (600-900px, home-tablet.js shows one step at a time with .ht-on): all four diagrams run from the start
+       there, so a step could open in the middle or at the end of its loop and seem slow to begin (owner, 4 Dec 2026).
+       Each diagram starts again from its first frame when its step opens. */
+    steps.forEach((s, j) => {
+      let was = s.classList.contains('ht-on');
+      new MutationObserver(() => { const on = s.classList.contains('ht-on'); if (on && !was && mq.matches) demos[j].replay(); was = on; })
+        .observe(s, {attributes: true, attributeFilter: ['class']});
+    });
   })();
 
 })();

@@ -17,7 +17,8 @@
   /* Hero: the map used to stretch (its drawing was squeezed into the phone's frame); it now keeps its proportions and
      is cropped instead. Round 12: from the first scroll, "Your hotel" and the map rise together, as one block, over
      the heading, which stays and steps back (as on OTAs and White-Label). */
-  const svg = $('#section-1 .hm-map-stage > svg'); if (svg) svg.setAttribute('preserveAspectRatio', 'xMidYMid slice');
+  /* Owner, 4 Dec 2026: the redrawn map is not cropped on phones any more; the whole city is fitted to the stage, so the
+     markers sit on their streets and the route follows the roads (see hotels-map-glass.css). */
   const head = $('#section-1 .hm-heading'), lay = $('#section-1 .hm-layout'), stay = $('#section-1 .hm-stay'), map = $('#section-1 .hm-map');
   if (head && lay) {
     const reduced = matchMedia('(prefers-reduced-motion: reduce)'); let raf = 0;
@@ -26,6 +27,16 @@
       const c = head.getBoundingClientRect(), d = lay.getBoundingClientRect(), cov = Math.max(0, Math.min(1, (c.bottom - d.top) / c.height));
       head.style.setProperty('scale', String(1 - cov * .06)); head.style.setProperty('filter', `brightness(${1 - cov * .5})`); };
     addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(paint); }, {passive: true}); paint();
+  }
+  /* Owner, 4 Dec 2026: the hero card (Your hotel + map) is a held screen, like the other pinned sections: it stops in the
+     middle of the screen and the scroll moves from one experience to the next (the timer is off while it is held). */
+  const hmPins = $$('#section-1 .hm-map-stage .hm-pin');
+  if (lay && hmPins.length) {
+    window.__hmScroll = true;
+    const hh = () => parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--ad-header-h')) || 52;
+    A.pin([lay], {steps: hmPins.length, per: .28, className: 'ad-hm-pin',
+      top: () => { const st = lay.closest('.ad-pin-stage'), h = st ? st.offsetHeight : 0; return Math.round(Math.max(hh() + 8 - 48, hh() + (innerHeight - hh() - h - 48) / 2)); },
+      onStep: i => { if (hmPins[i]) hmPins[i].click(); }});
   }
   /* Make experiences part of the stay: the three moments are stations. The preview leads and stays on screen; the
      steps run above it as one row, and the page's scroll moves from one to the next. */

@@ -5,8 +5,21 @@
 @media (min-width:600px) and (max-width:900px){
   /* 1 · Hero */
   html body:not(#bf-lab) section#section-1:not(#x){padding-top:128px!important;padding-bottom:48px!important;min-height:100svh!important;box-sizing:border-box!important;display:flex!important;flex-direction:column!important;justify-content:center!important}
+  /* Hero cards (owner note 4 Dec 2026): the spare height of the screen goes to the three trip cards, not to gaps between texts. */
+  html body:not(#bf-lab) section#section-1 .aj-journey>li>article:not(#x):not(#y){min-height:clamp(300px,calc(100svh - 760px),384px)!important}
+  html body:not(#bf-lab) section#section-1 .aj-journey:not(#x):not(#y){grid-template-columns:1fr 1.15fr 1fr!important}
+  html body:not(#bf-lab) section#section-1 .aj-ticket>.aj-ticket-bottom:not(#x):not(#y){margin-top:auto!important}
+  html body:not(#bf-lab) section#section-1 .aj-ticket-top:not(#x):not(#y){display:flex!important;flex-direction:column!important;gap:16px!important}
+  html body:not(#bf-lab) section#section-1 .aj-ticket-top img:not(#x):not(#y){display:block!important;width:100%!important;height:auto!important;aspect-ratio:16/9!important;object-fit:cover!important;border-radius:10px!important}
   /* 2 · Earn beyond the flight */
   html body #section-2:not(#x){min-height:calc(100svh - 64px)!important;display:flex!important;flex-direction:column!important;justify-content:center!important;box-sizing:border-box!important;padding-top:80px!important;padding-bottom:80px!important}
+  /* Owner note 4 Dec 2026: less empty margin above and below. The intro is a shorter line and the booking rows are
+     larger (bigger photos), so the content fills more of the screen; "+ Airline revenue" no longer runs past the edge. */
+  html body #section-2 .ar-heading>p:not(#x):not(#y){max-width:600px!important}
+  html body #section-2 .ar-row:not(#x):not(#y){grid-template-columns:128px minmax(0,1fr) 112px!important;gap:16px!important;padding:18px 0!important}
+  html body #section-2 .ar-row>img:not(#x):not(#y){height:120px!important}
+  html body #section-2 .ar-row .ar-revenue:not(#x):not(#y){white-space:nowrap!important;text-align:right!important}
+  html body #section-2 .ar-row .ar-channel:not(#x):not(#y){justify-self:end!important}
   /* 3 · Help passengers plan: numbered tabs in one row, text left, phone right (the steps advance by themselves, see airlines-tablet.js) */
   html body #section-3:not(#x){min-height:calc(100svh - 64px)!important;display:flex!important;flex-direction:column!important;justify-content:center!important;box-sizing:border-box!important;padding-top:80px!important;padding-bottom:80px!important}
   html body #section-3 .jp-sticky:not(#x){display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;column-gap:24px!important;row-gap:0!important;height:auto!important;position:static!important;align-items:center!important}
@@ -67,4 +80,7 @@
   /* the phone shows the same frame for every step: panels all take the height of the tallest one */
   html body #section-3 .al-phone-panels:not(#x):not(#y){min-height:498px!important}
   html body #section-3 .al-phone-panel:not([hidden]):not(#x):not(#y){min-height:480px!important;box-sizing:border-box!important}
+  /* Passenger journey follows the scroll on iPad (owner, 4 Dec 2026): tall section, content held as one full screen. */
+  html body #section-3.at-jp-pin:not(#x):not(#y){display:block!important;height:calc(100svh + var(--at-jp-steps,6) * 38svh)!important;min-height:0!important;padding-top:0!important;padding-bottom:0!important;overflow:visible!important}
+  html body #section-3.at-jp-pin .jp-sticky:not(#x):not(#y){position:sticky!important;top:0!important;min-height:100svh!important;box-sizing:border-box!important;padding:88px 0 32px!important;align-content:center!important}
 }

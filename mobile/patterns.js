@@ -251,7 +251,8 @@
       const on = MQ.mobile.matches && !reduced.matches;
       w.classList.toggle('is-on', on);
       if (!on) { w.style.height = ''; st.style.top = ''; return; }
-      top = Math.max(head() + 12, Math.round((VH() - st.offsetHeight) / 2));
+      /* o.top: a page can say where the held block starts under the header (Why Bridgify on the homepage) */
+      top = o.top ? o.top() : Math.max(head() + 12, Math.round((VH() - st.offsetHeight) / 2));
       st.style.top = top + 'px';
       w.style.height = (st.offsetHeight + per() * (steps - 1)) + 'px';
       tick();
@@ -404,7 +405,27 @@
       const r = c.getBoundingClientRect(), q = n.getBoundingClientRect(), p = Math.max(0, Math.min(1, (r.bottom - q.top) / r.height));
       c.style.setProperty('scale', String(1 - p * .08)); c.style.setProperty('filter', `brightness(${1 - p * .45})`); });
   };
-  addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(paint); }, {passive: true}); addEventListener('resize', paint); paint();
+  /* Owner, 4 Dec 2026: the section's label and title stay with the pile. Title and first card are held together in the
+     middle of the screen (the pile used to stick right under the header, which read as if the card had already left);
+     each next card stops 12px lower. When the last card is carried away, the title goes with it (see paint). */
+  const head = grid.parentElement.querySelector('.xc-head'); let lastTop = 0;
+  const place = () => {
+    const all = head ? [head, ...cards] : cards;
+    if (!mq.matches) { all.forEach(c => c.style.removeProperty('--xc-top')); if (head) head.style.removeProperty('translate'); return; }
+    all.forEach(c => c.style.setProperty('position', 'static', 'important'));      // measure the resting layout
+    const hh = (parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--ad-header-h')) || 52) + 16;
+    const hr = head ? head.getBoundingClientRect() : null, c0 = cards[0].getBoundingClientRect();
+    const lead = hr ? c0.top - hr.top : 0, T = Math.max(hh, Math.round((innerHeight - lead - c0.height) / 2));
+    all.forEach(c => c.style.removeProperty('position'));
+    if (head) head.style.setProperty('--xc-top', T + 'px');
+    cards.forEach((c, i) => { const t = T + lead + i * 12; c.style.setProperty('--xc-top', t + 'px'); if (i === cards.length - 1) lastTop = t; });
+  };
+  const paint0 = paint, paintAll = () => { paint0();
+    if (!head) return; if (!mq.matches) { head.style.removeProperty('translate'); return; }
+    const d = cards[cards.length - 1].getBoundingClientRect().top - lastTop;
+    if (d < -0.5) head.style.setProperty('translate', `0 ${d.toFixed(1)}px`); else head.style.removeProperty('translate'); };
+  addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(() => { paintAll(); }); }, {passive: true}); addEventListener('resize', () => { place(); paintAll(); });
+  addEventListener('load', () => { place(); paintAll(); }); setTimeout(() => { place(); paintAll(); }, 600); place(); paintAll();
 })();
 
 /* One heading style (see patterns.css): every coloured word in a section heading that is not already the moving

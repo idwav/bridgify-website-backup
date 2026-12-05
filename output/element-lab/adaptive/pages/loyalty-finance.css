@@ -58,8 +58,6 @@
 @media (max-width:599px){
   /* Hero: copy sticks under the header; the demo rises over it at its own size, on an opaque ground */
   html body #section-1.lf-hero:not(#ad-x){overflow:clip!important}
-  html body #section-1 .lf-heading:not(#ad-x){position:sticky!important;top:calc(var(--ad-header-h) + 8px);z-index:0;transform-origin:50% 0;align-self:start}
-  html body #section-1 .lr-demo:not(#ad-x){position:relative;z-index:1;zoom:1!important;background:#140d0c;border-radius:18px;box-shadow:0 -24px 48px rgba(0,0,0,.5)}
   /* Use cases are peers, not a sequence: the three choices sit side by side as chips, the explanation of the chosen
      one under them, then its preview */
   html body #section-3 .lu-tabs:not(#ad-x){display:flex!important;flex-wrap:wrap!important;gap:8px!important;height:auto!important}
@@ -68,7 +66,6 @@
   html body #section-3 .lu-tabs .lu-choice:not(.is-active) .lu-explanation{display:none!important}
   html body #section-3 .lu-panels:not(#ad-x){zoom:1!important}
 }
-@media (max-width:599px) and (prefers-reduced-motion:reduce){ html body #section-1 .lf-heading{position:static!important} }
 
 /* Round 20 (17 Nov 2026), phones */
 @media (max-width:599px){
@@ -112,3 +109,13 @@
   html body #section-3 :is(.lu-panels,.lu-panel,.lu-preview):not(#ad-x):not(#ad-y){height:auto!important;min-height:0!important}
 }
 @media (max-width:339px){ html body #section-3 .lu-tabs button:not(#ad-x):not(#ad-y){white-space:normal!important;text-align:center!important} }
+
+/* lf-hero-5dec · Loyalty hero on phones (owner note: broken, not one screen). One held screen under the header: the
+   title stays, the intro and buttons step out and the rewards demo rises into their place (loyalty-finance.js). */
+@media (max-width:599px){
+  html body #section-1.lf-hero:not(#ad-x):not(#ad-y){display:block!important;padding-top:calc(var(--ad-header-h) + 8px)!important;padding-bottom:16px!important}
+  html body #section-1 .ad-lf-pin.is-on>.ad-pin-stage{height:calc(100svh - var(--ad-header-h) - 16px);box-sizing:border-box;padding-top:20px;overflow:clip;overflow-clip-margin:24px;background:transparent}
+  html body #section-1 .ad-lf-pin .lf-heading:not(#ad-x):not(#ad-y){position:static!important;scale:1!important;filter:none!important;margin-bottom:0!important}
+  html body #section-1 .ad-lf-pin .lr-demo:not(#ad-x):not(#ad-y){position:relative;z-index:1;zoom:1!important;background:none!important;box-shadow:none!important;will-change:transform}
+  html body #section-1 .ad-lf-pin .lr-payment:not(#ad-x):not(#ad-y){margin-top:20px!important;margin-bottom:20px!important}
+}
