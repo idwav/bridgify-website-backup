@@ -9,17 +9,19 @@
     A.zoomFit($('#section-1 .ys-ticket'), () => Math.max(560, innerHeight - (copy ? copy.offsetHeight : 420) - 60 - 28 - 24 - 28));
     A.fold($('#section-2 .ms-head > p:not(.sp-sub)'), 3);
     A.zoomFit($("#section-2 .sc"), 470);
-    A.scroller($('#section-3 .rc-screens'), {card: '88%', tablet: '48%'});
-    /* Round 6: Through the trip is pinned. The page's scroll steps through the four moments; the stage bar marks the
-       one you are on (dot filled and ringed, label lit) and the screens below move with it. */
-    const bar = $('#section-3 .rc-stages'), scr = $('#section-3 .rc-screens');
+    /* Dec 2026: Through the trip shows the six scenes of the desktop stage (.rc-stage), one at a time, as Hotels
+       "part of the stay" does on phones. The numbered pills and the scene are pinned; the page's scroll steps through
+       the six moments. The scene itself is switched by otas-recommend.js, which listens for "rc-step". */
+    const bar = $('#section-3 .rc-stages'), scr = $('#section-3 .rc-stage');
     if (bar && scr) {
       const stops = [...bar.children].filter(e => e.tagName === 'DIV');
-      const dots = scr.nextElementSibling && scr.nextElementSibling.classList.contains('ad-dots') ? scr.nextElementSibling : null;
-      // Round 10: the context lines (London · dates · party, and AIyelet matching) stay on screen with the bar
-      A.pin([$('#section-3 .rc-context'), bar, scr, dots], {steps: stops.length, per: .5, className: 'ad-rc-pin',
-        onProgress: p => { scr.scrollLeft = p * (scr.scrollWidth - scr.clientWidth); },
-        onStep: i => stops.forEach((d, k) => { d.classList.toggle('ad-on', k === i); d.classList.toggle('ad-past', k < i); })});
+      const P = A.pin([bar, scr], {steps: stops.length, per: .5, className: 'ad-rc-pin',
+        onStep: i => {
+          stops.forEach((d, k) => { d.classList.toggle('ad-on', k === i); d.classList.toggle('ad-past', k < i); });
+          bar.dispatchEvent(new CustomEvent('rc-step', {detail: i}));
+          const d = stops[i]; bar.scrollTo({left: d.offsetLeft - (bar.clientWidth - d.offsetWidth) / 2, behavior: 'smooth'});
+        }});
+      if (P) stops.forEach((d, i) => d.addEventListener('click', () => { if (P.wrap.classList.contains('is-on')) P.go(i); }));
       bar.classList.add('ad-stops');
     }
   }

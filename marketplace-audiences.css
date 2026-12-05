@@ -21,3 +21,8 @@
 .ma-industry-card:is(:hover,:focus-visible) .ma-industry-icon{background:#180f1070;color:#ffb594;border-color:#f46649}
 .ma-industry-card,.ma-industry-more,.ma-industry-number{transition:color .48s ease-out,background .48s ease-out}
 @media(prefers-reduced-motion:reduce){.ma-industry-photo{transform:none;transition:none}}
+
+/* Copy v4, 4 Dec 2026: six audiences (OTAs, travel technology added) and longer section intros split into blocks */
+@media(min-width:901px){.ma-industry-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.ma-industry-card{min-height:clamp(220px,26vh,280px)}.ma-industry-card:nth-child(4){border-left:0}.ma-industry-card:nth-child(n+4){border-top:1px solid #b95d3833}}
+@media(max-width:900px){.ma-industry-card:nth-child(5){border-left:0}}
+.mp-more{display:block;margin-top:.7em}

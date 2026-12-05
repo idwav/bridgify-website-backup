@@ -267,3 +267,75 @@ radial-gradient(circle,#eee9de 0 2.2px,#f46649 2.6px 3.6px,transparent 4px) 50% 
   html body .about-page .ms-book,html body .about-page .ms-ai{border:1px solid #ffb69b;border-radius:10px;background:linear-gradient(105deg,#ff9862,#f46649)!important;color:#180f10;font:600 12px/1.2 Sofia,sans-serif;padding:7px 14px;box-shadow:inset 0 1px 1px #ffe4ce88,0 4px 12px #f4664933}
   html body .about-page .ms-ai{font-size:13px;padding:8px 16px}
 }
+
+/* About hero (owner 2 Dec 2026): a globe not tied to any country, attractions (not map points) feed Bridgify, and all six customer types receive. */
+.wm-map{container-type:inline-size}
+.wm-globe{display:block;width:100%;height:auto}
+.wm-pin{width:10px;height:10px;margin:-5px 0 0 -5px;border:2px solid #f46649;border-radius:50%;background:#fff8f1;box-shadow:0 0 0 5px #f4664926,0 0 14px #f46649}
+.wm-anchor{position:absolute;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;background:#fff8f1;box-shadow:0 0 0 4px #f4664933,0 0 12px #f46649}
+.wm-xcard{position:absolute;z-index:2;width:24.14%;height:17%;display:flex;align-items:center;gap:10px;padding:0 10px;box-sizing:border-box;border-radius:12px;background:radial-gradient(at 100% 0%,#ff896238,#0000 48%),radial-gradient(at 0% 100%,#ff78532e,#0000 42%),linear-gradient(115deg,#fff8f114,#0000 60%),#160e0b88;border:1px solid #f6c8b57a;box-shadow:inset 0 1px 1px #fff1da55,inset 0 -1px 1px #ff997b33,0 6px 18px #0002;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);animation:wmglide calc(6s + var(--d)*.7s) ease-in-out calc(var(--d)*-1.3s) infinite alternate}
+.wm-xcard img{flex:none;width:36px;height:36px;border-radius:8px;object-fit:cover}
+.wm-xcard span{min-width:0;display:grid;gap:2px}
+.wm-xcard b{font:600 13px/1.2 Sofia,sans-serif;color:#fff1e6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wm-xcard small{font:400 11px/1.2 Sofia,sans-serif;color:#f4b9a3;white-space:nowrap}
+.wm-anchor{animation:wmanchor 5s ease-in-out calc(var(--d)*-.9s) infinite}
+@keyframes wmglide{from{transform:translate(-6px,-9px)}to{transform:translate(6px,9px)}}
+@keyframes wmcardglow{50%{box-shadow:inset 0 1px 1px #fff1da55,inset 0 -1px 1px #ff997b33,0 6px 18px #0002,0 0 22px #f4664955}}
+@keyframes wmanchor{50%{box-shadow:0 0 0 7px #f4664940,0 0 22px #f46649}}
+@media(prefers-reduced-motion:reduce){.wm-xcard,.wm-anchor{animation:none}}
+.wm-xwires{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.wm-xwires path{fill:none;stroke:#f46649;stroke-width:1;opacity:.55;vector-effect:non-scaling-stroke}
+.wm-brands{grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+.wm-brand{flex-direction:column;justify-content:center;gap:8px;padding:14px 6px;text-align:center}
+.wm-brand svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.wm-brand b{font:600 13px/1.25 Sofia,sans-serif}
+@media(max-width:599px){
+  html body #top .wm-brands:not(#ad-x){grid-template-columns:repeat(3,minmax(0,1fr))!important}
+  html body #top .wm-brand:nth-child(n+4)::before{display:none}
+}
+.wm-xwires path.f{stroke:#fff1e6;stroke-width:1.6;opacity:.9;stroke-linecap:round;stroke-dasharray:2 2000;stroke-dashoffset:0}
+@keyframes wmflow{to{stroke-dashoffset:-72}}
+@media(prefers-reduced-motion:reduce){.wm-xwires path.f{animation:none;opacity:0}}
+html body .about-page .wm-xcard{border:1px solid #f6c8b57a!important;box-shadow:inset 0 1px 1px #fff1da55,inset 0 -1px 1px #ff997b33,0 6px 18px #0002!important}
+.wm-xcard img,.wm-xcard span{transition:opacity .45s ease}.wm-xcard.is-swap img,.wm-xcard.is-swap span{opacity:0}
+.wm-xwires .wm-head,.wm-xwires .wm-node{fill:#fff8f1;stroke:#f46649;stroke-width:1.6;vector-effect:non-scaling-stroke;filter:drop-shadow(0 0 3px #f46649) drop-shadow(0 0 7px #f4664988)}
+.wm-xwires .wm-head{stroke-width:1.3}
+.wm-xcard small{color:#f46649}
+
+/* phones (owner 2 Dec 2026): globe on the left, three experiences (photo + name, no box) in a list on the right; the pin under the globe feeds Bridgify, which feeds all six customer types */
+@media(max-width:599px){
+  .wm-map{position:relative}.wm-globe{position:absolute;inset:0;width:100%;height:100%}
+  .wm-count{display:none}
+  html body .about-page .wm-xcard{padding:0;gap:12px;border-radius:0;background:none;-webkit-backdrop-filter:none;backdrop-filter:none;border:0!important;box-shadow:none!important;animation:none}
+  .wm-xcard img{width:46px;height:46px;border-radius:11px;border:1px solid #f6c8b5a0;box-shadow:0 0 0 3px #f4664922,0 4px 14px #0006}
+  .wm-xcard span{display:grid}
+  .wm-xcard b{font-size:14px}.wm-xcard small{font-size:12px}
+  .wm-pflow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;z-index:1}
+  .wm-pflow path{fill:none;stroke:#f46649;stroke-width:1;stroke-opacity:.55}
+  .wm-pflow circle{fill:#fff8f1;stroke:#f46649;stroke-width:1.5;filter:drop-shadow(0 0 3px #f46649) drop-shadow(0 0 7px #f4664988)}
+  html body .wm-hub,html body .wm-brand{transition:box-shadow .5s ease,border-color .5s ease}
+  html body .about-page .wm-hub.is-hit,html body .about-page .wm-brand.is-hit{box-shadow:inset 0 1px 1px #fff1da55,0 0 24px #f4664966!important;border-color:#f46649cc!important}
+}
+
+/* phone direction E: a dome (top half of the globe) across the width; photos ride its surface and their lines converge on one point that feeds Bridgify */
+@media(max-width:599px){
+  .wm-map.hv-e .wm-globe{-webkit-mask-image:linear-gradient(#000 72%,transparent);mask-image:linear-gradient(#000 72%,transparent)}
+  html body .about-page .wm-map.hv-e .wm-xcard{width:40px;height:40px;animation:none;border:1px solid #f6c8b5a0!important;border-radius:11px;box-shadow:0 0 0 3px #f4664922,0 4px 14px #0006!important;overflow:hidden}
+  .wm-map.hv-e .wm-xcard span{display:none}.wm-map.hv-e .wm-xcard img{width:100%;height:100%;border:0;border-radius:0;box-shadow:none}
+}
+
+/* phones: Bridgify and the six customer types use the same glass as tablets and desktop; the lines are always connected and only the light travels */
+@media(max-width:599px){
+  .wm-pflow{z-index:3}
+  .wm-pflow path{stroke-opacity:.6}
+  .wm-pflow .wm-contact{fill:#eee9de;stroke:#f46649;stroke-width:1.2;filter:none}
+  html body .about-page .wm-hub{background:radial-gradient(at 100% 0%,#ff89622e,#0000 24%),radial-gradient(at 0% 100%,#ff78532b,#0000 22%),linear-gradient(115deg,#fff8f10c,#0000 40%,#fff8f108),#120b0aa8;border:1px solid #f6c8b594!important;box-shadow:inset 0 1px 1px #fff1da94,inset 0 -1px 1px #ff997b75,0 0 2px #ffb09b55,0 0 34px #f4664933,0 18px 40px #0006}
+  html body .about-page .wm-brand{background:radial-gradient(at 100% 0%,#ff896238,#0000 48%),radial-gradient(at 0% 100%,#ff78532e,#0000 42%),linear-gradient(115deg,#fff8f114,#0000 60%),#160e0b88!important;border:1px solid #f6c8b57a!important;box-shadow:inset 0 1px 1px #fff1da55,inset 0 -1px 1px #ff997b33,0 6px 18px #0002!important}
+  html body .about-page .wm-hub.is-hit{box-shadow:inset 0 1px 1px #fff1da94,inset 0 -1px 1px #ff997b75,0 0 2px #ffb09b55,0 0 30px #f4664980!important;border-color:#f6c8b5cc!important}
+  html body .about-page .wm-brand.is-hit{box-shadow:inset 0 1px 1px #fff1da55,inset 0 -1px 1px #ff997b33,0 0 22px #f4664966!important;border-color:#f6c8b5cc!important}
+}
+
+/* tablets (portrait): the same dome as on phones, with the experiences as labelled photo cards riding the globe */
+@media(min-width:600px) and (max-width:1023px){
+  .wm-map.hv-t .wm-globe{position:absolute;inset:0;width:100%;height:100%;-webkit-mask-image:linear-gradient(#000 74%,transparent);mask-image:linear-gradient(#000 74%,transparent)}
+}

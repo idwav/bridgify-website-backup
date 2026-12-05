@@ -1,0 +1,171 @@
+/* 3D-world hero of the homepage (index-v2.html).
+   The site's own header and hero copy stay exactly as they are; a scroll-driven film runs behind them,
+   ending on the White-Label store inside the phone. */
+.hw-track{position:relative;height:470vh}
+/* reduce motion (hero-world.js adds .hw-still): one screen, the last frame with the store on, nothing to scroll through */
+.hw-track.hw-still{height:auto!important}
+.hw-still .hw-cue,.hw-still .hw-load{display:none!important}
+.hw-track #home{position:sticky!important;top:0;height:100vh!important;height:100svh!important;min-height:0!important;max-height:none!important;background:#100d0e!important;overflow:hidden!important}
+#home .bv2-hero-visual{visibility:hidden}
+#home .bv2-hero-layout{position:relative;z-index:3}
+#home .top{z-index:5}
+
+.hw-film{position:absolute;left:0;right:0;top:0;bottom:0;z-index:0;transform-origin:74% 50%;will-change:transform;pointer-events:none}
+.hw-refl{display:none}
+.hw-film video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--hw-pos,50% 50%)}
+#hw-loop{transition:opacity .35s}
+.hw-shade{position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:linear-gradient(90deg,#0e0a0bf2 0%,#0e0a0bcc 28%,#0e0a0b55 44%,transparent 58%),linear-gradient(180deg,#0e0a0b99 0%,transparent 16%)}
+
+/* waiting for the film on a slow connection: a thin coral line along the bottom shows how much has arrived */
+.hw-load{position:absolute;z-index:6;left:0;right:0;bottom:0;height:2px;background:#f46649;box-shadow:0 0 10px #f46649aa;transform-origin:0 50%;transform:scaleX(0);opacity:0;transition:opacity .4s,transform .3s linear;pointer-events:none}
+.hw-wait .hw-load{opacity:1}
+
+/* the White-Label store on the lit screen, pinned to the film */
+.hw-app{position:absolute;z-index:2;left:0;top:0;overflow:hidden;clip-path:inset(0 0 100% 0);transition:clip-path .55s cubic-bezier(.65,0,.35,1)}
+.hw-app.on{clip-path:inset(0 0 0 0)}
+.hw-ui{position:absolute;left:0;top:0;width:300px;height:634px;transform-origin:0 0;padding:48px 16px 0;color:#fff8f1;font-family:Sofia,sans-serif;text-align:left;
+  background:radial-gradient(ellipse at 100% 0,#f466493d,transparent 38%),linear-gradient(160deg,#2c1d1c,#180f10 55%,#21151a)}
+.hw-ui:before{content:"";position:absolute;z-index:5;left:50%;top:11px;width:84px;height:24px;border-radius:14px;background:#050404;transform:translateX(-50%)}
+.hw-scan{position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,transparent,#ff9a7c,transparent);box-shadow:0 0 18px #f46649;opacity:0}
+.hw-app.on .hw-scan{animation:hw-scan .55s cubic-bezier(.65,0,.35,1)}
+@keyframes hw-scan{0%{top:0;opacity:1}90%{opacity:1}100%{top:100%;opacity:0}}
+.hw-ui p{margin:0}
+.hw-nav{display:flex;justify-content:space-between;align-items:center;padding-bottom:12px;border-bottom:1px solid #eee9de1f;font-size:10px;color:#cdbdb0}
+.hw-brand{display:flex;align-items:center;gap:8px;font:700 11px/1 Sofia,sans-serif;letter-spacing:.14em;color:#fff8f1}
+.hw-brand i{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#f46649;color:#180f10;font-style:normal;font-size:12px}
+.hw-crumbs{font-size:10px;color:#b9a99c;margin:14px 0 6px!important}
+.hw-title{font:300 27px/1.08 Chillax,sans-serif;letter-spacing:-.02em;margin:0 0 12px!important;color:#fff8f1}
+.hw-search{display:flex;align-items:center;justify-content:space-between;padding:5px 5px 5px 14px;border-radius:999px;background:#211719de;border:1px solid #eee9de33;font-size:12px;color:#cdbdb0}
+.hw-search b{padding:8px 16px;border-radius:999px;background:#f46649;color:#180f10;font:700 11px Sofia,sans-serif}
+.hw-sub{font:700 12px Sofia,sans-serif;margin:14px 0 8px!important}
+.hw-bento{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:150px 104px 104px;gap:7px}
+.hw-tile{position:relative;border-radius:10px;overflow:hidden}
+.hw-tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.85)}
+.hw-tile:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#000b,transparent 60%)}
+.hw-cover{grid-column:1/3}
+.hw-t{position:absolute;z-index:2;left:10px;right:10px;bottom:9px}
+.hw-t small{display:block;font:600 7px Sofia,sans-serif;letter-spacing:.1em;color:#ffd8bd;margin-bottom:3px}
+.hw-t b{display:block;font:600 11px/1.2 Sofia,sans-serif}
+.hw-cover b{font-size:14px}
+.hw-t span{display:block;font-size:10px;color:#eee3d8;margin-top:2px}
+.hw-wx{border-radius:10px;background:#f46649;color:#180f10;padding:10px;display:grid;align-content:space-between}
+.hw-wx small{font:600 8px Sofia,sans-serif}.hw-wx strong{font:600 24px/1 Sofia,sans-serif}.hw-wx em{font:400 8px Sofia,sans-serif;font-style:normal;opacity:.75}
+.hw-fx{opacity:0;transform:translateY(12px);transition:opacity .45s ease,transform .6s cubic-bezier(.22,1,.36,1)}
+.hw-app.on .hw-fx{opacity:1;transform:none}
+
+/* phones: the film fills the whole hero. Its action is framed in the top part; the lower part is the same world
+   (the table, the hall), just darker and still, with the site's copy sitting on it at the bottom. */
+@media (max-width:760px){
+  .hw-track{height:510vh}
+  .hw-track #home.hw-m .hw-film{top:0;bottom:0}
+  .hw-track #home.hw-m .hw-film video{object-fit:fill;inset:auto;left:0;top:0;
+    -webkit-mask-image:linear-gradient(180deg,#0000 0,#000 9%,#000 88%,#0000 100%);mask-image:linear-gradient(180deg,#0000 0,#000 9%,#000 88%,#0000 100%)}
+  /* the world below the film: the table's colour and light carried on, very soft, darker further down */
+  .hw-track #home.hw-m .hw-refl{position:absolute;left:0;top:0;filter:blur(18px) brightness(.7) saturate(.9);
+    -webkit-mask-image:linear-gradient(180deg,#000 40%,#0009 100%);mask-image:linear-gradient(180deg,#000 40%,#0009 100%)}
+  .hw-track #home.hw-m .hw-refl-t{filter:blur(18px) brightness(.85) saturate(.9);-webkit-mask-image:none;mask-image:none}
+  .hw-track #home.hw-m .hw-shade{display:block;z-index:1;background:
+    linear-gradient(180deg,#100d0ea6 0,#100d0e00 92px),
+    linear-gradient(180deg,#100d0e00 0,#100d0e00 calc(var(--hw-ct,460px) - 90px),#100d0e70 calc(var(--hw-ct,460px) + 40px),#100d0e9e calc(var(--hw-ct,460px) + 200px),#100d0ed6 calc(100% - 50px),#100d0ef2 100%)}
+  /* at the phone the copy area gets darker, faded in with the camera (--hw-dk, 0 to 1) */
+  .hw-track #home.hw-m .hw-shade:after{content:"";position:absolute;inset:0;opacity:var(--hw-dk,0);background:
+    linear-gradient(180deg,#100d0e00 0,#100d0e00 calc(var(--hw-ct,460px) - 70px),#100d0e8c calc(var(--hw-ct,460px) + 30px),#100d0eb3 calc(var(--hw-ct,460px) + 200px),#100d0ecc 100%)}
+  /* the site's copy, anchored to the bottom of the hero */
+  html body .hw-track #home.hw-m.bv2-hero .bv2-hero-layout{position:absolute!important;block-size:auto!important;max-height:none!important;left:0!important;right:0!important;top:auto!important;bottom:calc(22px + env(safe-area-inset-bottom))!important;
+    padding:0 24px!important;margin:0!important;height:auto!important;min-height:0!important;display:block!important;flex:none!important;z-index:3}
+  html body .hw-track #home.hw-m.bv2-hero .bv2-hero-visual{display:none!important}
+  html body .hw-track #home.hw-m.bv2-hero .bv2-hero-copy{display:block!important;height:auto!important;min-height:0!important;flex:none!important}
+  /* the site's phone visual steps out of the way (kept laid out, invisibly, so its own script can still measure it) */
+  .hw-track #home.hw-m .ad-hero-flow{position:absolute!important;left:0!important;right:0!important;top:0!important;visibility:hidden!important;pointer-events:none!important}
+  .hw-track #home.hw-m .bv2-hero-eyebrow{margin-bottom:10px!important}   /* size stays the site's (11px on phones) */
+  .hw-track #home.hw-m #hero-title{margin:0!important;font-size:clamp(28px,7.7vw,34px)!important;line-height:1.1!important}
+  .hw-track #home.hw-m .bv2-hero-copy>p{font-size:13.5px!important;line-height:20px!important;margin:12px 0 0!important;max-height:170px;overflow:hidden;
+    transition:opacity .3s ease,max-height .65s cubic-bezier(.65,0,.35,1),margin .65s cubic-bezier(.65,0,.35,1)}
+  .hw-track #home.hw-m .bv2-hero-actions{margin-top:20px!important;translate:none!important}
+  /* on the first scroll the paragraph steps aside and the film gets more of the screen; the headline and buttons stay */
+  .hw-track #home.hw-m.hw-read .bv2-hero-copy>p{opacity:0;max-height:0;margin-top:0!important}
+  .hw-cue{display:none}
+  .hw-track #home.hw-m .hw-cue{display:block;position:absolute;z-index:4;left:50%;bottom:calc(6px + env(safe-area-inset-bottom));width:2px;height:14px;margin-left:-1px;border-radius:2px;
+    background:linear-gradient(#f4664900,#f46649);transition:opacity .3s}
+  .hw-track #home.hw-m.hw-read .hw-cue{opacity:0}
+
+  /* the opening, about 1.6 s: the hall lights up, the headline rises line by line, "every customer." lights up last */
+  .hw-track #home.hw-m:not(.hw-go) :is(.hw-film,.bv2-hero-eyebrow,#hero-title,#hero-title em,#hero-title hw-last,.bv2-hero-copy>p,.bv2-hero-actions>*,.hw-cue){animation-play-state:paused!important}
+  .hw-track #home.hw-m:not(.hw-intro-done) .hw-film{animation:hw-lights .9s cubic-bezier(.2,.7,.2,1) both}
+  .hw-track #home.hw-m:not(.hw-intro-done) .bv2-hero-eyebrow{animation:hw-up .5s ease .3s both}
+  .hw-track #home.hw-m:not(.hw-intro-done) #hero-title{animation:hw-wipe .95s cubic-bezier(.2,.8,.2,1) .35s both}
+  .hw-track #home.hw-m:not(.hw-intro-done) #hero-title em{animation:hw-glow 1.5s ease 1s both}
+  .hw-track #home.hw-m:not(.hw-intro-done) .bv2-hero-copy>p{animation:hw-up .6s ease 1.1s both}
+  /* on the buttons themselves: the site's entrance script cancels animations on the copy's direct children */
+  .hw-track #home.hw-m:not(.hw-intro-done) .bv2-hero-actions>*{animation:hw-up .6s ease 1.25s both}
+  .hw-track #home.hw-m:not(.hw-intro-done) .bv2-hero-actions>:nth-child(2){animation-delay:1.35s}
+  .hw-track #home.hw-m:not(.hw-intro-done) .hw-cue{animation:hw-in .5s ease 1.6s both}
+}
+@keyframes hw-lights{from{opacity:0;transform:scale(1.07);filter:brightness(.45)}to{opacity:1;transform:none;filter:none}}
+@keyframes hw-up{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+/* the headline is revealed top to bottom while it rises, so its lines arrive one after another */
+@keyframes hw-wipe{from{clip-path:inset(-20px -20px 100% -20px);transform:translateY(22px)}to{clip-path:inset(-20px -20px -20px -20px);transform:none}}
+@keyframes hw-in{from{opacity:0}to{opacity:1}}
+@keyframes hw-glow{0%{filter:brightness(.55) drop-shadow(0 0 0 #f4664900)}45%{filter:brightness(1.25) drop-shadow(0 0 12px #f46649cc)}100%{filter:none}}
+@media (prefers-reduced-motion:reduce){.hw-app,.hw-fx{transition:none}.hw-app.on .hw-scan{animation:none}.hw-track #home.hw-m *{animation:none!important}}
+
+/* upright tablets: the site's stacked tablet hero (copy on the content line from 128) stays as it is; the film's action is
+   framed in the stage under the copy (from --hw-st, 64 under the proof line), and the same world carries on, darker, behind the copy */
+.hw-track #home.hw-t .hw-film video{object-fit:fill;inset:auto;left:0;top:0;
+  -webkit-mask-image:linear-gradient(180deg,#0000 0,#000 10%,#000 88%,#0000 100%);mask-image:linear-gradient(180deg,#0000 0,#000 10%,#000 88%,#0000 100%)}
+.hw-track #home.hw-t .hw-refl{position:absolute;left:0;top:0;filter:blur(22px) brightness(.7) saturate(.9);
+  -webkit-mask-image:linear-gradient(180deg,#000 40%,#0009 100%);mask-image:linear-gradient(180deg,#000 40%,#0009 100%)}
+.hw-track #home.hw-t .hw-refl-t{filter:blur(22px) brightness(.8) saturate(.9);-webkit-mask-image:none;mask-image:none}
+.hw-track #home.hw-t .hw-shade{background:
+  linear-gradient(180deg,#100d0ee0 0,#100d0ec7 calc(var(--hw-st,600px) - 120px),#100d0e66 calc(var(--hw-st,600px) - 24px),#100d0e00 calc(var(--hw-st,600px) + 56px),#100d0e00 calc(100% - 90px),#100d0ecc 100%)}
+/* the copy on the site's tablet tokens (wide/tokens.css, 600-1023): label→title 16, title→text 24, text→actions 40, actions→proof 32 */
+@media (min-width:761px){
+  html body .hw-track #home.hw-t .bv2-hero-eyebrow{margin-bottom:0!important}
+  html body .hw-track #home.hw-t #hero-title{margin:var(--bf-gap-label-title,16px) 0 0!important}
+  html body .hw-track #home.hw-t .bv2-hero-copy>p{margin:var(--bf-gap-title-text,24px) 0 0!important}
+  html body .hw-track #home.hw-t .bv2-hero-actions{margin-top:var(--bf-gap-to-actions,40px)!important;translate:none!important}
+  html body .hw-track #home.hw-t .bv2-hero-proof{margin-top:var(--bf-gap-to-foot,32px)!important}
+}
+/* desktop and landscape tablets: the same tokens (≥1024: title→text 32, text→actions 48, actions→proof 32; the site's own hero had 0 / 22 / 22) */
+@media (min-width:761px){
+  html body .hw-track #home:not(.hw-t) .bv2-hero-copy>p{margin:var(--bf-gap-title-text,32px) 0 0!important}
+  html body .hw-track #home:not(.hw-t) .bv2-hero-actions{margin:var(--bf-gap-to-actions,48px) 0 0!important}
+  html body .hw-track #home:not(.hw-t) .bv2-hero-proof{margin-top:var(--bf-gap-to-foot,32px)!important}
+}
+/* small tablets and foldables (600-760) get the phone framing, but the copy keeps the site's tablet tokens
+   (label→title 16, title→text 24, text→actions 40), as the homepage has there without the film */
+@media (min-width:600px) and (max-width:760px){
+  html body .hw-track #home.hw-m .bv2-hero-eyebrow{margin-bottom:0!important}
+  html body .hw-track #home.hw-m #hero-title{margin-top:var(--bf-gap-label-title,16px)!important}
+  html body .hw-track #home.hw-m:not(.hw-read) .bv2-hero-copy>p{margin-top:var(--bf-gap-title-text,24px)!important}
+  html body .hw-track #home.hw-m .bv2-hero-actions{margin-top:var(--bf-gap-to-actions,40px)!important}
+}
+.hw-track #home.hw-t .hw-side{filter:blur(26px) brightness(.75) saturate(.9);
+  -webkit-mask-image:linear-gradient(180deg,#0000 0,#000 12%,#000 86%,#0000 100%);mask-image:linear-gradient(180deg,#0000 0,#000 12%,#000 86%,#0000 100%)}
+@media (min-width:761px){
+  html body .hw-track #home.hw-t .bv2-hero-copy>p{max-height:200px;overflow:hidden;transition:opacity .3s ease,max-height .65s cubic-bezier(.65,0,.35,1),margin .65s cubic-bezier(.65,0,.35,1)}
+  html body .hw-track #home.hw-t.hw-read .bv2-hero-copy>p{opacity:0;max-height:0;margin-top:0!important}
+}
+/* the film's side edges fade into the carried-on world, like its top and bottom */
+.hw-track #home.hw-t .hw-film video{
+  -webkit-mask-image:linear-gradient(180deg,#0000 0,#000 10%,#000 88%,#0000 100%),linear-gradient(90deg,#0000 0,#000 7%,#000 93%,#0000 100%);-webkit-mask-composite:source-in;
+  mask-image:linear-gradient(180deg,#0000 0,#000 10%,#000 88%,#0000 100%),linear-gradient(90deg,#0000 0,#000 7%,#000 93%,#0000 100%);mask-composite:intersect}
+.hw-track #home.hw-t .hw-side{filter:blur(30px) brightness(.95) saturate(.95)}
+
+/* phones (up to 599px): the title in four lines, "One connection." / "A million+ travel" / "experiences, matched" /
+   "to every customer.", and "to" shares the gradient of "every customer." (one gradient across the last line).
+   The copy block rises by the line it saved, so the buttons sit higher and the film keeps its size.
+   The second break also carries .ad-br, so the phone layer (mobile/pages/index-v2.js) sees the title as already broken
+   and does not add its own break after "million+". <hw-last> is a wrapper no site rule styles; off phones it has no box and the title wraps as before. */
+#hero-title br.hw-br-m{display:none}
+#hero-title hw-last{display:contents}
+@media (max-width:599px){
+  .hw-track #home.hw-m #hero-title{text-wrap:wrap!important}
+  .hw-track #home.hw-m #hero-title :is(br.hw-br-m,br.bf-br-desk){display:inline!important}
+  .hw-track #home.hw-m #hero-title hw-last{display:inline;color:#f48b73;background-image:linear-gradient(110deg,#f46649 0%,#ff967b 23%,#ffe2c6 43%,#f88b72 60%,#f46649 78%,#ffb49a 100%);background-size:240% 100%;
+    -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:v2-ink-flow 5s ease-in-out infinite alternate}
+  .hw-track #home.hw-m:not(.hw-intro-done) #hero-title hw-last{animation:hw-glow 1.5s ease 1s both}
+  .hw-track #home.hw-m #hero-title hw-last em{background:none!important;-webkit-text-fill-color:transparent;animation:none!important;filter:none!important}
+  html body .hw-track #home.hw-m.bv2-hero .bv2-hero-layout{bottom:calc(22px + 1.1 * clamp(28px,7.7vw,34px) + env(safe-area-inset-bottom))!important}
+}

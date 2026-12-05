@@ -40,3 +40,66 @@ html body .al-journey{background:#180f10;color:#eee9de}
 html body .al-journey-heading>p{color:#c9b9af}
 html body .al-journey-heading .al-gradient{background-image:linear-gradient(105deg,#ffc4a7,#f46649)}
 html body .al-journey .al-journey-panel{background:transparent;border:0!important;box-shadow:none;border-radius:0}
+
+/* Check-in, in-flight Wi-Fi and arrival screens (Dec 2026): each one names its surface in a header row, shows the thing itself
+   (the boarding pass, the flight in progress, the landing) and then bookable experiences with a time, a price and one action. */
+#section-3 .tpx-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-bottom:12px;margin-bottom:14px;border-bottom:1px solid #f4664940;font:550 11px/1 Sofia,sans-serif;letter-spacing:.1em;text-transform:uppercase}
+#section-3 .tpx-kind{display:flex;align-items:center;gap:8px;color:#eee9de}#section-3 .tpx-kind .al-icon{width:18px;height:18px;color:#f46649}
+#section-3 .tpx-state{color:#8fd6a4;letter-spacing:.06em}
+#section-3 .tpx-pass{border:1px solid #f4664966;border-radius:14px;background:linear-gradient(135deg,#ffe2cb14,#ffe2cb05);padding:14px 16px 12px}
+#section-3 .tpx-pass-top{display:flex;justify-content:space-between;align-items:center;font:550 10px/1 Sofia,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#ffb594}#section-3 .tpx-pass-top b{font-weight:550;color:#eee9de}
+#section-3 .tpx-route{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:14px;margin:12px 0 12px}
+#section-3 .tpx-route strong{display:block;font:300 34px/1 Chillax,sans-serif;color:#fff8f1}#section-3 .tpx-route small{display:block;margin-top:4px;font:400 11px/1 Sofia,sans-serif;color:#bda99c}
+#section-3 .tpx-route>div:last-child{text-align:right}
+#section-3 .tpx-route>i{display:flex;align-items:center;justify-content:center;height:1px;background:repeating-linear-gradient(90deg,#f4664999 0 6px,transparent 6px 12px)}#section-3 .tpx-route>i .al-icon{width:22px;height:22px;color:#f46649;background:#2a1d1e;padding:0 4px;box-sizing:content-box}
+#section-3 .tpx-facts{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:10px;padding:12px 0;border-top:1px dashed #f4664955;font:550 14px/1.2 Sofia,sans-serif;color:#eee9de}
+#section-3 .tpx-facts small{display:block;margin-bottom:5px;font:400 10px/1 Sofia,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#bda99c}
+#section-3 .tpx-code{height:34px;border-radius:4px;background:repeating-linear-gradient(90deg,#eee9de 0 2px,transparent 2px 5px,#eee9de 5px 6px,transparent 6px 10px,#eee9de 10px 13px,transparent 13px 15px);opacity:.85}
+#section-3 .tpx-label{display:flex;justify-content:space-between;align-items:baseline;margin:16px 0 8px;font:400 12px/1.2 Sofia,sans-serif;color:#bda99c}#section-3 .tpx-label strong{font:550 13px/1.2 Sofia,sans-serif;color:#eee9de}
+#section-3 .tpx-row{display:grid;grid-template-columns:56px minmax(0,1fr) auto auto;align-items:center;gap:12px;padding:8px;border:1px solid #f4664938;border-radius:12px;background:#ffe2cb0a}
+#section-3 .tpx-row+.tpx-row{margin-top:8px}
+#section-3 .tpx-row img{width:56px;height:56px;border-radius:8px;object-fit:cover;display:block}
+#section-3 .tpx-row strong{display:block;font:550 14px/1.25 Sofia,sans-serif;color:#fff8f1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#section-3 .tpx-row small{display:block;margin-top:4px;font:400 12px/1.2 Sofia,sans-serif;color:#bda99c;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#section-3 .tpx-row b{font:550 15px/1 Sofia,sans-serif;color:#eee9de}
+#section-3 .tpx-row em{font:550 12px/1 Sofia,sans-serif;font-style:normal;color:#180f10;background:linear-gradient(105deg,#ff9862,#f46649);border-radius:999px;padding:8px 14px}
+#section-3 .tpx-flight{border:1px solid #f4664944;border-radius:12px;padding:14px 16px 16px;margin-bottom:16px}
+#section-3 .tpx-flight-ends{display:flex;justify-content:space-between;align-items:baseline;font:400 12px/1 Sofia,sans-serif;color:#ffb594}#section-3 .tpx-flight-ends strong{font:300 24px/1 Chillax,sans-serif;color:#fff8f1}
+#section-3 .tpx-track{position:relative;height:2px;margin-top:16px;border-radius:2px;background:#f4664933}#section-3 .tpx-track i{position:absolute;inset:0 30% 0 0;border-radius:2px;background:linear-gradient(90deg,#ff9862,#f46649)}
+#section-3 .tpx-track .al-icon{position:absolute;left:70%;top:50%;width:20px;height:20px;translate:-50% -50%;color:#f46649;background:#2a1d1e;border-radius:50%;padding:2px;box-sizing:content-box}
+#section-3 .tpx-landed{display:flex;align-items:center;gap:12px;padding:12px 14px;margin:12px 0 16px;border:1px solid #f4664944;border-radius:12px;background:#ffe2cb0a}
+#section-3 .tpx-landed .al-icon{width:22px;height:22px;color:#f46649;flex:none}#section-3 .tpx-landed strong{display:block;font:550 14px/1.2 Sofia,sans-serif;color:#fff8f1}#section-3 .tpx-landed small{display:block;margin-top:4px;font:400 12px/1.2 Sofia,sans-serif;color:#bda99c}
+#section-3 .al-phone-panel .tpx-head~h3,#section-3 .al-phone-panel .tpx-landed~h3{margin:0 0 4px}
+/* Check-in shows three experiences under the pass, Wi-Fi three under the flight: the pass and the headings are a little tighter so each screen still fits the 480px panel */
+#section-3 #al-phone-checkin .tpx-head{padding-bottom:10px;margin-bottom:10px}
+#section-3 #al-phone-checkin .tpx-pass{padding:10px 14px}
+#section-3 #al-phone-checkin .tpx-route{margin:8px 0}#section-3 #al-phone-checkin .tpx-route strong{font-size:28px}
+#section-3 #al-phone-checkin .tpx-facts{padding:8px 0}
+#section-3 #al-phone-checkin .tpx-code{height:18px}
+#section-3 #al-phone-checkin .tpx-label{margin:10px 0 6px}
+#section-3 #al-phone-wifi .tpx-flight{margin-bottom:12px}#section-3 #al-phone-wifi .tpx-label{margin:10px 0 6px}
+/* Phones and upright tablets (narrow phone frame): experience names take two lines instead of being cut, with a smaller thumbnail and button so the row keeps its rhythm */
+@media(max-width:900px){
+#section-3 .tpx-row{grid-template-columns:48px minmax(0,1fr) auto auto;gap:10px}
+#section-3 .tpx-row img{width:48px;height:48px}
+#section-3 .tpx-row strong{white-space:normal;font-size:13px}
+#section-3 .tpx-row em{padding:8px 12px}
+#section-3 .tpx-facts{grid-template-columns:1.5fr .8fr .8fr 1fr;gap:8px;font-size:13px}
+}
+/* Phones and upright tablets: every screen fills the phone frame top to bottom (the frame is as tall as the tallest screen, so shorter ones left a hole
+   under their content). The photo, or the list of experiences, takes the spare height. */
+@media(max-width:900px){
+#section-3 .al-phone-panel:not([hidden]){display:flex!important;flex-direction:column;height:100%!important;max-height:none!important;box-sizing:border-box;overflow:hidden}
+#section-3 .al-phone-panel>*{flex:none}
+#section-3 .al-phone-panel>.al-phone-experience{flex:1 1 150px!important;height:auto!important;min-height:150px;display:flex;flex-direction:column;overflow:hidden}
+#section-3 .al-phone-panel>.al-phone-experience>img{flex:1 1 0;min-height:0;height:auto!important;max-height:none!important;width:100%;object-fit:cover}
+#section-3 .al-phone-panel>.al-phone-experience>span{flex:none}
+#section-3 .al-phone-panel>.al-phone-section-label{margin-bottom:0}
+#section-3 .al-phone-panel:not([hidden]){padding-bottom:10px}
+#section-3 .al-phone-panel>.tpx-row{flex:1 1 0;min-height:0;max-height:116px;grid-template-columns:64px minmax(0,1fr) auto auto;align-items:center;padding:6px 8px}
+#section-3 .al-phone-panel>.tpx-row>img{align-self:stretch;width:64px;height:100%;min-height:40px;max-height:80px;object-fit:cover}
+#section-3 .al-phone-panel>.tpx-row small{white-space:normal}
+#section-3 .al-phone-panel>.tpx-pass .tpx-code{height:28px}
+#section-3 #al-phone-arrival .tpx-landed{margin:8px 0 12px;padding:10px 12px}
+#section-3 #al-phone-arrival .tpx-label{margin:10px 0 6px}
+#section-3 #al-phone-arrival .tpx-row+.tpx-row{margin-top:6px}
+}
