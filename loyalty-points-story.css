@@ -78,3 +78,6 @@ html body .lp-bill :is(#lp-progress,#lp-redeem,.lp-redemption-slider):not(#x){po
 /* reset: fade instead of snapping the numbers back */
 .lp-bill .lp-demo{transition:opacity .5s ease}
 .lp-bill.lp-fade .lp-demo{opacity:0;transition:opacity .4s ease}
+
+/* We started here icons carry the site's icon node: a small dot on the line (owner, 5 Dec 2026) */
+.lp-feature>svg .icon-node{fill:#fff1e7;stroke:#f46649;stroke-width:1.5}

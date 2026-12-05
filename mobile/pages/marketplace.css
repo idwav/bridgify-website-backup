@@ -230,8 +230,6 @@
   /* Hero: the copy stays and steps back; the store rises over it at its own size until it covers the hero, then the
      page goes on. The demo gets the page colour behind it so nothing shows through its gaps. */
   html body #section-1.page-hero:not(#ad-x){overflow:clip!important}
-  html body #section-1 .block-copy{position:sticky!important;top:calc(var(--ad-header-h) + 8px);z-index:0;transform-origin:50% 0}
-  html body #section-1 .market-demo:not(#ad-x){position:relative!important;z-index:1;background:#140d0c;border-radius:18px;box-shadow:0 -24px 48px rgba(0,0,0,.5);padding-block:8px}
   /* Copy first, store under it (owner, 19 Nov 2026): product-skin.css puts the store first up to 900px (order:-1),
      which hid the sticky copy behind the store and left nothing for it to rise over. Phones only; tablets keep it. */
   html body #section-1 .block-copy:not(#ad-x){order:0!important}
@@ -241,7 +239,6 @@
   html body #section-5 .launch-store:not(#ad-x){order:0;position:relative;z-index:1}
   html body #section-5 .launch-timeline:not(#ad-x){order:1;position:relative;z-index:2;margin-top:calc(var(--ad-store-h,480px) * -.5)!important;background:#1a110f!important;box-shadow:0 -22px 44px rgba(0,0,0,.55)!important}
 }
-@media (max-width:599px) and (prefers-reduced-motion:reduce){ html body #section-1 .block-copy{position:static!important} }
 
 /* Round 8 (17 Nov 2026) */
 @media (max-width:599px){
@@ -402,4 +399,339 @@
   html body[data-copy-page] #section-4.brand-light-section .wo-op:not(#ad-z){padding:10px 0!important;row-gap:2px!important}
   html body[data-copy-page] #section-4.brand-light-section .wo-op h3:not(#ad-z){font-size:18px!important;line-height:1.2!important;white-space:nowrap}
   html body[data-copy-page] #section-4.brand-light-section .wo-op .wo-stat:not(#ad-z){margin-top:0!important}
+}
+
+/* mk-stable-5dec (owner, 5 Dec 2026): the brand toolbar holds still. Two equal columns, so neither the name box nor
+   the colours change width when the name or the button's words change; the four colours are spread evenly across
+   their column and the chosen one gets a ring, not a larger size. The store's coral side line is the same thin
+   peach edge as the toolbar, and its chrome has square top corners where it meets the toolbar. */
+@media (max-width:599px){
+  html body #section-1 .market-demo .brand-settings:not(#ad-x):not(#ad-y){grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:10px 12px!important;padding:12px!important}
+  html body #section-1 .brand-settings .settings-name:not(#ad-x){width:auto!important;box-sizing:border-box!important}
+  html body #section-1 .brand-settings .settings-colors:not(#ad-x){justify-content:space-between!important;align-items:center!important;gap:0!important;padding:0 10px!important;box-sizing:border-box!important;width:100%!important}
+  html body #section-1 .brand-settings .settings-colors i:not(#ad-x){width:24px!important;height:24px!important;flex:none!important;margin:0!important;transform:none!important;scale:none!important;transition:outline-color .3s!important;outline:1.5px solid transparent!important;outline-offset:3px!important}
+  html body #section-1 .brand-settings .settings-colors i.selected:not(#ad-x){outline-color:#fff8f1cc!important}
+  html body #section-1 .brand-settings .settings-apply:not(#ad-x){width:auto!important;box-sizing:border-box!important;padding:0 8px!important}
+  html body #section-1 .market-window:not(#ad-x):not(#ad-y){border-color:#f6c8b594!important;border-top:0!important}
+  html body #section-1 .market-window .market-chrome:not(#ad-x){border-radius:0!important}
+}
+
+/* ma-rows-5dec (5 Dec 2026, owner) phones: Who it's for follows the same line as the other row lists (Developers,
+   Find what you need) and its own desktop: the icon in its outlined box, the name in the light title face (it was
+   too heavy), the number at the right, one line between rows. A pressed row no longer turns into a dark photo bar. */
+@media (max-width:599px){
+  html body #marketplace-audiences .ma-industry-grid:not(#ad-x):not(#ad-y):not(#ad-z){border-top:1px solid rgba(24,15,16,.14)!important}
+  html body #marketplace-audiences .ma-industry-card:not(#ad-x):not(#ad-y):not(#ad-z),html body #marketplace-audiences .ma-industry-card:nth-child(even):not(#ad-x):not(#ad-y):not(#ad-z){display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;justify-content:flex-start!important;text-align:left!important;align-items:center!important;gap:16px!important;padding:0!important;min-height:80px!important;border:0!important;border-bottom:1px solid rgba(24,15,16,.14)!important;background:none!important}
+  html body #marketplace-audiences .ma-industry-card::before,html body #marketplace-audiences .ma-industry-card::after{display:none!important}
+  html body #marketplace-audiences .ma-industry-photo:not(#ad-x):not(#ad-y):not(#ad-z){display:none!important}
+  html body #marketplace-audiences .ma-industry-icon:not(#ad-x):not(#ad-y):not(#ad-z){order:1;flex:none!important;width:48px!important;height:48px!important;padding:12px!important;box-sizing:border-box!important;border:1px solid rgba(244,102,73,.5)!important;border-radius:12px!important;background:none!important;box-shadow:none!important;color:#CF5035!important;margin:0!important}
+  html body #marketplace-audiences .ma-industry-card h3:not(#ad-x):not(#ad-y):not(#ad-z){order:2;flex:1 1 auto!important;font-family:Chillax,sans-serif!important;font-weight:300!important;font-size:22px!important;line-height:28px!important;color:#180F10!important;margin:0!important;padding:0!important;text-align:left!important}
+  html body #marketplace-audiences .ma-industry-card h3::after{display:none!important;content:none!important}
+  html body #marketplace-audiences .ma-industry-number:not(#ad-x):not(#ad-y):not(#ad-z){order:3;display:block!important;position:static!important;margin:0 0 0 auto!important;font:500 12px/1 "Sofia Sans",Sofia,sans-serif!important;letter-spacing:.12em!important;color:#8d7f76!important}
+}
+
+/* ma-screen-5dec (owner): the section is one screen tall on phones and the six rows share its height, as in Developers */
+@media (max-width:599px){
+  html body #marketplace-audiences:not(#ad-x):not(#ad-y):not(#ad-z){min-height:100svh!important;display:flex!important;flex-direction:column!important;box-sizing:border-box!important}
+  html body #marketplace-audiences .ma-inner:not(#ad-x):not(#ad-y):not(#ad-z){flex:1 1 auto!important;display:flex!important;flex-direction:column!important;min-height:0!important}
+  html body #marketplace-audiences .ma-industry-grid:not(#ad-x):not(#ad-y):not(#ad-z){flex:1 1 auto!important;display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-auto-rows:minmax(72px,1fr)!important}
+  html body #marketplace-audiences .ma-industry-card:not(#ad-x):not(#ad-y):not(#ad-z),html body #marketplace-audiences .ma-industry-card:nth-child(even):not(#ad-x):not(#ad-y):not(#ad-z){min-height:72px!important;height:auto!important}
+}
+
+/* tour-held-5dec (5 Dec 2026, owner) phones: From discovery to checkout is held at one screen and the page's scroll
+   plays the four steps. The steps are our pills, all open (number and name) in one row that slides to the current
+   one; the wire with dots above the names is gone. */
+@media (max-width:599px){
+  html body #section-2 .stages:not(#ad-x):not(#ad-y):not(#ad-z){display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;justify-content:flex-start!important;gap:8px!important;overflow-x:auto!important;scrollbar-width:none!important;margin:0 -24px 12px!important;padding:0 24px!important;border:0!important;grid-template-columns:none!important}
+  html body #section-2 .stages:not(#ad-x):not(#ad-y):not(#ad-z)::-webkit-scrollbar{display:none}
+  html body #section-2 .stages::before,html body #section-2 .stages::after,html body #section-2 .stages button::before,html body #section-2 .stages button::after{display:none!important;content:none!important}
+  html body #section-2 .stages button:not(#ad-x):not(#ad-y):not(#ad-z){flex:none!important;display:flex!important;align-items:center!important;gap:8px!important;height:40px!important;min-height:0!important;width:auto!important;padding:0 16px!important;border:1px solid #f6c8b555!important;border-radius:999px!important;background:#160e0b!important;box-shadow:none!important;color:#EEE9DE!important;font:600 13px/1 "Sofia Sans",Sofia,sans-serif!important;letter-spacing:.04em!important;text-transform:none!important;white-space:nowrap!important;transition:background .4s,color .4s!important}
+  html body #section-2 .stages button b:not(#ad-x):not(#ad-y):not(#ad-z){display:inline!important;font:inherit!important;color:inherit!important;opacity:.7}
+  html body #section-2 .stages button[aria-pressed="true"]:not(#ad-x):not(#ad-y):not(#ad-z){background:linear-gradient(105deg,#ff9862,#f46649)!important;border-color:#ffb69b!important;color:#180f10!important}
+  html body #section-2 .stages .contact:not(#ad-x):not(#ad-y):not(#ad-z),html body #section-2 .stages .tour-flow:not(#ad-x):not(#ad-y):not(#ad-z){display:none!important}
+  html body #section-2 .ad-tour-pin .ad-pin-stage:not(#ad-x):not(#ad-y):not(#ad-z){padding-top:4px!important;box-sizing:border-box!important}
+}
+
+/* tour-fill-5dec (5 Dec 2026, owner) phones: the store screens use their window. Experience: the photo takes the
+   spare height and its tag sits in the photo's lower-left corner. Reviews: a larger rating card, both reviews shown
+   and sharing the height, the button at the bottom. */
+@media (max-width:599px){
+  html body #section-2 .screens:not(#ad-x):not(#ad-y):not(#ad-z){height:clamp(400px,calc(100svh - 372px),520px)!important;min-height:0!important}
+  html body #section-2 .screen:not(#ad-x):not(#ad-y):not(#ad-z){display:flex!important;flex-direction:column!important;height:100%!important;min-height:0!important;inset:0!important}
+  html body #section-2 .screen>.experience-photo:not(#ad-x):not(#ad-y):not(#ad-z){flex:1 1 0!important;height:auto!important;min-height:150px!important}
+  html body #section-2 .experience-photo img:not(#ad-x):not(#ad-y):not(#ad-z){height:100%!important;width:100%!important;object-fit:cover!important}
+  html body #section-2 .experience-photo .photo-tag:not(#ad-x):not(#ad-y):not(#ad-z){top:auto!important;bottom:12px!important;left:12px!important;right:auto!important;transform:none!important}
+  html body #section-2 .screen>.detail:not(#ad-x):not(#ad-y):not(#ad-z){flex:none!important;padding:14px 22px 20px!important}
+  html body #section-2 .screen>.review-layout:not(#ad-x):not(#ad-y):not(#ad-z){flex:1 1 0!important;grid-template-rows:auto minmax(0,1fr)!important;gap:12px!important;padding:14px 16px 16px!important}
+  html body #section-2 .review-summary:not(#ad-x):not(#ad-y):not(#ad-z){padding:18px 16px!important;row-gap:6px!important}
+  html body #section-2 .review-summary h2:not(#ad-x):not(#ad-y):not(#ad-z){font-size:24px!important}
+  html body #section-2 .review-summary strong:not(#ad-x):not(#ad-y):not(#ad-z){font-size:40px!important}
+  html body #section-2 .review-summary .stars:not(#ad-x):not(#ad-y):not(#ad-z){font-size:14px!important}
+  html body #section-2 .review-list:not(#ad-x):not(#ad-y):not(#ad-z){grid-template-rows:auto minmax(0,1fr) auto!important;gap:10px!important;height:auto!important;min-height:0!important}
+  html body #section-2 .screen>:is(.chrome,.pnav):not(#ad-x):not(#ad-y):not(#ad-z){flex:none!important}
+  html body #section-2 .review-list button:not(#ad-x):not(#ad-y):not(#ad-z){flex:none!important}
+  html body #section-2 .review-list article:not(#ad-x):not(#ad-y):not(#ad-z){display:flex!important;flex-direction:column!important;justify-content:center!important;padding:12px 16px!important}
+  html body #section-2 .review-list article p:not(#ad-x):not(#ad-y):not(#ad-z){font-size:15px!important;line-height:1.4!important;margin:6px 0!important}
+}
+
+/* wo-held-5dec (owner) phones: the two lists are compact so they fit one screen under the kept title */
+@media (max-width:599px){
+  html body #section-4 .wo-stack>.wo-you:not(#ad-x):not(#ad-y):not(#ad-z){padding:0 0 16px!important}
+  html body #section-4 .wo-stack>.wo-us:not(#ad-x):not(#ad-y):not(#ad-z){padding:16px 0 0!important}
+  html body #section-4 .wo-chip:not(#ad-x):not(#ad-y):not(#ad-z){min-height:40px!important;padding-top:0!important;padding-bottom:0!important}
+  html body #section-4 .wo-op:not(#ad-x):not(#ad-y):not(#ad-z){padding-top:8px!important;padding-bottom:8px!important}
+  html body #section-4 .ad-wo-pin .ad-pin-stage:not(#ad-x):not(#ad-y):not(#ad-z){padding-top:4px!important;box-sizing:border-box!important}
+}
+
+/* wl-held-5dec (5 Dec 2026, owner) phones: Your brand, your markets, your currencies in one screen. The settings card
+   is compact (each setting is one row: its name, then the three choices) and the store sits right under it; the
+   block is held under the kept tag and title while the settings change by themselves. */
+@media (max-width:599px){
+  html body #section-3 .wl-heading:not(#ad-x):not(#ad-y):not(#ad-z){margin-bottom:24px!important}
+  html body #section-3 .wl-controls:not(#ad-x):not(#ad-y):not(#ad-z){padding:12px 12px 12px 16px!important;gap:0!important}
+  html body #section-3 .wl-panel-title:not(#ad-x):not(#ad-y):not(#ad-z){font-size:16px!important;line-height:20px!important;margin:0 0 4px!important}
+  html body #section-3 .wl-panel-title small:not(#ad-x):not(#ad-y):not(#ad-z){display:none!important}
+  html body #section-3 .wl-group:not(#ad-x):not(#ad-y):not(#ad-z){display:grid!important;grid-template-columns:72px minmax(0,1fr)!important;align-items:center!important;column-gap:8px!important;padding:0!important;margin:6px 0 0!important;border:0!important}
+  html body #section-3 .wl-group>span:not(#ad-x):not(#ad-y):not(#ad-z){margin:0!important;font-size:11px!important}
+  html body #section-3 .wl-group>div:not(#ad-x):not(#ad-y):not(#ad-z){padding:3px!important;gap:3px!important}
+  html body #section-3 .wl-group button:not(#ad-x):not(#ad-y):not(#ad-z){height:36px!important;min-height:36px!important;padding:2px!important;font-size:12px!important;line-height:1.15!important}
+  html body #section-3 .wl-layout:not(#ad-x):not(#ad-y):not(#ad-z){gap:12px!important}
+  html body #section-3 .wl-preview-stage:not(#ad-x):not(#ad-y):not(#ad-z){margin-top:0!important}
+  html body #section-3 .ad-wl-pin .ad-pin-stage:not(#ad-x):not(#ad-y):not(#ad-z){padding-top:4px!important;box-sizing:border-box!important}
+}
+
+/* bb-seg-5dec (5 Dec 2026, owner) phones: Build or buy. The switch is the elliptical slider used on the API page; the
+   two cards share one place, so both are the same size and nothing jumps when the side changes. */
+@media (max-width:599px){
+  html body #build-or-buy.ad-tabs-on .ad-seg:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5){position:relative!important;display:grid!important;grid-template-columns:1fr 1fr!important;gap:0!important;padding:4px!important;margin:24px 0 16px!important;border:1px solid #f6c8b5aa!important;border-radius:999px!important;background:#160e0bf0!important;box-shadow:none!important;overflow:visible!important}
+  html body #build-or-buy .ad-seg::before{content:"";position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);border-radius:999px;background:linear-gradient(105deg,#ff9862,#f46649);box-shadow:inset 0 1px 1px #ffd8bd88,0 6px 18px #f4664933;transition:transform .5s cubic-bezier(.45,0,.2,1)}
+  html body #build-or-buy .ad-seg:has(button:last-child[aria-selected="true"])::before{transform:translateX(100%)}
+  html body #build-or-buy .ad-seg button:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5){position:relative!important;z-index:1!important;height:40px!important;min-height:40px!important;padding:0 12px!important;border:0!important;border-radius:999px!important;background:none!important;box-shadow:none!important;color:#EEE9DE!important;opacity:1!important;font:550 14px/1 Sofia,sans-serif!important;transition:color .4s!important}
+  html body #build-or-buy .ad-seg button[aria-selected="true"]:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5){color:#180F10!important;background:none!important;box-shadow:none!important}
+  html body #build-or-buy.ad-tabs-on .bc-comparison:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5){display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:0!important;margin:0!important;padding:0!important}
+  html body #build-or-buy.ad-tabs-on .bc-card:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5){grid-area:1 / 1!important;display:grid!important;grid-template-rows:auto 1fr!important;margin:16px 0 0!important;transition:opacity .4s cubic-bezier(.45,0,.2,1)!important}
+  html body #build-or-buy.ad-tabs-on .bc-card:not(.ad-on):not(#g1):not(#g2):not(#g3):not(#g4):not(#g5){display:grid!important;opacity:0!important;visibility:hidden!important;pointer-events:none!important}
+  html body #build-or-buy.ad-tabs-on .bc-card>ul:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5){align-self:end!important}
+}
+/* mr-screen-5dec (5 Dec 2026, owner) phones: What partners see takes one screen; the extra height goes to the three figures */
+@media (max-width:599px){
+  html body #marketplace-results .results-panel article:not(#ad-x):not(#ad-y):not(#ad-z){min-height:clamp(141px,calc((100svh - 236px) / 3),204px)!important;align-content:center!important}
+  html body #marketplace-results .results-visual:not(#ad-x):not(#ad-y):not(#ad-z){height:96px!important}
+  html body #marketplace-results .results-value:not(#ad-x):not(#ad-y):not(#ad-z){font-size:60px!important}
+}
+
+/* tour-fit-5dec (5 Dec 2026, owner) phones: nothing in the store window is cut. Search: the photo gives its height
+   to the recommendation card. Experience: tighter text block, the photo takes what is left. Reviews: tighter cards
+   that share the height, the button always inside. The buttons in the demo are shown, not pressed. */
+@media (max-width:599px){
+  html body #section-2 .screen>.search-scene:not(#ad-x):not(#ad-y):not(#ad-z){flex:1 1 0!important;height:auto!important;min-height:0!important;overflow:hidden!important}
+  html body #section-2 .search-scene>img:not(#ad-x):not(#ad-y):not(#ad-z){height:100%!important;width:100%!important;object-fit:cover!important}
+  html body #section-2 .search-copy h2:not(#ad-x):not(#ad-y):not(#ad-z){font-size:24px!important;line-height:1.15!important;margin-top:6px!important}
+  html body #section-2 .search-copy .search-box:not(#ad-x):not(#ad-y):not(#ad-z){margin-top:12px!important}
+  html body #section-2 .search-copy:not(#ad-x):not(#ad-y):not(#ad-z){top:50%!important;bottom:auto!important;translate:0 -50%!important}
+  html body #section-2 .screen>.result:not(#ad-x):not(#ad-y):not(#ad-z){flex:none!important;margin:12px!important}
+  html body #section-2 .screen>.experience-photo:not(#ad-x):not(#ad-y):not(#ad-z){min-height:120px!important}
+  html body #section-2 .screen>.detail:not(#ad-x):not(#ad-y):not(#ad-z){padding:12px 20px 16px!important}
+  html body #section-2 .detail .buy:not(#ad-x):not(#ad-y):not(#ad-z){margin-top:8px!important}
+  html body #section-2 .screen>.review-layout:not(#ad-x):not(#ad-y):not(#ad-z){min-height:0!important;overflow:hidden!important;gap:10px!important;padding:12px 14px 14px!important}
+  html body #section-2 .review-summary:not(#ad-x):not(#ad-y):not(#ad-z){padding:12px 16px!important}
+  html body #section-2 .review-list:not(#ad-x):not(#ad-y):not(#ad-z){min-height:0!important;gap:8px!important}
+  html body #section-2 .review-list article:not(#ad-x):not(#ad-y):not(#ad-z){min-height:0!important;padding:10px 14px!important}
+  html body #section-2 .review-list article p:not(#ad-x):not(#ad-y):not(#ad-z){font-size:14px!important;line-height:1.35!important;margin:4px 0!important}
+  html body #section-2 .review-list article>span:not(#ad-x):not(#ad-y):not(#ad-z){font-size:14px!important;line-height:1.2!important}
+  html body #section-2 .screens :is(button,a):not(#ad-x):not(#ad-y):not(#ad-z){pointer-events:none!important;cursor:default!important}
+}
+
+/* wo-pills (5 Dec 2026, owner) phones: "You bring" as our pills (two, then one), and one 24px step to "Bridgify runs" */
+@media (max-width:599px){
+  html body[data-copy-page] #section-4.brand-light-section .wo-chips:not(#ad-x):not(#ad-y):not(#ad-z) { display: flex !important; flex-wrap: wrap !important; justify-content: flex-start !important; gap: 8px !important; margin-top: 12px !important; width: 100% !important; }
+  html body[data-copy-page] #section-4.brand-light-section .wo-chip:not(#ad-x):not(#ad-y):not(#ad-z) { display: flex !important; flex: none !important; align-items: center !important; gap: 8px !important; width: auto !important; min-width: 0 !important; height: 44px !important; min-height: 0 !important; padding: 0 12px 0 14px !important; border: 1px solid rgba(244, 102, 73, .45) !important; border-radius: 999px !important; background: #fff8f199 !important; box-shadow: none !important; box-sizing: border-box !important; }
+  html body[data-copy-page] #section-4.brand-light-section .wo-chip svg:not(#ad-x):not(#ad-y):not(#ad-z) { width: 20px !important; height: 20px !important; flex: none !important; }
+  html body[data-copy-page] #section-4.brand-light-section .wo-chip span:not(#ad-x):not(#ad-y):not(#ad-z) { font-size: 16px !important; line-height: 1.2 !important; white-space: nowrap !important; }
+  html body[data-copy-page] #section-4.brand-light-section .wo-chip:not(#ad-x):not(#ad-y):not(#ad-z)::after { position: static !important; flex: none !important; margin: 0 0 0 2px !important; transform: none !important; inset: auto !important; width: 18px !important; height: 18px !important; min-width: 0 !important; font-size: 11px !important; line-height: 18px !important; background-size: contain !important; }
+  html body[data-copy-page] #section-4.brand-light-section .wo-stack > .wo-you:not(#ad-x):not(#ad-y):not(#ad-z) { padding-top: 0 !important; padding-bottom: 24px !important; margin: 0 !important; border-bottom: 0 !important; }
+  html body[data-copy-page] #section-4.brand-light-section .wo-stack > .wo-us:not(#ad-x):not(#ad-y):not(#ad-z) { padding-top: 0 !important; margin-top: 0 !important; border-top: 0 !important; }
+  html body[data-copy-page] #section-4.brand-light-section .wo-chip span:not(#ad-x):not(#ad-y):not(#ad-z){font-size:15px!important}
+  html body #section-4 .wo-seam:not(#ad-x):not(#ad-y):not(#ad-z){display:none!important}
+  html body[data-copy-page] #section-4.brand-light-section .wo-stack > .wo-you:not(#ad-x):not(#ad-y):not(#ad-z):not(#ad-w){padding-bottom:0!important;margin-bottom:-12px!important}
+}
+
+/* launch-stack-5dec (5 Dec 2026, owner) phones: Live in 3 business days. The timeline no longer slides over half of
+   the store (it read as broken). The store is a short browser view (address, brand, the top of its page), the
+   compact timeline sits right under it, and the two are held as one screen under the kept tag and title. */
+@media (max-width:599px){
+  html body #section-5 .launch-heading:not(#ad-x):not(#ad-y):not(#ad-z){margin-bottom:20px!important}
+  html body #section-5 .launch-workspace:not(#ad-x):not(#ad-y):not(#ad-z){display:flex!important;flex-direction:column!important;gap:12px!important}
+  html body #section-5 .launch-store:not(#ad-x):not(#ad-y):not(#ad-z){position:relative!important;top:auto!important;height:244px!important;min-height:0!important;overflow:hidden!important;margin:0!important}
+  html body #section-5 .launch-domain:not(#ad-x):not(#ad-y):not(#ad-z){flex-direction:row!important;align-items:center!important;gap:10px!important;height:56px!important;min-height:0!important;padding:8px 12px!important;box-sizing:border-box!important}
+  html body #section-5 .launch-domain-label:not(#ad-x):not(#ad-y):not(#ad-z){flex:none!important;font-size:12px!important}
+  html body #section-5 .launch-address:not(#ad-x):not(#ad-y):not(#ad-z){flex:1 1 0!important;min-width:0!important;height:38px!important;min-height:0!important}
+  html body #section-5 .launch-brand:not(#ad-x):not(#ad-y):not(#ad-z){height:52px!important;min-height:0!important;padding-block:0!important;align-items:center!important}
+  html body #section-5 .launch-cover:not(#ad-x):not(#ad-y):not(#ad-z){height:140px!important}
+  html body #section-5 .launch-timeline:not(#ad-x):not(#ad-y):not(#ad-z){margin-top:0!important;box-shadow:none!important;padding:14px 16px!important;gap:8px!important;height:auto!important;min-height:0!important}
+  html body #section-5 .launch-timeline h3:not(#ad-x):not(#ad-y):not(#ad-z){font-size:20px!important;line-height:1.2!important;margin:0!important}
+  html body #section-5 .launch-days>button:not(#ad-x):not(#ad-y):not(#ad-z){padding:7px 0 7px 8px!important}
+  html body #section-5 .launch-days small:not(#ad-x):not(#ad-y):not(#ad-z){font-size:13px!important;line-height:1.35!important}
+  html body #section-5 .launch-live:not(#ad-x):not(#ad-y):not(#ad-z){height:40px!important;min-height:0!important;margin:0!important}
+  html body #section-5 .ad-launch-pin .ad-pin-stage:not(#ad-x):not(#ad-y):not(#ad-z){padding-top:4px!important;box-sizing:border-box!important}
+}
+
+/* wo-fill-5dec (5 Dec 2026, owner) phones: while You bring the brand is held, the cream section reaches the bottom
+   of the screen (the next dark section used to show under it). The spare height goes to the five running rows. */
+@media (max-width:599px){
+  html body #section-4 .wo-op:not(#ad-x):not(#ad-y):not(#ad-z):not(#ad-w){padding-top:clamp(8px,calc((100svh - 756px) / 10 + 8px),22px)!important;padding-bottom:clamp(8px,calc((100svh - 756px) / 10 + 8px),22px)!important}
+}
+
+/* launch-cards-5dec (5 Dec 2026, owner) phones: the three days are cards that light up one after another, as on
+   desktop. The line with dots down the left side is gone. The store is tall enough to show its colours changing. */
+@media (max-width:599px){
+  html body #section-5 .launch-days:not(#ad-x):not(#ad-y):not(#ad-z){border:0!important;padding:0!important;margin:0!important;gap:6px!important}
+  html body #section-5 .launch-days>button:not(#ad-x):not(#ad-y):not(#ad-z){border:1px solid #f6c8b540!important;border-radius:12px!important;background:#160e0b!important;padding:8px 12px!important;transition:border-color .5s,box-shadow .5s,background .5s!important}
+  html body #section-5 .launch-days>button:not(#ad-x):not(#ad-y):not(#ad-z)::before{display:none!important;content:none!important}
+  html body #section-5 .launch-days>button:not(#ad-x):not(#ad-y):not(#ad-z):not(#ad-w){padding:6px 12px!important}
+  html body #section-5 .launch-days>button :is(b,strong,h4):not(#ad-x):not(#ad-y):not(#ad-z):not(#ad-w){font-size:15px!important;line-height:1.2!important;margin:2px 0!important}
+  html body #section-5 .launch-days small:not(#ad-x):not(#ad-y):not(#ad-z):not(#ad-w){font-size:12.5px!important;line-height:1.3!important}
+  html body #section-5 .launch-timeline:not(#ad-x):not(#ad-y):not(#ad-z):not(#ad-w){padding:12px 14px!important;gap:6px!important}
+  html body #section-5 .launch-timeline h3:not(#ad-x):not(#ad-y):not(#ad-z):not(#ad-w){font-size:18px!important}
+  html body #section-5 .launch-live:not(#ad-x):not(#ad-y):not(#ad-z):not(#ad-w){height:36px!important}
+  html body #section-5 .launch-cover:not(#ad-x):not(#ad-y):not(#ad-z):not(#ad-w){height:120px!important}
+  html body #section-5 .launch-days>button.complete:not(#ad-x):not(#ad-y):not(#ad-z){border-color:#f6c8b599!important}
+  html body #section-5 .launch-days>button.active:not(#ad-x):not(#ad-y):not(#ad-z){border-color:#f46649!important;background:linear-gradient(120deg,#f4664926,#160e0b 70%)!important;box-shadow:0 0 20px #f4664940!important}
+}
+
+/* launch-row-5dec (5 Dec 2026, owner) phones: Live in 3 business days. The store preview is the main thing: it shows
+   a whole site (address, brand, the page top with its search, the first product, nothing cut in the middle) and
+   takes the height the screen has. The three days are three cards in one row that light one after another; the
+   current day's line of text sits under them. The timeline has no box of its own. */
+@media (max-width:599px){
+  html body #section-5 .launch-store:not(#ad-x):not(#ad-y):not(#ad-z):not(#ad-w):not(#ad-v){height:auto!important;max-height:clamp(300px,calc(100svh - 380px),520px)!important}
+  html body #section-5 .launch-cover:not(#ad-x):not(#ad-y):not(#ad-z):not(#ad-w):not(#ad-v){height:156px!important}
+  html body #section-5 .launch-cover h3:not(#ad-x):not(#ad-y):not(#ad-z):not(#ad-w):not(#ad-v){font-size:19px!important;line-height:1.15!important;margin:0 0 10px!important}
+  html body #section-5 .launch-catalog:not(#ad-x):not(#ad-y):not(#ad-z):not(#ad-w):not(#ad-v){padding-bottom:16px!important}
+  html body #section-5 .launch-timeline:not(#ad-x):not(#ad-y):not(#ad-z):not(#ad-w):not(#ad-v){border:0!important;background:none!important;box-shadow:none!important;padding:0!important;gap:8px!important;overflow:visible!important}
+  html body #section-5 .launch-timeline h3:not(#ad-x):not(#ad-y):not(#ad-z):not(#ad-w):not(#ad-v){font-size:16px!important;line-height:1.2!important;margin:0!important;padding:0 2px!important}
+  html body #section-5 .launch-days:not(#ad-x):not(#ad-y):not(#ad-z):not(#ad-w):not(#ad-v){display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important;position:relative!important;padding:0 0 30px!important}
+  html body #section-5 .launch-days>button:not(#ad-x):not(#ad-y):not(#ad-z):not(#ad-w):not(#ad-v){position:static!important;display:flex!important;align-items:flex-start!important;justify-content:space-between!important;gap:4px!important;height:auto!important;min-height:0!important;padding:10px 10px 11px 12px!important;text-align:left!important}
+  html body #section-5 .launch-days>button>span:not(#ad-x):not(#ad-y):not(#ad-z):not(#ad-w):not(#ad-v){position:static!important;display:block!important;min-width:0!important}
+  html body #section-5 .launch-days>button strong:not(#ad-x):not(#ad-y):not(#ad-z):not(#ad-w):not(#ad-v){display:block!important;font-size:14px!important;line-height:1.2!important;margin:4px 0 0!important}
+  html body #section-5 .launch-days>button>b:not(#ad-x):not(#ad-y):not(#ad-z):not(#ad-w):not(#ad-v){position:static!important;flex:none!important;width:16px!important;height:16px!important;font-size:10px!important;line-height:16px!important;margin:0!important}
+  html body #section-5 .launch-days>button small:not(#ad-x):not(#ad-y):not(#ad-z):not(#ad-w):not(#ad-v){display:none!important}
+  html body #section-5 .launch-days>button.active small:not(#ad-x):not(#ad-y):not(#ad-z):not(#ad-w):not(#ad-v),html body #section-5 .launch-days:not(:has(.active))>button.complete:not(:has(~ .complete)) small:not(#ad-x):not(#ad-y):not(#ad-z):not(#ad-w):not(#ad-v),html body #section-5 .launch-days:not(:has(.active)):not(:has(.complete))>button:first-child small:not(#ad-x):not(#ad-y):not(#ad-z):not(#ad-w):not(#ad-v){display:block!important;position:absolute!important;left:2px!important;right:2px!important;bottom:0!important;height:20px!important;font-size:13px!important;line-height:20px!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;color:#eee9ded9!important;text-align:left!important}
+  html body #section-5 .launch-live:not(#ad-x):not(#ad-y):not(#ad-z):not(#ad-w):not(#ad-v){height:44px!important;min-height:44px!important;flex:none!important;display:flex!important;align-items:center!important;justify-content:center!important;line-height:1!important;overflow:visible!important}
+}
+
+/* launch-stroke-5dec (5 Dec 2026, owner) Live in 3 business days: the site's stroke on the day cards and the product
+   cards. One soft cream hairline; the current day is told by a brighter hairline, a soft coral fill and glow. */
+@media (max-width:599px){
+  html body #section-5 .launch-days>button:not(#ad-x):not(#ad-y):not(#ad-z):not(#ad-w):not(#ad-v):not(#ad-u){border:1px solid rgba(246,200,181,.2)!important;box-shadow:none!important;outline:0!important}
+  html body #section-5 .launch-days>button.complete:not(#ad-x):not(#ad-y):not(#ad-z):not(#ad-w):not(#ad-v):not(#ad-u){border-color:rgba(246,200,181,.34)!important;box-shadow:none!important}
+  html body #section-5 .launch-days>button.active:not(#ad-x):not(#ad-y):not(#ad-z):not(#ad-w):not(#ad-v):not(#ad-u){border-color:rgba(246,200,181,.6)!important;background:linear-gradient(120deg,#f4664926,#160e0b 70%)!important;box-shadow:0 0 24px #f4664933!important}
+  html body #section-5 .launch-products article:not(#ad-x):not(#ad-y):not(#ad-z):not(#ad-w):not(#ad-v):not(#ad-u){border-color:rgba(120,130,150,.22)!important;box-shadow:none!important}
+}
+
+/* act-phone-5dec (5 Dec 2026, owner) phones: Activation and growth. 01-04 pills on top, one item at a time (title,
+   its scene, three lines of its text with Read more). The block is held and the page's scroll walks through the
+   four items (marketplace.js). */
+@media (max-width:599px){
+  html body #marketplace-activation .act-nums:not(#ad-x):not(#ad-y):not(#ad-z){display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:8px!important;margin:20px 0 0!important;padding:0!important}
+  html body #marketplace-activation .act-nums button:not(#ad-x):not(#ad-y):not(#ad-z){display:flex!important;align-items:center!important;justify-content:center!important;height:44px!important;min-height:0!important;width:auto!important;padding:0!important;border:1px solid #f6c8b555!important;border-radius:999px!important;background:#160e0b!important;box-shadow:none!important;color:#EEE9DE!important;font:600 13px/1 "Sofia Sans",Sofia,sans-serif!important;letter-spacing:.08em!important;cursor:pointer!important;transition:background .4s,color .4s,border-color .4s!important}
+  html body #marketplace-activation .act-nums button.is-on:not(#ad-x):not(#ad-y):not(#ad-z){background:linear-gradient(105deg,#ff9862,#f46649)!important;border-color:#ffb69b!important;color:#180F10!important}
+  html body #marketplace-activation .act-body:not(#ad-x):not(#ad-y):not(#ad-z){display:grid!important;grid-template-columns:minmax(0,1fr)!important;row-gap:0!important;column-gap:0!important;margin-top:20px!important;align-items:start!important}
+  html body #marketplace-activation .act-acc:not(#ad-x):not(#ad-y):not(#ad-z){display:contents!important}
+  html body #marketplace-activation .act-item:not(#ad-x):not(#ad-y):not(#ad-z){display:none!important}
+  html body #marketplace-activation .act-item.is-open:not(#ad-x):not(#ad-y):not(#ad-z){display:contents!important}
+  html body #marketplace-activation .act-item::before,html body #marketplace-activation .act-item::after{display:none!important}
+  html body #marketplace-activation .act-item h3:not(#ad-x):not(#ad-y):not(#ad-z){order:1!important;margin:0!important}
+  html body #marketplace-activation .act-stagewrap:not(#ad-x):not(#ad-y):not(#ad-z){order:2!important;margin:16px 0 0!important}
+  html body #marketplace-activation .act-item .act-panel:not(#ad-x):not(#ad-y):not(#ad-z){order:3!important;margin:16px 0 0!important;display:block!important}
+  html body #marketplace-activation .act-head:not(#ad-x):not(#ad-y):not(#ad-z){display:block!important;padding:0!important;cursor:default!important;pointer-events:none!important}
+  html body #marketplace-activation .act-head b:not(#ad-x):not(#ad-y):not(#ad-z){display:none!important}
+  html body #marketplace-activation .act-panel p:not(#ad-x):not(#ad-y):not(#ad-z){margin:0!important;opacity:1!important}
+  html body #marketplace-activation .act-link:not(#ad-x):not(#ad-y):not(#ad-z){margin:16px 0 0!important}
+  
+  html body #marketplace-activation .act-item.is-open .act-h:not(#ad-x):not(#ad-y):not(#ad-z){font-size:22px!important;line-height:1.2!important;letter-spacing:-.02em!important}
+  html body #marketplace-activation .act-item h3:not(#ad-x):not(#ad-y):not(#ad-z){min-height:53px!important}
+  html body #marketplace-activation .act-nums:not(#ad-x):not(#ad-y):not(#ad-z){margin:0!important}
+  /* the tag sits 16px above the pills before the hold too, exactly as while it is held */
+  html body #marketplace-activation .ad-act-pin:not(#ad-x):not(#ad-y):not(#ad-z){margin-top:16px!important}
+  html body #marketplace-activation .act-body:not(#ad-x):not(#ad-y):not(#ad-z){margin-top:16px!important}
+  html body #marketplace-activation .act-stagewrap:not(#ad-x):not(#ad-y):not(#ad-z){margin:12px 0 0!important}
+  html body #marketplace-activation .act-item .act-panel:not(#ad-x):not(#ad-y):not(#ad-z){margin:12px 0 0!important}
+  html body #marketplace-activation .act-panel p:not(#ad-x):not(#ad-y):not(#ad-z){display:-webkit-box!important;-webkit-box-orient:vertical!important;-webkit-line-clamp:3!important;overflow:hidden!important;font-size:16px!important;line-height:1.5!important}
+  html body #marketplace-activation .act-link:not(#ad-x):not(#ad-y):not(#ad-z){display:none!important}
+  html body #marketplace-activation .act-more:not(#ad-x):not(#ad-y):not(#ad-z){order:4!important;display:flex!important;margin:0!important;padding:10px 0 0!important}
+  /* Read more: the full text opens under the scene (the scene stays); the block is let go of the hold while open */
+  html body #marketplace-activation.act-more-open .act-panel p:not(#ad-x):not(#ad-y):not(#ad-z){display:block!important;-webkit-line-clamp:none!important;overflow:visible!important}
+  html body #marketplace-activation.act-more-open .act-link:not(#ad-x):not(#ad-y):not(#ad-z){display:inline-flex!important}
+  html body #marketplace-activation.act-more-open .ad-act-pin:not(#ad-x):not(#ad-y):not(#ad-z){height:auto!important}
+  html body #marketplace-activation.act-more-open .ad-act-pin>.ad-pin-stage:not(#ad-x):not(#ad-y):not(#ad-z){position:static!important}
+  /* the scenes are redrawn for a phone: a 360 x 432 canvas (they were the desktop drawing at half size) */
+  html body #marketplace-activation .act-stage:not(#ad-x):not(#ad-y):not(#ad-z){aspect-ratio:360/432!important;border-radius:16px!important}
+  html body #marketplace-activation .act-canvas:not(#ad-x):not(#ad-y):not(#ad-z){width:360px!important;height:432px!important}
+  html body #marketplace-activation .act-bar:not(#ad-x):not(#ad-y):not(#ad-z){height:36px!important;padding:0 14px!important}
+  html body #marketplace-activation .act-bar span:not(#ad-x):not(#ad-y):not(#ad-z){font-size:12px!important;margin-left:10px!important}
+  html body #marketplace-activation .act-pad:not(#ad-x):not(#ad-y):not(#ad-z){padding:12px!important}
+  html body #marketplace-activation .act-weeks:not(#ad-x):not(#ad-y):not(#ad-z){gap:8px!important}
+  html body #marketplace-activation .act-week:not(#ad-x):not(#ad-y):not(#ad-z){position:relative!important;grid-template-columns:54px minmax(0,1fr)!important;column-gap:12px!important;padding:0 10px 0 0!important}
+  html body #marketplace-activation .act-week small:not(#ad-x):not(#ad-y):not(#ad-z){font-size:10px!important;letter-spacing:.1em!important}
+  html body #marketplace-activation .act-week b:not(#ad-x):not(#ad-y):not(#ad-z){font-size:15px!important;padding-right:22px!important}
+  html body #marketplace-activation .act-wk:not(#ad-x):not(#ad-y):not(#ad-z){margin-top:7px!important}
+  html body #marketplace-activation .act-chips i:not(#ad-x):not(#ad-y):not(#ad-z){font-size:10.5px!important;padding:5px 8px!important}
+  html body #marketplace-activation .act-ok:not(#ad-x):not(#ad-y):not(#ad-z){position:absolute!important;right:10px!important;top:10px!important}
+  html body #marketplace-activation .act-ok svg:not(#ad-x):not(#ad-y):not(#ad-z){width:16px!important;height:16px!important;padding:3.5px!important}
+  html body #marketplace-activation .act-cal:not(#ad-x):not(#ad-y):not(#ad-z){max-width:230px!important;gap:3px!important}
+  html body #marketplace-activation .act-kpi:not(#ad-x):not(#ad-y):not(#ad-z){max-width:230px!important}
+  html body #marketplace-activation .act-two:not(#ad-x):not(#ad-y):not(#ad-z){grid-template-columns:minmax(0,1fr)!important;grid-template-rows:minmax(0,1fr) auto!important;gap:10px!important}
+  html body #marketplace-activation .act-mails:not(#ad-x):not(#ad-y):not(#ad-z){gap:10px!important}
+  html body #marketplace-activation .act-mail:not(#ad-x):not(#ad-y):not(#ad-z){padding:10px!important}
+  html body #marketplace-activation .act-mail em:not(#ad-x):not(#ad-y):not(#ad-z){font-size:9.5px!important;gap:6px!important}
+  html body #marketplace-activation .act-mail .act-photo:not(#ad-x):not(#ad-y):not(#ad-z){margin-top:8px!important;padding:10px!important}
+  html body #marketplace-activation .act-mail small:not(#ad-x):not(#ad-y):not(#ad-z){font-size:8.5px!important}
+  html body #marketplace-activation .act-mail strong:not(#ad-x):not(#ad-y):not(#ad-z){font-size:13.5px!important;margin-top:5px!important}
+  html body #marketplace-activation .act-mail u:not(#ad-x):not(#ad-y):not(#ad-z){margin-top:8px!important;padding:9px 4px!important;font-size:11.5px!important}
+  html body #marketplace-activation .act-tag:not(#ad-x):not(#ad-y):not(#ad-z){margin-top:8px!important;padding:7px 8px!important;font-size:9.5px!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+  html body #marketplace-activation .act-ready:not(#ad-x):not(#ad-y):not(#ad-z){padding:10px 12px!important}
+  html body #marketplace-activation .act-ready small:not(#ad-x):not(#ad-y):not(#ad-z){margin-bottom:8px!important;font-size:10px!important}
+  html body #marketplace-activation .act-list:not(#ad-x):not(#ad-y):not(#ad-z){grid-template-columns:1fr 1fr!important;grid-auto-rows:auto!important;gap:7px 10px!important}
+  html body #marketplace-activation .act-list li:not(#ad-x):not(#ad-y):not(#ad-z){border:0!important;font-size:11.5px!important;gap:7px!important}
+  html body #marketplace-activation .act-list svg:not(#ad-x):not(#ad-y):not(#ad-z){width:14px!important;height:14px!important}
+  /* the Gantt on a phone: the grid lives only in each row's own track, under the row's name, so no line crosses the text */
+  html body #marketplace-activation .act-axis:not(#ad-x):not(#ad-y):not(#ad-z){margin:0 11px!important;height:34px!important}
+  html body #marketplace-activation .act-axis span:not(#ad-x):not(#ad-y):not(#ad-z){font-size:8.5px!important;letter-spacing:.04em!important;padding:0 2px!important}
+  html body #marketplace-activation .act-wins::before{display:none!important}
+  html body #marketplace-activation .act-win:not(#ad-x):not(#ad-y):not(#ad-z){grid-template-columns:repeat(4,minmax(0,1fr))!important;grid-template-rows:auto 20px!important;align-content:center!important;row-gap:8px!important;padding:0 10px!important}
+  html body #marketplace-activation .act-win .act-photo:not(#ad-x):not(#ad-y):not(#ad-z){width:28px!important;height:28px!important;margin-left:0!important;border-radius:8px!important}
+  html body #marketplace-activation .act-win>div:not(#ad-x):not(#ad-y):not(#ad-z){grid-column:1/-1!important;padding:0 0 0 38px!important}
+  html body #marketplace-activation .act-win b:not(#ad-x):not(#ad-y):not(#ad-z){font-size:13px!important}
+  html body #marketplace-activation .act-win div span:not(#ad-x):not(#ad-y):not(#ad-z){font-size:11px!important;margin-top:2px!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+  html body #marketplace-activation .act-win::before{content:""!important;grid-row:2!important;grid-column:1/-1!important;align-self:stretch!important;border-radius:6px!important;background:repeating-linear-gradient(90deg,#f6c8b538 0 1px,#0000 1px 25%),#fff8f10a!important;box-shadow:inset -1px 0 0 #f6c8b538!important}
+  html body #marketplace-activation .act-win::after{grid-row:2!important;grid-column:1!important;height:12px!important;margin:0 5px!important;align-self:center!important}
+  html body #marketplace-activation .act-win:nth-child(2)::after{grid-column:2!important}
+  html body #marketplace-activation .act-win:nth-child(3)::after{grid-column:3!important}
+  html body #marketplace-activation .act-win:nth-child(4)::after{grid-column:4!important}
+  html body #marketplace-activation .act-stages:not(#ad-x):not(#ad-y):not(#ad-z){grid-template-columns:minmax(0,1fr)!important;grid-auto-rows:minmax(0,1fr)!important;gap:8px!important}
+  html body #marketplace-activation .act-stg:not(#ad-x):not(#ad-y):not(#ad-z){display:grid!important;grid-template-columns:104px minmax(0,1fr)!important;grid-template-rows:auto 1fr!important;column-gap:12px!important;padding:10px 12px!important}
+  html body #marketplace-activation .act-stg::after{display:none!important}
+  html body #marketplace-activation .act-stg>small:not(#ad-x):not(#ad-y):not(#ad-z){grid-column:1!important;grid-row:1!important;font-size:9.5px!important;line-height:1.3!important;letter-spacing:.1em!important}
+  html body #marketplace-activation .act-stg>b:not(#ad-x):not(#ad-y):not(#ad-z){grid-column:1!important;grid-row:2!important;margin:6px 0 0!important;min-height:0!important;font-size:15px!important}
+  html body #marketplace-activation .act-kit:not(#ad-x):not(#ad-y):not(#ad-z),html body #marketplace-activation .act-msg:not(#ad-x):not(#ad-y):not(#ad-z),html body #marketplace-activation .act-offer:not(#ad-x):not(#ad-y):not(#ad-z){grid-column:2!important;grid-row:1/span 2!important;border-top:0!important;border-left:1px solid #f6c8b52e!important;padding:0 0 0 12px!important;gap:5px!important;min-width:0!important;min-height:0!important}
+  html body #marketplace-activation .act-tile:not(#ad-x):not(#ad-y):not(#ad-z){padding:6px 8px!important;gap:4px!important;border-radius:8px!important}
+  html body #marketplace-activation .act-tile small:not(#ad-x):not(#ad-y):not(#ad-z){font-size:8px!important;letter-spacing:.1em!important}
+  html body #marketplace-activation .act-url:not(#ad-x):not(#ad-y):not(#ad-z){font-size:10px!important}
+  html body #marketplace-activation .act-url::before{width:5px!important;height:5px!important;margin-right:5px!important}
+  html body #marketplace-activation .act-qr:not(#ad-x):not(#ad-y):not(#ad-z){max-width:30px!important;padding:3px!important;gap:1.5px!important;border-radius:5px!important}
+  html body #marketplace-activation .act-widget:not(#ad-x):not(#ad-y):not(#ad-z){gap:4px!important}
+  html body #marketplace-activation .act-widget .act-photo:not(#ad-x):not(#ad-y):not(#ad-z){min-height:12px!important;border-radius:4px!important}
+  html body #marketplace-activation .act-widget em:not(#ad-x):not(#ad-y):not(#ad-z){display:none!important}
+  html body #marketplace-activation .act-widget u:not(#ad-x):not(#ad-y):not(#ad-z){height:7px!important;width:28px!important}
+  html body #marketplace-activation .act-msg>span:not(#ad-x):not(#ad-y):not(#ad-z){font-size:10.5px!important}
+  html body #marketplace-activation .act-msg .act-chips i:not(#ad-x):not(#ad-y):not(#ad-z){padding:5px 0!important;font-size:9.5px!important}
+  html body #marketplace-activation .act-bubble:not(#ad-x):not(#ad-y):not(#ad-z){flex-direction:row!important;align-items:center!important;gap:8px!important;padding:6px!important;border-radius:10px 10px 10px 3px!important}
+  html body #marketplace-activation .act-bubble .act-photo:not(#ad-x):not(#ad-y):not(#ad-z){flex:none!important;width:44px!important;min-height:0!important;align-self:stretch!important;border-radius:6px!important}
+  html body #marketplace-activation .act-bubble em:not(#ad-x):not(#ad-y):not(#ad-z){flex:1!important;width:auto!important;height:4px!important}
+  html body #marketplace-activation .act-bubble em+em:not(#ad-x):not(#ad-y):not(#ad-z){display:none!important}
+  html body #marketplace-activation .act-bubble u:not(#ad-x):not(#ad-y):not(#ad-z){flex:none!important;height:10px!important;width:34px!important}
+  html body #marketplace-activation .act-match li:not(#ad-x):not(#ad-y):not(#ad-z){padding:5px 0!important;font-size:11px!important;gap:7px!important}
+  html body #marketplace-activation .act-match svg:not(#ad-x):not(#ad-y):not(#ad-z){width:13px!important;height:13px!important;padding:2.5px!important}
+  html body #marketplace-activation .act-offer .act-photo:not(#ad-x):not(#ad-y):not(#ad-z){border-radius:8px!important}
 }

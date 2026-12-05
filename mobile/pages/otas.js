@@ -15,7 +15,7 @@
     const bar = $('#section-3 .rc-stages'), scr = $('#section-3 .rc-stage');
     if (bar && scr) {
       const stops = [...bar.children].filter(e => e.tagName === 'DIV');
-      const P = A.pin([bar, scr], {steps: stops.length, per: .5, className: 'ad-rc-pin',
+      const P = A.pin([bar, scr], {steps: stops.length, per: .5, className: 'ad-rc-pin', title: document.querySelector('#section-3 h2'), titleGap: 8,
         onStep: i => {
           stops.forEach((d, k) => { d.classList.toggle('ad-on', k === i); d.classList.toggle('ad-past', k < i); });
           bar.dispatchEvent(new CustomEvent('rc-step', {detail: i}));
@@ -55,12 +55,13 @@
   addEventListener('scroll', ask, {passive: true}); addEventListener('resize', ask); A.MQ.mobile.addEventListener('change', ask); ask();
 })();
 
-/* Enterprise multi-source on phones: the diagram builds with the scroll (otas.css). p runs 0 -> 1 while the diagram's
-   top travels from 90% to 35% of the screen. Wires are drawn with a dash that shortens; otas-supply.js rebuilds them on
+/* Enterprise multi-source on phones: the diagram builds with the scroll (otas.css). p runs 0 -> 1 from the moment the
+   diagram's top enters the screen until the section is about to fill it. Wires are drawn with a dash that shortens; otas-supply.js rebuilds them on
    resize, so their length is set again on every frame. */
 (() => {
   const A = window.BridgifyAdaptive; if (!A) return;
   const sc = document.querySelector('#section-2 [data-sc]'); if (!sc) return;
+  const sec = sc.closest('section');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const seg = (p, a, b) => Math.max(0, Math.min(1, (p - a) / (b - a)));
   let raf = 0;
@@ -70,7 +71,10 @@
     sc.classList.toggle('ad-sc-build', on);
     const paths = [...sc.querySelectorAll('.sc-wires path')];
     if (!on) { paths.forEach(p => { p.style.strokeDasharray = ''; p.style.strokeDashoffset = ''; }); sc.classList.remove('ad-sc-full'); return; }
-    const r = sc.getBoundingClientRect(), h = innerHeight, p = seg(h * 0.9 - r.top, 0, h * 0.55);
+    /* Owner, 4 Dec 2026: the build is finished just before the section fills the screen (its top 10% of a screen away),
+       so the experiences are already there when the reader stops on it instead of fading in afterwards. */
+    const r = sc.getBoundingClientRect(), h = innerHeight, rest = r.top - sec.getBoundingClientRect().top + h * 0.1;
+    const p = seg(h * 0.98 - r.top, 0, Math.max(h * 0.15, h * 0.98 - rest));
     const w1 = seg(p, 0, .3), hub = seg(p, .25, .4), w2 = seg(p, .4, .55), exp = seg(p, .5, .72), count = seg(p, .72, .88);
     paths.forEach((path, i) => { path.setAttribute('pathLength', '1'); path.style.strokeDasharray = '1 1'; path.style.strokeDashoffset = String(1 - (i === paths.length - 1 ? w2 : w1)); });
     sc.style.setProperty('--sc-hub', hub.toFixed(3)); sc.style.setProperty('--sc-exp', exp.toFixed(3)); sc.style.setProperty('--sc-count', count.toFixed(3));

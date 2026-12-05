@@ -39,16 +39,19 @@ const arrival=F.arrival(local);
 buttons.forEach((button,i)=>button.style.setProperty('--tour-arrival',i===stage?arrival:0));
 panels.forEach((panel,i)=>panel.style.setProperty('--tour-arrival',i===stage?arrival:0));
 }
-const wide=matchMedia('(min-width:801px) and (min-aspect-ratio:1/1)');   // upright iPads play by themselves like the phone: no scroll story
+const wide=matchMedia('(min-width:600px)');   // (5 Dec 2026, owner) upright iPads are held and scroll-driven too
+let ext=false;   // phones: the phone layer's scroll hold drives the story (BridgifyTour.drive)
+   // upright iPads play by themselves like the phone: no scroll story
 
 function span(){return Math.max(1,track.offsetHeight-sticky.offsetHeight)}
 function timeAt(p){const s=Math.min(3,Math.floor(p*4)),f=p*4-s,end=s<3?starts[s+1]:cycle;return starts[s]+f*(end-starts[s])}
 function place(){if(!wide.matches||!sticky){return}stuckTop=Math.round(64+Math.max(24,(innerHeight-64-sticky.offsetHeight)/2));sticky.style.setProperty('top',stuckTop+'px','important')}
 function fromScroll(){if(!sticky||!wide.matches){return}const r=track.getBoundingClientRect(),raw=Math.max(0,Math.min(1,(-r.top+stuckTop)/span())),p=Math.max(0,Math.min(.999,(raw-.05)/.8));elapsed=timeAt(p);draw()}
 let sraf=0;addEventListener('scroll',()=>{if(!sraf)sraf=requestAnimationFrame(()=>{sraf=0;fromScroll()})},{passive:true});
-function tick(now){raf=0;if(!visible||document.hidden||motion.matches||(sticky&&wide.matches)){last=0;return}if(last)elapsed+=Math.min(64,now-last);last=now;draw();raf=requestAnimationFrame(tick)}
+function tick(now){raf=0;if(ext||!visible||document.hidden||motion.matches||(sticky&&wide.matches)){last=0;return}if(last)elapsed+=Math.min(64,now-last);last=now;draw();raf=requestAnimationFrame(tick)}
 function resume(){cancelAnimationFrame(raf);raf=0;last=0;root.classList.toggle('tour-paused',!visible||document.hidden||motion.matches);if(visible&&!document.hidden&&!motion.matches)raf=requestAnimationFrame(tick);else if(motion.matches){trail.forEach(dot=>dot.style.opacity=0);cursor.style.opacity=0;[...panels,...buttons].forEach(el=>el.style.setProperty('--tour-arrival',0))}}
 function select(i){i=Math.max(0,Math.min(3,i));if(sticky&&wide.matches&&!motion.matches){const y=scrollY+track.getBoundingClientRect().top-stuckTop+span()*(i+.5)/4;scrollTo({top:y,behavior:'smooth'});return}elapsed=starts[i];lastStage=-1;draw();if(motion.matches){root.classList.add('tour-results-ready');root.querySelector('.typed').textContent='Louvre Museum';cursor.style.opacity=0}resume();}
+window.BridgifyTour={drive(p){if(motion.matches)return;ext=true;cancelAnimationFrame(raf);raf=0;elapsed=timeAt(Math.max(0,Math.min(.999,p)));draw()}};
 buttons.forEach((b,i)=>{b.onclick=()=>select(i);b.onkeydown=e=>{let n;if(e.key==='ArrowRight'||e.key==='ArrowDown')n=(current+1)%4;else if(e.key==='ArrowLeft'||e.key==='ArrowUp')n=(current+3)%4;else return;e.preventDefault();select(n);buttons[n].focus()}});
 root.querySelectorAll('[data-forward]').forEach(b=>b.onclick=()=>select(current+1));root.querySelector('.confirm').onclick=()=>{elapsed=starts[3]+3500;draw()};
 new IntersectionObserver(es=>{visible=es[0].isIntersecting;resume()},{threshold:.1}).observe(root);document.addEventListener('visibilitychange',resume);motion.addEventListener('change',()=>{if(motion.matches){cursor.style.opacity=0;root.classList.add('tour-results-ready');root.querySelector('.typed').textContent='Louvre Museum'}resume()});new ResizeObserver(()=>{layout();progress(current);place();fromScroll()}).observe(nav);addEventListener('resize',()=>{place();fromScroll()});addEventListener('load',()=>{place();fromScroll()});document.fonts.ready.then(layout);show(0);lastStage=0;root.classList.toggle('tour-results-ready',motion.matches);progress(0);

@@ -22,3 +22,11 @@ html body #build-or-buy article h3:not(#x){margin-bottom:var(--bf-gap-text-text,
 }
 /* tablets and the upright iPad Pro only (owner, 22 Nov 2026): on desktop this column layout made Bridgify runs five tall centred blocks */
 @media(min-width:600px) and (max-width:1024px){html body #section-4 .wo-op>*:not(#x){margin-top:0!important;margin-bottom:0!important}html body #section-4 .wo-op:not(#x){display:flex!important;flex-direction:column!important;justify-content:flex-start}}
+
+/* mk-glass-5dec (owner, 5 Dec 2026): the Brand settings panel in the site's glass, the near-black one of
+   "Match experiences" on AI personalization: dark base, thin peach edge, small warm corner lights, rim light.
+   The name field and the button carry the inner recipe. All screens. */
+html body #section-1 .market-demo .brand-settings:not(#x):not(#y){background:radial-gradient(at 100% 0%,#ff89622e,#0000 24%),radial-gradient(at 0% 100%,#ff78532b,#0000 22%),linear-gradient(115deg,#fff8f10c,#0000 40%,#fff8f108),#120b0af2!important;border-color:#f6c8b594!important;color:#fff8f1!important;backdrop-filter:blur(14px)!important;-webkit-backdrop-filter:blur(14px)!important}
+@media (min-width:600px){html body #section-1 .market-demo .brand-settings:not(#x):not(#y){box-shadow:inset 0 1px 1px #fff1da94,inset 0 -1px 1px #ff997b75,0 0 2px #ffb09b55,0 0 46px #f466493d,0 24px 60px #0008!important}}
+html body #section-1 .brand-settings :is(.settings-name,.settings-apply):not(#x):not(#y){background:radial-gradient(at 100% 0%,#ff896238,#0000 48%),radial-gradient(at 0% 100%,#ff78532e,#0000 42%),linear-gradient(115deg,#fff8f114,#0000 60%),#160e0b88!important;border:1px solid #f6c8b57a!important;box-shadow:inset 0 1px 1px #fff1da55,inset 0 -1px 1px #ff997b33,0 6px 18px #0002!important;color:#fff8f1!important}
+html body #section-1 .brand-settings>small:not(#x):not(#y){color:#fff8f199!important}

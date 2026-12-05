@@ -58,8 +58,7 @@
 @media (max-width:599px){
   /* 2 · How do I avoid integrating: copy holds, the comparison rises over it */
   html body #section-2.th-section:not(#ad-x){overflow:clip!important}
-  html body #section-2 .ad-th-copy{position:sticky;top:calc(var(--ad-header-h) + 8px);z-index:0;transform-origin:50% 0}
-  html body #section-2 .ti:not(#ad-x){position:relative;z-index:1;gap:20px!important;padding:16px 14px 20px!important;box-shadow:0 -20px 40px rgba(24,15,16,.18)}
+  html body #section-2 .ti:not(#ad-x){position:relative;z-index:1;gap:20px!important;padding:16px 14px 20px!important}
   /* the two ways as one switch; the chosen way's points under it */
   html body #section-2 .ti-copy:not(#ad-x){position:relative;display:grid!important;grid-template-columns:1fr 1fr!important;gap:4px!important;
     padding:4px 4px calc(var(--ad-list-h,88px) + 20px)!important;border-radius:14px;background:#ffffff06;box-shadow:inset 0 0 0 1px #eee9de1a}
@@ -108,20 +107,18 @@
   html body #section-3 :is(.ad-feedback,.process-preview):not(#ad-x){display:none!important}
 }
 
-/* Round 14 (17 Nov 2026), phones: the comparison opens to the screen's edges as it rises (its side margins shrink
-   from the gutter to 0, corners to square), then holds under the header while the scroll turns it to With Bridgify */
-@media (max-width:599px) and (prefers-reduced-motion:no-preference){
-  html body #section-2.th-section:not(#ad-x){padding-bottom:0!important}
-  html body #section-2 .ti:not(#ad-x){position:sticky!important;top:0;z-index:1;
-    margin:0 calc(var(--ad-gutter) * -1 * var(--ad-ti-open, 0))!important;
-    padding:calc(var(--ad-header-h) + 24px) calc(12px + (var(--ad-gutter) - 12px) * var(--ad-ti-open, 0)) 20px!important;
-    height:100svh;align-content:start;
-    border-radius:calc(23px * (1 - var(--ad-ti-open, 0)))!important;box-shadow:none!important}
-  html body #section-2 .ad-ti-hold{height:70svh}
-  /* the map takes the rest of the screen: sources at the top, the catalogue at the bottom, Bridgify in the middle
-     with the same space above and below it */
-  html body #section-2 .ti:not(#ad-x){display:flex!important;flex-direction:column;padding-bottom:24px!important}
-  html body #section-2 .ti-map:not(#ad-x){flex:1 1 auto;min-height:0!important;justify-content:space-between!important;gap:24px!important}
+/* (5 Dec 2026, owner; replaces Round 14) phones: the comparison stays a glass panel inside the page margins, at its
+   own height, held under the kept title (travel-technology.js). It never grows to the screen's edges. The map is
+   compact so tag, title and panel fit one screen. */
+@media (max-width:599px){
+  html body #section-2 .ti:not(#ad-x):not(#ad-y){position:relative!important;top:auto!important;margin:0!important;height:auto!important;min-height:0!important;display:flex!important;flex-direction:column!important;border-radius:23px!important}
+  html body #section-2 .ti-map:not(#ad-x):not(#ad-y){flex:none!important;min-height:0!important;justify-content:flex-start!important;gap:38px!important}
+  html body #section-2 .ti-app-body:not(#ad-x):not(#ad-y){height:158px!important}
+  html body #section-2 .ti-layer:not(#ad-x){padding:8px 12px!important}
+  /* (5 Dec 2026, owner) more air inside: the points sit clear of the two tabs and of one another */
+  html body #section-2 .ti:not(#ad-x):not(#ad-y){gap:18px!important;padding:18px 14px 18px!important}
+  html body #section-2 .ti-copy:not(#ad-x):not(#ad-y){padding:6px 6px calc(var(--ad-list-h,88px) + 34px)!important}
+  html body #section-2 .ti-opt ul:not(#ad-x):not(#ad-y){top:72px!important;gap:10px!important;left:14px!important;right:10px!important}
 }
 
 /* Add experience discovery (17 Nov 2026), phones: no icons beside the three titles (they pushed the titles off the
@@ -139,4 +136,71 @@
   html body #section-1 .te-visual .te-code-content:not(#ad-x){min-height:calc(7 * 1.55em)!important;margin:0!important}
   html body #section-1 .te-visual .nt-bridge:not(#ad-x){height:auto!important;padding-block:12px!important}
   html body #section-1 .te-visual .nt-tabs button:not(#ad-x){min-height:40px!important}
+}
+
+/* ad-ac-5dec (5 Dec 2026, owner) Add experience discovery on phones: tag and title stay while the three products
+   pass; more air between the parts, and the spare height goes to the preview (taller window, its card centred). */
+@media (max-width:599px){
+  html body #section-3 .ad-ac-pin .ad-pin-stage:not(#ad-x):not(#ad-y){padding-top:24px!important;box-sizing:border-box!important}
+  html body #section-3 .ad-column>h3:not(#ad-x):not(#ad-y){margin:0 0 20px!important}
+  html body #section-3 .ad-column>.ad-copy:not(#ad-x):not(#ad-y){margin:0 0 32px!important}
+  html body #section-3 .ad-column>.ad-label:not(#ad-x):not(#ad-y){margin:0 0 16px!important}
+  html body #section-3 .ad-column>:is(.ad-window,.ad-phone):not(#ad-x):not(#ad-y){min-height:clamp(250px,calc(100svh - 540px),320px)!important;display:flex!important;flex-direction:column!important}
+  html body #section-3 :is(.ad-bar,.ad-status):not(#ad-x):not(#ad-y){flex:none!important}
+  html body #section-3 :is(.ad-window,.ad-phone)>.ad-content:not(#ad-x):not(#ad-y){flex:1 1 auto!important;display:flex!important;flex-direction:column!important;padding:14px 14px 16px!important}
+  html body #section-3 .ad-content>:not(.ad-listing):not(.ad-package):not(#ad-x):not(#ad-y){flex:none!important}
+  html body #section-3 .ad-content>.ad-listing:not(#ad-x):not(#ad-y){flex:1 1 auto!important;align-items:center!important;gap:12px!important;box-shadow:none!important;border:0!important;background:none!important}
+  html body #section-3 .ad-listing>img.ad-photo:not(#ad-x):not(#ad-y){align-self:stretch!important;height:auto!important;min-height:90px!important;border-radius:12px!important}
+  html body #section-3 .ad-content>.ad-package:not(#ad-x):not(#ad-y){flex:1 1 auto!important;display:grid!important;grid-auto-rows:minmax(0,1fr)!important;gap:8px!important;margin:4px 0 0!important}
+  html body #section-3 .ad-columns+.ad-dots:not(#ad-x):not(#ad-y){margin-top:24px!important}
+  html body #section-3 .ad-network:not(#ad-x):not(#ad-y){margin-top:24px!important}
+}
+
+/* ad-jr-5dec (5 Dec 2026, owner) phones: the three products as a 01 / 02 / 03 journey that ends in the Experiences API */
+@media (max-width:599px){
+  html body #section-3 .ad-steps:not(#ad-x):not(#ad-y):not(#ad-z){display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important;margin:0 0 16px!important}
+  html body #section-3 .ad-steps button:not(#ad-x):not(#ad-y):not(#ad-z){height:40px!important;min-height:0!important;width:auto!important;padding:0!important;border:1px solid #f6c8b555!important;border-radius:999px!important;background:#160e0b!important;box-shadow:none!important;color:#EEE9DE!important;font:600 13px/1 Sofia,sans-serif!important;letter-spacing:.08em!important;display:flex!important;align-items:center;justify-content:center;transition:background .4s,color .4s}
+  html body #section-3 .ad-steps button.is-on:not(#ad-x):not(#ad-y):not(#ad-z){background:linear-gradient(105deg,#ff9862,#f46649)!important;border-color:#ffb69b!important;color:#180f10!important}
+  html body #section-3 .ad-columns.ad-journey:not(#ad-x):not(#ad-y):not(#ad-z){display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-template-rows:repeat(4,auto)!important;gap:0!important;overflow:visible!important}
+  html body #section-3 .ad-journey>.ad-column:not(#ad-x):not(#ad-y):not(#ad-z){grid-column:1!important;grid-row:1 / span 4!important;display:grid!important;grid-template-rows:subgrid!important;row-gap:0!important;margin:0!important;padding:0!important;border:0!important;transition:opacity .45s cubic-bezier(.45,0,.2,1),visibility 0s!important}
+  html body #section-3 .ad-journey>.ad-column:not(.is-on):not(#ad-x):not(#ad-y):not(#ad-z){opacity:0!important;visibility:hidden!important;pointer-events:none!important;transition:opacity .45s cubic-bezier(.45,0,.2,1),visibility 0s linear .45s!important}
+  html body #section-3 .ad-journey .ad-column>h3:not(#ad-x):not(#ad-y):not(#ad-z){margin:0 0 8px!important}
+  html body #section-3 .ad-journey .ad-column>.ad-copy:not(#ad-x):not(#ad-y):not(#ad-z){margin:0 0 16px!important}
+  html body #section-3 .ad-journey .ad-column>.ad-label:not(#ad-x):not(#ad-y):not(#ad-z){display:none!important}
+  html body #section-3 .ad-ac-pin .ad-pin-stage:not(#ad-x):not(#ad-y):not(#ad-z){padding-top:4px!important}
+  html body #section-3 .ad-journey .ad-column>:is(.ad-window,.ad-phone):not(#ad-x):not(#ad-y):not(#ad-z){min-height:0!important;height:clamp(224px,calc(100svh - 598px),296px)!important;margin-top:0!important;overflow:hidden!important}
+  html body #section-3 .ad-journey :is(.ad-window,.ad-phone)>.ad-content:not(#ad-x):not(#ad-y):not(#ad-z){flex:1 1 0!important;min-height:0!important}
+  html body #section-3 .ad-journey .ad-content>.ad-listing:not(#ad-x):not(#ad-y):not(#ad-z){flex:1 1 0!important;min-height:0!important;grid-template-rows:minmax(0,1fr)!important}
+  html body #section-3 .ad-journey .ad-listing>img.ad-photo:not(#ad-x):not(#ad-y):not(#ad-z){height:100%!important;min-height:0!important}
+  html body #section-3 .ad-journey .ad-content>.ad-package:not(#ad-x):not(#ad-y):not(#ad-z){flex:1 1 0!important;min-height:0!important;grid-template-rows:repeat(3,minmax(0,1fr))!important;grid-auto-rows:auto!important}
+  html body #section-3 .ad-journey .ad-package>div:not(#ad-x):not(#ad-y):not(#ad-z){min-height:0!important;padding-top:0!important;padding-bottom:0!important}
+  /* the wire runs from the preview straight into the box */
+  html body #section-3 .ad-network:not(#ad-x):not(#ad-y):not(#ad-z){margin-top:0!important;padding-top:22px!important;gap:0!important}
+  html body #section-3 .ad-network::before{top:0!important;height:22px!important;width:1.2px!important;background:#f48665!important}
+  html body #section-3 .ad-network::after{content:"";position:absolute;left:50%;top:-3px;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:#ffe3ce;box-shadow:0 0 0 1px #f46649,0 19px 0 0 #ffe3ce,0 19px 0 1px #f46649;z-index:2}
+  html body #section-3 .ad-network .ad-api:not(#ad-x):not(#ad-y):not(#ad-z){padding:12px 20px!important}
+}
+
+/* ad-jr2-5dec (5 Dec 2026, owner) phones: room between the two buttons and the 01/02/03 pills; the wire runs from the
+   preview's edge into the Experiences API box with no gap; the box in the near-black glass */
+@media (max-width:599px){
+  html body section#section-3 header.ad-head .ad-head-actions:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5){padding-bottom:36px!important;box-sizing:content-box!important}
+  /* the page's spacing puts 32px between the previews and the network: the wire crosses it, from the preview's edge to the box */
+  html body section#section-3 .ad-network:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5){padding-top:8px!important}
+  html body #section-3 .ad-network::before{top:-32px!important;height:40px!important}
+  html body #section-3 .ad-network::after{top:-35px!important;box-shadow:0 0 0 1px #f46649,0 40px 0 0 #ffe3ce,0 40px 0 1px #f46649!important}
+  html body #section-3 .ad-columns.ad-journey:not(#ad-x):not(#ad-y):not(#ad-z){margin-bottom:0!important;padding-bottom:0!important}
+  html body #section-3 .ad-journey>.ad-column:not(#ad-x):not(#ad-y):not(#ad-z){margin-bottom:0!important;padding-bottom:0!important}
+  html body #section-3 .ad-network .ad-api:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5){background:radial-gradient(at 100% 0%,#ff89622e,#0000 24%),radial-gradient(at 0% 100%,#ff78532b,#0000 22%),linear-gradient(115deg,#fff8f10c,#0000 40%,#fff8f108),#120b0ad9!important;border:1px solid #f6c8b594!important;box-shadow:inset 0 1px 1px #fff1da94,inset 0 -1px 1px #ff997b75,0 0 2px #ffb09b55,0 0 32px #f4664930,0 16px 36px #0006!important}
+}
+
+/* te-pin-5dec (5 Dec 2026, owner) phones: the hero's drawing is held under the kept tag and title (it used to rise over the copy) */
+@media (max-width:599px){
+  html body #section-1 .te-visual:not(#ad-x):not(#ad-y):not(#ad-z){background:none!important;box-shadow:none!important;margin-top:0!important;margin-bottom:0!important}
+  /* the drawing a little tighter, so tag, title and the whole drawing share one screen */
+  html body #section-1 .te-visual:not(#ad-x):not(#ad-y):not(#ad-z){padding-top:0!important;padding-bottom:0!important;gap:14px!important}
+  html body #section-1 .te-visual .nt-bridge:not(#ad-x):not(#ad-y):not(#ad-z){padding-block:4px!important}
+  html body #section-1 .te-visual .nt-code-lines:not(#ad-x):not(#ad-y):not(#ad-z){padding-block:10px!important}
+  html body #section-1 .te-visual .nt-product-head:not(#ad-x):not(#ad-y):not(#ad-z){padding-top:8px!important}
+  html body #section-1 .te-visual .nt-tabs:not(#ad-x):not(#ad-y):not(#ad-z){padding-bottom:8px!important}
 }

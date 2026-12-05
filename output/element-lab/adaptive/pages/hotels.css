@@ -67,6 +67,87 @@
    a tall 380px stage, so only ~40% of its width showed. A 320px stage shows ~50% of it; the pins keep their places
    (the route to the hotel is drawn from them) and the preview card sits 12px from the bottom, clear of the pins. */
 @media (max-width:599px){
-  html body #section-1 .hm-map-stage:not(#ad-x):not(#ad-y){height:320px!important;min-height:0!important;flex:none!important}
+  html body #section-1 .hm-map-stage:not(#ad-x):not(#ad-y){height:360px!important;min-height:0!important;flex:none!important}
   html body #section-1 .hm-map-preview:not(#ad-x):not(#ad-y){bottom:12px!important}
+}
+
+/* Owner, 4 Dec 2026 (phones): the map card. The filters are one row that slides sideways (they wrapped into two rows and
+   pushed the map down), and the map is a little taller (360px) so no marker sits under the preview card. */
+@media (max-width:599px){
+  html body #section-1 .hm-map-filters:not(#ad-x):not(#ad-y){display:flex!important;flex-wrap:nowrap!important;overflow-x:auto!important;scrollbar-width:none!important;-webkit-overflow-scrolling:touch;gap:8px!important}
+  html body #section-1 .hm-map-filters:not(#ad-x)::-webkit-scrollbar{display:none}
+  html body #section-1 .hm-map:not(#ad-x):not(#ad-y){min-width:0!important;width:100%!important;max-width:calc(100vw - 2 * var(--ad-gutter))!important;box-sizing:border-box!important}
+  html body #section-1 .hm-map-filters:not(#ad-x):not(#ad-y):not(#ad-z){min-width:0!important;max-width:100%!important;box-sizing:border-box!important}
+  html body #section-1 .hm-map-filters>button:not(#ad-x):not(#ad-y){flex:0 0 auto!important;white-space:nowrap!important}
+}
+
+/* Owner, 4 Dec 2026 (phones): "Your hotel" and the map are one card, not two cards one under the other. The hotel is
+   a slim row at the top of the card (small photo, name, the three facts in one line); the map card continues under it
+   with no gap and no frame of its own. */
+@media (max-width:599px){
+  /* The spacing script writes a 48px top margin on both parts (inline, cannot be overridden): two empty flex items with
+     a negative margin take it back, so the two parts touch. The frame is an inset shadow for the same reason. */
+  html body #section-1 .hm-layout:not(#ad-x):not(#ad-y){display:flex!important;flex-direction:column!important;gap:0!important;row-gap:0!important;border-radius:18px!important;overflow:hidden!important;box-shadow:inset 0 0 0 1px #f4664980,0 -24px 48px rgba(0,0,0,.5)!important}
+  html body #section-1 .hm-layout:not(#ad-x)::before,html body #section-1 .hm-layout:not(#ad-x)::after{content:""!important;display:block!important;height:0!important;margin:0 0 -48px!important;flex:none!important}
+  html body #section-1 .hm-layout:not(#ad-x)::before{order:0}
+  html body #section-1 .hm-layout>.hm-stay:not(#ad-x){order:1}
+  html body #section-1 .hm-layout:not(#ad-x)::after{order:2}
+  html body #section-1 .hm-layout>.hm-map:not(#ad-x){order:3}
+  html body #section-1 .hm-stay:not(#ad-x):not(#ad-y):not(#ad-z){display:flex!important;flex-direction:row!important;align-items:center!important;gap:12px!important;margin:0!important;padding:12px 16px!important;border:0!important;border-bottom:1px solid #f6c8b52e!important;border-radius:0!important;box-shadow:none!important;height:auto!important;min-height:0!important;width:100%!important;max-width:none!important;box-sizing:border-box!important}
+  html body #section-1 .hm-stay>img:not(#ad-x):not(#ad-y),html body #section-1 .hm-stay>picture:not(#ad-x),html body #section-1 .hm-stay>:first-child:not(.hm-stay-copy):not(#ad-x){flex:0 0 56px!important;width:56px!important;height:56px!important;min-height:0!important;border-radius:10px!important;object-fit:cover!important;overflow:hidden!important}
+  html body #section-1 .hm-stay :is(img):not(#ad-x):not(#ad-y){width:56px!important;height:56px!important;object-fit:cover!important;border-radius:10px!important}
+  html body #section-1 .hm-stay-copy:not(#ad-x):not(#ad-y){padding:0!important;flex:1 1 auto!important;min-width:0!important}
+  html body #section-1 .hm-stay h2:not(#ad-x):not(#ad-y){font-size:18px!important;line-height:1.2!important;margin:0!important;gap:8px!important}
+  html body #section-1 .hm-stay h2 svg:not(#ad-x){width:18px!important;height:18px!important}
+  html body #section-1 .hm-stay-copy>p:not(#ad-x):not(#ad-y){display:none!important}
+  html body #section-1 .hm-stay ul:not(#ad-x):not(#ad-y){display:flex!important;flex-wrap:wrap!important;gap:2px 12px!important;border:0!important;padding:0!important;margin:6px 0 0!important}
+  html body #section-1 .hm-stay li:not(#ad-x):not(#ad-y){font-size:12px!important;line-height:16px!important;gap:5px!important;white-space:nowrap!important;margin:0!important;padding:0!important}
+  html body #section-1 .hm-stay li svg:not(#ad-x),html body #section-1 .hm-stay li>span:not(#ad-x){width:13px!important;height:13px!important}
+  html body #section-1 .hm-map:not(#ad-x):not(#ad-y):not(#ad-z){border:0!important;border-radius:0!important;box-shadow:none!important;margin:0!important;max-width:none!important}
+}
+
+/* Owner, 4 Dec 2026 (phones): the card no longer rides over the hero heading (the heading stayed and the card covered
+   it, which read as things running over each other). The heading scrolls away normally and the card follows it with
+   the hero's spacing. */
+@media (max-width:599px){
+  html body #section-1 .hm-heading:not(#ad-x):not(#ad-y):not(#ad-z){position:static!important;scale:1!important;filter:none!important}
+}
+
+/* The one card keeps the hero's 48px gap above it: the frame is drawn by the two parts themselves (the hotel row is the
+   top of the card, the map its bottom), not by the wrapper, and only the margin between the two parts is taken back. */
+@media (max-width:599px){
+  html body #section-1 .hm-layout:not(#ad-x):not(#ad-y):not(#ad-z){background:none!important;box-shadow:none!important;border-radius:0!important;overflow:visible!important}
+  html body #section-1 .hm-layout:not(#ad-x):not(#ad-y)::before{display:none!important}
+  html body #section-1 .hm-stay:not(#ad-x):not(#ad-y):not(#ad-z):not(#ad-w){border:1px solid #f4664980!important;border-bottom:1px solid #f6c8b52e!important;border-radius:18px 18px 0 0!important;background:linear-gradient(125deg,#49302a99,#261a1c80),#120b0a!important}
+  html body #section-1 .hm-map:not(#ad-x):not(#ad-y):not(#ad-z):not(#ad-w){border:1px solid #f4664980!important;border-top:0!important;border-radius:0 0 18px 18px!important;overflow:hidden!important;background-color:#120b0a!important}
+}
+
+@media (max-width:599px){ html body #section-1 .ad-hm-pin .ad-pin-stage:not(#ad-x){background:transparent!important;padding-block:0!important} }
+
+/* hr-fix-4dec · Offer local experiences on phones (owner note 4 Dec 2026): spacing was uneven, the three chips slid
+   sideways when lit (past the content line) and the experience card had no visible container.
+   - label > its content 12px; Bridgify group > Your brand group 32px; card > closing line 32px
+   - the three chips are equal and stay in place; the lit one changes colour only
+   - the experience is a framed glass card; its text and its link start on one line (20px in) */
+@media (max-width:599px){
+  html body #section-2 .hr-columns:not(#ad-x):not(#ad-y){gap:32px!important;row-gap:32px!important}
+  html body #section-2 .hr-managed:not(#ad-x):not(#ad-y),html body #section-2 .hr-brand:not(#ad-x):not(#ad-y){display:flex!important;flex-direction:column!important;gap:12px!important}
+  html body #section-2 .hr-columns .hr-label:not(#ad-x):not(#ad-y){margin:0!important}
+  html body #section-2 .hr-managed li:not(#ad-x):not(#ad-y){transform:none!important;translate:none!important;min-height:44px!important;box-sizing:border-box!important;transition:border-color .3s,background-color .3s!important}
+  html body #section-2 .hr-managed li:not(#ad-x):not(#ad-y):not(#ad-z){border-color:#f6c8b566!important}
+  html body #section-2 .hr-managed li.is-current:not(#ad-x):not(#ad-y):not(#ad-z){border-color:#f6c8b5c4!important;background:#fff8f10f!important}
+  html body #section-2 .hr-experience:not(#ad-x):not(#ad-y){border:1px solid #f6c8b594!important;border-radius:16px!important;overflow:hidden!important;background:radial-gradient(at 100% 0%,#ff89622e,#0000 24%),radial-gradient(at 0% 100%,#ff78532b,#0000 22%),linear-gradient(115deg,#fff8f10c,#0000 40%,#fff8f108),#120b0aa8!important;box-shadow:inset 0 1px 1px #fff1da94,inset 0 -1px 1px #ff997b75,0 0 2px #ffb09b55!important;transform:none!important}
+  html body #section-2 .hr-experience>div:not(#ad-x):not(#ad-y){padding:20px!important}
+  html body #section-2 .hr-experience>div>*:not(#ad-x):not(#ad-y){margin-left:0!important}
+  html body #section-2 .hr-experience [data-hr-preview]:not(#ad-x):not(#ad-y){padding:0!important;min-height:44px!important;justify-content:flex-start!important;align-self:flex-start!important;margin:4px 0 -8px!important;background:none!important;border:0!important;box-shadow:none!important}
+  html body #section-2 .hr-footer:not(#ad-x):not(#ad-y){margin-top:32px!important;padding-top:24px!important;border-top:1px solid #eee9de2e!important}
+}
+
+/* hs-clean-5dec · Make experiences part of the stay on phones (owner note): the frame looked patched. Two causes: the
+   held stage had its own darker ground (a visible rectangle behind the preview), and the preview's outer coral glow
+   was cut in straight lines by the clipping box around it. The stage is now clear and the preview keeps only its
+   fine edge light, so the frame is one clean shape. */
+@media (max-width:599px){
+  html body #section-3 .ad-hs-pin .ad-pin-stage:not(#ad-x):not(#ad-y){background:transparent!important}
+  html body:not(#ad-a) section#section-3:not(#ad-b) .ad-hs-pin .hs-preview .hs-panel>*:not(#ad-x):not(#ad-y):not(#ad-z):not(#ad-w){box-shadow:inset 0 1px 1px rgba(255,241,218,.125),inset 0 -1px 1px rgba(255,153,123,.1)!important}
 }

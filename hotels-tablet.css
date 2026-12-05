@@ -37,6 +37,10 @@
   html body #section-3 .hs-preview:not(#x),html body #section-3 .hs-panel:not([hidden]):not(#x),html body #section-3 .hs-mail-window:not(#x){height:600px!important;min-height:0!important}
   html body #section-3 .hs-preview:not(#x){width:100%!important;max-width:none!important;margin:0!important;justify-self:stretch!important;padding-left:0!important;padding-right:0!important}
   html body #section-3 .hs-panel:not(#x),html body #section-3 .hs-mail-window:not(#x),html body #section-3 .hj-device:not(#x){width:100%!important;max-width:none!important;margin:0!important;box-sizing:border-box!important}
+  /* The stay steps follow the scroll on iPad (owner, 5 Dec 2026): tall section, content held as one full screen. */
+  html body #section-3.ht-st-pin:not(#x):not(#y){display:block!important;height:calc(100svh + var(--ht-st-steps,7) * 38svh)!important;min-height:0!important;padding-top:0!important;padding-bottom:0!important;overflow:visible!important}
+  html body #section-3.ht-st-pin .hs-sticky:not(#x):not(#y){position:sticky!important;top:0!important;min-height:100svh!important;display:flex!important;flex-direction:column!important;justify-content:center!important;padding-top:64px!important;padding-bottom:24px!important}
+  html body #section-3.ht-st-pin .hs-preview:not(#x):not(#y),html body #section-3.ht-st-pin .hs-panel:not([hidden]):not(#x):not(#y),html body #section-3.ht-st-pin .hs-mail-window:not(#x):not(#y){height:clamp(480px,calc(100svh - 588px),600px)!important}
   /* 4 · Fit into your guest journey: one product at a time (same as OTAs and Loyalty) */
   html body section.xc:not(#x){min-height:calc(100svh - 64px)!important;display:flex!important;flex-direction:column!important;justify-content:center!important;box-sizing:border-box!important;padding-top:80px!important;padding-bottom:80px!important}
   html body section.xc .xc-grid:not(#x){display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:0!important}

@@ -66,3 +66,15 @@
   html body .blog-feature .ad-feature-foot .blog-link:not(#ad-x):not(#ad-y):not(#ad-z){align-items:center!important;padding:10px 0!important}
   html body .blog-feature .ad-feature-foot:not(#ad-x){align-items:center!important}
 }
+
+/* ins-cards-5dec (owner, 5 Dec 2026): the post cards are built like the Press cards: the photo on top across the
+   whole card (16:9), then the category, the title, two lines of the intro, the author and the link. */
+@media (max-width:599px){
+  html body .blog-card:not(#ad-x):not(#ad-y):not(#ad-z){display:flex!important;flex-direction:column!important;padding:0!important;overflow:hidden!important}
+  html body .blog-card .blog-card-image:not(#ad-x):not(#ad-y){width:100%!important;height:auto!important;aspect-ratio:16/9!important;border-radius:0!important;margin:0!important;display:block!important}
+  html body .blog-card .blog-card-image img:not(#ad-x):not(#ad-y){width:100%!important;height:100%!important;object-fit:cover!important;display:block!important}
+  html body .blog-card .blog-card-copy:not(#ad-x):not(#ad-y){display:flex!important;flex-direction:column!important;gap:10px!important;padding:16px 20px 20px!important}
+  html body .blog-card .blog-card-copy>p:not(#ad-x):not(#ad-y){display:-webkit-box!important;-webkit-box-orient:vertical!important;-webkit-line-clamp:2!important;overflow:hidden!important}
+  html body .blog-card .blog-link:not(#ad-x):not(#ad-y){margin-top:6px!important}
+  html body .blog-card .blog-card-copy>*:not(#ad-x):not(#ad-y){align-self:flex-start!important}
+}

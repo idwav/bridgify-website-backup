@@ -25,7 +25,8 @@ window.BridgifyRoles = {
      "div.bv2-hero-actions"
     ]
    ],
-   "hero": true
+   "hero": true,
+   "center": true
   },
   {
    "section": "#sources",

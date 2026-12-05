@@ -141,3 +141,19 @@ main{padding-top:176px!important}
 .ai-frame{height:680px!important}
 .chat-composer{font-size:14px}
 }
+
+/* aiyelet-glass-5dec · The AIyelet chat in the site's glass language (owner, 5 Dec 2026), on every screen. It is the
+   same glass as "Match experiences to what travelers are looking for" on this page: a near-black clear panel
+   (#120b0a), a thin peach edge, small warm lights in two corners, rim light above and below, a soft coral glow
+   around it. The assistant's messages, chips, matches and the input are the inner glass of that section's cards.
+   The traveler's coral message is unchanged. */
+html body .ai-frame.ai-frame{border:1px solid #f6c8b594!important;border-radius:22px!important;background:radial-gradient(at 100% 0%,#ff89622e,#0000 24%),radial-gradient(at 0% 100%,#ff78532b,#0000 22%),linear-gradient(115deg,#fff8f10c,#0000 40%,#fff8f108),#120b0ad9!important;box-shadow:inset 0 1px 1px #fff1da94,inset 0 -1px 1px #ff997b75,0 0 2px #ffb09b55,0 0 46px #f466493d,0 24px 60px #0008!important;-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+html body .ai-frame .frame-chrome{background:none!important;border-bottom:1px solid #f6c8b520!important}
+html body .ai-frame .frame-chrome em{background:#fff8f10d!important}
+html body .ai-frame .ai-chat{background:none!important;border-left:0!important}
+html body .ai-frame .chat-head{background:none!important;border-bottom:1px solid #f6c8b520!important}
+html body .ai-frame .msg.bot,html body .ai-frame .chat-cards article,html body .ai-frame .chat-composer{border:1px solid #f6c8b57a!important;background:radial-gradient(at 100% 0%,#ff896238,#0000 48%),radial-gradient(at 0% 100%,#ff78532e,#0000 42%),linear-gradient(115deg,#fff8f114,#0000 60%),#160e0b88!important;box-shadow:inset 0 1px 1px #fff1da55,inset 0 -1px 1px #ff997b33,0 6px 18px #0002!important;-webkit-backdrop-filter:none;backdrop-filter:none}
+html body .ai-frame .chat-chips span{border:1px solid #f6c8b566!important;background:#fff8f10a!important;box-shadow:inset 0 1px 1px #fff1da30!important}
+html body .ai-frame .chat-cards article{border-radius:14px!important}
+/* The window stands straight: no perspective tilt and no drift (owner, 5 Dec 2026). The frame-only embed is left as it is. */
+html:not(.frame-only) body .ai-frame.ai-frame{transform:none!important;animation:none!important}

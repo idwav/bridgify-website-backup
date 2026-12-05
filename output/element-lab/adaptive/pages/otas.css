@@ -117,3 +117,18 @@
   html body #section-1 .ys-ticket>:is(.ys-day,.ys-retain,.ys-ticket-bottom):not(#ad-x):not(#ad-y)::before{left:-11px!important;right:auto!important;border-left-color:transparent!important;clip-path:inset(-2px -2px -2px 50%)!important}
   html body #section-1 .ys-ticket>:is(.ys-day,.ys-retain,.ys-ticket-bottom):not(#ad-x):not(#ad-y)::after{right:-11px!important;left:auto!important;border-right-color:transparent!important;clip-path:inset(-2px 50% -2px -2px)!important}
 }
+
+/* Supply diagram on phones (owner note 4 Dec 2026): the section is one screen (it was 76px taller). The text keeps its
+   spacing; the diagram gives the height: lower source boxes, 3:2 photos instead of squares, tighter steps. */
+@media (max-width:599px){
+  html body #section-2.ms-section{min-height:100svh!important;box-sizing:border-box!important}
+  html body #section-2 .sc-node:not(#ad-x){min-height:0!important;height:62px!important;padding-top:6px!important;padding-bottom:6px!important;gap:3px!important}
+  html body #section-2 .sc-hub:not(#ad-x):not(#ad-y):not(#ad-z){margin-top:24px!important}
+  html body #section-2 .sc-exps:not(#ad-x):not(#ad-y):not(#ad-z){margin-top:18px!important}
+  html body #section-2 .sc-exp:not(#ad-x){aspect-ratio:3/2!important;height:auto!important}
+  html body #section-2 .sc-count:not(#ad-x):not(#ad-y):not(#ad-z){margin-top:12px!important}
+}
+
+/* rc-clear-5dec · Recommend on phones (owner note): the held block had its own darker ground, visible as a rectangle
+   behind it now that the title stays above. The block is clear. */
+@media (max-width:599px){ html body #section-3 .ad-rc-pin .ad-pin-stage:not(#ad-x):not(#ad-y){background:transparent!important} }
