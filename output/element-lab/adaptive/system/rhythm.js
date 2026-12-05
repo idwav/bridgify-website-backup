@@ -103,7 +103,9 @@
         set(sec, 'padding-top', S.hero ? `calc(var(--ad-header-h) + 8px + ${tok('hero-top')})` : tok('section-y'));
         // ...and so does every layout box between the hero and its first item (the homepage centred its copy)
         if (S.hero) [sec, ...chain(first, sec)].forEach(w => { const c = getComputedStyle(w); if (!/flex|grid/.test(c.display)) return;
-          set(w, 'align-content', 'start'); if (!/column/.test(c.flexDirection) && /flex/.test(c.display)) set(w, 'align-items', 'flex-start'); else if (/grid/.test(c.display)) set(w, 'align-items', 'start'); else set(w, 'justify-content', 'flex-start'); });
+          set(w, 'align-content', 'start'); if (!/column/.test(c.flexDirection) && /flex/.test(c.display)) set(w, 'align-items', 'flex-start'); else if (/grid/.test(c.display)) set(w, 'align-items', 'start'); else set(w, 'justify-content', S.center ? 'center' : 'flex-start'); });
+        // "center": true in the role map (owner, 4 Dec 2026, homepage): a hero taller than its content splits the spare height
+        // evenly above and below instead of leaving it all under the buttons; with no spare height nothing moves
         // a full-bleed stage that ends the section (MOBILE-RULES M5) meets the next section directly
         set(sec, 'padding-bottom', last.classList && last.classList.contains('ad-bleed') ? '0px' : tok('section-y'));
       }

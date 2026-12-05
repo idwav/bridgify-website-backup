@@ -49,44 +49,64 @@
 }
 @media (max-width:599px) and (prefers-reduced-motion:reduce){ html body #section-1 .ahc-visual{--dv-open:1} html body #section-1 .dev-code-copy{position:static!important} }
 
-/* What good looks like on phones (owner, 22 Nov 2026). On desktop the steps sit beside the screen; on a phone the
-   screen comes first, at full size, pinned under the header, and the step box sits on a layer above it, at the bottom
-   of the phone, covering the screen's lower part (about 96px: the cards' Book buttons). Scrolling brings Checkout up
-   over Search and Monitoring over Checkout; the box in front is the one the screen plays (developers.js). The screen
-   text keeps its own size (no scaling) and every scene starts at the top, so nothing is cut. Reduced motion: no pinning. */
-@media (max-width:599px) and (prefers-reduced-motion:no-preference){
-  html body #performance{--dp6m-top:calc(var(--ad-header-h) + 16px);--dp6m-stage:min(calc(100svh - var(--dp6m-top) - 88px), 460px);--dp6m-over:96px}
-  html body #performance .dp6-grid:not(#ad-x):not(#ad-y){display:flex!important;flex-direction:column!important;gap:16px!important}
-  html body #performance .dp6-stage:not(#ad-x):not(#ad-y){order:-1;position:sticky!important;top:var(--dp6m-top)!important;z-index:1!important;
-    min-height:0!important;height:var(--dp6m-stage)!important;padding:10px!important;background-color:#140d0c!important}
-  html body #performance .dp6-stage .dp6-frame:not(#ad-x){inset:10px!important}
-  html body #performance .dp6-stage .dp6-scene:not(#ad-x):not(#ad-y){justify-content:flex-start!important;bottom:auto!important}
+/* dp-held-5dec (5 Dec 2026, owner) phones: What good looks like in one screen, held like the other sections. Tag and
+   title stay, the intro slides out under the title. Under them: three open pills (01 Search, 02 Checkout,
+   03 Monitoring), the screen playing the chosen part, and one line under it saying what is happening now. The page's
+   scroll walks through the three parts (developers.js). It was three boxes sliding over the screen. */
+@media (max-width:599px){
+  html body #performance .dp6-grid:not(#ad-x):not(#ad-y):not(#ad-z){display:flex!important;flex-direction:column!important;gap:12px!important}
+  html body #performance .dp6m-steps:not(#ad-x):not(#ad-y):not(#ad-z){display:flex!important;gap:8px!important;margin:0!important;order:1}
+  html body #performance .dp6m-steps button:not(#ad-x):not(#ad-y):not(#ad-z){flex:1 1 auto!important;height:44px!important;min-height:0!important;width:auto!important;min-width:0!important;padding:0 12px!important;border:1px solid #f6c8b555!important;border-radius:999px!important;background:#160e0b!important;box-shadow:none!important;color:#EEE9DE!important;font:600 13px/1 Sofia,sans-serif!important;letter-spacing:.04em!important;display:flex!important;align-items:center;justify-content:center;gap:6px;white-space:nowrap;transition:background .4s,color .4s}
+  html body #performance .dp6m-steps button i:not(#ad-x):not(#ad-y):not(#ad-z){font-style:normal!important;opacity:.7}
+  html body #performance .dp6m-steps button.is-on:not(#ad-x):not(#ad-y):not(#ad-z){background:linear-gradient(105deg,#ff9862,#f46649)!important;border-color:#ffb69b!important;color:#180f10!important}
+  html body #performance .dp6-stage:not(#ad-x):not(#ad-y):not(#ad-z){order:2;position:relative!important;top:auto!important;min-height:0!important;height:clamp(300px,calc(100svh - 352px),512px)!important;padding:10px!important;margin:0!important}
+  html body #performance .dp6-stage .dp6-frame:not(#ad-x):not(#ad-y):not(#ad-z){inset:10px!important}
+  html body #performance .dp6-stage .dp6-scene:not(#ad-x):not(#ad-y):not(#ad-z){justify-content:flex-start!important;bottom:auto!important}
   html body #performance .dp6-wires{display:none!important}
-  html body #performance .dp6-beats:not(#ad-x):not(#ad-y){display:flow-root!important;position:relative;z-index:2}
-  /* each box rests at the bottom of the phone, and always overlaps the screen by --dp6m-over (--dp6m-h: its height, from developers.js) */
-  html body #performance .dp6-box:not(#ad-x):not(#ad-y){position:sticky!important;z-index:2;
-    top:min(calc(100svh - var(--dp6m-h,170px) - 16px), calc(var(--dp6m-top) + var(--dp6m-stage) - var(--dp6m-over)))!important;
-    margin:0!important;background-color:#170f0d!important;box-shadow:0 -34px 30px -4px #120b09f2!important}
-  /* compact rows, so Checkout (the tallest box) still leaves the top of the screen in view */
-  html body #performance .dp6-box .dp6-row b:not(#ad-x){font-size:15px!important;line-height:20px!important}
-  html body #performance .dp6-box .dp6-row p:not(#ad-x){font-size:14px!important;line-height:20px!important;margin:2px 0 0!important}
-  html body #performance .dp6-box .dp6-beat:not(#ad-x):not(#ad-y){padding-top:6px!important;padding-bottom:6px!important;min-height:0!important}
-  html body #performance .dp6-box .dp6-ic:not(#ad-x){width:32px!important;height:32px!important}
-  /* a covered box steps back and fades, so only the box being played shows */
-  html body #performance .dp6-box{transition:scale .4s cubic-bezier(.45,0,.2,1),opacity .4s cubic-bezier(.45,0,.2,1)}
-  html body #performance .dp6-box.is-covered{scale:.94;opacity:0}
-  /* scroll room: each box arrives 40% of a screen after the one before, and the last one holds for 30% (as space
-     before a box and after the stack: a sticky box's own margin would cut its hold short) */
-  html body #performance .dp6-box+.dp6-box:not(#ad-x):not(#ad-y){margin-top:40vh!important}
-  html body #performance .dp6-beats::after{content:"";display:block;height:30vh}
-  /* the screen's step names stay on one line on narrow phones (iPhone SE) */
-  html body #performance .dp6-steps li:not(#ad-x){white-space:nowrap!important}
-}
-@media (max-width:359px) and (prefers-reduced-motion:no-preference){
-  html body #performance .dp6-steps li:not(#ad-x){letter-spacing:.04em!important;padding:0 12px!important;gap:8px!important}
+  html body #performance .dp6-beats:not(#ad-x):not(#ad-y):not(#ad-z){order:3;display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:0!important;margin:0!important;padding:0!important}
+  html body #performance .dp6-box:not(#ad-x):not(#ad-y):not(#ad-z){grid-area:1 / 1!important;position:static!important;margin:0!important;padding:0!important;border:0!important;background:none!important;box-shadow:none!important;backdrop-filter:none!important;transition:opacity .4s cubic-bezier(.45,0,.2,1)!important;scale:1!important}
+  html body #performance .dp6-box::before,html body #performance .dp6-box::after{display:none!important}
+  html body #performance .dp6-box:not(.is-cur):not(#ad-x):not(#ad-y):not(#ad-z){opacity:0!important;visibility:hidden!important;pointer-events:none!important}
+  html body #performance .dp6-box-h:not(#ad-x):not(#ad-y):not(#ad-z){display:none!important}
+  html body #performance .dp6-box ol:not(#ad-x):not(#ad-y):not(#ad-z){margin:0!important;padding:0!important;display:grid!important}
+  html body #performance .dp6-box .dp6-beat:not(#ad-x):not(#ad-y):not(#ad-z){grid-area:1 / 1!important;padding:0!important;margin:0!important;min-height:44px!important;border:0!important;background:none!important;box-shadow:none!important;opacity:0!important;transition:opacity .35s!important}
+  html body #performance .dp6-box .dp6-beat.is-on:not(#ad-x):not(#ad-y):not(#ad-z){opacity:1!important}
+  html body #performance .dp6-box .dp6-row:not(#ad-x):not(#ad-y):not(#ad-z){align-items:center!important;gap:12px!important}
+  html body #performance .dp6-box .dp6-row b:not(#ad-x):not(#ad-y):not(#ad-z){font-size:16px!important;line-height:22px!important}
+  html body #performance .dp6-box .dp6-row p:not(#ad-x):not(#ad-y):not(#ad-z){font-size:14px!important;line-height:20px!important;margin:0!important}
+  html body #performance .dp6-box .dp6-ic:not(#ad-x):not(#ad-y):not(#ad-z){width:40px!important;height:40px!important;flex:none!important}
+  html body #performance .dp6-steps li:not(#ad-x):not(#ad-y):not(#ad-z){white-space:nowrap!important;height:34px!important}
+  html body #performance .dp6-steps:not(#ad-x):not(#ad-y):not(#ad-z){gap:6px!important;margin-top:10px!important}
+  html body #performance .dp6-bottom:not(#ad-x):not(#ad-y):not(#ad-z){margin-top:10px!important;gap:8px!important}
+  html body #performance .ad-dp-pin .ad-pin-stage:not(#ad-x):not(#ad-y):not(#ad-z){padding-top:4px!important;box-sizing:border-box!important}
 }
 
 /* What makes an API high performing: "Read the docs" is a phone button (40px, 15px text), not the desktop size (QA 22 Nov 2026). */
 @media (max-width:599px){
   html body #performance a.dp3-cta:not(#ad-x):not(#ad-y){min-height:40px!important;height:40px!important;padding:0 16px!important;border-radius:10px!important;font-size:15px!important;line-height:20px!important;gap:8px!important}
+}
+
+/* dv-plain-5dec (5 Dec 2026, owner) phones: Build with Bridgify. The code window keeps the page's 24px margins (it
+   used to open to the screen edges), nothing inside it scrolls (long lines wrap, the response shows in full), and
+   the hero copy is not held: the page simply goes on. */
+@media (max-width:599px){
+  html body #section-1 .dev-code-copy:not(#ad-x):not(#ad-y):not(#ad-z):not(#g1){position:static!important;scale:none!important;filter:none!important}
+  html body #section-1 .ahc-code:not(#ad-x):not(#ad-y):not(#ad-z):not(#g1){margin-left:0!important;margin-right:0!important;border-radius:18px!important;box-shadow:0 18px 40px rgba(0,0,0,.4)!important}
+  html body #section-1 .ahc-pane-res:not(#ad-x):not(#ad-y):not(#ad-z):not(#g1){max-height:none!important;overflow:visible!important;-webkit-mask-image:none!important;mask-image:none!important}
+  html body #section-1 :is(.ahc-req,.ahc-res):not(#ad-x):not(#ad-y):not(#ad-z):not(#g1){overflow:visible!important;white-space:pre-wrap!important;overflow-wrap:anywhere!important;word-break:break-word!important}
+}
+
+/* dv-docs-5dec (5 Dec 2026, owner) phones: Find what you need at one screen, in the desktop's form. Five plain rows
+   with a line between them (no chunky cards): the icon in its outlined box, the name in the light title face, the
+   number at the right. The rows share the screen's height. */
+@media (max-width:599px){
+  html body #section-2:not(#ad-x):not(#ad-y):not(#ad-z):not(#g1){min-height:100svh!important;display:flex!important;flex-direction:column!important;box-sizing:border-box!important}
+  html body #section-2 .dev-docs:not(#ad-x):not(#ad-y):not(#ad-z):not(#g1){flex:1 1 auto!important;gap:0!important;min-height:0!important}
+  html body #section-2 .dev-docs>article:not(#ad-x):not(#ad-y):not(#ad-z):not(#g1){flex:1 1 0!important;min-height:72px!important;padding:0!important;gap:16px!important;border:0!important;border-top:1px solid rgba(24,15,16,.14)!important;border-radius:0!important;background:none!important;box-shadow:none!important}
+  html body #section-2 .dev-docs>article:last-child:not(#ad-x):not(#ad-y):not(#ad-z):not(#g1){border-bottom:1px solid rgba(24,15,16,.14)!important}
+  html body #section-2 .dev-docs>article::before,html body #section-2 .dev-docs>article::after{display:none!important}
+  html body #section-2 .dev-docs>article>.dev-doc-icon:not(#ad-x):not(#ad-y):not(#ad-z):not(#g1){display:contents!important}
+  html body #section-2 .dev-docs .dev-icon:not(#ad-x):not(#ad-y):not(#ad-z):not(#g1){order:1!important;width:48px!important;height:48px!important;padding:12px!important;box-sizing:border-box!important;border:1px solid rgba(244,102,73,.5)!important;border-radius:12px!important;color:#CF5035!important;stroke-width:1.4!important;flex:none!important;margin:0!important}
+  html body #section-2 .dev-docs>article>h3:not(#ad-x):not(#ad-y):not(#ad-z):not(#g1){order:2!important;font-family:Chillax,sans-serif!important;font-weight:300!important;font-size:22px!important;line-height:28px!important;color:#180F10!important;flex:1 1 auto!important}
+  html body #section-2 .dev-docs .dev-doc-icon>span:not(#ad-x):not(#ad-y):not(#ad-z):not(#g1){order:3!important;margin:0 0 0 auto!important;font:500 12px/1 "Sofia Sans",Sofia,sans-serif!important;letter-spacing:.12em!important;color:#8d7f76!important;position:static!important}
 }

@@ -69,3 +69,30 @@
   html body #day-itinerary .day-stop .day-period svg { width: 20px !important; height: 20px !important; }
   html body #day-itinerary .day-stop h3 { font-size: 22px !important; line-height: 1.25 !important; margin: 0 0 2px !important; }
 }
+
+/* (5 Dec 2026, owner) Where it runs, tablet and desktop. The two links and their line are part of the section from
+   the start: they sit under the heading (title, intro, buttons), above the demo, instead of under it where they only
+   came in with the scroll. The Experiences API button has the dark text of the other primary buttons. On desktop
+   the With / Without AIyelet switch sits inside the browser bar instead of across its lower line. */
+@media (min-width: 600px) {
+  html body section#section-4:not(#w1):not(#w2) > .embed-links { order: 1 !important; justify-content: flex-start !important; gap: 16px !important; padding-top: 0 !important; opacity: 1 !important; transform: none !important; translate: none !important; }
+  html body section#section-4:not(#w1):not(#w2) > .embed-shell { order: 2 !important; }
+  html body section#section-4:not(#w1):not(#w2) > .embed-links > span { order: 3 !important; margin-left: 8px !important; }
+  html body #section-4 .embed-links > a.brand-action:first-child:not(#w1):not(#w2):not(#w3):not(#w4):not(#w5):not(#w6), html body #section-4 .embed-links > a.brand-action:first-child:not(#w1):not(#w2):not(#w3):not(#w4):not(#w5):not(#w6) * { color: #180F10 !important; }
+}
+@media (min-width: 1024px) {
+  html body #section-4 .embed-toolbar:not(#w1):not(#w2) { top: 15px !important; right: 22px !important; }
+  html body #section-4 .embed-switch:not(#w1):not(#w2) { height: 30px !important; min-height: 0 !important; padding: 2px !important; box-sizing: border-box !important; align-items: stretch !important; }
+  html body #section-4 .embed-switch button:not(#w1):not(#w2) { height: auto !important; min-height: 0 !important; padding: 0 12px !important; font-size: 12px !important; line-height: 1 !important; display: flex !important; align-items: center !important; }
+}
+
+/* day-align (5 Dec 2026, owner) desktop: both cards are the same height and the wires run from the middle of the
+   starting card to the middle of each stop (drawn by personalization-day.js) */
+@media (min-width: 1024px) {
+  html body #day-itinerary .day-layout:not(#x):not(#y) { align-items: stretch !important; }
+  html body #day-itinerary .day-start:not(#x):not(#y) { display: flex !important; flex-direction: column !important; }
+  html body #day-itinerary .day-start > .day-museum:not(#x):not(#y) { flex: 1 1 180px !important; height: auto !important; min-height: 180px !important; }
+  html body #day-itinerary .day-start > .day-museum img:not(#x):not(#y) { height: 100% !important; }
+  html body #day-itinerary .day-branches:not(#x):not(#y) { position: relative !important; align-self: stretch !important; }
+  html body #day-itinerary .day-branches svg:not(#x):not(#y) { position: absolute !important; inset: 0 !important; width: 100% !important; height: 100% !important; }
+}

@@ -25,4 +25,13 @@
   };
   new MutationObserver(paint).observe(root, {attributes: true, attributeFilter: ['data-step']});
   cur = -1; paint();
+  /* Owner, 5 Dec 2026: the section is held while the scroll moves through the three statements; the tag and title
+     stay above. The picture takes the height the screen leaves under the title, the buttons and the words. */
+  const sec = root.closest('section'), h2 = sec && sec.querySelector('h2'), stage = root.querySelector('.cm-stage');
+  if (!sec || !h2 || !stage || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const hh = () => parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--ad-header-h')) || 52;
+  const size = () => { const hd = h2.parentElement, room = innerHeight - hh() - 8 - hd.offsetHeight - 16 - 24 - (list.offsetHeight + 12 + text.offsetHeight + 16);
+    sec.style.setProperty('--cm-h', Math.round(Math.max(280, Math.min(480, room))) + 'px'); };
+  A.pin([list, text, stage], {steps: items.length, per: .5, className: 'ad-cm-pin', title: h2, onStep: i => items[i].click()});
+  size(); addEventListener('resize', size); document.fonts && document.fonts.ready.then(size);
 })();

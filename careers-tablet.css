@@ -7,3 +7,56 @@
   html body:not(#bf-lab) section#top .career-hero-copy:not(#x):not(#y){margin-left:0!important;margin-right:0!important;width:100%!important;max-width:none!important}
   html body:not(#bf-lab) section#top .career-hero-copy>*:not(#x):not(#y){margin-left:0!important}
 }
+
+/* cr-ipad-5dec · owner, 5 Dec 2026 */
+@media (min-width:600px) and (max-width:900px){
+  /* Your work reaches millions: one screen under the 64px header, content centred */
+  html body:not(#bf-lab) section#reach:not(#x):not(#y){min-height:100svh!important;display:flex!important;flex-direction:column!important;justify-content:center!important;box-sizing:border-box!important}
+  html body:not(#bf-lab) section#reach>*:not(#x){width:100%}
+
+  /* The problems you'd work on: one screen, and the tree is drawn as on desktop (heading on the tree's axis, the
+     Bridgify card, the three partners, the four problems in one row, joined by the wires from careers-problems.js) */
+  html body:not(#bf-lab) section#problems:not(#x):not(#y){min-height:calc(100svh - 64px)!important;display:flex!important;flex-direction:column!important;justify-content:center!important;box-sizing:border-box!important}
+  html body:not(#bf-lab) section#problems>*:not(#x){width:100%}
+  html body #problems .cpp-head:not(#x){text-align:center;display:flex;flex-direction:column;align-items:center}
+  html body #problems .cpp3-wires:not(#x){display:block!important}
+  html body #problems .cpp3-hub:not(#x){flex-wrap:nowrap!important;justify-content:center!important;width:min(100%,620px)!important}
+  html body #problems .cpp3-partners:not(#x){width:min(100%,640px)!important;margin-top:56px!important;gap:20px!important}
+  html body #problems .cpp3-partners figure:not(#x){aspect-ratio:4/3!important;max-height:none!important}
+  html body #problems .cpp3-flow .cpp3-grid:not(#x){grid-template-columns:repeat(4,minmax(0,1fr))!important;column-gap:12px!important;margin-top:60px!important;margin-bottom:0!important}
+  html body #problems .cpp3-cell:not(#x):not(#y){padding:20px 16px!important;min-height:0!important}
+  html body #problems .cpp3-cell h3:not(#x){font-size:20px!important;padding-top:20px!important;min-height:calc(3.6em + 20px)!important}
+  html body #problems .cpp3-cell p:not(#x){font-size:15px!important;line-height:1.45!important}
+}
+/* What makes Bridgify Bridgify: held on screen while the scroll moves through the three statements (careers-motion.js
+   reads the scroll here as it does on desktop). The spare height goes to the picture. */
+@media (min-width:600px) and (max-width:900px) and (min-height:701px){
+  html body:not(#bf-lab) section#what-makes-bridgify.cw-values:not(#x):not(#y){display:block!important;height:235svh!important;min-height:0!important;padding-top:0!important;padding-bottom:0!important;overflow:visible!important}
+  html body:not(#bf-lab) section#what-makes-bridgify .cm-wrap:not(#x):not(#y){position:sticky!important;top:0!important;min-height:100svh!important;display:flex!important;flex-direction:column!important;justify-content:center!important;box-sizing:border-box!important;padding-top:88px!important;padding-bottom:24px!important}
+  html body #what-makes-bridgify .cm-list:not(#x){min-height:300px;align-content:start}
+  html body #what-makes-bridgify .cm-stage:not(#x){min-height:clamp(296px,40svh,480px)!important}
+}
+/* Why now on iPad upright (owner, 5 Dec 2026): the title uses the content width and breaks evenly (it left the single
+   word "next" on a third line), and the step titles are not cut short while there is room beside them. */
+@media (min-width:600px) and (max-width:900px){
+  html body #why-now .cw-head h2:not(#x):not(#y){max-width:none!important;text-wrap:balance}
+  html body #why-now .cw-body h3:not(#x):not(#y){max-width:none!important;text-wrap:balance}
+}
+/* the same on iPad sideways (901-1100), where the title also left "next" alone */
+@media (min-width:901px) and (max-width:1100px){
+  html body #why-now .cw-head h2:not(#x):not(#y){max-width:none!important;text-wrap:balance}
+  html body #why-now .cw-body h3:not(#x):not(#y){max-width:none!important;text-wrap:balance}
+}
+/* Why now: one screen under the 64px header on iPad upright, content centred (owner, 5 Dec 2026) */
+@media (min-width:600px) and (max-width:900px){
+  html body:not(#bf-lab) section#why-now:not(#x):not(#y){min-height:calc(100svh - 64px)!important;display:flex!important;flex-direction:column!important;justify-content:center!important;box-sizing:border-box!important}
+  html body:not(#bf-lab) section#why-now>*:not(#x){width:100%}
+}
+
+/* (5 Dec 2026, owner) Ship it on Monday: one screen under the header on the wide iPads too (1024 wide, upright or
+   on its side); the 600-900 rule above already covers the standard iPad. Content centred. */
+@media (min-width:901px) and (max-width:1100px){
+  html body:not(#bf-lab) section#reach:not(#x):not(#y){min-height:100svh!important;display:flex!important;flex-direction:column!important;justify-content:center!important;box-sizing:border-box!important}
+  html body:not(#bf-lab) section#reach>*:not(#x){width:100%}
+}
+/* (5 Dec 2026, owner) the layout stays as it was; the section is a full screen tall (not screen minus header), so no edge of the section before or after shows. */

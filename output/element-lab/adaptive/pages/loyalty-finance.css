@@ -58,8 +58,6 @@
 @media (max-width:599px){
   /* Hero: copy sticks under the header; the demo rises over it at its own size, on an opaque ground */
   html body #section-1.lf-hero:not(#ad-x){overflow:clip!important}
-  html body #section-1 .lf-heading:not(#ad-x){position:sticky!important;top:calc(var(--ad-header-h) + 8px);z-index:0;transform-origin:50% 0;align-self:start}
-  html body #section-1 .lr-demo:not(#ad-x){position:relative;z-index:1;zoom:1!important;background:#140d0c;border-radius:18px;box-shadow:0 -24px 48px rgba(0,0,0,.5)}
   /* Use cases are peers, not a sequence: the three choices sit side by side as chips, the explanation of the chosen
      one under them, then its preview */
   html body #section-3 .lu-tabs:not(#ad-x){display:flex!important;flex-wrap:wrap!important;gap:8px!important;height:auto!important}
@@ -68,7 +66,6 @@
   html body #section-3 .lu-tabs .lu-choice:not(.is-active) .lu-explanation{display:none!important}
   html body #section-3 .lu-panels:not(#ad-x){zoom:1!important}
 }
-@media (max-width:599px) and (prefers-reduced-motion:reduce){ html body #section-1 .lf-heading{position:static!important} }
 
 /* Round 20 (17 Nov 2026), phones */
 @media (max-width:599px){
@@ -112,3 +109,90 @@
   html body #section-3 :is(.lu-panels,.lu-panel,.lu-preview):not(#ad-x):not(#ad-y){height:auto!important;min-height:0!important}
 }
 @media (max-width:339px){ html body #section-3 .lu-tabs button:not(#ad-x):not(#ad-y){white-space:normal!important;text-align:center!important} }
+
+/* lf-hero-5dec · Loyalty hero on phones (owner note: broken, not one screen). One held screen under the header: the
+   title stays, the intro and buttons step out and the rewards demo rises into their place (loyalty-finance.js). */
+@media (max-width:599px){
+  html body #section-1.lf-hero:not(#ad-x):not(#ad-y){display:block!important;padding-top:calc(var(--ad-header-h) + 8px)!important;padding-bottom:16px!important}
+  html body #section-1 .ad-lf-pin>.ad-pin-stage{background:transparent}
+  html body #section-1 .lf-heading:not(#ad-x):not(#ad-y){scale:1!important;filter:none!important}
+  html body #section-1 .ad-lf-pin .lr-demo:not(#ad-x):not(#ad-y){position:relative;z-index:1;zoom:1!important;background:none!important;box-shadow:none!important;will-change:transform}
+  html body #section-1 .ad-lf-pin .lr-payment:not(#ad-x):not(#ad-y){margin-top:20px!important;margin-bottom:20px!important}
+}
+
+/* lp-held-5dec · Points aren't a marketing budget on phones (owner note): one held screen. The title stays, the copy
+   steps out, the demo rises under the title and fills the screen; the result figures live inside the ledger card. */
+@media (max-width:599px){
+  html body #section-2 .ad-lp-pin>.ad-pin-stage:not(#ad-x):not(#ad-y){margin-left:calc(-1 * var(--ad-gutter))!important;margin-right:calc(-1 * var(--ad-gutter))!important;width:auto!important;max-width:none!important;background:transparent!important}
+  html body #section-2 .ad-lp-pin>.ad-pin-stage>header:not(#ad-x){margin-bottom:0!important;padding-inline:var(--ad-gutter)!important;box-sizing:border-box!important}
+  html body #section-2 .ad-lp-pin .lp-demo:not(#ad-x):not(#ad-y){align-items:stretch!important;position:relative!important;left:calc(-1 * var(--ad-gutter))!important;margin-inline:0!important;width:calc(100% + 2 * var(--ad-gutter))!important;max-width:none!important;padding-inline:var(--ad-gutter)!important;box-sizing:border-box!important;scroll-padding-inline:var(--ad-gutter)}
+  html body #section-2 .ad-lp-pin :is(.lp-ledger,.lp-reward):not(#ad-x):not(#ad-y){height:var(--lp-h,420px)!important;min-height:0!important;box-sizing:border-box!important}
+  html body #section-2 .ad-lp-pin .lp-ledger:not(#ad-x):not(#ad-y){display:flex!important;flex-direction:column!important;justify-content:space-between!important;gap:16px!important;padding:24px 20px!important}
+  html body #section-2 .ad-lp-pin .lp-ledger .lp-result:not(#ad-x):not(#ad-y){display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;box-sizing:border-box!important;max-width:100%!important;min-width:0!important;grid-auto-flow:row!important;align-items:baseline!important;gap:10px 16px!important;margin:0!important;padding:16px 0 0!important;border-top:1px solid #1b121124!important;width:auto!important}
+  html body #section-2 .ad-lp-pin .lp-ledger .lp-result span:not(#ad-x){font-size:14px!important;line-height:1.3!important;white-space:nowrap!important}
+  html body #section-2 .ad-lp-pin .lp-ledger .lp-result strong:not(#ad-x){font-size:18px!important;min-width:0!important;width:auto!important;line-height:1.2!important;text-align:right!important}
+  html body #section-2 .ad-lp-pin .lp-ledger>small:first-child:not(#ad-x){padding-top:24px!important;display:block!important}
+  html body #section-2 .ad-lp-pin .lp-ledger>.lp-ledger-foot:not(#ad-x){padding-bottom:24px!important}
+  html body #section-2 .ad-lp-pin .lp-reward:not(#ad-x):not(#ad-y){display:flex!important;flex-direction:column!important}
+  html body #section-2 .ad-lp-pin .lp-reward>img:not(#ad-x):not(#ad-y){flex:1 1 0!important;min-height:120px!important;height:auto!important;width:100%!important;object-fit:cover!important}
+  html body #section-2 .ad-lp-pin .ad-dots i:nth-child(2){display:none!important}
+  html body #section-2 .ad-lp-pin .ad-dots:not(#ad-x){opacity:1!important;visibility:visible!important}
+}
+
+/* lu-compact-5dec · Use cases on phones (owner, 5 Dec 2026): the preview was a fixed 520px box, so the text and button
+   of the chosen case sat below the screen and, on Digital wallet, under an empty band. The preview is compact and the
+   same height for the three cases, so tabs, preview, text and button are read together on one screen. */
+@media (max-width:599px){
+  html body #section-3 :is(.lu-panels,.lu-panel):not(#ad-x):not(#ad-y):not(#ad-z){height:auto!important;min-height:0!important;grid-template-rows:auto!important}
+  html body #section-3 .lu-preview:not(#ad-x):not(#ad-y):not(#ad-z){height:auto!important;min-height:364px!important;padding:16px!important}
+  html body #section-3 .lu-preview .lu-chrome:not(#ad-x){margin-bottom:12px!important;padding-bottom:10px!important}
+  html body #section-3 .lu-preview .lu-bankcard:not(#ad-x){padding:12px 16px!important;height:auto!important;min-height:0!important}
+  html body #section-3 .lu-preview .lu-bankcard>span:not(#ad-x){font-size:20px!important;line-height:1.3!important;margin-top:6px!important}
+  html body #section-3 .lu-preview .lu-bankcard>b:not(#ad-x){margin-top:8px!important}
+  html body #section-3 .lu-preview .lu-balance:not(#ad-x){padding:10px 0 12px!important}
+  html body #section-3 .lu-preview .lu-balance>strong:not(#ad-x){font-size:32px!important;line-height:1.15!important;margin-top:6px!important}
+  html body #section-3 .lu-preview>h4:not(#ad-x){font-size:18px!important;line-height:1.3!important;margin:14px 0 10px!important}
+  html body #section-3 .lu-preview>h4 br{display:none!important}
+  html body #section-3 .lu-products img:not(#ad-x){height:84px!important}
+  html body #section-3 .lu-products strong:not(#ad-x){font-size:14px!important;line-height:1.3!important;padding-top:8px!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+  html body #section-3 .lu-products article>span:not(#ad-x){font-size:13px!important;padding:4px 10px 10px!important}
+  html body #section-3 .lu-wallet-nav:not(#ad-x){padding:10px 0!important}
+  html body #section-3 .lu-wallet-product:not(#ad-x){margin-top:16px!important}
+  html body #section-3 .lu-wallet-product img:not(#ad-x){height:132px!important}
+  /* the text starts right under the preview: no inner space on top of the standard gap */
+  html body #section-3 .ad-lu-exp :is(.lu-explanation,.lu-explanation-inner):not(#ad-x):not(#ad-y):not(#ad-z){padding-top:0!important;margin-top:0!important}
+  html body #section-3 .ad-lu-exp .lu-explanation-inner>h3:not(#ad-x):not(#ad-y):not(#ad-z){margin-top:0!important}
+  html body #section-3 .lu-wallet-product h4:not(#ad-x){font-size:20px!important;line-height:1.3!important;margin:8px 0!important}
+}
+
+/* ws-phone-5dec · We started here on phones (owner, 5 Dec 2026): the icons sit in the same rounded square as on iPad
+   and desktop, the titles are light like every section title (not medium), and the rows do not react to touch:
+   they are a list, not links. */
+@media (max-width:599px){
+  html body #we-started-here .lp-feature:not(#ad-x):not(#ad-y){grid-template-columns:48px minmax(0,1fr) auto!important;pointer-events:none!important;color:#180f10!important;outline:0!important;-webkit-tap-highlight-color:transparent}
+  html body #we-started-here .lp-feature>svg:not(#ad-x):not(#ad-y){width:48px!important;height:48px!important;padding:11px!important;box-sizing:border-box!important;border:1px solid rgba(244,102,73,.5)!important;border-radius:12px!important;stroke:#f46649!important}
+  html body #we-started-here .lp-feature>h3:not(#ad-x):not(#ad-y){font:300 20px/1.3 Chillax,sans-serif!important;letter-spacing:0!important}
+  html body #we-started-here .lp-feature .lp-feature-photo:not(#ad-x),html body #we-started-here .lp-feature:after{opacity:0!important}
+  html body #we-started-here .lp-feature .lp-feature-number:not(#ad-x):not(#ad-y){color:#998476!important}
+}
+
+/* ms-steps-5dec · Banks are building travel brands on phones (owner, 5 Dec 2026): tag and title stay; the three cases
+   are three separate cards that rise one over another (the scroll moves them, see the page script); the closing strip
+   is its own card after them. The big frame around everything is gone, so nothing dark sits behind the cards.
+   Without the hold (reduced motion) the column is as before. */
+@media (max-width:599px){
+  html body #market-signal .ad-ms-pin>.ad-pin-stage{background:transparent!important}
+  html body #market-signal:has(.ad-ms-pin.is-on) .lm4-stage.lm4-stage:not(#ad-x):not(#ad-y):not(#ad-z):not(#ad-w):not(#ad-v){height:auto!important;min-height:0!important;background:none!important;border:0!important;outline:0!important;box-shadow:none!important;border-radius:0!important;overflow:visible!important;display:block!important}
+  html body #market-signal:has(.ad-ms-pin.is-on) .lm4-stage:not(#ad-x)::before,html body #market-signal:has(.ad-ms-pin.is-on) .lm4-stage:not(#ad-x)::after,html body #market-signal:has(.ad-ms-pin.is-on) .lm4-cols:not(#ad-x)::before,html body #market-signal:has(.ad-ms-pin.is-on) .lm4-cols:not(#ad-x)::after{display:none!important}
+  html body #market-signal:has(.ad-ms-pin.is-on) .lm4-cols:not(#ad-x){display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:0!important;height:auto!important;padding:0 0 30px!important;overflow:clip!important;border-radius:26px 26px 0 0!important}
+  html body #market-signal:has(.ad-ms-pin.is-on) .lm4-col:not(#ad-x){grid-area:1/1!important;margin:0!important;zoom:var(--ms-z,1);--z:var(--ms-z,1);justify-content:flex-start!important;transition:none!important;opacity:1!important;visibility:visible!important;
+    padding-inline:16px!important;background:radial-gradient(60% 70% at 20% 0%,#ffe2cf,transparent 70%),linear-gradient(180deg,#fff6ee,#fde6d9)!important;border:1px solid #f6c8b5!important;border-radius:26px!important;box-shadow:0 -4px 14px rgba(22,15,13,.14)!important;will-change:transform}
+  html body #market-signal:has(.ad-ms-pin.is-on) .lm4-col:not(.ad-ms-in):not(#ad-x){visibility:hidden!important}
+  html body #market-signal:has(.ad-ms-pin.is-on) .lm4-col:not(#ad-x)::after{display:none!important}
+  /* the device sits in the middle of its card, under the label */
+  html body #market-signal:has(.ad-ms-pin.is-on) .lm4-col>:is(.lm4-laptop,.lm4-phone,.lm4-cardwrap):not(#ad-x){margin-top:auto!important;margin-bottom:auto!important}
+  /* Travel cards: the card starts alone in the middle; the redemption comes in above it and moves it down */
+  html body #market-signal:has(.ad-ms-pin.is-on) .lm4-toast:not(#ad-x){max-height:0!important;padding-block:0!important;border-width:0!important;margin-bottom:-16px!important;overflow:hidden!important;opacity:0!important;transform:translateY(8px)!important;transition:max-height .42s cubic-bezier(.45,0,.2,1),padding .42s cubic-bezier(.45,0,.2,1),margin .42s cubic-bezier(.45,0,.2,1),opacity .3s ease,transform .42s cubic-bezier(.45,0,.2,1)!important}
+  html body #market-signal:has(.ad-ms-pin.is-on) .lm4-stage[data-s~="card-toast"] .lm4-toast:not(#ad-x){max-height:96px!important;padding-block:12px!important;border-width:1px!important;margin-bottom:0!important;opacity:1!important;transform:none!important}
+  html body #market-signal:has(.ad-ms-pin.is-on) .lm4-strip:not(#ad-x){margin-top:12px!important;border:1px solid rgba(246,200,181,.22)!important;border-radius:22px!important;overflow:hidden!important}
+}

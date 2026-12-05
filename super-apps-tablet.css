@@ -58,3 +58,15 @@
     html body section.xc .xc-card:not(#x):not(#y){visibility:visible!important;opacity:1!important;pointer-events:auto!important;grid-area:auto!important}
     html body section.xc .ot-tabs:not(#x),html body section.xc .ly-tabs:not(#x),html body section.xc .ht-tabs:not(#x),html body section.xc .at-tabs:not(#x),html body section.xc .tt-tabs:not(#x){display:none!important}
 }
+
+/* Connect experiences, iPad (owner, 5 Dec 2026): held on screen while the scroll moves through the three steps
+   (class set by super-apps-tablet.js). */
+@media (min-width:600px) and (max-width:900px) and (min-height:701px) and (prefers-reduced-motion:no-preference){
+  html body #section-3.sa-st-pin:not(#x):not(#y){display:block!important;height:calc(100svh + var(--sa-st-steps,3) * 45svh)!important;min-height:0!important;padding-top:0!important;padding-bottom:0!important;overflow:visible!important}
+  html body section#section-3.sc-section.sa-st-pin .up-story-track:not(#x):not(#y){position:sticky!important;top:0!important;height:auto!important;min-height:100svh!important;display:flex!important;flex-direction:column!important;justify-content:center!important;box-sizing:border-box!important;padding-top:88px!important;padding-bottom:24px!important}
+}
+
+/* num-dark-5dec (5 Dec 2026, owner) iPad: on the chosen pill the number is dark like its name (it was orange on orange) */
+@media(min-width:600px) and (max-width:1023px){
+html body #section-3 .up-story-steps>:is([aria-selected="true"],.is-active,.active):not(#o1):not(#o2):not(#o3):not(#o4):not(#o5):not(#o6) *,html body #section-3 .up-story-steps>:is([aria-selected="true"],.is-active,.active):not(#o1):not(#o2):not(#o3):not(#o4):not(#o5):not(#o6)::before,html body #section-3 .up-story-steps>:is([aria-selected="true"],.is-active,.active):not(#o1):not(#o2):not(#o3):not(#o4):not(#o5):not(#o6)::after{color:#180F10!important;-webkit-text-fill-color:#180F10!important;opacity:1!important}
+}

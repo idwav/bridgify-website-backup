@@ -78,12 +78,12 @@ window.BridgifyRoles = {
      "div.embed-heading > p"
     ],
     [
-     "content",
-     "div.embed-shell"
+     "actions",
+     "div.embed-links"
     ],
     [
      "content",
-     "div.embed-links"
+     "div.embed-shell"
     ]
    ]
   },

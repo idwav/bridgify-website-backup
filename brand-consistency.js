@@ -38,7 +38,8 @@ function roles(){
  const hero=document.querySelector('main > section, main > div, body > section');
  acts.forEach(el=>{
   const group=acts.filter(o=>o.parentElement===el.parentElement);
-  const primary=group.length>1?group[0]===el:(MAIN.test(el.textContent)||(!!hero&&hero.contains(el)));
+  /* data-brand-primary: a lone action the owner wants drawn like the main buttons beside it (Loyalty use cases, 5 Dec 2026) */
+  const primary=el.hasAttribute('data-brand-primary')||(group.length>1?group[0]===el:(MAIN.test(el.textContent)||(!!hero&&hero.contains(el))));
   el.classList.toggle('brand-action-primary',primary);
   el.classList.toggle('brand-action-secondary',!primary);
   el.classList.toggle('brand-action-on-light',!primary&&lightBehind(el.parentElement));
@@ -76,4 +77,28 @@ function refresh(){apply();
  });document.querySelectorAll('svg rect[stroke]').forEach(el=>{if(el.closest('defs,clipPath,mask')||el.getAttribute('stroke')==='none')return;if(+el.getAttribute('width')>60&&+el.getAttribute('height')>30)el.classList.add('brand-svg-frame')});contacts()}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',refresh);else refresh();
 window.addEventListener('load',refresh);let timer;window.addEventListener('resize',()=>{clearTimeout(timer);timer=setTimeout(contacts,150)});
+})();
+
+/* (5 Dec 2026, owner) One heading accent on tablet and desktop too (phones: mobile/patterns.js). Every coloured word
+   in a page heading that is not already the moving brand gradient gets it, in the dark-section or light-section
+   colours, decided by the heading's own text colour. The footer keeps its own. Rules: brand-consistency.css. */
+(() => {
+  const wideScreen = matchMedia('(min-width:600px)').matches;
+  const lum = c => { const m = c.match(/[\d.]+/g); if (!m) return 1; const [r, g, b] = m.map(Number); return (0.299 * r + 0.587 * g + 0.114 * b) / 255; };
+  const run = () => document.querySelectorAll('main h1:not(.copy-seo), main h2, section h1:not(.copy-seo), section h2').forEach(h => {
+    if (h.closest('footer, .bf-footer, nav')) return;
+    const hc = getComputedStyle(h);
+    [...h.querySelectorAll('span, em, strong')].forEach(a => {
+      if (a.closest('.brand-ink') || a.querySelector('span, em, strong')) return;
+      const c = getComputedStyle(a);
+      const coloured = c.backgroundImage !== 'none' || c.color !== hc.color;
+      if (!coloured || !a.textContent.trim()) return;
+      /* light sections (dark heading text): always marked, on every screen, so the accent is the brand orange */
+      if (lum(hc.color) < .5) { a.classList.add('brand-ink-light'); if (wideScreen) a.classList.add('brand-ink'); return; }
+      if (!wideScreen || (c.animationName && c.animationName !== 'none')) return;
+      a.classList.add('brand-ink');
+    });
+  });
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
+  addEventListener('load', () => setTimeout(run, 400));
 })();

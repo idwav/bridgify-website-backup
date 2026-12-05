@@ -47,3 +47,69 @@
   .ap-tabs button{position:relative;z-index:1;height:40px;padding:0 18px;border:0;border-radius:999px;background:none;color:#EEE9DE;font:550 14px/1 Sofia,sans-serif;cursor:pointer;transition:color .4s}
   .ap-tabs button[aria-selected=true]{color:#180F10}
 }
+
+/* (5 Dec 2026, owner) iPad: What's inside. The five categories ran off the right edge in one sideways row; they now
+   wrap onto two rows inside the panel, so nothing is cut and nothing scrolls sideways. */
+@media(min-width:600px) and (max-width:900px){
+html body #whats-inside .ex-cats:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5){flex-wrap:wrap!important;overflow:visible!important;gap:8px!important;padding:12px!important;-webkit-mask-image:none!important;mask-image:none!important}
+html body #whats-inside .ex-cats>button:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5){flex:0 0 auto!important;width:auto!important;min-height:44px!important}
+}
+
+/* (5 Dec 2026, owner) iPad: Keep the customer experience. The four steps sit above the phone as 01-04 pills, each
+   with its name; they were a two-column list under it. */
+@media(min-width:600px) and (max-width:1023px){
+html body #customer-experience .cj:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5){grid-template-areas:"copy" "side" "stage" "ctl"!important}
+  html body #customer-experience .cj-side:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5){padding:0!important;margin:0 0 16px!important;align-self:auto!important}
+  html body #customer-experience .cj-steps:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5){display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:8px!important;border:0!important;margin:0!important;padding:0!important;position:relative!important}
+  html body #customer-experience .cj-steps li:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5){display:flex!important;align-items:center!important;justify-content:center!important;gap:8px!important;height:40px!important;min-height:0!important;padding:0 12px!important;border:1px solid rgba(24,15,16,.2)!important;border-radius:999px!important;background:#fff8f199!important;color:#180F10!important;box-sizing:border-box!important;position:static!important;transition:background .4s,border-color .4s!important}
+  html body #customer-experience .cj-steps li::before,html body #customer-experience .cj-steps li::after{display:none!important}
+  html body #customer-experience .cj-steps li>i:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5){font:600 13px/1 "Sofia Sans",Sofia,sans-serif!important;letter-spacing:.08em!important;color:#180F10!important;width:auto!important;height:auto!important}
+  html body #customer-experience .cj-steps li.is-done:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5){border-color:#f46649!important}
+  html body #customer-experience .cj-steps li.is-now:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5){background:linear-gradient(105deg,#ff9862,#f46649)!important;border-color:#ffb69b!important}
+  html body #customer-experience .cj-steps li em:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5){display:none!important}
+html body #customer-experience .cj-side:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5){margin:32px 0 0!important}
+html body #customer-experience .cj-stage:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5){margin-top:32px!important}
+html body #customer-experience .cj-steps li>i:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5){background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;display:block!important}
+html body #customer-experience .cj-steps li>b:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5){display:block!important;font:500 14px/1.2 "Sofia Sans",Sofia,sans-serif!important;letter-spacing:0!important;text-transform:none!important;color:#180F10!important;white-space:nowrap!important}
+html body #customer-experience .cj-steps li:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5){height:44px!important;padding:0 10px!important}
+}
+
+/* (5 Dec 2026, owner) iPad held sideways and iPad Pro upright (1024-1279): the same pills above the phone; the copy,
+   the pills and the phone stack in one column and the stage is as tall as the screen leaves. */
+@media(min-width:1024px) and (max-width:1279px){
+html body #customer-experience .cj:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5){grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto auto auto!important;grid-template-areas:"copy" "side" "stage"!important;--stage:clamp(400px,calc(100svh - 440px),600px)!important}
+  html body #customer-experience .cj-side:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5){padding:0!important;margin:0 0 16px!important;align-self:auto!important}
+  html body #customer-experience .cj-steps:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5){display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:8px!important;border:0!important;margin:0!important;padding:0!important;position:relative!important}
+  html body #customer-experience .cj-steps li:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5){display:flex!important;align-items:center!important;justify-content:center!important;gap:8px!important;height:40px!important;min-height:0!important;padding:0 12px!important;border:1px solid rgba(24,15,16,.2)!important;border-radius:999px!important;background:#fff8f199!important;color:#180F10!important;box-sizing:border-box!important;position:static!important;transition:background .4s,border-color .4s!important}
+  html body #customer-experience .cj-steps li::before,html body #customer-experience .cj-steps li::after{display:none!important}
+  html body #customer-experience .cj-steps li>i:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5){font:600 13px/1 "Sofia Sans",Sofia,sans-serif!important;letter-spacing:.08em!important;color:#180F10!important;width:auto!important;height:auto!important}
+  html body #customer-experience .cj-steps li.is-done:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5){border-color:#f46649!important}
+  html body #customer-experience .cj-steps li.is-now:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5){background:linear-gradient(105deg,#ff9862,#f46649)!important;border-color:#ffb69b!important}
+  html body #customer-experience .cj-steps li em:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5){display:none!important}
+html body #customer-experience .cj-side:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5){margin:32px 0 0!important}
+html body #customer-experience .cj-stage:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5){margin-top:32px!important}
+html body #customer-experience .cj-steps li>i:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5){background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;display:block!important}
+html body #customer-experience .cj-steps li>b:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5){display:block!important;font:500 14px/1.2 "Sofia Sans",Sofia,sans-serif!important;letter-spacing:0!important;text-transform:none!important;color:#180F10!important;white-space:nowrap!important}
+html body #customer-experience .cj-steps li:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5){height:44px!important;padding:0 10px!important}
+}
+
+/* (5 Dec 2026, owner) iPad upright: Keep the customer experience is one screen tall and held; the page's scroll plays
+   the booking, exactly as on desktop (api-your-product.js holds it from 600px up). */
+@media(min-width:600px) and (max-width:1023px) and (min-height:640px) and (prefers-reduced-motion:no-preference){
+html body section#customer-experience:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5){height:340svh!important;min-height:0!important;display:block!important;box-sizing:border-box!important}
+html body section#customer-experience>.cj:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5){position:sticky!important;width:100%!important;--stage:clamp(420px,calc(100svh - 500px),820px)!important}
+html body #customer-experience .cj-stage:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5){height:var(--stage)!important;min-height:0!important}
+html body #customer-experience .cj-controls:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5){display:none!important}
+html body main.shell:not(#x){overflow:clip!important}
+}
+
+/* (5 Dec 2026, owner) iPad: no box around the icons in Bridgify manages */
+@media(min-width:600px) and (max-width:1023px){
+html body #integration .am-service .am-icon-box:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5):not(#g6){background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important}
+}
+
+/* (5 Dec 2026, owner) with no icon boxes the line would cross the icons: it now only links one row to the next */
+@media(min-width:600px) and (max-width:1023px){
+html body #integration .am-panel .am-services::before{display:none!important}
+html body #integration .am-services .am-service:not(:last-child)::before{content:""!important;display:block!important;position:absolute!important;left:35px!important;top:calc(100% + 1px)!important;width:1.5px!important;height:12px!important;background:#F46649!important;border:0!important;border-radius:0!important;opacity:1!important;transform:none!important}
+}

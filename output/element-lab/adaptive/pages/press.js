@@ -1,8 +1,8 @@
-/* Press · mobile (≤599): the About text folds to three lines. News cards show a two-line summary (CSS) and come six at a
+/* Press · mobile (≤599): News cards show a two-line summary (CSS) and come six at a
    time: "Show more articles" opens the next six. Filtering or searching starts again at six (owner, 22 Nov 2026). */
 (() => {
   const A = window.BridgifyAdaptive; if (!A || !A.MQ.mobile.matches) return;
-  document.querySelectorAll('.nr-about > p').forEach(p => A.fold(p, 3));
+  /* About: the text is open, no Read more (owner, 5 Dec 2026) */
   const grid = document.querySelector('.nr-coverage .nr-grid'), count = document.querySelector('.nr-coverage .nr-count');
   if (!grid) return;
   const STEP = 6; let limit = STEP;

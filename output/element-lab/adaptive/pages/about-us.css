@@ -43,45 +43,43 @@
   html body #top .ab-proof>span:not(#ad-x):not(#ad-y){white-space:normal!important;flex:1 1 0!important;min-width:0!important}
 }
 
-/* Our mission on phones, option A (owner, 22 Nov 2026): each chapter sits with its own diagram as one card that fits
-   the screen (number, title and text on top, the diagram under them), and the next card rises over it as the reader
-   scrolls. Same markup as desktop: the copy column, the chapter list and the diagram box open up (display:contents)
-   and their pieces are put in order with `order`; the chapter (top of the card) and its diagram (bottom) are two
-   sticky pieces that move together, the diagram held just under its chapter (--ab-lih from about-us.js). A card that
-   the next one covers steps back and fades. Reduced motion: the cards simply follow one another. */
+/* Our mission on phones (owner, 5 Dec 2026): a held section like the others. Tag and title stay (about-us.js);
+   under them the three steps as our pills in one row, the chosen step's words (one height, so nothing jumps) and the
+   three diagrams stacked in one place, one shown at a time. The section stands on the page's own dark ground, no dots. */
 @media (max-width:599px){
-  html body #story .ab-pin:not(#ad-x):not(#ad-y){display:flex!important;flex-direction:column!important;height:auto!important;align-items:stretch!important;gap:0!important;row-gap:0!important}
-  html body #story :is(.ab-label,.ab-btn):not(#ad-x):not(#ad-y){align-self:flex-start!important}
-  html body #story :is(.ab-pin-copy,.ab-chapters,.ms):not(#ad-x):not(#ad-y){display:contents!important}
-  html body #story .ab-label{order:0} html body #story #story-title{order:1}
-  /* the one-line mission and its link come right under the title, then the three cards */
-  html body #story .ab-line{order:2} html body #story .ab-btn{order:3}
-  html body #story .ab-chapters>li:nth-child(1){order:4} html body #story .ms-s1{order:5}
-  html body #story .ab-chapters>li:nth-child(2){order:6} html body #story .ms-s2{order:7}
-  html body #story .ab-chapters>li:nth-child(3){order:8} html body #story .ms-s3{order:9}
-  /* the card: chapter on top, diagram under it, one frame around both (30%, as every display box) */
-  html body #story .ab-chapters>li:not(#ad-x):not(#ad-y){opacity:1!important;--f:1!important;margin:0!important;padding:20px 16px 12px!important;
-    background:#160e0c!important;border:1px solid rgba(246,200,181,.127)!important;border-bottom:0!important;border-radius:20px 20px 0 0!important}
-  html body #story .ab-chapters>li *{opacity:1!important}
-  html body #story .ms>.ms-s:not(#ad-x):not(#ad-y){width:auto!important;margin:0!important;padding:4px 16px 16px!important;box-sizing:border-box!important;
-    background:#160e0c!important;border:1px solid rgba(246,200,181,.127)!important;border-top:0!important;border-radius:0 0 20px 20px!important;
-    opacity:1!important;visibility:visible!important;transform:none!important;inset:auto!important}
+  html body section#story:not(#ad-x):not(#ad-y){background:#180f10!important;background-image:none!important}
+  html body section#story::before,html body section#story::after,html body #story .ab-pin::before,html body #story .ab-pin::after,html body #story .ms-dots{display:none!important;content:none!important}
+  html body #story .ab-pin:not(#ad-x):not(#ad-y){display:block!important;height:auto!important;min-height:0!important;position:static!important;background:none!important}
+  html body #story .ab-pin-copy:not(#ad-x):not(#ad-y){display:block!important;height:auto!important;position:static!important}
+  html body #story .ab-chapters:not(#ad-x):not(#ad-y){display:none!important}
+  html body #story .ab-tabs:not(#ad-x){display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important;margin:0 0 16px!important}
+  html body #story .ab-tabs button:not(#ad-x){height:48px!important;padding:0 6px!important;border:1px solid #f6c8b555!important;border-radius:999px!important;background:#160e0b!important;color:#EEE9DE!important;font:600 10.5px/1.2 Sofia,sans-serif!important;letter-spacing:.06em!important;text-transform:uppercase;display:flex!important;justify-content:center;align-items:center;gap:6px;white-space:nowrap;transition:background .4s,color .4s}
+  html body #story .ab-tabs button[aria-selected=true]:not(#ad-x){background:linear-gradient(105deg,#ff9862,#f46649)!important;border-color:transparent!important;color:#180F10!important}
+  html body #story .ab-tabs button i{font-style:normal;opacity:.7}
+  html body #story .ab-cap:not(#ad-x){display:block!important;margin:0 0 16px!important;font:400 15px/24px Sofia,sans-serif!important;color:#eee9de!important;min-height:72px;transition:opacity .4s ease}
+  html body #story .ms:not(#ad-x):not(#ad-y){display:grid!important;grid-template-columns:minmax(0,1fr)!important;height:auto!important;min-height:0!important;margin:0!important;position:relative!important;border:0!important;background:none!important;box-shadow:none!important;overflow:visible!important;border-radius:0!important}
+  html body #story .ms>.ms-s:not(#ad-x):not(#ad-y){grid-area:1/1!important;position:relative!important;inset:auto!important;width:auto!important;height:auto!important;min-height:0!important;margin:0!important;padding:16px!important;box-sizing:border-box!important;transform:none!important;
+    background:radial-gradient(at 100% 0%,#ff89622e,#0000 24%),radial-gradient(at 0% 100%,#ff78532b,#0000 22%),linear-gradient(115deg,#fff8f10c,#0000 40%,#fff8f108),#120b0ad9!important;border:1px solid #f6c8b594!important;border-radius:20px!important;box-shadow:inset 0 1px 1px #fff1da55,inset 0 -1px 1px #ff997b33!important;
+    transition:opacity .5s cubic-bezier(.45,0,.2,1),visibility 0s!important}
+  html body #story .ms>.ms-s.ab-on:not(#ad-x):not(#ad-y){opacity:1!important;visibility:visible!important}
+  html body #story .ms>.ms-s:not(.ab-on):not(#ad-x):not(#ad-y){opacity:0!important;visibility:hidden!important;pointer-events:none!important;transition:opacity .5s cubic-bezier(.45,0,.2,1),visibility 0s linear .5s!important}
   html body #story .ms>.ms-s>.ms-cap{display:none!important}
+  html body #story .ab-line:not(#ad-x):not(#ad-y){margin:24px 0 16px!important}
+  html body #story .ad-ab-pin .ad-pin-stage:not(#ad-x){padding-top:16px!important;box-sizing:border-box!important}
 }
-@media (max-width:599px) and (prefers-reduced-motion:no-preference){
-  /* each card is held in the middle of the screen under the header (--ab-ctop per card, from about-us.js) */
-  html body #story{--ab-top:calc(var(--ad-header-h) + 16px)}
-  html body #story .ab-chapters>li:not(#ad-x):not(#ad-y){position:sticky!important;top:var(--ab-ctop,var(--ab-top))!important}
-  html body #story .ms>.ms-s:not(#ad-x):not(#ad-y){position:sticky!important;top:calc(var(--ab-ctop,var(--ab-top)) + var(--ab-lih,140px))!important;box-shadow:0 18px 40px #0009!important}
-  html body #story .ab-chapters>li:nth-child(1),html body #story .ms-s1{z-index:1} html body #story .ab-chapters>li:nth-child(2),html body #story .ms-s2{z-index:2}
-  html body #story .ab-chapters>li:nth-child(3),html body #story .ms-s3{z-index:3}
-  html body #story .ab-chapters>li:not(:first-child):not(#ad-x):not(#ad-y){margin-top:46vh!important;box-shadow:0 -18px 40px #000c!important}
-  /* a chapter and its diagram leave together: the chapter's margin box reaches down over its diagram (--ab-sh, the
-     diagram's height; cards 2 and 3, card 1 is covered before it leaves), so the chapter stops holding exactly when its diagram does; the diagram's negative margin keeps the layout */
-  html body #story .ab-chapters>li:not(:first-child):not(#ad-x):not(#ad-y){margin-bottom:var(--ab-sh,0px)!important}
-  html body #story .ms>.ms-s:not(.ms-s1):not(#ad-x):not(#ad-y){margin-top:calc(-1 * var(--ab-sh,0px))!important}
-  html body #story :is(.ab-chapters>li,.ms>.ms-s){transition:scale .4s cubic-bezier(.45,0,.2,1),opacity .4s cubic-bezier(.45,0,.2,1)}
-  html body #story :is(.ab-chapters>li,.ms>.ms-s).ad-covered:not(#ad-x):not(#ad-y){scale:.94;opacity:0!important}
+
+/* Hero and We started on phones (owner, 5 Dec 2026): no facts row (Part of HBX Group / 1M+ / 180+); the globe scene is
+   the tablet one, experiences leave the globe as labelled glass cards; We started is one full screen, text open. */
+@media (max-width:599px){
+  html body #top .ab-proof:not(#ad-x):not(#ad-y):not(#ad-z){display:none!important}
+  html body section#top:not(#ad-x):not(#ad-y):not(#ad-z){padding-bottom:32px!important;min-height:0!important}
+  html body #top .wm-map.hv-p .wm-globe{-webkit-mask-image:linear-gradient(#000 74%,transparent);mask-image:linear-gradient(#000 74%,transparent)}
+  html body .about-page #top .wm-map.hv-p .wm-xcard:not(#ad-x){padding:0 8px!important;gap:8px!important;border-radius:12px!important;background:radial-gradient(at 100% 0%,#ff896238,#0000 48%),radial-gradient(at 0% 100%,#ff78532e,#0000 42%),linear-gradient(115deg,#fff8f114,#0000 60%),#160e0b88!important;border:1px solid #f6c8b57a!important;box-shadow:inset 0 1px 1px #fff1da55,inset 0 -1px 1px #ff997b33,0 6px 18px #0002!important;overflow:hidden!important;box-sizing:border-box!important}
+  html body #top .wm-map.hv-p .wm-xcard img:not(#ad-x){width:34px!important;height:34px!important;border-radius:7px!important;border:0!important;box-shadow:none!important;flex:none}
+  html body #top .wm-map.hv-p .wm-xcard span:not(#ad-x){display:grid!important;min-width:0}
+  html body #top .wm-map.hv-p .wm-xcard b:not(#ad-x){font-size:12px!important;text-overflow:clip!important;line-height:1.2!important;white-space:normal!important;overflow:hidden!important;display:-webkit-box!important;-webkit-box-orient:vertical!important;-webkit-line-clamp:2!important}
+  html body #top .wm-map.hv-p .wm-xcard small:not(#ad-x){font-size:11px!important}
+  html body section#our-story:not(#ad-x):not(#ad-y){min-height:calc(100svh + 8px)!important;display:flex!important;flex-direction:column!important;justify-content:center!important;box-sizing:border-box!important}
 }
 
 /* About hero on phones (owner, 22 Nov 2026): the "1M+ tours, attractions, activities and events" line comes first,
@@ -101,7 +99,7 @@
   html body #top .wm-cap:not(#ad-x):not(#ad-y){margin-top:12px!important}
 }
 @media (max-width:599px) and (prefers-reduced-motion:no-preference){
-  html.ad-wm-seq #top .wm :is(.wm-count,.wm-map>img,.wm-pin,.wm-hub,.wm-brand,.wm-cap){transition:opacity .6s cubic-bezier(.45,0,.2,1),translate .6s cubic-bezier(.45,0,.2,1),scale .5s cubic-bezier(.45,0,.2,1)}
+  html.ad-wm-seq #top .wm :is(.wm-count,.wm-map>img,.wm-pin,.wm-hub,.wm-brand,.wm-cap){transition:opacity .35s cubic-bezier(.45,0,.2,1),translate .35s cubic-bezier(.45,0,.2,1),scale .3s cubic-bezier(.45,0,.2,1)}
   html.ad-wm-seq #top .wm:not(.wm-s1) .wm-count{opacity:0;translate:0 12px}
   html.ad-wm-seq #top .wm:not(.wm-s2) .wm-map>img{opacity:0}
   html.ad-wm-seq #top .wm .wm-pin:not(.wm-in){opacity:0;scale:.2}

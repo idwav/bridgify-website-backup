@@ -9,18 +9,31 @@
     app: ['Super apps', 'Bring travel experiences into the app people already use.', 'Your users pay, ride and plan in your app. Add 1M+ tours, attractions, activities and events, and give them a reason to come back. Bridgify, part of HBX Group, runs the supply and booking.'],
     oth: ['Other', 'Tell us what you are building.', 'Share your customers, markets and channels, and we\'ll focus on the supply and the product that matter to you.']
   };
+  /* (5 Dec 2026, owner) phone and iPad: the panel is always open and shows, per business type, the headline, the
+     subline and three numbered points. Copy: "Book a Demo page: copy by business type" (from Copy v4). */
+  var B = {
+    ota: ['You sold them the flight and the room. Now sell them the days in between.', 'Keep the traveler for the whole trip, not only the booking, without a new supplier contract per destination.', 'Expand your supply through one integration', 'Recommend experiences throughout the trip', 'Embed it in your platform or launch a branded store'],
+    air: ['Take your customer experience beyond the flight.', 'Your passengers know where they’re going before anyone else does.', 'Earn beyond the flight', 'Help passengers plan what to do when they land', 'Offer experiences through your own channels'],
+    loy: ['Your members are sitting on points. Give them something worth spending them on.', 'Give members 1M+ tours, attractions and events to redeem points on, under your brand.', 'Experiences for cardholders, wallet users and members', 'Points earning and redemption built in', 'Choose a marketplace or integrate into your product'],
+    tech: ['Embed global experiences in the platform you’re building', 'Your team stays on your core product. We handle the suppliers.', 'One integration', 'One schema', 'We maintain it'],
+    hot: ['Your guests didn’t travel for the room.', 'They came for the city, the beach, the show.', 'Offer local experiences without managing each supplier', 'Make experiences part of the stay', 'Fit experiences into your guest journey'],
+    app: ['Bring travel experiences into the app people already use.', 'Your users pay, ride and plan in your app.', 'A new offering, without the supplier infrastructure', 'Connect experiences to what users are planning', 'Choose how experiences fit your platform'],
+    oth: ['One connection. A million travel experiences, matched to every customer.', 'Tell us who your customers are. We’ll show you what they’d book.', '1M+ experiences · 180+ countries · 1 integration', 'Bridgify runs the supply, distribution and personalization.', 'The brand keeps the customer.']
+  };
   var tabs = [].slice.call(document.querySelectorAll('.dc-tab')), ind = document.getElementById('df-industry'),
     label = document.querySelector('.dc-seg-label'), title = document.querySelector('.dc-seg-title'), deck = document.querySelector('.dc-seg-deck'),
     chip = document.querySelector('.dc-chip-seg'), panel = document.querySelector('.dc-panel');
   var accent = function (s) { var i = s.indexOf('. '); if (i > 0) return s.slice(0, i + 1) + ' <em>' + s.slice(i + 2) + '</em>'; var w = s.split(' '); return w.slice(0, -3).join(' ') + ' <em>' + w.slice(-3).join(' ') + '</em>'; };
+  var points = document.createElement('ol'); points.className = 'dc-points'; deck.after(points);
   function pick(tab, first) {
     var k = tab.dataset.seg, d = D[k];
     tabs.forEach(function (t) { t.setAttribute('aria-selected', t === tab ? 'true' : 'false'); });
     ind.value = [].map.call(ind.options, function (o) { return o.text; })[tabs.indexOf(tab) + 1];
     var swap = function () {
-      label.textContent = d[0]; title.innerHTML = k === 'oth' ? d[1] : accent(d[1]); deck.textContent = d[2];
+      var m = inForm() && B[k]; label.textContent = d[0]; title.innerHTML = m ? accent(m[0]) : k === 'oth' ? d[1] : accent(d[1]); deck.textContent = m ? m[1] : d[2];
+      points.innerHTML = B[k].slice(2).map(function (t, i) { return '<li><i>0' + (i + 1) + '</i><span>' + t + '</span></li>'; }).join('');
       chip.querySelector('svg').innerHTML = tab.querySelector('svg').innerHTML; chip.querySelector('b').textContent = d[0];
-      panel.dataset.k = k; var at = panel.querySelector('.dc-acc-t'); if (at) at.textContent = 'How it works: ' + d[0];
+      panel.dataset.k = k; var at = panel.querySelector('.dc-acc-t'); if (at) at.textContent = k === 'oth' ? 'Read more' : 'Read more about ' + d[0];
       panel.classList.remove('is-swap');
       if (window.dcAfterSwap) window.dcAfterSwap(k);
     };
@@ -30,12 +43,12 @@
   indLbl.className = 'dc-ind-label'; indLbl.textContent = 'Your industry';
   var tabB = new URLSearchParams(location.search).get('ipad') !== 'a', mqT = matchMedia('(min-width:600px) and (max-width:1180px)'); if (tabB) document.documentElement.classList.add('dc-ipad-b');
   var inForm = function () { return mq.matches || (tabB && mqT.matches); };
-  var place = function () { if (inForm()) { formEl.insertBefore(indLbl, formEl.firstChild); formEl.insertBefore(tabsEl, indLbl.nextSibling); formEl.insertBefore(panel, tabsEl.nextSibling); } else { rightEl.insertBefore(tabsEl, rightEl.firstChild); rightEl.insertBefore(panel, tabsEl.nextSibling); if (typeof openAcc === 'function') openAcc(panel, true); if (indLbl.parentNode) indLbl.parentNode.removeChild(indLbl); } };
-  place(); mq.addEventListener('change', place); mqT.addEventListener('change', place);
+  var place = function () { if (inForm()) { formEl.insertBefore(indLbl, formEl.firstChild); formEl.insertBefore(tabsEl, indLbl.nextSibling); formEl.insertBefore(panel, tabsEl.nextSibling); if (typeof openAcc === 'function') openAcc(panel, !mq.matches); } else { rightEl.insertBefore(tabsEl, rightEl.firstChild); rightEl.insertBefore(panel, tabsEl.nextSibling); if (typeof openAcc === 'function') openAcc(panel, true); if (indLbl.parentNode) indLbl.parentNode.removeChild(indLbl); } };
+  place(); var replace = function () { place(); var c = tabs.filter(function (t) { return t.getAttribute('aria-selected') === 'true'; })[0]; if (c) pick(c, true); }; mq.addEventListener('change', replace); mqT.addEventListener('change', replace);
   var openAcc = function (box, on) { box.classList.toggle('open', on); var b = box.querySelector('.dc-acc'); if (b) b.setAttribute('aria-expanded', on ? 'true' : 'false'); if (on && box === panel && window.dcAfterSwap) setTimeout(function () { window.dcAfterSwap(panel.dataset.k); }, 30); };
-  [].forEach.call(document.querySelectorAll('.dc-acc'), function (b) { b.addEventListener('click', function () { var box = b.parentNode; openAcc(box, !box.classList.contains('open')); }); });
-  if (!inForm()) openAcc(panel, true);
-  tabs.forEach(function (t) { t.addEventListener('click', function () { pick(t); { openAcc(panel, true); if (t.scrollIntoView) t.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' }); } }); });
+  [].forEach.call(document.querySelectorAll('.dc-acc'), function (b) { b.addEventListener('click', function () { var box = b.parentNode; if (box === panel && !mq.matches) return; openAcc(box, !box.classList.contains('open')); }); });
+  openAcc(panel, !mq.matches); /* phone (owner, 5 Dec): closed behind a plus, "Read more about ..."; iPad and desktop always open */
+  tabs.forEach(function (t) { t.addEventListener('click', function () { pick(t); { if (!mq.matches) openAcc(panel, true); if (t.scrollIntoView) t.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' }); } }); });
   var q = new URLSearchParams(location.search).get('industry'), start = tabs[0];
   if (q) tabs.forEach(function (t) { if (t.dataset.seg === q) start = t; });
   pick(start, true);

@@ -42,3 +42,28 @@
   @keyframes dayflow{0%{top:-4px;opacity:0}15%{opacity:1}85%{opacity:1}100%{top:calc(100% - 4px);opacity:0}}
   html body #day-itinerary .day-layout:not(#x){zoom:.8}
 }
+
+/* (5 Dec 2026, owner) iPad upright: Match experiences. The four fields sit evenly inside Traveler context (they hung
+   low, with an empty band above them); the ranked list shows five matches instead of six, with more air between
+   them, and the photo and the list are taller, so the block fills the screen and sits in its middle. */
+@media(min-width:600px) and (max-width:1023px){
+html body #section-3 .match-controls:not(#x):not(#y):not(#z){padding:20px!important}
+html body #section-3 .match-controls>small:not(#x):not(#y):not(#z){padding-bottom:14px!important;margin-bottom:18px!important}
+html body #section-3 .match-fields:not(#x):not(#y):not(#z){align-items:start!important;height:auto!important}
+html body #section-3 .match-fields>.match-control:not(#x):not(#y):not(#z){margin-top:0!important}
+html body #section-3 .match-deck:not(#x):not(#y):not(#z){padding:20px!important}
+html body #section-3 .match-stage:not(#x):not(#y):not(#z){height:316px!important}
+html body #section-3 .match-queue:not(#x):not(#y):not(#z){height:316px!important;grid-template-rows:repeat(5,minmax(0,1fr))!important;gap:14px!important}
+html body #section-3 .match-queue>li:nth-child(n+6):not(#x):not(#y):not(#z){display:none!important}
+html body #section-3 .match-queue>li:not(#x):not(#y):not(#z){height:auto!important}
+html body #section-3 .match-row img:not(#x):not(#y):not(#z){width:34px!important;height:34px!important}
+}
+
+/* (5 Dec 2026, owner) iPad upright: Where it runs fills its screen. The links sit under the heading now, so the demo is
+   sized to what is left of the screen, and the matched experience's photo runs down to the lower edge of the
+   View experience button instead of stopping above it. */
+@media(min-width:600px) and (max-width:1023px){
+html body #section-4:not(#x):not(#y):not(#z){min-height:calc(100svh - 64px)!important;justify-content:center!important}
+html body #section-4 .embed-shell:not(#x):not(#y):not(#z){zoom:.85!important}
+html body #section-4 .embed-rec-content>img:not(#x):not(#y):not(#z){grid-row:1 / span 2!important;height:0!important;min-height:100%!important;align-self:stretch!important;object-fit:cover!important}
+}

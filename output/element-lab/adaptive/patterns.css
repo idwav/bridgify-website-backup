@@ -286,6 +286,10 @@
 /* Pinned stations (patterns.js pin): the stage sticks while its stations scroll by. */
 @media (max-width:599px){
   .ad-pin.is-on>.ad-pin-stage{position:sticky;z-index:1}
+  /* kept title (pin o.title): above the held block so its buttons can be pressed; nothing else in it takes taps */
+  .ad-kept-title{z-index:2}
+  .ad-kept-title,.ad-kept-title *{pointer-events:none}
+  .ad-kept-title :is(a,button){pointer-events:auto}
   .ad-pin.is-on .ad-scroller{scroll-snap-type:none!important}
 }
 
@@ -297,8 +301,10 @@
 @media (max-width:599px){
   html body .xc .xc-grid:not(#ad-z){display:block!important;overflow:visible!important;scroll-snap-type:none!important;padding:0!important;gap:0!important;mask-image:none!important;-webkit-mask-image:none!important}
   html body .xc .xc-grid:not(#ad-z)>.xc-card{position:sticky!important;width:auto!important;max-width:none!important;margin:0 0 16px!important;transform-origin:50% 0;background:#1A120F!important;box-shadow:0 -12px 32px #0009}
-  html body .xc .xc-grid:not(#ad-z)>.xc-card:nth-child(1){top:calc(var(--ad-header-h) + 8px + 12px)!important}
-  html body .xc .xc-grid:not(#ad-z)>.xc-card:nth-child(2){top:calc(var(--ad-header-h) + 8px + 24px)!important;margin-bottom:0!important}
+  /* owner, 4 Dec 2026: the pile starts with the first card in the middle of the screen, not under the header (patterns.js sets --xc-top) */
+  html body .xc .xc-head:not(#ad-z){position:sticky!important;top:var(--xc-top,auto)!important;z-index:3}
+  html body .xc .xc-grid:not(#ad-z)>.xc-card:nth-child(1){top:var(--xc-top,calc(var(--ad-header-h) + 8px + 12px))!important}
+  html body .xc .xc-grid:not(#ad-z)>.xc-card:nth-child(2){top:var(--xc-top,calc(var(--ad-header-h) + 8px + 24px))!important;margin-bottom:0!important}
   html body .xc .xc-grid+.ad-dots,html body .xc .ad-seg{display:none!important}
   html body .xc .xc-body h3:not(#ad-x){font:300 22px/1.2 Chillax,sans-serif!important;letter-spacing:-.44px!important;color:#EEE9DE!important;margin:0!important}
   html body .xc .xc-body .xc-desc:not(#ad-x){font:400 16px/1.55 Sofia,sans-serif!important;letter-spacing:-.3px;color:#D7C9BD!important;margin:12px 0 20px!important}
@@ -372,3 +378,19 @@
   html body header.top.site-header-common,html body .site-header-common img.brand-logo-full{transition:none!important}
 }
 
+/* (5 Dec 2026, owner) phones: "Read more" has no hover or pressed effect, and on light sections it is the brand orange */
+@media (max-width:599px){
+  html body .ad-more:is(:hover,:active,:focus,:focus-visible):not(#ad-x):not(#ad-y){background:none!important;box-shadow:none!important;border:0!important;transform:none!important;translate:none!important;scale:1!important;filter:none!important;opacity:1!important;text-decoration:none!important;outline:0!important}
+  html body .ad-more:not(#ad-x):not(#ad-y){-webkit-tap-highlight-color:transparent;transition:none!important}
+  html body .ad-more.ad-more-light:not(#ad-x):not(#ad-y),html body .ad-more.ad-more-light:is(:hover,:active,:focus):not(#ad-x):not(#ad-y){color:#F46649!important}
+  html body .ad-more:not(.ad-more-light):is(:hover,:active,:focus):not(#ad-x):not(#ad-y){color:#FFB194!important}
+}
+
+/* pills-5dec (5 Dec 2026, owner) phones: the step rows on Home (Why Bridgify), Airlines and Hotels use our pills like
+   every other step row: fully rounded, the current one in the brand gradient with dark text. */
+@media (max-width:599px){
+  html body :is(#why-bridgify .wy-tabs,#section-3 .al-touchpoints,#section-3 .hs-steps) :is(button,[role=tab]):not(#g1):not(#g2):not(#g3):not(#g4):not(#g5){height:40px!important;min-height:40px!important;border-radius:999px!important;border:1px solid #f6c8b555!important;background:#160e0b!important;box-shadow:none!important;color:#EEE9DE!important;padding:0 16px!important;transition:background .4s,color .4s,border-color .4s!important}
+  html body :is(#why-bridgify .wy-tabs,#section-3 .al-touchpoints,#section-3 .hs-steps) :is(button,[role=tab])[aria-selected="true"]:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5){background:linear-gradient(105deg,#ff9862,#f46649)!important;border-color:#ffb69b!important;color:#180F10!important}
+  html body :is(#why-bridgify .wy-tabs,#section-3 .al-touchpoints,#section-3 .hs-steps) :is(button,[role=tab])[aria-selected="true"] *:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5){color:#180F10!important;opacity:1!important}
+  html body :is(#why-bridgify .wy-tabs,#section-3 .al-touchpoints,#section-3 .hs-steps) :is(button,[role=tab])::before,html body :is(#why-bridgify .wy-tabs,#section-3 .al-touchpoints,#section-3 .hs-steps) :is(button,[role=tab])::after{display:none!important}
+}

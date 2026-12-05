@@ -3,7 +3,7 @@
   const root = document.querySelector('[data-cpp3]'); if (!root) return;
   const F = window.BridgifyFlow, NS = 'http://www.w3.org/2000/svg';
   const cells = [...root.querySelectorAll('.cpp3-cell')], hub = root.querySelector('[data-hub]'), partners = [...root.querySelectorAll('[data-partner]')];
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)'), wide = matchMedia('(min-width:1001px)');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)'), wide = matchMedia('(min-width:1001px), (min-width:600px) and (max-width:900px)');
   const mk = (tag, a, p) => { const e = document.createElementNS(NS, tag); Object.entries(a).forEach(([k, v]) => e.setAttribute(k, v)); p.append(e); return e; };
   let svg = null, runs = [];
   const CYCLE = 9200;

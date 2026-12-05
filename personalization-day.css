@@ -7,3 +7,22 @@
 .day-pause:focus-visible{outline:2px solid #eee9de;outline-offset:3px}
 .day-demo footer small{line-height:1.6;color:#c9b9b1}
 .day-demo footer small a{color:inherit;text-underline-offset:3px}
+
+/* (5 Dec 2026, owner) our dark glass: near-black panels, a faint warm light at the top-left corner */
+html body #day-itinerary :is(.day-start,.day-plan):not(#dg1):not(#dg2){background:radial-gradient(ellipse at 0 0,#ffbf9812,transparent 55%),#130c0b!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;position:relative}
+html body #day-itinerary .day-stop:not(#dg1):not(#dg2){background:#1a1110!important}
+.day-branches circle{fill:#eee9de;stroke:#f46649;stroke-width:1.2;stroke-dasharray:none}
+/* (5 Dec 2026, owner) the choice is shown, not pressed: the demo plays by itself */
+html body #day-itinerary .day-select{pointer-events:none!important;cursor:default!important}
+
+/* (5 Dec 2026, owner) desktop: the day opens one step at a time, like our other demos. Each wire is drawn from the
+   suggestion to its stop, its end point lights, then the stop opens; once drawn, a short light keeps running on it. */
+.day-branches svg path.wire{stroke-dasharray:100!important;stroke-dashoffset:100!important;transition:none!important;filter:none!important}
+.day-branches svg path.wire.is-on{stroke-dashoffset:0!important;transition:stroke-dashoffset .65s cubic-bezier(.45,0,.2,1)!important}
+.day-branches svg circle.end{opacity:0;transform-box:fill-box;transform-origin:center;transform:scale(.2)}
+.day-branches svg circle.end.is-on{opacity:1;transform:none;transition:opacity .25s .55s,transform .45s .55s cubic-bezier(.34,1.56,.64,1)}
+.day-branches svg path.flow{stroke:#ffd9c2!important;stroke-width:2!important;stroke-linecap:round;stroke-dasharray:9 91!important;stroke-dashoffset:100!important;opacity:0;filter:drop-shadow(0 0 4px #f46649);transition:none!important}
+.day-branches svg path.flow.is-on{animation:day-wire-flow 2.6s cubic-bezier(.45,0,.2,1) infinite}
+@keyframes day-wire-flow{0%{stroke-dashoffset:100;opacity:0}12%{opacity:.95}88%{opacity:.95}100%{stroke-dashoffset:9;opacity:0}}
+html body #day-itinerary .day-stop{transition:opacity .55s cubic-bezier(.45,0,.2,1),transform .55s cubic-bezier(.45,0,.2,1),border-color .4s,box-shadow .4s,visibility 0s}
+@media(prefers-reduced-motion:reduce){.day-branches svg path.flow{display:none}.day-branches svg path.wire.is-on,.day-branches svg circle.end.is-on{transition:none!important}}

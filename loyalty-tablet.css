@@ -23,25 +23,6 @@
   html body #section-2 .lp-ledger:not(#x),html body #section-2 .lp-reward:not(#x){height:auto!important;min-height:0!important}
   html body #section-2 .lp-ledger:not(#x){padding:24px!important}
   html body #section-2 .lp-reward>img:not(#x){height:100%!important;max-height:none!important;object-fit:cover!important}
-  /* 3 · Experiences for cardholders: three tabs in a row, text left, preview right, not pinned */
-  html body #section-3:not(#x){min-height:calc(100svh - 64px)!important;display:flex!important;flex-direction:column!important;justify-content:center!important;box-sizing:border-box!important;padding-top:80px!important;padding-bottom:80px!important}
-  html body #section-3 .lu-pin:not(#x),html body #section-3 .lu-sticky:not(#x){position:static!important;height:auto!important;min-height:0!important}
-  html body #section-3 .lu-layout:not(#x){display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr))!important;column-gap:24px!important;row-gap:24px!important;align-items:start!important}
-  html body #section-3 .lu-choices:not(#x),html body #section-3 .lu-tabs:not(#x),html body #section-3 .lu-choice:not(#x){display:contents!important}
-  html body #section-3 .lu-tabs button:not(#x){grid-row:1!important;width:100%!important;height:48px!important;min-height:0!important;border-radius:999px!important;justify-content:center!important;padding:0 16px!important;white-space:nowrap!important}
-  html body #section-3 .lu-tabs button>svg:last-child:not(#x){display:none!important}
-  html body #section-3 .lu-explanation-inner:not(#x){padding:0!important}
-  html body #section-3 .lu-explanation-inner>h3:not(#x){margin-top:0!important}
-  html body #section-3 .lu-preview:not(#x){margin:0!important}
-  html body #section-3 .lu-choice:nth-child(1) button:not(#x){grid-column:1/3!important}
-  html body #section-3 .lu-choice:nth-child(2) button:not(#x){grid-column:3/5!important}
-  html body #section-3 .lu-choice:nth-child(3) button:not(#x){grid-column:5/7!important}
-  html body #section-3 .lu-explanation:not(#x){grid-area:2/1/3/4!important;display:block!important;grid-template-rows:none!important;opacity:1!important;overflow:visible!important;max-height:none!important;transition:opacity .4s ease!important}
-  html body #section-3 .lu-choice:not(.is-active) .lu-explanation:not(#x){visibility:hidden!important;opacity:0!important;pointer-events:none!important}
-  html body #section-3 .lu-panels:not(#x){grid-area:2/4/3/7!important}
-  html body #section-3 .lu-sticky>h2:not(#x){margin-bottom:40px!important}
-  html body #section-3 .lu-tabs button,html body #section-3 .lu-tabs button span:not(#x){font:550 14px/1 Sofia,sans-serif!important;letter-spacing:0!important}
-  html body #section-3 .lu-explanation:not(#x),html body #section-3 .lu-panels:not(#x){align-self:center!important}
   /* 4 · Choose a marketplace or integrate: one product at a time (same as OTAs) */
   html body section.xc:not(#x){min-height:calc(100svh - 64px)!important;display:flex!important;flex-direction:column!important;justify-content:center!important;box-sizing:border-box!important;padding-top:80px!important;padding-bottom:80px!important}
   html body section.xc .xc-grid:not(#x){display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:0!important}
@@ -58,7 +39,10 @@
   html body #we-started-here .lp-feature:not(#x){grid-column:auto!important;width:auto!important;border-left:0!important;border-right:0!important}
   /* 6 · Market signal: one device at a time, 01-03 tabs directly above the frame */
   html body #market-signal:not(#x){min-height:calc(100svh - 64px)!important;display:flex!important;flex-direction:column!important;justify-content:center!important;box-sizing:border-box!important;padding-top:80px!important;padding-bottom:80px!important}
-  html body #market-signal .lm4-stage:not(#x){height:auto!important}
+  /* owner, 5 Dec 2026: the section takes the screen's height (the wide layer was resetting min-height to 0), so the
+     block sits in the middle with equal air above and below */
+  html body:not(#bf-lab) section#market-signal.lf-section:not(#x):not(#y){min-height:calc(100svh - 64px)!important}
+  html body #market-signal .lm4-stage:not(#x){height:auto!important;flex:0 0 auto!important}
   html body #market-signal .lm4-cols:not(#x){display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:0!important;height:auto!important}
   html body #market-signal .lm4-col:not(#x){grid-area:1/1!important;margin:0!important;zoom:.86;transition:opacity .6s cubic-bezier(.45,0,.2,1),transform .6s cubic-bezier(.45,0,.2,1),visibility 0s linear .6s!important}
   html body #market-signal .lm4-col:not(.ly-on):not(#x){visibility:hidden!important;opacity:0!important;transform:translateY(10px)!important;pointer-events:none!important}
@@ -94,4 +78,34 @@
   html body section.xc .xc-cta:not(#x){width:auto!important;max-width:100%!important;white-space:normal!important}
   html body section.xc .xc-card:not(#x):not(#y){visibility:visible!important;opacity:1!important;pointer-events:auto!important;grid-area:auto!important}
   html body section.xc .ot-tabs:not(#x),html body section.xc .ly-tabs:not(#x),html body section.xc .ht-tabs:not(#x),html body section.xc .at-tabs:not(#x),html body section.xc .tt-tabs:not(#x){display:none!important}
+}
+
+/* Owner, 5 Dec 2026: from iPad portrait up (744px) the use cases use the desktop layout: the three choices in a
+   list on the left (the open one shows its text and button), the preview on the right. Narrow tablets keep the tabs. */
+@media (min-width:600px) and (max-width:743px){
+  /* 3 · Experiences for cardholders, narrow tablets only (600-743): three tabs in a row, text left, preview right, not pinned */
+  html body #section-3:not(#x){min-height:calc(100svh - 64px)!important;display:flex!important;flex-direction:column!important;justify-content:center!important;box-sizing:border-box!important;padding-top:80px!important;padding-bottom:80px!important}
+  html body #section-3 .lu-pin:not(#x),html body #section-3 .lu-sticky:not(#x){position:static!important;height:auto!important;min-height:0!important}
+  html body #section-3 .lu-layout:not(#x){display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr))!important;column-gap:24px!important;row-gap:24px!important;align-items:start!important}
+  html body #section-3 .lu-choices:not(#x),html body #section-3 .lu-tabs:not(#x),html body #section-3 .lu-choice:not(#x){display:contents!important}
+  html body #section-3 .lu-tabs button:not(#x){grid-row:1!important;width:100%!important;height:48px!important;min-height:0!important;border-radius:999px!important;justify-content:center!important;padding:0 16px!important;white-space:nowrap!important}
+  html body #section-3 .lu-tabs button>svg:last-child:not(#x){display:none!important}
+  html body #section-3 .lu-explanation-inner:not(#x){padding:0!important}
+  html body #section-3 .lu-explanation-inner>h3:not(#x){margin-top:0!important}
+  html body #section-3 .lu-preview:not(#x){margin:0!important}
+  html body #section-3 .lu-choice:nth-child(1) button:not(#x){grid-column:1/3!important}
+  html body #section-3 .lu-choice:nth-child(2) button:not(#x){grid-column:3/5!important}
+  html body #section-3 .lu-choice:nth-child(3) button:not(#x){grid-column:5/7!important}
+  html body #section-3 .lu-explanation:not(#x){grid-area:2/1/3/4!important;display:block!important;grid-template-rows:none!important;opacity:1!important;overflow:visible!important;max-height:none!important;transition:opacity .4s ease!important}
+  html body #section-3 .lu-choice:not(.is-active) .lu-explanation:not(#x){visibility:hidden!important;opacity:0!important;pointer-events:none!important}
+  html body #section-3 .lu-panels:not(#x){grid-area:2/4/3/7!important}
+  html body #section-3 .lu-sticky>h2:not(#x){margin-bottom:40px!important}
+  html body #section-3 .lu-tabs button,html body #section-3 .lu-tabs button span:not(#x){font:550 14px/1 Sofia,sans-serif!important;letter-spacing:0!important}
+  html body #section-3 .lu-explanation:not(#x),html body #section-3 .lu-panels:not(#x){align-self:center!important}
+}
+@media (min-width:744px) and (max-width:900px){
+  html body #section-3 .lu-layout:not(#x){display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;column-gap:24px!important;align-items:start!important}
+  html body #section-3 .lu-tabs button:not(#x){padding:16px 20px!important}
+  html body #section-3 .lu-tabs button>span:not(#x){font-size:20px!important}
+  html body #section-3 .lu-preview:not(#x){margin:0!important;padding:20px!important}
 }

@@ -339,3 +339,19 @@ html body .about-page .wm-xcard{border:1px solid #f6c8b57a!important;box-shadow:
 @media(min-width:600px) and (max-width:1023px){
   .wm-map.hv-t .wm-globe{position:absolute;inset:0;width:100%;height:100%;-webkit-mask-image:linear-gradient(#000 74%,transparent);mask-image:linear-gradient(#000 74%,transparent)}
 }
+
+/* ab-5dec (owner, 5 Dec 2026) */
+/* We started, desktop (three columns): one divider between the two paragraphs, none above them */
+@media(min-width:1101px){
+  html body .about-page #our-story .ab-story-3>p:not(#x){border-top:0!important;padding-top:0!important}
+  html body .about-page #our-story .ab-story-3>p+p:not(#x){border-left:1px solid #f4664944!important;padding-left:clamp(24px,4vw,64px)!important}
+}
+/* From fragmented supply, desktop: the pieces of the stage (1M+ experiences, the AIyelet search, the matched
+   experiences, the supplier cards, One schema and its fields) in the site's glass and its thin peach stroke */
+@media(min-width:1024px){
+  html body .about-page #story :is(.ms-s3 .ms-all,.ms-s3 .ms-search,.ms-pill,.ms-note):not(#x):not(#y){background:radial-gradient(at 100% 0%,#ff896238,#0000 48%),radial-gradient(at 0% 100%,#ff78532e,#0000 42%),linear-gradient(115deg,#fff8f114,#0000 60%),#160e0b88!important;border:1px solid #f6c8b57a!important;box-shadow:inset 0 1px 1px #fff1da55,inset 0 -1px 1px #ff997b33,0 6px 18px #0002!important}
+  html body .about-page #story :is(.ms-few>figure,.ms-srcs>figure):not(#x):not(#y):not(#nf1):not(#nf2):not(#nf3):not(#nf4){border:1px solid #f6c8b57a!important;background:radial-gradient(at 100% 0%,#ff896238,#0000 48%),radial-gradient(at 0% 100%,#ff78532e,#0000 42%),linear-gradient(115deg,#fff8f114,#0000 60%),#160e0b88!important;box-shadow:inset 0 1px 1px #fff1da55,inset 0 -1px 1px #ff997b33,0 6px 18px #0002!important}
+  html body .about-page #story .ms-few img:not(#x){border:0!important}
+  html body .about-page #story .ms-fields>span:not(#x):not(#y){border:1px solid #f6c8b555!important;background:#fff8f10a!important}
+  html body .about-page #story .ms:not(#x):not(#y){background:radial-gradient(at 100% 0%,#ff89622e,#0000 24%),radial-gradient(at 0% 100%,#ff78532b,#0000 22%),linear-gradient(115deg,#fff8f10c,#0000 40%,#fff8f108),#120b0ad9!important;border:1px solid #f6c8b594!important;box-shadow:inset 0 1px 1px #fff1da94,inset 0 -1px 1px #ff997b75,0 0 2px #ffb09b55,0 0 46px #f466493d,0 24px 60px #0008!important}
+}
