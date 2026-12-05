@@ -2910,11 +2910,7 @@
   }
  ],
  "logos": [
-  "assets/bridgify-logo-hbx-cream.webp",
-  "assets/bridgify-favicon.svg",
-  "assets/bridgify-logo-coral.svg",
-  "assets/bridgify-logo-full.svg",
-  "assets/bridgify-logo-wordmark.svg"
+  "assets/bridgify-logo-hbx-cream.webp"
  ],
  "fonts": {
   "Chillax": "Chillax_Complete/Fonts (OTF; Light 300, Regular 400, Medium 500). Licence: check the Fontshare / Indian Type Foundry licence for web use.",
@@ -2925,6 +2921,6 @@
   "Icons: one SVG sprite or inline SVG, stroke 1.5, coral 500, with the light dot (component.icon).",
   "Every image needs alt text from Copy v4; decorative images get alt=\"\"."
  ],
- "logo_note": "Header logo on every V2 page since 30 Nov 2026 (owner): assets/bridgify-logo-hbx-cream.webp, the cream lockup with the octopus, Bridgify and \"Part of HBX Group\". assets/bridgify-logo-tagline.webp is no longer used.",
+ "logo_note": "The logo is assets/bridgify-logo-hbx-cream.webp, the cream lockup with the octopus, Bridgify and \"Part of HBX Group\" (owner, 30 Nov 2026). Earlier logo files are not part of the handoff.",
  "icon_note": "187 icons, collected from the 18 pages on 6 Dec 2026 exactly as they render (each distinct drawing once). 47 carry the light dot (the small circle, class icon-node on the site). Colours are written on each shape; build them as one SVG sprite or inline SVG with stroke 1.5 coral 500 and the dot per component.icon. A few were caught mid-animation and look faded; use the full-colour drawing."
 }

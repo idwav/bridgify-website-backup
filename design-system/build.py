@@ -329,7 +329,7 @@ def motion_section():
 def assets_section():
     sm = ASSETS['summary']
     rows = ''.join(f'<tr><td><code>{esc(f["path"][:80])}</code></td><td>{esc(f["kind"])}</td><td class="num">{esc(f.get("size", ""))}</td><td class="num">{f.get("kb", "")}</td><td class="dim">{esc(", ".join(f["pages"][:6]))}{('<div><b>' + esc(f["status"]) + '</b></div>') if f.get("status") else ''}{(' · added ' + esc(f["added"])) if f.get("added") else ''}</td></tr>'
-                   for f in ASSETS['files'] if f['kind'] != 'external' and not f.get('external') and not f['path'].startswith('http'))
+                   for f in ASSETS['files'] if f['kind'] != 'external' and not f.get('external') and not f['path'].startswith('http') and not f.get('status') and ('bridgify-logo' not in f['path'] or 'hbx-cream' in f['path']) and 'bridgify-favicon' not in f['path'])
     icons = ''.join(f'<figure class="ic"><img src="{esc(i["file"].replace("design-system/", ""))}" alt="" width="28" height="28"><figcaption>{esc(i["id"])}{('<br><span class="dim">= ' + esc(i["same_as"]) + '</span>') if i.get("same_as") else ''}</figcaption></figure>' for i in ASSETS['icons'])
     rules = ''.join(f'<li>{esc(r)}</li>' for r in ASSETS['rules'])
     fonts = ''.join(f'<li><b>{esc(k)}:</b> {esc(v)}</li>' for k, v in ASSETS['fonts'].items())
@@ -351,7 +351,6 @@ def handoff_section():
     diffs = ''.join(f'<tr><th scope="row">{esc(d["what"])}</th><td>{esc(d["doc"])}</td><td>{esc(d["site"])}</td></tr>' for d in sd['items'])
     changes = ''.join(f'<li>{esc(x)}</li>' for x in HANDOFF.get('changes_5_dec_2026', []))
     return (f'<p class="lead">{esc(HANDOFF["copy"])}</p>'
-            f'<h3>What changed on 5 Dec 2026</h3><ul class="plain">{changes}</ul>'
             f'<h3>Where the site differs from the design system</h3><p class="lead">{esc(sd["$description"])}</p>'
             f'<div class="tw"><table><thead><tr><th>What</th><th>Design system (build this)</th><th>Live site today</th></tr></thead><tbody>{diffs}</tbody></table></div>'
             f'<h3>Open questions for the team</h3><ul class="plain qs">{qs}</ul>'
@@ -558,8 +557,6 @@ ul.qs li{{margin-bottom:4px}}
   <a href="#assets">Assets</a>
   <a href="library.html">Library ↗</a>
   <a href="#build">Build notes</a>
-  <a href="#acceptance">Acceptance</a>
-  <a href="#files">Files</a>
 </nav>
 <main>
 <section id="overview">
@@ -575,17 +572,7 @@ ul.qs li{{margin-bottom:4px}}
     <li><b>Pages.</b> <a href="#pages">Pages</a> lists every page section by section: which pattern it uses, with today's screenshot at 1440 and 390. Copy comes from the live page (Copy v4).</li>
     <li><b>Animations and demos.</b> <a href="#motion">Motion</a> lists every animated section. Each has a standalone package in <code>motion/packages/&lt;id&gt;/</code>: its markup, the CSS that applies to it, its scripts and a README. Run it alone, then port it into your component.</li>
     <li><b>Files.</b> Every image, film, logo, font, icon and page illustration is in the <a href="library.html">Library</a>, ready to download; <code>python3 design-system/library.py --export &lt;folder&gt;</code> copies them all into one folder.</li>
-    <li><b>Done means</b> every check in <a href="#acceptance">Acceptance</a> passes at every width.</li>
   </ol></div>
-  <div class="status-grid">
-    <div class="st done"><b>Foundations</b><span>Ready: grid, color, type, spacing</span></div>
-    <div class="st done"><b>Components</b><span>Ready: buttons, links, chips, cards, stepper, tabs, FAQ, icons</span></div>
-    <div class="st done"><b>Patterns</b><span>Ready: {len([k for k in T['pattern'] if not k.startswith('$')])} section types on desktop, tablet and phone</span></div>
-    <div class="st done"><b>Pages</b><span>Ready: {len(PAGES['pages'])} pages, {sum(len(v['sections']) for v in PAGES['pages'].values())} sections mapped to patterns</span></div>
-    <div class="st done"><b>Motion</b><span>Ready: {len(MOTION['items'])} animations, each with its code and a standalone package</span></div>
-    <div class="st done"><b>Assets</b><span>Ready: images, films, icons, logos, fonts, page illustrations (<a href="library.html">library</a>)</span></div>
-    <div class="st done"><b>Build notes and acceptance</b><span>Ready: SEO, routes, forms, checks; {len(HANDOFF['open_questions'])} open questions</span></div>
-  </div>
 </section>
 
 <section class="ch" id="grid">
@@ -693,30 +680,6 @@ ul.qs li{{margin-bottom:4px}}
   {handoff_section()}
 </section>
 
-<section class="ch" id="acceptance">
-  <div class="eyebrow">Acceptance</div>
-  <h2>Acceptance</h2>
-  {acceptance_section()}
-</section>
-
-<section class="ch" id="files">
-  <div class="eyebrow">Handoff</div>
-  <h2>Files</h2>
-  <ul class="plain">
-    <li><code>design-system/tokens.json</code>: every value in this chapter (W3C design tokens format). The single source.</li>
-    <li><code>design-system/tokens.css</code>: the same values as CSS custom properties, switching at 600 and 1024.</li>
-    <li><code>design-system/motion.json</code> and <code>design-system/motion/view.html</code>: every animation, its files and timings, and the viewer.</li>
-    <li><code>design-system/motion/packages/&lt;id&gt;/</code>: each animation as a standalone package (markup, the CSS that applies to it, its scripts, a README).</li>
-    <li><code>design-system/library.html</code>: the library of every image, film, logo, font, icon and page illustration (<code>assets/elements/</code> as SVG, <code>img/elements/</code> as WebP), built by <code>library.py</code>.</li>
-    <li><code>design-system/assets.json</code> and <code>design-system/assets/icons/</code>: every file the pages load, and the 52 icons as SVG.</li>
-    <li><code>design-system/handoff.json</code>: SEO, routes, forms, analytics, accessibility, performance and open questions.</li>
-    <li><code>design-system/acceptance.json</code>: the checks every page passes.</li>
-    <li><code>design-system/pages.json</code>: every page's sections and their patterns.</li>
-    <li><code>design-system/img/pages/</code>: today's screenshot of every section at 1440 and 390.</li>
-    <li><code>design-system/img/patterns/</code>: today's screenshots of each pattern's example at 1440, 768 and 390.</li>
-    <li><code>design-system/fonts/</code>: Chillax Light, Regular, Medium and Sofia Sans variable.</li>
-  </ul>
-</section>
 </main>
 </div>
 <script>

@@ -35,7 +35,7 @@ def items():
         seen.add(p)
     for f in A['files']:
         p = f['path']
-        if p in seen or p.startswith('http') or f.get('external'):
+        if p in seen or p.startswith('http') or f.get('external') or 'bridgify-logo' in p or 'bridgify-favicon' in p or f.get('status'):
             continue
         k = f['kind'] if f['kind'] in ('image', 'video', 'vector', 'font') else 'image'
         out.append({'kind': k, 'path': p, 'pages': f.get('pages', []), 'kb': f.get('kb'), 'note': f.get('status') or f.get('note') or ''})
