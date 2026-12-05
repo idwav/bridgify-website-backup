@@ -14,7 +14,9 @@
 
   const DUR = 23.0;                                        // take length (s)
   // the lit screen tracked frame by frame in the take as the camera approaches: [time, x, y, w, h], fractions of the video
-  const PATH = [[19.25,.7772,.3014,.0548,.2056],[19.5,.7721,.3049,.0599,.2248],[19.75,.7645,.3037,.0672,.252],[20,.7564,.2895,.0748,.2805],[20.125,.7517,.2814,.0791,.2968],[20.25,.7471,.2734,.0834,.3127],[20.375,.7422,.2645,.0879,.3299],[20.5,.7371,.2551,.0927,.3479],[20.625,.7316,.2454,.0978,.3667],[20.75,.7262,.2361,.1026,.3847],[20.875,.721,.2272,.1073,.4023],[21,.7156,.2178,.1121,.4203],[21.125,.7099,.2076,.1172,.4396],[21.25,.7048,.199,.1218,.4567],[21.375,.6998,.1912,.1261,.4731],[21.5,.695,.1834,.1304,.489],[21.625,.69,.1752,.1348,.5057],[21.75,.6855,.1675,.139,.5212],[21.875,.6811,.1594,.1429,.5359],[22,.6773,.1525,.1463,.5489],[22.125,.6737,.1459,.1497,.5614],[22.25,.6706,.1404,.1523,.5715],[22.375,.6681,.1354,.1546,.5798],[22.5,.6664,.1313,.1562,.5861],[22.625,.6656,.1310,.1565,.5868],[23,.6656,.1325,.1563,.5861]];
+  // (18.375-19.125 added 6 Dec 2026 from the lit screen in the film, with the same proportions, so the store can stay on
+  // the phone further back when the visitor scrolls up)
+  const PATH = [[18.375,0.7938,0.3345,0.0367,0.1377],[18.5,0.7922,0.3327,0.0383,0.1437],[18.625,0.7898,0.3225,0.0414,0.1553],[18.75,0.7875,0.3177,0.0438,0.1643],[18.875,0.7867,0.3147,0.0453,0.1700],[19.0,0.7844,0.3141,0.0477,0.1790],[19.125,0.7797,0.3066,0.0523,0.1962],[19.25,.7772,.3014,.0548,.2056],[19.5,.7721,.3049,.0599,.2248],[19.75,.7645,.3037,.0672,.252],[20,.7564,.2895,.0748,.2805],[20.125,.7517,.2814,.0791,.2968],[20.25,.7471,.2734,.0834,.3127],[20.375,.7422,.2645,.0879,.3299],[20.5,.7371,.2551,.0927,.3479],[20.625,.7316,.2454,.0978,.3667],[20.75,.7262,.2361,.1026,.3847],[20.875,.721,.2272,.1073,.4023],[21,.7156,.2178,.1121,.4203],[21.125,.7099,.2076,.1172,.4396],[21.25,.7048,.199,.1218,.4567],[21.375,.6998,.1912,.1261,.4731],[21.5,.695,.1834,.1304,.489],[21.625,.69,.1752,.1348,.5057],[21.75,.6855,.1675,.139,.5212],[21.875,.6811,.1594,.1429,.5359],[22,.6773,.1525,.1463,.5489],[22.125,.6737,.1459,.1497,.5614],[22.25,.6706,.1404,.1523,.5715],[22.375,.6681,.1354,.1546,.5798],[22.5,.6664,.1313,.1562,.5861],[22.625,.6656,.1310,.1565,.5868],[23,.6656,.1325,.1563,.5861]];
   const REVEAL_AT = 20.2, HIDE_AT = 19.9;                  // the store comes on while the camera is still approaching the phone
   const VW = 1280, VH = 720;
   const SEG = [[0, 6, 1.1], [6, 11, .9], [11, 17, 1.3], [17, 23, 1.1]];   // the camera move along the cable gets more scroll
@@ -240,6 +242,11 @@
   const filmEnd = () => track.offsetTop + filmSpan();
   const pinEnd = () => track.offsetTop + baseH + extra - innerHeight;   // the hero unpins after this
   const progress = () => clamp((scrollY - track.offsetTop) / filmSpan());
+  const LOOP_OUT = .9;
+  const KEEP_LO = PATH[0][0], KEEP_HI = PATH[0][0] + .35;
+  let seenStore = false, lastKeep = 1, hdrMini = false;
+  const hdr = document.querySelector("header.site-header-common");
+  let leftTopAt = 0, lastLoop = 1;
   var cur = still ? DUR : 0; let vel = 0, last = performance.now(), onAt = 0, ready = still;
   const held = () => !ready && scrollY >= filmEnd() - 2;
   let scrolledAt = 0, touching = false;
@@ -264,10 +271,15 @@
     if ((target - cur > 0) === (out > target)) { out = target; vel = 0; }
     cur = out;
     if (take.readyState >= 2 && !take.seeking && Math.abs(take.currentTime - cur) > 1 / 48) take.currentTime = Math.min(cur, DUR - .04);
-    // the storm loop plays until the first scroll
+    // the storm loop plays until the first scroll, then dissolves into the film (owner, 6 Dec 2026: a hard cut read as
+    // the cards vanishing and coming back). The loop is not the film's opening, so it fades over LOOP_OUT seconds while
+    // the film starts under it, and stops once it is gone.
     const atTop = cur < .04 && p < .004;
-    loop.style.opacity = atTop ? 1 : 0;
+    if (atTop) leftTopAt = 0; else if (!leftTopAt) leftTopAt = now;
+    const lo = atTop ? 1 : 1 - clamp((now - leftTopAt) / 1000 / LOOP_OUT), loe = lo * lo * (3 - 2 * lo);
+    if (loe !== lastLoop && (Math.abs(loe - lastLoop) > .004 || loe === 0 || loe === 1)) { lastLoop = loe; loop.style.opacity = loe.toFixed(3); }
     if (atTop && loop.paused) loop.play().catch(() => {});
+    else if (!atTop && loe === 0 && !loop.paused) loop.pause();
     film.style.transform = `scale(${1 + .006 * Math.sin(now / 1000 * .6)})`;
     if (hero.classList.contains("hw-t")) {
       if (p > .006) hero.classList.add("hw-read"); else if (p < .002) hero.classList.remove("hw-read");
@@ -284,12 +296,21 @@
       const dk = clamp((cur - 19) / 3.5), e = dk * dk * (3 - 2 * dk);
       if (Math.abs(e - lastDk) > .002) { lastDk = e; hero.style.setProperty("--hw-dk", e.toFixed(3)); }
     }
-    // the store comes on while the camera is still approaching, and rides the screen in
+    // the store comes on while the camera is still approaching, and rides the screen in. Once it has come on it stays
+    // (owner, 6 Dec 2026): scrolling back it keeps riding the screen and only fades out where the film's screen is no
+    // longer tracked (below PATH's first time); it builds again only after the visitor has gone back near the start.
     const was = app.classList.contains("on");
-    const on = was ? cur > HIDE_AT : cur > REVEAL_AT;
-    if (on && !was) onAt = now;
-    app.classList.toggle("on", on);
+    if (!was && cur > REVEAL_AT) { app.classList.add("on"); onAt = now; seenStore = true; }
+    if (seenStore && cur < 15) { seenStore = false; app.classList.remove("on"); }
+    const keep = seenStore ? clamp((cur - KEEP_LO) / (KEEP_HI - KEEP_LO)) : 1;
+    if (keep !== lastKeep && (Math.abs(keep - lastKeep) > .004 || keep === 0 || keep === 1)) { lastKeep = keep; app.style.opacity = keep < 1 ? keep.toFixed(3) : ""; app.style.visibility = keep <= 0 ? "hidden" : ""; }
+    const on = app.classList.contains("on") && keep > 0;
     if (on || cur > HIDE_AT - .3) place(cur);
+    // desktop and tablet: while the film plays, the header steps back to the logo alone; it opens again with the store
+    if (hdr) {
+      const mini = innerWidth >= 600 && p > .004 && cur < REVEAL_AT && scrollY < pinEnd();
+      if (mini !== hdrMini) { hdrMini = mini; hdr.classList.toggle("hw-nav-min", mini); }
+    }
     ready = on && now - onAt > HOLD_MS && cur > DUR - .15;
     // hold: keep a screen's height of pinned track ahead of the visitor until the store is up (a fast swipe moves less than that per frame)
     if (!ready && scrollY + innerHeight > pinEnd()) setExtra(Math.ceil(scrollY + innerHeight - (track.offsetTop + baseH - innerHeight)));

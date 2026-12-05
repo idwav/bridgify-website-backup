@@ -62,3 +62,10 @@ html body .site-header-common .site-nav-menu a[aria-current="page"]{color:#FFB19
 html body:is([data-copy-page="press"],[data-copy-page="contact"]) .site-header-common:not(.nav-tone-dark) nav>.site-nav-group.has-current>summary,
 html body:is([data-copy-page="press"],[data-copy-page="contact"]) .site-header-common:not(.nav-tone-dark) nav>a[aria-current="page"],
 html body:is([data-copy-page="press"],[data-copy-page="contact"]) .site-header-common .site-nav-menu a[aria-current="page"]{color:#A63D29!important}
+
+/* Desktop and tablet (owner, 6 Dec 2026): the scrolled header stays see-through, a light veil with the blur instead of
+   the near-solid surface; the fine coral line and the light text stay. Phones keep their bar. */
+@media (min-width:600px){
+  html body header.top.site-header-common.site-header-common.is-stuck.nav-tone-dark{background:rgba(24,15,16,.55)!important;backdrop-filter:blur(18px) saturate(1.2)!important;-webkit-backdrop-filter:blur(18px) saturate(1.2)!important;box-shadow:inset 0 -1px 0 #f4664933!important}
+}
+
