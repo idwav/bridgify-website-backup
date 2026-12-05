@@ -17,7 +17,7 @@
     const hh = () => parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--ad-header-h')) || 52;
     if (j) A.pin([hd, j, j.nextElementSibling && j.nextElementSibling.classList.contains('ad-dots') ? j.nextElementSibling : null],
       {steps: j.children.length, per: .45, className: 'ad-aj-pin',
-       top: () => { const st = j.closest('.ad-pin-stage'); return Math.round(Math.min(hh() + 56, Math.max(hh() + 8, innerHeight - (st ? st.offsetHeight : 0) - 8))); },
+       top: () => { const st = j.closest('.ad-pin-stage'); return Math.round(Math.min(hh() + 56, innerHeight - (st ? st.offsetHeight : 0) - 8)); },   /* (6 Dec 2026) no floor at the header: with Read more open the block slides up under it, so its bottom is never cut */
        onProgress: p => { j.scrollLeft = p * (j.scrollWidth - j.clientWidth); }});
     A.fold($('#section-2 .ar-heading > p'), 4);
     A.scroller($('#section-2 .ar-layout'), {card: '90%'});
@@ -27,7 +27,7 @@
     const ar = $('#section-2 .ar-layout'), arh = $('#section-2 .ar-heading');
     if (ar && arh) A.pin([arh, ar, ar.nextElementSibling && ar.nextElementSibling.classList.contains('ad-dots') ? ar.nextElementSibling : null].filter(Boolean),
       {steps: ar.children.length, per: .9, className: 'ad-ar-pin',
-       top: () => { const st = ar.closest('.ad-pin-stage'); return Math.round(Math.min(hh() + 12, Math.max(hh() + 8, innerHeight - (st ? st.offsetHeight : 0) - 8))); },
+       top: () => { const st = ar.closest('.ad-pin-stage'); return Math.round(Math.min(hh() + 12, innerHeight - (st ? st.offsetHeight : 0) - 8)); },
        onProgress: p => { const q = Math.min(1, Math.max(0, (p - .2) / .6)); ar.scrollLeft = q * q * (3 - 2 * q) * (ar.scrollWidth - ar.clientWidth); }});   // held on the trip, moves, held on the bookings
     A.fold($('#section-3 .al-loyalty > p'), 2);
     /* Round 6: Passenger journey as on desktop: the phone leads and stays on screen; the four touchpoints run above it
