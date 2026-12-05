@@ -10,6 +10,51 @@
   if (!track || !take) return;
   const hero = $("home");
   const fx = [...ui.querySelectorAll(".hw-fx")];
+  // the phone screen: the Marketplace page's own hero demo, loaded once the film is under way (or at once with reduce motion)
+  const embed = document.getElementById("hw-embed");
+  // Brand chip beside the phone (owner, 6 Dec 2026, a first look): once the store has searched and shows its results,
+  // four colours appear beside the phone; each one rebrands the store in the phone (the Marketplace demo's own themes).
+  const BRANDS = [["#f46649", "Your brand"], ["#3974db", "Horizon"], ["#24816d", "Roam"], ["#8558bc", "Afterhours"]];
+  const chip = document.createElement("div"); chip.className = "hw-brandchip"; chip.setAttribute("role", "group"); chip.setAttribute("aria-label", "Try a brand");
+  chip.innerHTML = `<span class="hw-bc-label">Try a brand <b>Your brand</b></span><span class="hw-bc-dots">${BRANDS.map(([c, n], i) => `<button type="button" style="--c:${c}" aria-label="${n}" aria-pressed="${i === 0}"></button>`).join("")}</span>`;
+  hero.appendChild(chip);
+  const chipName = chip.querySelector("b"), chipDots = [...chip.querySelectorAll("button")];
+  const mk = () => { try { return embed && embed.contentWindow && embed.contentWindow.__mk; } catch (e) { return null; } };
+  let brandAt = 0, autoTimer = 0, autoHeld = 0;
+  const pick = i => {
+    brandAt = i; const m = mk(); if (m) m.theme(i);
+    chipDots.forEach((x, j) => x.setAttribute("aria-pressed", String(j === i))); chipName.textContent = BRANDS[i][1];
+  };
+  // the colours press themselves (owner, 6 Dec 2026): every few seconds the next one is pressed, visibly, and the
+  // store in the phone changes brand; a visitor's own click pauses this for a while
+  const AUTO_MS = 3200, HOLD_MS_AFTER_CLICK = 9000;
+  const autoStep = () => {
+    clearTimeout(autoTimer);
+    if (!chip.classList.contains("on")) return;
+    if (performance.now() < autoHeld) { autoTimer = setTimeout(autoStep, autoHeld - performance.now() + 50); return; }
+    const next = (brandAt + 1) % BRANDS.length, dot = chipDots[next];
+    dot.classList.add("is-pressing"); setTimeout(() => dot.classList.remove("is-pressing"), 420);
+    setTimeout(() => pick(next), 180);
+    autoTimer = setTimeout(autoStep, AUTO_MS);
+  };
+  const startAuto = () => { clearTimeout(autoTimer); if (!still) autoTimer = setTimeout(autoStep, 1600); };
+  chipDots.forEach((d, i) => d.addEventListener("click", e => {
+    pick(i); chip.classList.add("hw-bc-used");
+    if (e.isTrusted) { autoHeld = performance.now() + HOLD_MS_AFTER_CLICK; startAuto(); }
+  }));
+  let chipTimer = 0;
+  const showChip = on => {
+    clearTimeout(chipTimer);
+    if (on) chipTimer = setTimeout(() => { chip.classList.add("on"); startAuto(); }, 5600);   // after the search has landed on the results
+    else { chip.classList.remove("on"); clearTimeout(autoTimer); if (brandAt) pick(0); }
+  };
+  const placeChip = () => {
+    if (!chip.classList.contains("on") && !chip.classList.contains("pending")) return;
+    const a = app.getBoundingClientRect(), h = hero.getBoundingClientRect();
+    chip.style.left = Math.round(a.left - h.left - chip.offsetWidth - 28) + "px";
+    chip.style.top = Math.round(a.top - h.top + a.height * .5 - chip.offsetHeight * .5) + "px";
+  };
+  const loadEmbed = () => { if (embed && !embed.src && embed.dataset.src) { embed.addEventListener("load", () => { embed.classList.add("is-ready"); if (app.classList.contains("on")) { const m = mk(); if (m) m.replay(); } }, { once: true }); embed.src = embed.dataset.src; } };
   fx.forEach((el, i) => el.style.transitionDelay = `${.32 + i * .07}s`);
 
   const DUR = 23.0;                                        // take length (s)
@@ -247,11 +292,12 @@
   const filmEnd = () => track.offsetTop + filmSpan();
   const pinEnd = () => track.offsetTop + baseH + extra - innerHeight;   // the hero unpins after this
   const progress = () => clamp((scrollY - track.offsetTop) / filmSpan());
-  const LOOP_OUT = .9;
+  const HAND_S = .8;                                         // the loop finishes within about this long once scrolling starts
+  let loopState = still ? "film" : "play", handAt = 0, handRate = 1;
+  const handOver = () => { loopState = "film"; loop.pause(); loop.style.opacity = "0"; };
   const BACK_BY = .25;                                       // how far back (film seconds) counts as scrolling back
   let peak = 0, hiding = false, hdrMini = false;
   const hdr = document.querySelector("header.site-header-common");
-  let leftTopAt = 0, lastLoop = 1;
   var cur = still ? DUR : 0; let vel = 0, last = performance.now(), onAt = 0, ready = still;
   const held = () => !ready && scrollY >= filmEnd() - 2;
   let scrolledAt = 0, touching = false;
@@ -264,7 +310,29 @@
   function frame(now) {
     const dt = Math.min(.05, (now - last) / 1000); last = now;
     const p = progress(), want = timeAt(clamp(p / END)), have = loadedTo();
-    const target = have >= DUR ? want : Math.min(want, Math.max(0, have - .2));
+    // The storm loop and the film (owner, 6 Dec 2026): the loop is its own movement of the cards that starts and ends on
+    // the film's first frame, so cutting or fading to the film mid-loop shows another scene. On the first scroll the
+    // loop instead plays on, faster, to its last frame (the film's first), and only then hands over: the same cards
+    // carry straight on. The film waits at its start meanwhile and then glides to where the scroll is.
+    const topNow = p < .004;
+    if (loopState === "play" && !topNow && !still) {
+      const rem = (loop.duration || 5.04) - loop.currentTime;
+      if (loop.readyState < 2 || rem < .06) handOver();
+      else { loopState = "hand"; handAt = now; loop.loop = false; handRate = clamp(rem / HAND_S * 1.3, 1, 4); if (loop.paused) loop.play().catch(() => {}); }
+    }
+    if (loopState === "hand") {
+      // the cards pick up speed smoothly (no jump in their pace) over the first 0.35s
+      const k = clamp((now - handAt) / 350), r = 1 + (handRate - 1) * k * k * (3 - 2 * k);
+      if (Math.abs(r - loop.playbackRate) > .05) loop.playbackRate = r;
+    }
+    if (loopState === "hand" && (loop.ended || loop.currentTime >= (loop.duration || 5.04) - .04 || now - handAt > 2500)) handOver();
+    if (loopState === "film" && topNow && cur < .04 && !still) {
+      // back at the very top: the film is on its first frame, which is where the loop starts, so the loop takes over again
+      loopState = "play"; loop.loop = true; loop.playbackRate = 1; loop.currentTime = 0; loop.style.opacity = "1"; loop.play().catch(() => {});
+    }
+    if (cur > 8) loadEmbed();
+    const holdStart = loopState !== "film";
+    const target = holdStart ? 0 : (have >= DUR ? want : Math.min(want, Math.max(0, have - .2)));
     // waiting for the film: a thin coral line shows how much has arrived
     const waiting = want - target > .4;
     hero.classList.toggle("hw-wait", waiting);
@@ -276,15 +344,7 @@
     if ((target - cur > 0) === (out > target)) { out = target; vel = 0; }
     cur = out;
     if (take.readyState >= 2 && !take.seeking && Math.abs(take.currentTime - cur) > 1 / 48) take.currentTime = Math.min(cur, DUR - .04);
-    // the storm loop plays until the first scroll, then dissolves into the film (owner, 6 Dec 2026: a hard cut read as
-    // the cards vanishing and coming back). The loop is not the film's opening, so it fades over LOOP_OUT seconds while
-    // the film starts under it, and stops once it is gone.
-    const atTop = cur < .04 && p < .004;
-    if (atTop) leftTopAt = 0; else if (!leftTopAt) leftTopAt = now;
-    const lo = atTop ? 1 : 1 - clamp((now - leftTopAt) / 1000 / LOOP_OUT), loe = lo * lo * (3 - 2 * lo);
-    if (loe !== lastLoop && (Math.abs(loe - lastLoop) > .004 || loe === 0 || loe === 1)) { lastLoop = loe; loop.style.opacity = loe.toFixed(3); }
-    if (atTop && loop.paused) loop.play().catch(() => {});
-    else if (!atTop && loe === 0 && !loop.paused) loop.pause();
+    const atTop = loopState !== "film";
     film.style.transform = `scale(${1 + .006 * Math.sin(now / 1000 * .6)})`;
     if (hero.classList.contains("hw-t")) {
       if (p > .006) hero.classList.add("hw-read"); else if (p < .002) hero.classList.remove("hw-read");
@@ -307,14 +367,14 @@
     if (cur > peak) peak = cur;
     const was = app.classList.contains("on");
     if (!was && !hiding) peak = cur;
-    if (!was && !hiding && cur > REVEAL_AT) { app.classList.add("on"); onAt = now; }
+    if (!was && !hiding && cur > REVEAL_AT) { app.classList.add("on"); onAt = now; const m = mk(); if (m) m.replay(); chip.classList.add("pending"); showChip(true); }
     if (was && !hiding && peak - cur > BACK_BY) {
-      hiding = true; app.classList.add("hw-out");
+      hiding = true; app.classList.add("hw-out"); chip.classList.remove("pending"); showChip(false);
       setTimeout(() => { app.classList.remove("on"); }, 320);
       setTimeout(() => { app.classList.remove("hw-out"); hiding = false; }, 950);
     }
     const on = app.classList.contains("on") && !hiding;
-    if (on || hiding || cur > HIDE_AT - .3) place(storeT());
+    if (on || hiding || cur > HIDE_AT - .3) { place(storeT()); if (!mobile()) placeChip(); }
     // desktop and tablet: while the film plays, the header steps back to the logo alone; it opens again with the store
     if (hdr) {
       const mini = innerWidth >= 600 && p > .004 && cur < REVEAL_AT && scrollY < pinEnd();
@@ -339,7 +399,7 @@
   setTimeout(layout, 600); setTimeout(layout, 1600);   // the site's phone layer settles after load
   if (document.fonts) document.fonts.ready.then(layout);
   layout();
-  if (still) app.classList.add("on");   // the store is already on the phone; nothing runs per frame
+  if (still) { app.classList.add("on"); loadEmbed(); }   // the store is already on the phone; nothing runs per frame
   else requestAnimationFrame(frame);
   window.__HW = () => ({ p: progress(), extra, cur, shown: shownT, g: G && { ...G }, ready: take.readyState, loaded: +loadedTo().toFixed(2), on: app.classList.contains("on") });
 })();
