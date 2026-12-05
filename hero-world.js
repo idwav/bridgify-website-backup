@@ -247,11 +247,12 @@
   const filmEnd = () => track.offsetTop + filmSpan();
   const pinEnd = () => track.offsetTop + baseH + extra - innerHeight;   // the hero unpins after this
   const progress = () => clamp((scrollY - track.offsetTop) / filmSpan());
-  const LOOP_OUT = .9;
+  const HAND_S = .8;                                         // the loop finishes within about this long once scrolling starts
+  let loopState = still ? "film" : "play", handAt = 0, handRate = 1;
+  const handOver = () => { loopState = "film"; loop.pause(); loop.style.opacity = "0"; };
   const BACK_BY = .25;                                       // how far back (film seconds) counts as scrolling back
   let peak = 0, hiding = false, hdrMini = false;
   const hdr = document.querySelector("header.site-header-common");
-  let leftTopAt = 0, lastLoop = 1;
   var cur = still ? DUR : 0; let vel = 0, last = performance.now(), onAt = 0, ready = still;
   const held = () => !ready && scrollY >= filmEnd() - 2;
   let scrolledAt = 0, touching = false;
@@ -264,7 +265,28 @@
   function frame(now) {
     const dt = Math.min(.05, (now - last) / 1000); last = now;
     const p = progress(), want = timeAt(clamp(p / END)), have = loadedTo();
-    const target = have >= DUR ? want : Math.min(want, Math.max(0, have - .2));
+    // The storm loop and the film (owner, 6 Dec 2026): the loop is its own movement of the cards that starts and ends on
+    // the film's first frame, so cutting or fading to the film mid-loop shows another scene. On the first scroll the
+    // loop instead plays on, faster, to its last frame (the film's first), and only then hands over: the same cards
+    // carry straight on. The film waits at its start meanwhile and then glides to where the scroll is.
+    const topNow = p < .004;
+    if (loopState === "play" && !topNow && !still) {
+      const rem = (loop.duration || 5.04) - loop.currentTime;
+      if (loop.readyState < 2 || rem < .06) handOver();
+      else { loopState = "hand"; handAt = now; loop.loop = false; handRate = clamp(rem / HAND_S * 1.3, 1, 4); if (loop.paused) loop.play().catch(() => {}); }
+    }
+    if (loopState === "hand") {
+      // the cards pick up speed smoothly (no jump in their pace) over the first 0.35s
+      const k = clamp((now - handAt) / 350), r = 1 + (handRate - 1) * k * k * (3 - 2 * k);
+      if (Math.abs(r - loop.playbackRate) > .05) loop.playbackRate = r;
+    }
+    if (loopState === "hand" && (loop.ended || loop.currentTime >= (loop.duration || 5.04) - .04 || now - handAt > 2500)) handOver();
+    if (loopState === "film" && topNow && cur < .04 && !still) {
+      // back at the very top: the film is on its first frame, which is where the loop starts, so the loop takes over again
+      loopState = "play"; loop.loop = true; loop.playbackRate = 1; loop.currentTime = 0; loop.style.opacity = "1"; loop.play().catch(() => {});
+    }
+    const holdStart = loopState !== "film";
+    const target = holdStart ? 0 : (have >= DUR ? want : Math.min(want, Math.max(0, have - .2)));
     // waiting for the film: a thin coral line shows how much has arrived
     const waiting = want - target > .4;
     hero.classList.toggle("hw-wait", waiting);
@@ -276,15 +298,7 @@
     if ((target - cur > 0) === (out > target)) { out = target; vel = 0; }
     cur = out;
     if (take.readyState >= 2 && !take.seeking && Math.abs(take.currentTime - cur) > 1 / 48) take.currentTime = Math.min(cur, DUR - .04);
-    // the storm loop plays until the first scroll, then dissolves into the film (owner, 6 Dec 2026: a hard cut read as
-    // the cards vanishing and coming back). The loop is not the film's opening, so it fades over LOOP_OUT seconds while
-    // the film starts under it, and stops once it is gone.
-    const atTop = cur < .04 && p < .004;
-    if (atTop) leftTopAt = 0; else if (!leftTopAt) leftTopAt = now;
-    const lo = atTop ? 1 : 1 - clamp((now - leftTopAt) / 1000 / LOOP_OUT), loe = lo * lo * (3 - 2 * lo);
-    if (loe !== lastLoop && (Math.abs(loe - lastLoop) > .004 || loe === 0 || loe === 1)) { lastLoop = loe; loop.style.opacity = loe.toFixed(3); }
-    if (atTop && loop.paused) loop.play().catch(() => {});
-    else if (!atTop && loe === 0 && !loop.paused) loop.pause();
+    const atTop = loopState !== "film";
     film.style.transform = `scale(${1 + .006 * Math.sin(now / 1000 * .6)})`;
     if (hero.classList.contains("hw-t")) {
       if (p > .006) hero.classList.add("hw-read"); else if (p < .002) hero.classList.remove("hw-read");
