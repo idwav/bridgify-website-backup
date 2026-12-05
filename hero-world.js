@@ -10,6 +10,9 @@
   if (!track || !take) return;
   const hero = $("home");
   const fx = [...ui.querySelectorAll(".hw-fx")];
+  // the phone screen: the Marketplace page's own hero demo, loaded once the film is under way (or at once with reduce motion)
+  const embed = document.getElementById("hw-embed");
+  const loadEmbed = () => { if (embed && !embed.src && embed.dataset.src) { embed.addEventListener("load", () => embed.classList.add("is-ready"), { once: true }); embed.src = embed.dataset.src; } };
   fx.forEach((el, i) => el.style.transitionDelay = `${.32 + i * .07}s`);
 
   const DUR = 23.0;                                        // take length (s)
@@ -285,6 +288,7 @@
       // back at the very top: the film is on its first frame, which is where the loop starts, so the loop takes over again
       loopState = "play"; loop.loop = true; loop.playbackRate = 1; loop.currentTime = 0; loop.style.opacity = "1"; loop.play().catch(() => {});
     }
+    if (cur > 8) loadEmbed();
     const holdStart = loopState !== "film";
     const target = holdStart ? 0 : (have >= DUR ? want : Math.min(want, Math.max(0, have - .2)));
     // waiting for the film: a thin coral line shows how much has arrived
@@ -353,7 +357,7 @@
   setTimeout(layout, 600); setTimeout(layout, 1600);   // the site's phone layer settles after load
   if (document.fonts) document.fonts.ready.then(layout);
   layout();
-  if (still) app.classList.add("on");   // the store is already on the phone; nothing runs per frame
+  if (still) { app.classList.add("on"); loadEmbed(); }   // the store is already on the phone; nothing runs per frame
   else requestAnimationFrame(frame);
   window.__HW = () => ({ p: progress(), extra, cur, shown: shownT, g: G && { ...G }, ready: take.readyState, loaded: +loadedTo().toFixed(2), on: app.classList.contains("on") });
 })();
