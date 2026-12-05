@@ -19,13 +19,7 @@
   if (!go()) addEventListener('load', go);
 })();
 
-/* Owner, 5 Dec 2026: the hero works like the other held sections. The tag and title stay; the intro and buttons move
-   up with the page and slide out under the title; the globe scene arrives under the title and is held a moment. */
-(() => {
-  const A = window.BridgifyAdaptive; if (!A || !A.MQ.mobile.matches) return;
-  const wm = document.querySelector('#top .wm'), h1 = document.querySelector('#top h1');
-  if (wm && h1) A.pin([wm], {steps: 2, per: .35, className: 'ad-wm-pin', title: h1});
-})();
+/* (5 Dec 2026, owner) the hero is not held on phones: it scrolls with the page. */
 
 /* About hero on phones: the scene comes in last (about-us.css). It waits until the hero copy has come in and the scene
    is on screen, then: the 1M+ line, the map, its pins one by one, Bridgify, the three tiles one by one, the caption. */
@@ -39,22 +33,14 @@
   const play = () => {
     if (done) return; done = true;
     const at = (ms, f) => setTimeout(f, ms);
-    at(0, () => wm.classList.add('wm-s1'));
-    at(450, () => wm.classList.add('wm-s2'));
-    pins.forEach((p, i) => at(750 + i * 120, () => p.classList.add('wm-in')));
-    const t3 = 750 + pins.length * 120 + 150;
-    at(t3, () => wm.classList.add('wm-s3'));
-    at(t3 + 450, () => wm.classList.add('wm-s4'));
-    brands.forEach((b, i) => at(t3 + 550 + i * 160, () => b.classList.add('wm-in')));
-    at(t3 + 550 + brands.length * 160 + 200, () => wm.classList.add('wm-s5'));
+    /* (5 Dec 2026, owner) quick: the whole scene is in within about a second */
+    at(0, () => wm.classList.add('wm-s1', 'wm-s2'));
+    pins.forEach((p, i) => at(80 + i * 50, () => p.classList.add('wm-in')));
+    at(200, () => wm.classList.add('wm-s3'));
+    at(380, () => wm.classList.add('wm-s4'));
+    brands.forEach((b, i) => at(420 + i * 70, () => b.classList.add('wm-in')));
+    at(420 + brands.length * 70 + 80, () => wm.classList.add('wm-s5'));
   };
-  /* after the hero copy's own entrance (about 1.4s), and once the scene's top is on screen */
-  const t0 = performance.now();
-  const check = () => {
-    if (done) return;
-    const r = wm.getBoundingClientRect();
-    if (performance.now() - t0 > 1400 && r.top < innerHeight * .9) play();
-  };
-  addEventListener('scroll', check, {passive: true}); setTimeout(check, 1450);
-  setTimeout(() => { if (!done && wm.getBoundingClientRect().top < innerHeight) play(); }, 4000);
+  /* starts right after the page shows, wherever the scene is */
+  setTimeout(play, 250);
 })();

@@ -126,14 +126,12 @@
   addEventListener('bf-shown', paint); addEventListener('load', () => setTimeout(paint, 300)); setTimeout(paint, 800);
 
   /* 3 · Matching: intro folds; the traveler context reads as a 2×2 grid; the card photos are shorter. */
-  A.fold($('#section-3 .match-head > p'), 3);
+  /* 5 Dec 2026, owner: no Read more here; the intro is open from the start and the card below is sized for it */
 
   /* 4 · Where it runs: intro folds; the product preview fits 420px under its switch. */
-  A.fold($('#section-4 .embed-heading > p'), 3);
-  A.zoomFit($('#section-4 .embed-browser'), 340);
+  /* 5 Dec 2026, owner: held at one screen (see the block at the end of this file); no fold, no zoom */
 
   /* 5 · A full day: intro folds; the three stops scroll sideways. */
-  A.fold($('#day-itinerary > header > p'), 3);
   const plan = $('#day-itinerary .day-plan');
   if (plan) {
     const stops = $$('.day-stop', plan);
@@ -156,9 +154,9 @@
   const ws = document.querySelector('#section-3 .match-workspace'), eng = ws && ws.querySelector('.match-engine'), deck = ws && ws.querySelector('.match-deck');
   if (!eng || !deck) return;
   ws.classList.add('ad-match-stack');
+  eng.querySelectorAll('small br').forEach(b => b.replaceWith(' ')); /* one line on phones */
   // Round 10: the AIyelet box sits between the two blocks and covers most of the top of the photo card under it
-  const place = () => { deck.style.setProperty('margin-top', -Math.round(eng.offsetHeight - 12) + 'px', 'important'); };
-  place(); addEventListener('resize', place); if (window.ResizeObserver) new ResizeObserver(place).observe(eng);
+  /* (5 Dec 2026, owner) the section is one screen tall now: context, a wire, AIyelet, a wire, the match. The box no longer lies over the photo. */
 })();
 
 /* Round 10 (17 Nov 2026) */
@@ -182,4 +180,26 @@
   if (start) for (let a = start.parentElement; a && a !== document.body; a = a.parentElement) {
     const c = getComputedStyle(a); if (/hidden|auto|scroll/.test(c.overflowX + c.overflowY)) a.style.setProperty('overflow', 'clip', 'important');
   }
+})();
+
+/* (5 Dec 2026, owner) phones: Where it runs is held at one screen like the other sections. Tag and title stay, the
+   intro slides out under the title, and the page's scroll switches the product from Without recommendations to
+   With AIyelet (it presses the demo's own switch). The two links are part of the held block. */
+(() => {
+  const A = window.BridgifyAdaptive; if (!A || !A.MQ.mobile.matches || !A.pin) return;
+  const sec = document.querySelector('#section-4'), shell = sec && sec.querySelector('.embed-shell'), links = sec && sec.querySelector('.embed-links'), h2 = sec && sec.querySelector('.embed-heading h2');
+  if (!shell || !links || !h2) return;
+  const btns = [...sec.querySelectorAll('[data-embed-state]')], off = btns.find(b => b.dataset.embedState !== 'on'), on = btns.find(b => b.dataset.embedState === 'on');
+  A.pin([shell, links], {steps: 2, per: .55, className: 'ad-em-pin', title: h2, onStep: i => { const b = i ? on : off; if (b) b.click(); }});
+})();
+
+/* (5 Dec 2026, owner) phones: From one good suggestion to a full day in one screen. The title stays and the intro
+   slides out under it; the day builds by itself (the demo's own loop), not with the scroll. A light runs down the
+   wire from the starting suggestion to the plan. */
+(() => {
+  const A = window.BridgifyAdaptive; if (!A || !A.MQ.mobile.matches || !A.pin) return;
+  const sec = document.querySelector('#day-itinerary'), layout = sec && sec.querySelector('.day-layout'), h2 = sec && sec.querySelector('header h2');
+  if (!layout || !h2) return;
+  const br = layout.querySelector('.day-branches'); if (br && !br.querySelector('i')) br.append(document.createElement('i'));
+  A.pin([layout], {steps: 2, per: .3, className: 'ad-day-pin', title: h2});
 })();

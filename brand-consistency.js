@@ -78,3 +78,27 @@ function refresh(){apply();
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',refresh);else refresh();
 window.addEventListener('load',refresh);let timer;window.addEventListener('resize',()=>{clearTimeout(timer);timer=setTimeout(contacts,150)});
 })();
+
+/* (5 Dec 2026, owner) One heading accent on tablet and desktop too (phones: mobile/patterns.js). Every coloured word
+   in a page heading that is not already the moving brand gradient gets it, in the dark-section or light-section
+   colours, decided by the heading's own text colour. The footer keeps its own. Rules: brand-consistency.css. */
+(() => {
+  const wideScreen = matchMedia('(min-width:600px)').matches;
+  const lum = c => { const m = c.match(/[\d.]+/g); if (!m) return 1; const [r, g, b] = m.map(Number); return (0.299 * r + 0.587 * g + 0.114 * b) / 255; };
+  const run = () => document.querySelectorAll('main h1:not(.copy-seo), main h2, section h1:not(.copy-seo), section h2').forEach(h => {
+    if (h.closest('footer, .bf-footer, nav')) return;
+    const hc = getComputedStyle(h);
+    [...h.querySelectorAll('span, em, strong')].forEach(a => {
+      if (a.closest('.brand-ink') || a.querySelector('span, em, strong')) return;
+      const c = getComputedStyle(a);
+      const coloured = c.backgroundImage !== 'none' || c.color !== hc.color;
+      if (!coloured || !a.textContent.trim()) return;
+      /* light sections (dark heading text): always marked, on every screen, so the accent is the brand orange */
+      if (lum(hc.color) < .5) { a.classList.add('brand-ink-light'); if (wideScreen) a.classList.add('brand-ink'); return; }
+      if (!wideScreen || (c.animationName && c.animationName !== 'none')) return;
+      a.classList.add('brand-ink');
+    });
+  });
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
+  addEventListener('load', () => setTimeout(run, 400));
+})();

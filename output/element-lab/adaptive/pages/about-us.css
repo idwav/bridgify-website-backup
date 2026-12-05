@@ -72,12 +72,13 @@
    the tablet one, experiences leave the globe as labelled glass cards; We started is one full screen, text open. */
 @media (max-width:599px){
   html body #top .ab-proof:not(#ad-x):not(#ad-y):not(#ad-z){display:none!important}
-  html body #top .wm-map.hv-p .wm-globe{-webkit-mask-image:linear-gradient(#000 78%,transparent);mask-image:linear-gradient(#000 78%,transparent)}
+  html body section#top:not(#ad-x):not(#ad-y):not(#ad-z){padding-bottom:32px!important;min-height:0!important}
+  html body #top .wm-map.hv-p .wm-globe{-webkit-mask-image:linear-gradient(#000 74%,transparent);mask-image:linear-gradient(#000 74%,transparent)}
   html body .about-page #top .wm-map.hv-p .wm-xcard:not(#ad-x){padding:0 8px!important;gap:8px!important;border-radius:12px!important;background:radial-gradient(at 100% 0%,#ff896238,#0000 48%),radial-gradient(at 0% 100%,#ff78532e,#0000 42%),linear-gradient(115deg,#fff8f114,#0000 60%),#160e0b88!important;border:1px solid #f6c8b57a!important;box-shadow:inset 0 1px 1px #fff1da55,inset 0 -1px 1px #ff997b33,0 6px 18px #0002!important;overflow:hidden!important;box-sizing:border-box!important}
-  html body #top .wm-map.hv-p .wm-xcard img:not(#ad-x){width:28px!important;height:28px!important;border-radius:7px!important;border:0!important;box-shadow:none!important;flex:none}
+  html body #top .wm-map.hv-p .wm-xcard img:not(#ad-x){width:34px!important;height:34px!important;border-radius:7px!important;border:0!important;box-shadow:none!important;flex:none}
   html body #top .wm-map.hv-p .wm-xcard span:not(#ad-x){display:grid!important;min-width:0}
-  html body #top .wm-map.hv-p .wm-xcard b:not(#ad-x){font-size:11px!important;line-height:1.2!important;white-space:normal!important;overflow:hidden!important;display:-webkit-box!important;-webkit-box-orient:vertical!important;-webkit-line-clamp:2!important}
-  html body #top .wm-map.hv-p .wm-xcard small:not(#ad-x){font-size:10px!important}
+  html body #top .wm-map.hv-p .wm-xcard b:not(#ad-x){font-size:12px!important;text-overflow:clip!important;line-height:1.2!important;white-space:normal!important;overflow:hidden!important;display:-webkit-box!important;-webkit-box-orient:vertical!important;-webkit-line-clamp:2!important}
+  html body #top .wm-map.hv-p .wm-xcard small:not(#ad-x){font-size:11px!important}
   html body section#our-story:not(#ad-x):not(#ad-y){min-height:calc(100svh + 8px)!important;display:flex!important;flex-direction:column!important;justify-content:center!important;box-sizing:border-box!important}
 }
 
@@ -98,7 +99,7 @@
   html body #top .wm-cap:not(#ad-x):not(#ad-y){margin-top:12px!important}
 }
 @media (max-width:599px) and (prefers-reduced-motion:no-preference){
-  html.ad-wm-seq #top .wm :is(.wm-count,.wm-map>img,.wm-pin,.wm-hub,.wm-brand,.wm-cap){transition:opacity .6s cubic-bezier(.45,0,.2,1),translate .6s cubic-bezier(.45,0,.2,1),scale .5s cubic-bezier(.45,0,.2,1)}
+  html.ad-wm-seq #top .wm :is(.wm-count,.wm-map>img,.wm-pin,.wm-hub,.wm-brand,.wm-cap){transition:opacity .35s cubic-bezier(.45,0,.2,1),translate .35s cubic-bezier(.45,0,.2,1),scale .3s cubic-bezier(.45,0,.2,1)}
   html.ad-wm-seq #top .wm:not(.wm-s1) .wm-count{opacity:0;translate:0 12px}
   html.ad-wm-seq #top .wm:not(.wm-s2) .wm-map>img{opacity:0}
   html.ad-wm-seq #top .wm .wm-pin:not(.wm-in){opacity:0;scale:.2}

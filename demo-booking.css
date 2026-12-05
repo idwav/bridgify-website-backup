@@ -802,3 +802,33 @@ html body .dc-steps:not(#x):not(#y),html.dc-ipad-b body .dc-steps:not(#x):not(#y
 /* v65 "Other" keeps the same story box size as every other industry */
 @media(min-width:1181px){html.dc-ipad-b .dc-panel:not(#x):not(#y){min-height:304px!important;box-sizing:border-box}}
 @media(min-width:600px) and (max-width:1180px){html.dc-ipad-b .dc-form .dc-panel.open:not(#x):not(#y){min-height:331px!important;box-sizing:border-box}}
+
+/* v80 (5 Dec 2026, owner) phone and iPad: no plus/minus. The industry panel is always open. It shows the headline,
+   the subline and three numbered points for the chosen business type; iPad keeps the moving picture, the phone is
+   text only. */
+@media(min-width:600px){html body .dc-panel .dc-acc:not(#x):not(#y){display:none!important}}
+.dc-points{display:none}
+@media(max-width:1180px){
+html body .dc-form .dc-panel.open:not(#x):not(#y){padding-top:20px!important;padding-bottom:20px!important}
+html body .dc-form .dc-panel .dc-seg-deck:not(#x):not(#y){display:block!important;margin-top:10px!important;font:400 16px/24px Sofia,sans-serif!important;color:#d8cabd!important}
+html body .dc-form .dc-points:not(#x):not(#y){display:grid!important;list-style:none;padding:0!important;margin-top:16px!important;margin-bottom:0!important;gap:0}
+html body .dc-form .dc-points li:not(#x){display:flex;align-items:baseline;gap:12px;padding:12px 0;border-top:1px solid rgba(246,200,181,.16);font:400 16px/22px Sofia,sans-serif;color:#eee9de}
+html body .dc-form .dc-points li:last-child:not(#x){padding-bottom:0}
+html body .dc-form .dc-points li i:not(#x){flex:none;width:22px;font:600 13px/1 Sofia,sans-serif;letter-spacing:.08em;font-style:normal;color:#f46649}
+}
+@media(min-width:600px) and (max-width:1180px){
+html body .dc-form .dc-points:not(#x):not(#y){grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+html body .dc-form .dc-points li:not(#x){flex-direction:column;gap:8px;padding:14px 0 0}
+}
+@media(max-width:599px){
+html body .dc-form .dc-panel .dc-stage:not(#x):not(#y),html body .dc-form .dc-panel .dc-link:not(#x):not(#y){display:none!important}
+}
+
+@media(max-width:599px){html body .dc-form .dc-panel .dc-seg-title:not(#x):not(#y){font-size:24px!important;line-height:30px!important}}
+html body .dc-form .dc-points li span:not(#x):not(#y){font:400 16px/22px Sofia,sans-serif!important;color:#eee9de!important}
+@media(max-width:599px){html body .dc-form .dc-panel .dc-seg-title:not(#x):not(#y):not(#z):not(#w):not(#v){font-size:24px!important;line-height:30px!important}}
+html body .dc-form .dc-points li span:not(#x):not(#y):not(#z):not(#w):not(#v){font-family:"Sofia Sans",Sofia,sans-serif!important;font-weight:400!important;font-size:16px!important;line-height:22px!important;letter-spacing:0!important;color:#eee9de!important}
+/* v84 (owner, 5 Dec) phone: the panel is closed behind a plus that says "Read more about <industry>"; opening it shows the headline, subline and three points */
+@media(max-width:599px){html body .dc-form .dc-panel.open:not(#x):not(#y),html body .dc-form .dc-panel:not(#x):not(#y){padding-top:0!important}html body .dc-form .dc-panel:not(.open):not(#x):not(#y){padding-bottom:0!important}}
+@media(max-width:599px){html body .dc-form .dc-panel:not(.open)>*:not(.dc-acc):not(#x):not(#y):not(#z):not(#w):not(#v){display:none!important}html body .dc-form .dc-panel .dc-seg-title:not(#x):not(#y):not(#z):not(#w):not(#v){height:auto!important;max-height:none!important;overflow:visible!important;display:block!important;-webkit-line-clamp:unset!important;white-space:normal!important}html body .dc-form .dc-panel.open:not(#x):not(#y):not(#z):not(#w):not(#v){padding-bottom:20px!important}}
+@media(max-width:1180px){html body .dc-form .dc-panel .dc-seg-title em:not(#x):not(#y):not(#z):not(#w):not(#v){white-space:normal!important}}

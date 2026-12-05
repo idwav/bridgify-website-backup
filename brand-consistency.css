@@ -40,3 +40,39 @@ html body :is(.blog-link,.nr-link):is(:hover,:focus-visible)>span[aria-hidden="t
 /* Press cards: "Read article" runs the full width of the card, its arrow on the right edge. */
 html body .nr-card .nr-link{display:flex!important;align-items:center;justify-content:space-between;gap:12px;width:100%}
 @media(prefers-reduced-motion:reduce){html body :is(.blog-link,.nr-link)>span[aria-hidden="true"]{transition:none}}
+
+/* (5 Dec 2026, owner) One heading accent on tablet and desktop: the moving brand gradient, dark-section and
+   light-section colours (the same values as brand-material.css and homepage-v2.css). Marked by brand-consistency.js. */
+@media (min-width:600px){
+  html body :is(h1,h2) .brand-ink:not(#bi1):not(#bi2):not(#bi3){font-style:normal!important;color:#f48b73!important;
+    background-image:linear-gradient(110deg,#f46649 0%,#ff967b 23%,#ffe2c6 43%,#f88b72 60%,#f46649 78%,#ffb49a 100%)!important;background-size:240% 100%!important;
+    -webkit-background-clip:text!important;background-clip:text!important;-webkit-text-fill-color:transparent!important;animation:brand-ink-flow 5s ease-in-out infinite alternate!important}
+  html body :is(h1,h2) .brand-ink.brand-ink-light:not(#bi1):not(#bi2):not(#bi3){color:#d9482c!important;background-image:linear-gradient(110deg,#cf3f25 0%,#e5573a 30%,#e8603f 50%,#d9482c 72%,#cf3f25 100%)!important}
+}
+@keyframes brand-ink-flow{from{background-position:0% 50%}to{background-position:100% 50%}}
+@media (prefers-reduced-motion:reduce){ html body :is(h1,h2) .brand-ink{animation:none!important} }
+
+/* (5 Dec 2026, owner) The light "who it's for / find what you need" row sections (Marketplace audiences, Developers
+   documentation, homepage audiences): the heading accent is the brand orange gradient and the icons are the brand
+   orange #F46649, not the darker red-brown used for small text on cream. */
+html body :is(#marketplace-audiences,body[data-copy-page="developers"] #section-2,section#audiences) :is(h1,h2) :is(span,em):not(#o1):not(#o2):not(#o3):not(#o4):not(#o5):not(#o6){color:#f46649!important;background-image:linear-gradient(110deg,#f46649 0%,#ff8a5c 28%,#ffa878 48%,#f46649 72%,#e8553a 100%)!important;background-size:240% 100%!important;-webkit-background-clip:text!important;background-clip:text!important;-webkit-text-fill-color:transparent!important}
+html body :is(#marketplace-audiences,body[data-copy-page="developers"] #section-2,section#audiences) :is(.ma-industry-icon,.dev-icon,.dev-doc-icon,.audience-icon):not(#o1):not(#o2):not(#o3):not(#o4):not(#o5):not(#o6){color:#f46649!important}
+html body :is(#marketplace-audiences,body[data-copy-page="developers"] #section-2,section#audiences) :is(.ma-industry-icon,.dev-icon):not(#o1):not(#o2):not(#o3):not(#o4):not(#o5):not(#o6){border-color:rgba(244,102,73,.55)!important}
+
+/* (5 Dec 2026, owner) every light (cream) section on every screen: the coloured words of a heading are the brand
+   orange moving gradient, not the darker red. Marked by brand-consistency.js (.brand-ink-light). */
+html body :is(h1,h2) .brand-ink-light:not(#o1):not(#o2):not(#o3):not(#o4):not(#o5):not(#o6){font-style:normal!important;color:#f46649!important;background-image:linear-gradient(110deg,#f46649 0%,#ff8a5c 28%,#ffa878 48%,#f46649 72%,#e8553a 100%)!important;background-size:240% 100%!important;-webkit-background-clip:text!important;background-clip:text!important;-webkit-text-fill-color:transparent!important;animation:brand-ink-flow 5s ease-in-out infinite alternate!important}
+@media (prefers-reduced-motion:reduce){html body :is(h1,h2) .brand-ink-light:not(#o1):not(#o2):not(#o3):not(#o4):not(#o5):not(#o6){animation:none!important}}
+
+/* soft-cards-6dec (6 Dec 2026, owner): cards on dark sections that the frame rule above outlined in full coral. The
+   owner's stroke for a card is one soft cream hairline (as on the launch days and the softer display boxes); coral
+   stays for buttons, pills, icons and chosen states. Found by scanning every page at 390, 834, 1194 and 1440. */
+html body[data-copy-page="airlines"] #section-3 .touch-flight:not(#s1):not(#s2):not(#s3):not(#s4):not(#s5):not(#s6):not(#s7):not(#s8){border-color:rgba(246,200,181,.22)!important}
+html body[data-copy-page="api"] #network .nz-clean:not(#s1):not(#s2):not(#s3):not(#s4):not(#s5):not(#s6):not(#s7):not(#s8){border-color:rgba(246,200,181,.22)!important}
+html body[data-copy-page="api"] #integration .ap-tabs:not(#s1):not(#s2):not(#s3):not(#s4):not(#s5):not(#s6):not(#s7):not(#s8){border-color:rgba(246,200,181,.22)!important}
+html body .dc-panel .dcn.dcn-z:not(#s1):not(#s2):not(#s3):not(#s4):not(#s5):not(#s6):not(#s7):not(#s8){border-color:rgba(246,200,181,.22)!important}
+html body .login-shell .login-card:not(#s1):not(#s2):not(#s3):not(#s4):not(#s5):not(#s6):not(#s7):not(#s8){border-color:rgba(246,200,181,.127)!important}
+html body[data-copy-page="personalization"] #section-3 li.match-row:not(#s1):not(#s2):not(#s3):not(#s4):not(#s5):not(#s6):not(#s7):not(#s8){border-color:rgba(246,200,181,.22)!important}
+html body[data-copy-page="super-apps"] #section-3 .up-map:not(#s1):not(#s2):not(#s3):not(#s4):not(#s5):not(#s6):not(#s7):not(#s8){border-color:rgba(246,200,181,.127)!important}
+html body[data-copy-page="marketplace"] #marketplace-activation .act-stage:not(#s1):not(#s2):not(#s3):not(#s4):not(#s5):not(#s6):not(#s7):not(#s8){border-color:rgba(246,200,181,.127)!important;box-shadow:rgba(255,241,218,.127) 0 1px 1px 0 inset,rgba(255,153,123,.101) 0 -1px 1px 0 inset,rgba(255,176,155,.073) 0 0 2px 0,rgba(244,102,73,.15) 0 0 40px 0,rgba(0,0,0,.4) 0 20px 50px 0!important}
+html body[data-copy-page="marketplace"] #marketplace-activation .act-stg:last-child:not(#s1):not(#s2):not(#s3):not(#s4):not(#s5):not(#s6):not(#s7):not(#s8){border-color:rgba(246,200,181,.6)!important;box-shadow:0 0 24px #f4664933}

@@ -14,10 +14,10 @@
   if (!A.MQ.mobile.matches) A.fit($('#network .nz-wrap'), 400, {child: '.nz-stage'});
 
   /* 3 · What's inside: intro folds to three lines. */
-  fold($('#whats-inside .ex-head > p'), 3);
+  /* (5 Dec 2026, owner) not folded: on phones the section is held and the intro slides out under the title */
 
   /* Round 2 · hero lead and the product intro fold too, so each fits one screen. */
-  if (A.MQ.mobile.matches) { fold($('#top .hero-copy > p'), 3); fold($('#customer-experience .cj-copy > p'), 3); }
+  if (A.MQ.mobile.matches) { fold($('#top .hero-copy > p'), 3); }
 
   /* 5 · Who does what: "You build" and "Bridgify manages" become a two-way switch. */
   const am = $('#integration');
@@ -90,4 +90,42 @@
   if (window.ResizeObserver) new ResizeObserver(() => requestAnimationFrame(rest)).observe(copy);
   if (window.ResizeObserver) new ResizeObserver(() => requestAnimationFrame(rest)).observe(card);
   addEventListener('scroll', () => { if (scrollY < 2) requestAnimationFrame(rest); }, {passive: true});
+})();
+
+/* (5 Dec 2026, owner) phones: What's inside is not held by the scroll. It is one screen tall and the explorer goes
+   through its categories on its own, as on desktop. */
+
+/* (5 Dec 2026, owner) phones: Keep the customer experience is held like the other sections. Tag and title stay, the
+   intro slides out under the title; the four steps are 01-04 pills above the phone with the current step's name
+   under them, and the page's scroll plays the booking (api-your-product.js takes the progress). */
+(() => {
+  const A = window.BridgifyAdaptive; if (!A || !A.MQ.mobile.matches || !A.pin) return;
+  const sec = document.querySelector('#customer-experience'), side = sec && sec.querySelector('.cj-side'), stage = sec && sec.querySelector('.cj-stage'), h2 = sec && sec.querySelector('#cx-title');
+  if (!side || !stage || !h2 || !window.BridgifyCJ) return;
+  A.pin([side, stage], {steps: 4, per: .7, className: 'ad-cj-pin', title: h2, onProgress: p => { /* the four steps get equal shares of the scroll (their times in the story are 0, 3.6, 6.2, 8.6 of 13) */
+    const T = [0, 3.6, 6.2, 8.6, 13], q = Math.min(3.999, Math.max(0, p * 4)), k = Math.floor(q); window.BridgifyCJ.drive((T[k] + (T[k + 1] - T[k]) * (q - k)) / 13); }});
+})();
+
+/* (5 Dec 2026, owner) phones: Who does what moves on its own, as on the iPad: it shows Bridgify manages after 3.5
+   seconds and then changes every 6, while the section is on screen, until the switch is touched. */
+(() => {
+  const A = window.BridgifyAdaptive; if (!A || !A.MQ.mobile.matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const sec = document.querySelector('#integration'); if (!sec) return;
+  let touched = false, visible = false, auto = false, cur = 0;
+  const btns = () => [...sec.querySelectorAll('.ad-seg button, .ad-seg [role=tab]')];
+  sec.addEventListener('click', e => { if (!auto && e.target.closest('.ad-seg')) touched = true; });
+  const next = d => setTimeout(() => { const b = btns(); if (touched || b.length < 2) return;
+    if (visible) { cur = (cur + 1) % b.length; auto = true; b[cur].click(); auto = false; next(6000); } else next(d); }, d);
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; }, {threshold: .3}).observe(sec);
+  next(3500);
+})();
+
+/* (5 Dec 2026, owner) phones: the open step pills slide sideways so the current step is in view */
+(() => {
+  const A = window.BridgifyAdaptive; if (!A || !A.MQ.mobile.matches) return;
+  const row = document.querySelector('#customer-experience .cj-steps'); if (!row) return;
+  let last = null;
+  const go = () => { const c = row.querySelector('li.is-now'); if (!c || c === last) return; last = c;
+    row.scrollTo({left: c.offsetLeft - row.offsetLeft - (row.clientWidth - c.offsetWidth) / 2, behavior: 'smooth'}); };
+  new MutationObserver(go).observe(row, {subtree: true, attributes: true, attributeFilter: ['class']}); go();
 })();

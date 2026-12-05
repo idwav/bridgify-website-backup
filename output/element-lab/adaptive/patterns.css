@@ -366,3 +366,20 @@
 @media (max-width:599px){
   html body .bf-footer #bf-footer-title span:not(#ad-z){color:#F46649!important}
 }
+
+/* (5 Dec 2026, owner) phones: "Read more" has no hover or pressed effect, and on light sections it is the brand orange */
+@media (max-width:599px){
+  html body .ad-more:is(:hover,:active,:focus,:focus-visible):not(#ad-x):not(#ad-y){background:none!important;box-shadow:none!important;border:0!important;transform:none!important;translate:none!important;scale:1!important;filter:none!important;opacity:1!important;text-decoration:none!important;outline:0!important}
+  html body .ad-more:not(#ad-x):not(#ad-y){-webkit-tap-highlight-color:transparent;transition:none!important}
+  html body .ad-more.ad-more-light:not(#ad-x):not(#ad-y),html body .ad-more.ad-more-light:is(:hover,:active,:focus):not(#ad-x):not(#ad-y){color:#F46649!important}
+  html body .ad-more:not(.ad-more-light):is(:hover,:active,:focus):not(#ad-x):not(#ad-y){color:#FFB194!important}
+}
+
+/* pills-5dec (5 Dec 2026, owner) phones: the step rows on Home (Why Bridgify), Airlines and Hotels use our pills like
+   every other step row: fully rounded, the current one in the brand gradient with dark text. */
+@media (max-width:599px){
+  html body :is(#why-bridgify .wy-tabs,#section-3 .al-touchpoints,#section-3 .hs-steps) :is(button,[role=tab]):not(#g1):not(#g2):not(#g3):not(#g4):not(#g5){height:40px!important;min-height:40px!important;border-radius:999px!important;border:1px solid #f6c8b555!important;background:#160e0b!important;box-shadow:none!important;color:#EEE9DE!important;padding:0 16px!important;transition:background .4s,color .4s,border-color .4s!important}
+  html body :is(#why-bridgify .wy-tabs,#section-3 .al-touchpoints,#section-3 .hs-steps) :is(button,[role=tab])[aria-selected="true"]:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5){background:linear-gradient(105deg,#ff9862,#f46649)!important;border-color:#ffb69b!important;color:#180F10!important}
+  html body :is(#why-bridgify .wy-tabs,#section-3 .al-touchpoints,#section-3 .hs-steps) :is(button,[role=tab])[aria-selected="true"] *:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5){color:#180F10!important;opacity:1!important}
+  html body :is(#why-bridgify .wy-tabs,#section-3 .al-touchpoints,#section-3 .hs-steps) :is(button,[role=tab])::before,html body :is(#why-bridgify .wy-tabs,#section-3 .al-touchpoints,#section-3 .hs-steps) :is(button,[role=tab])::after{display:none!important}
+}

@@ -271,8 +271,15 @@
          taken then would bake that offset into the held gap (tag and title drifting apart) */
       const lt = e => { let y = 0; for (; e; e = e.offsetParent) y += e.offsetTop; return y; };
       const elY = lt(T.el), tH = T.t.offsetHeight, off = lt(T.t) - elY, tagOff = T.tag ? elY - lt(T.tag) : 0;
-      const gap = o.titleGap == null ? 16 : o.titleGap, room = VH() - st.offsetHeight - 24, base = head() + 8;
+      const room = VH() - st.offsetHeight - 24, base = head() + 8;
       T.Dn = lt(w) - elY;
+      /* (6 Dec 2026, owner) when nothing sits between the title and the held block (no intro, no buttons), the space
+         between them is the same before the hold and during it: the held gap is the page's own gap, so the block
+         does not close in on the title as the hold begins. With text in between, or a page's own titleGap, as before. */
+      const shown = e => { const c = getComputedStyle(e); return c.display !== 'none' && e.offsetHeight > 1; };
+      const direct = o.titleGap == null && !T.after.concat(T.mid).some(shown), nat = Math.round(T.Dn - off - tH + (parseFloat(getComputedStyle(st).paddingTop) || 0));
+      let gap = o.titleGap == null ? 16 : o.titleGap;
+      if (direct && nat >= 8 && nat <= 48 && base + tagOff + off + tH + nat <= room) gap = nat;
       let B = tagOff + off + tH; T.keepPre = true; T.keepTag = !!T.tag;
       if (base + B + gap > room) { B = off + tH; T.keepTag = false; }
       if (base + B + gap > room) { B = tH; T.keepPre = false; }

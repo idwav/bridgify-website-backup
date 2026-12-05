@@ -148,6 +148,21 @@
   html body #home-cta .hc2-card small:not(#x) { font-size: 15px !important; margin-top: 6px !important; }
 }
 
+/* aud-like-docs (5 Dec 2026, owner): Who it's for follows the other row sections (Developers "Find what you need",
+   Marketplace "For brands that want a store"): each icon sits in the outlined box at the same size (they were bare
+   and very large). A link that needs two lines breaks evenly, so its arrow is never alone on a line. On touch
+   screens a cell does not turn into its dark photo. */
+@media (min-width: 600px) {
+  html body #audiences .audience-icon:not(#x):not(#y):not(#z) { width: 56px !important; height: 56px !important; padding: 11px !important; box-sizing: border-box !important; border: 1px solid rgba(244, 102, 73, .55) !important; border-radius: 13px !important; display: grid !important; place-items: center !important; margin: 0 0 22px !important; }
+  html body #audiences .audience-icon svg:not(#x):not(#y):not(#z) { width: 100% !important; height: 100% !important; }
+  html body #audiences .audience-card a:not(#x):not(#y):not(#z) { text-wrap: balance !important; text-align: right !important; display: block !important; }
+}
+@media (min-width: 600px) and (hover: none) {
+  html body #audiences .audience-card .audience-photo:not(#x):not(#y):not(#z) { opacity: 0 !important; }
+  html body #audiences .audience-card:not(#x):not(#y):not(#z)::before, html body #audiences .audience-card:not(#x):not(#y):not(#z)::after { opacity: 0 !important; }
+  html body #audiences .audience-card :is(h3, p):not(#x):not(#y):not(#z) { color: inherit !important; }
+}
+
 /* ---- tablet-hero.css ---- */
 /* Lab only · tablet portrait composition, homepage hero (user request 17 Nov 2026).
    Today on a tablet held upright the hero is a stretched phone: copy and visual are capped at 640 / 660px, the
@@ -379,11 +394,11 @@
 
 /* ---- spacing and split headings, baked from rhythm-wide.js and split-align.js ---- */
 @media (min-width: 600px) and (max-width: 1023px) {
-  html body #home > div:nth-child(1) > div:nth-child(1) { row-gap: 0px !important; }
-  html body #home > div:nth-child(1) > div:nth-child(1) > div:nth-child(1) { margin-bottom: 0px !important; }
+  html body #home > div:nth-child(3) > div:nth-child(1) { row-gap: 0px !important; }
+  html body #home > div:nth-child(3) > div:nth-child(1) > div:nth-child(1) { margin-bottom: 0px !important; }
   html body #hero-title { margin-top: 16px !important; margin-bottom: 0px !important; }
-  html body #home > div:nth-child(1) > div:nth-child(1) > p:nth-child(3) { margin-top: 24px !important; margin-bottom: 0px !important; }
-  html body #home > div:nth-child(1) > div:nth-child(1) > div:nth-child(4) { margin-top: 40px !important; padding-top: 0px !important; border-top-width: 0px !important; }
+  html body #home > div:nth-child(3) > div:nth-child(1) > p:nth-child(3) { margin-top: 24px !important; margin-bottom: 0px !important; }
+  html body #home > div:nth-child(3) > div:nth-child(1) > div:nth-child(4) { margin-top: 40px !important; padding-top: 0px !important; border-top-width: 0px !important; }
   html body #start { margin-top: 0px !important; }
   html body #sources { padding-top: 80px !important; padding-bottom: 80px !important; }
   html body #sources > div:nth-child(1) { margin-top: 0px !important; margin-bottom: 0px !important; padding-top: 0px !important; padding-bottom: 0px !important; }
@@ -476,11 +491,11 @@
   html body #home-cta > div:nth-child(1) > div:nth-child(2) { margin-top: 48px !important; margin-bottom: 0px !important; }
 }
 @media (min-width: 1024px) {
-  html body #home > div:nth-child(1) > div:nth-child(1) { row-gap: 0px !important; }
-  html body #home > div:nth-child(1) > div:nth-child(1) > div:nth-child(1) { margin-bottom: 0px !important; }
+  html body #home > div:nth-child(3) > div:nth-child(1) { row-gap: 0px !important; }
+  html body #home > div:nth-child(3) > div:nth-child(1) > div:nth-child(1) { margin-bottom: 0px !important; }
   html body #hero-title { margin-top: 24px !important; margin-bottom: 0px !important; }
-  html body #home > div:nth-child(1) > div:nth-child(1) > p:nth-child(3) { margin-top: 32px !important; margin-bottom: 0px !important; }
-  html body #home > div:nth-child(1) > div:nth-child(1) > div:nth-child(4) { margin-top: 48px !important; padding-top: 0px !important; border-top-width: 0px !important; }
+  html body #home > div:nth-child(3) > div:nth-child(1) > p:nth-child(3) { margin-top: 32px !important; margin-bottom: 0px !important; }
+  html body #home > div:nth-child(3) > div:nth-child(1) > div:nth-child(4) { margin-top: 48px !important; padding-top: 0px !important; border-top-width: 0px !important; }
   html body #start { margin-top: 0px !important; }
   html body #sources { padding-top: 96px !important; padding-bottom: 96px !important; }
   html body #sources > div:nth-child(1) { margin-top: 0px !important; margin-bottom: 0px !important; padding-top: 0px !important; padding-bottom: 0px !important; }
