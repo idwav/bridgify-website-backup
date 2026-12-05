@@ -17,8 +17,8 @@
     const hh = () => parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--ad-header-h')) || 52;
     if (j) A.pin([hd, j, j.nextElementSibling && j.nextElementSibling.classList.contains('ad-dots') ? j.nextElementSibling : null],
       {steps: j.children.length, per: .45, className: 'ad-aj-pin',
-       top: () => { const st = j.closest('.ad-pin-stage'); return Math.round(Math.min(hh() + 56, innerHeight - (st ? st.offsetHeight : 0) - 8)); },   /* (6 Dec 2026) no floor at the header: with Read more open the block slides up under it, so its bottom is never cut */
-       onProgress: p => { j.scrollLeft = p * (j.scrollWidth - j.clientWidth); }});
+       top: () => { const st = j.closest('.ad-pin-stage'); return Math.round(Math.min(hh() + 56, Math.max(hh() + 8, innerHeight - (st ? st.offsetHeight : 0) - 8))); },
+       onProgress: p => { if (j.closest('.ad-pin-free')) return; j.scrollLeft = p * (j.scrollWidth - j.clientWidth); }});
     A.fold($('#section-2 .ar-heading > p'), 4);
     A.scroller($('#section-2 .ar-layout'), {card: '90%'});
     /* Owner, 4 Dec 2026: "Earn beyond the flight" looked odd on phones (taller than the screen, two panels of different
@@ -27,8 +27,19 @@
     const ar = $('#section-2 .ar-layout'), arh = $('#section-2 .ar-heading');
     if (ar && arh) A.pin([arh, ar, ar.nextElementSibling && ar.nextElementSibling.classList.contains('ad-dots') ? ar.nextElementSibling : null].filter(Boolean),
       {steps: ar.children.length, per: .9, className: 'ad-ar-pin',
-       top: () => { const st = ar.closest('.ad-pin-stage'); return Math.round(Math.min(hh() + 12, innerHeight - (st ? st.offsetHeight : 0) - 8)); },
-       onProgress: p => { const q = Math.min(1, Math.max(0, (p - .2) / .6)); ar.scrollLeft = q * q * (3 - 2 * q) * (ar.scrollWidth - ar.clientWidth); }});   // held on the trip, moves, held on the bookings
+       top: () => { const st = ar.closest('.ad-pin-stage'); return Math.round(Math.min(hh() + 12, Math.max(hh() + 8, innerHeight - (st ? st.offsetHeight : 0) - 8))); },
+       onProgress: p => { if (ar.closest('.ad-pin-free')) return; const q = Math.min(1, Math.max(0, (p - .2) / .6)); ar.scrollLeft = q * q * (3 - 2 * q) * (ar.scrollWidth - ar.clientWidth); }});   // held on the trip, moves, held on the bookings
+    /* (6 Dec 2026, owner) Read more inside these two held blocks opens like everywhere else: the text stays where it
+       is and everything under it moves down. While it is open the block is let go of the hold (the page is moved by
+       exactly what was scrolled inside it, so nothing jumps) and scrolls like ordinary content; closing it puts the
+       block back in the hold at the same point. */
+    ['#section-1 .ad-aj-pin', '#section-2 .ad-ar-pin'].forEach(q => { const w = $(q), st = w && w.querySelector('.ad-pin-stage'), more = st && st.querySelector('.ad-more'); if (!more) return;
+      let y0 = 0, p0 = 0; const at = y => scrollTo({top: Math.round(y), behavior: 'instant'});
+      more.parentElement.addEventListener('click', e => { if (!e.target.closest('.ad-more')) return; y0 = st.getBoundingClientRect().top;
+        if (!w.classList.contains('ad-pin-free')) { const run = Math.max(1, w.offsetHeight - st.offsetHeight); p0 = Math.min(1, Math.max(0, (y0 - w.getBoundingClientRect().top) / run)); } }, true);
+      more.addEventListener('click', () => { const open = more.getAttribute('aria-expanded') === 'true';
+        if (open) { w.classList.add('ad-pin-free'); at(scrollY + st.getBoundingClientRect().top - y0); }
+        else { w.classList.remove('ad-pin-free'); void w.offsetHeight; requestAnimationFrame(() => requestAnimationFrame(() => { const run = Math.max(1, w.offsetHeight - st.offsetHeight); at(w.getBoundingClientRect().top + scrollY - (parseFloat(st.style.top) || 0) + run * p0); })); } }); });
     A.fold($('#section-3 .al-loyalty > p'), 2);
     /* Round 6: Passenger journey as on desktop: the phone leads and stays on screen; the four touchpoints run above it
        and the page's scroll moves from one to the next, the phone showing each in turn. */

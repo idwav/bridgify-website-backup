@@ -106,3 +106,9 @@
   html body #section-2 .ar-bookings .ar-name h3:not(#ad-x):not(#ad-y){font-size:16px!important;line-height:1.25!important}
   html body #section-2 .ar-bookings .ar-summary:not(#ad-x):not(#ad-y):not(#ad-z){background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;padding:12px 0 0!important;margin-top:auto!important}
 }
+
+/* (6 Dec 2026, owner) Read more open inside the two held blocks: the block is let go of the hold (airlines.js) */
+@media (max-width:599px){
+  html body .ad-pin.ad-pin-free:not(#ad-x):not(#ad-y){height:auto!important}
+  html body .ad-pin.ad-pin-free>.ad-pin-stage:not(#ad-x):not(#ad-y){position:static!important}
+}
