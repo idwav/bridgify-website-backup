@@ -45,7 +45,10 @@
     const hh = () => parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--ad-header-h')) || 52;
     const size = () => { const head = (h2 ? h2.offsetHeight : 0) + (tag ? tag.offsetHeight + 16 : 0);
       const room = innerHeight - hh() - 8 - head - 16 - 24 - (48 + 16 + 132 + 32);
-      sec3.style.setProperty('--up-z', Math.max(.6, Math.min(1, room / 540)).toFixed(3)); };
+      /* (6 Dec 2026, owner) the scenes are no longer scaled down: they are laid out at phone size (super-apps.css,
+         up-real-6dec). The phone is as tall as its scene (BASE), and takes what the screen leaves on top of that. */
+      const BASE = 330, h = Math.round(Math.max(BASE, Math.min(room, BASE + 90)));
+      sec3.style.setProperty('--up-z', '1'); sec3.style.setProperty('--up-h', h + 'px'); sec3.style.setProperty('--up-x', (h - BASE) + 'px'); };
     size(); addEventListener('resize', size);
     A.pin([steps, ...copies, phone], {steps: tabs.length, per: .5, className: 'ad-up-pin', title: h2, onStep: i => { tabs[i].click();
       /* a step with fewer words (Mobility) leaves a hole above the phone: the phone moves up to the usual 32px under
