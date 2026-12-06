@@ -195,6 +195,10 @@
     const toggle = e => {
       if (!(opts.when || MQ.mobile).matches) return;
       if (e && e.target.closest('a') && el.classList.contains('ad-open')) return;
+      /* (6 Dec 2026, owner) Read more opens downwards: the first lines stay where they are and what follows moves
+         down. The browser's scroll anchoring otherwise holds the content below still and pushes the text up. */
+      const de = document.documentElement; de.style.setProperty('overflow-anchor', 'none'); clearTimeout(de._adAnchor);
+      de._adAnchor = setTimeout(() => de.style.removeProperty('overflow-anchor'), 700);
       const on = el.classList.toggle('ad-open'); (opts.trigger || el).setAttribute('aria-expanded', String(on));
     };
     t.addEventListener('click', toggle);
