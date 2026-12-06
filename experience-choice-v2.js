@@ -4,21 +4,21 @@
   const root = document.querySelector('.xc');
   if (!root) return;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const lines = [...root.querySelectorAll('.xc-code pre>span')];
+  const lines = [...root.querySelectorAll('.xc-code pre>span, .pr-code pre>span')];
   const app = root.querySelector('.xc-app');
   const link = root.querySelector('.xc-link');
-  const store = root.querySelector('.xc-store');
-  const swatches = [...root.querySelectorAll('.xc-swatches i')];
+  const store = root.querySelector('.xc-store, .pr-store');
+  const swatches = [...root.querySelectorAll('.xc-swatches i, .pr-swatches i')];
   let timers = [], cycle = 0, played = false;
 
-  const showAll = () => { lines.forEach((l) => l.classList.add('is-on')); app.classList.add('is-on'); };
+  const showAll = () => { lines.forEach((l) => l.classList.add('is-on')); app && app.classList.add('is-on'); };
   function play() {
     if (played) return;
     played = true;
     lines.forEach((l, i) => timers.push(setTimeout(() => l.classList.add('is-on'), 250 + i * 260)));
     const done = 250 + lines.length * 260;
-    timers.push(setTimeout(() => link.classList.add('is-run'), done));
-    timers.push(setTimeout(() => app.classList.add('is-on'), done + 700));
+    if (link) timers.push(setTimeout(() => link.classList.add('is-run'), done));
+    if (app) timers.push(setTimeout(() => app.classList.add('is-on'), done + 700));
   }
   let s = 0;
   const setBrand = (i) => {
