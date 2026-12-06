@@ -10,11 +10,58 @@
   if (!track || !take) return;
   const hero = $("home");
   const fx = [...ui.querySelectorAll(".hw-fx")];
+  // the phone screen: the Marketplace page's own hero demo, loaded once the film is under way (or at once with reduce motion)
+  const embed = document.getElementById("hw-embed");
+  // Brand chip beside the phone (owner, 6 Dec 2026, a first look): once the store has searched and shows its results,
+  // four colours appear beside the phone; each one rebrands the store in the phone (the Marketplace demo's own themes).
+  const BRANDS = [["#f46649", "Your brand"], ["#3974db", "Horizon"], ["#24816d", "Roam"], ["#8558bc", "Afterhours"]];
+  const chip = document.createElement("div"); chip.className = "hw-brandchip"; chip.setAttribute("role", "group"); chip.setAttribute("aria-label", "Try a brand");
+  chip.innerHTML = `<span class="hw-bc-label">Try a brand <b>Your brand</b></span><span class="hw-bc-dots">${BRANDS.map(([c, n], i) => `<button type="button" style="--c:${c}" aria-label="${n}" aria-pressed="${i === 0}"></button>`).join("")}</span>`;
+  hero.appendChild(chip);
+  const chipName = chip.querySelector("b"), chipDots = [...chip.querySelectorAll("button")];
+  const mk = () => { try { return embed && embed.contentWindow && embed.contentWindow.__mk; } catch (e) { return null; } };
+  let brandAt = 0, autoTimer = 0, autoHeld = 0;
+  const pick = i => {
+    brandAt = i; const m = mk(); if (m) m.theme(i);
+    chipDots.forEach((x, j) => x.setAttribute("aria-pressed", String(j === i))); chipName.textContent = BRANDS[i][1];
+  };
+  // the colours press themselves (owner, 6 Dec 2026): every few seconds the next one is pressed, visibly, and the
+  // store in the phone changes brand; a visitor's own click pauses this for a while
+  const AUTO_MS = 3200, HOLD_MS_AFTER_CLICK = 9000;
+  const autoStep = () => {
+    clearTimeout(autoTimer);
+    if (!chip.classList.contains("on")) return;
+    if (performance.now() < autoHeld) { autoTimer = setTimeout(autoStep, autoHeld - performance.now() + 50); return; }
+    const next = (brandAt + 1) % BRANDS.length, dot = chipDots[next];
+    dot.classList.add("is-pressing"); setTimeout(() => dot.classList.remove("is-pressing"), 420);
+    setTimeout(() => pick(next), 180);
+    autoTimer = setTimeout(autoStep, AUTO_MS);
+  };
+  const startAuto = () => { clearTimeout(autoTimer); if (!still) autoTimer = setTimeout(autoStep, 1600); };
+  chipDots.forEach((d, i) => d.addEventListener("click", e => {
+    pick(i); chip.classList.add("hw-bc-used");
+    if (e.isTrusted) { autoHeld = performance.now() + HOLD_MS_AFTER_CLICK; startAuto(); }
+  }));
+  let chipTimer = 0;
+  const showChip = on => {
+    clearTimeout(chipTimer);
+    if (on) chipTimer = setTimeout(() => { chip.classList.add("on"); startAuto(); }, 5600);   // after the search has landed on the results
+    else { chip.classList.remove("on"); clearTimeout(autoTimer); if (brandAt) pick(0); }
+  };
+  const placeChip = () => {
+    if (!chip.classList.contains("on") && !chip.classList.contains("pending")) return;
+    const a = app.getBoundingClientRect(), h = hero.getBoundingClientRect();
+    chip.style.left = Math.round(a.left - h.left - chip.offsetWidth - 28) + "px";
+    chip.style.top = Math.round(a.top - h.top + a.height * .5 - chip.offsetHeight * .5) + "px";
+  };
+  const loadEmbed = () => { if (embed && !embed.src && embed.dataset.src) { embed.addEventListener("load", () => { embed.classList.add("is-ready"); if (app.classList.contains("on")) { const m = mk(); if (m) m.replay(); } }, { once: true }); embed.src = embed.dataset.src; } };
   fx.forEach((el, i) => el.style.transitionDelay = `${.32 + i * .07}s`);
 
   const DUR = 23.0;                                        // take length (s)
-  // the lit screen tracked frame by frame in the take as the camera approaches: [time, x, y, w, h], fractions of the video
-  const PATH = [[19.25,.7772,.3014,.0548,.2056],[19.5,.7721,.3049,.0599,.2248],[19.75,.7645,.3037,.0672,.252],[20,.7564,.2895,.0748,.2805],[20.125,.7517,.2814,.0791,.2968],[20.25,.7471,.2734,.0834,.3127],[20.375,.7422,.2645,.0879,.3299],[20.5,.7371,.2551,.0927,.3479],[20.625,.7316,.2454,.0978,.3667],[20.75,.7262,.2361,.1026,.3847],[20.875,.721,.2272,.1073,.4023],[21,.7156,.2178,.1121,.4203],[21.125,.7099,.2076,.1172,.4396],[21.25,.7048,.199,.1218,.4567],[21.375,.6998,.1912,.1261,.4731],[21.5,.695,.1834,.1304,.489],[21.625,.69,.1752,.1348,.5057],[21.75,.6855,.1675,.139,.5212],[21.875,.6811,.1594,.1429,.5359],[22,.6773,.1525,.1463,.5489],[22.125,.6737,.1459,.1497,.5614],[22.25,.6706,.1404,.1523,.5715],[22.375,.6681,.1354,.1546,.5798],[22.5,.6664,.1313,.1562,.5861],[22.625,.6656,.1310,.1565,.5868],[23,.6656,.1325,.1563,.5861]];
+  // the lit screen measured in every frame of the take (24 per second, 18.0 to the end) as the camera approaches:
+  // [time, x, y, w, h], fractions of the video. Measured from the film itself on 6 Dec 2026 (the screen's edge against
+  // its dark frame, lightly smoothed); it replaces the earlier hand track, which sat high early in the approach.
+  const PATH = [[17.9583,0.7965,0.366,0.0371,0.1301],[18,0.7963,0.3656,0.0373,0.1307],[18.0417,0.7961,0.3653,0.0375,0.1316],[18.0833,0.7981,0.3861,0.0346,0.1224],[18.125,0.8023,0.4289,0.0291,0.1028],[18.1667,0.8088,0.4938,0.0206,0.0724],[18.3333,0.8105,0.5157,0.0186,0.0637],[18.375,0.8076,0.4934,0.0223,0.0769],[18.4167,0.7996,0.4261,0.0323,0.1125],[18.4583,0.7939,0.3804,0.0391,0.137],[18.5,0.7907,0.3569,0.0429,0.1506],[18.5417,0.7901,0.356,0.0435,0.1526],[18.5833,0.7896,0.3551,0.044,0.1548],[18.625,0.789,0.354,0.0446,0.1571],[18.6667,0.7884,0.3528,0.0452,0.1596],[18.7083,0.7878,0.3515,0.0458,0.1619],[18.75,0.7872,0.3503,0.0464,0.1642],[18.7917,0.7866,0.3492,0.047,0.1665],[18.8333,0.7859,0.348,0.0477,0.1691],[18.875,0.7852,0.3469,0.0484,0.1715],[18.9167,0.7844,0.3455,0.0492,0.1742],[18.9583,0.7836,0.344,0.05,0.1773],[19,0.7828,0.3421,0.0508,0.181],[19.0417,0.782,0.3406,0.0516,0.1841],[19.0833,0.7812,0.3392,0.0523,0.1869],[19.125,0.7802,0.338,0.0531,0.1894],[19.1667,0.7792,0.3364,0.0539,0.1924],[19.2083,0.7782,0.3349,0.0547,0.1955],[19.25,0.7773,0.3332,0.0556,0.1991],[19.2917,0.7763,0.3315,0.0565,0.2028],[19.3333,0.7753,0.3296,0.0576,0.2069],[19.375,0.7743,0.3279,0.0585,0.2106],[19.4167,0.7734,0.3261,0.0595,0.2144],[19.4583,0.7724,0.3241,0.0604,0.2181],[19.5,0.7713,0.3218,0.0615,0.2224],[19.5417,0.7701,0.3198,0.0627,0.2264],[19.5833,0.7689,0.3177,0.0639,0.2306],[19.625,0.7677,0.3157,0.0651,0.2347],[19.6667,0.7664,0.3134,0.0664,0.2394],[19.7083,0.7651,0.3113,0.0676,0.2437],[19.75,0.7638,0.309,0.0687,0.2481],[19.7917,0.7624,0.3065,0.0699,0.2528],[19.8333,0.761,0.3039,0.0711,0.2579],[19.875,0.7597,0.3015,0.0723,0.2625],[19.9167,0.7585,0.2992,0.0735,0.2673],[19.9583,0.7572,0.2968,0.0748,0.2721],[20,0.7556,0.294,0.0764,0.2775],[20.0417,0.7541,0.2915,0.0779,0.2823],[20.0833,0.7525,0.289,0.0793,0.2873],[20.125,0.751,0.2866,0.0805,0.2924],[20.1667,0.7495,0.2838,0.0819,0.2983],[20.2083,0.748,0.2812,0.0832,0.3035],[20.25,0.7465,0.2785,0.0847,0.309],[20.2917,0.745,0.2758,0.0863,0.3144],[20.3333,0.7432,0.2727,0.0879,0.3205],[20.375,0.7416,0.2696,0.0894,0.3262],[20.4167,0.7399,0.2665,0.0908,0.3321],[20.4583,0.7383,0.2636,0.0922,0.3378],[20.5,0.7364,0.2606,0.0938,0.344],[20.5417,0.7345,0.258,0.0954,0.3495],[20.5833,0.7327,0.2552,0.097,0.3551],[20.625,0.731,0.2523,0.0987,0.3608],[20.6667,0.7292,0.2491,0.1004,0.367],[20.7083,0.7274,0.246,0.102,0.3728],[20.75,0.7257,0.2429,0.1035,0.3787],[20.7917,0.724,0.2398,0.105,0.3847],[20.8333,0.7221,0.2366,0.1067,0.3912],[20.875,0.7204,0.2335,0.1082,0.3972],[20.9167,0.7187,0.2304,0.1097,0.4032],[20.9583,0.7169,0.2273,0.1113,0.4093],[21,0.7151,0.2241,0.113,0.4156],[21.0417,0.7134,0.221,0.1147,0.4215],[21.0833,0.7116,0.2179,0.1162,0.4272],[21.125,0.7099,0.2148,0.1177,0.433],[21.1667,0.7081,0.2116,0.1194,0.4394],[21.2083,0.7063,0.2085,0.1209,0.4454],[21.25,0.7046,0.2054,0.1225,0.4512],[21.2917,0.7029,0.2023,0.124,0.4569],[21.3333,0.7011,0.1992,0.1254,0.4628],[21.375,0.6996,0.1965,0.1267,0.4682],[21.4167,0.6981,0.1937,0.128,0.4736],[21.4583,0.6964,0.1907,0.1294,0.4793],[21.5,0.6946,0.1875,0.1312,0.4856],[21.5417,0.6928,0.1846,0.133,0.4915],[21.5833,0.6911,0.1816,0.1345,0.4972],[21.625,0.6895,0.1787,0.136,0.5028],[21.6667,0.6878,0.1756,0.1374,0.5086],[21.7083,0.6863,0.173,0.1388,0.5139],[21.75,0.6849,0.1705,0.14,0.5188],[21.7917,0.6835,0.1681,0.1412,0.5238],[21.8333,0.6821,0.1653,0.1424,0.5289],[21.875,0.6807,0.1628,0.1436,0.5335],[21.9167,0.6794,0.1605,0.1448,0.5377],[21.9583,0.678,0.1582,0.1462,0.542],[22,0.6766,0.1557,0.1475,0.5465],[22.0417,0.6753,0.1534,0.1486,0.5506],[22.0833,0.6742,0.1512,0.1495,0.5545],[22.125,0.6732,0.1491,0.1503,0.5583],[22.1667,0.6721,0.1468,0.1513,0.5625],[22.2083,0.6712,0.1448,0.1523,0.5662],[22.25,0.6702,0.1429,0.1532,0.5696],[22.2917,0.6693,0.1414,0.1542,0.5725],[22.3333,0.6683,0.1398,0.155,0.5753],[22.375,0.6675,0.1386,0.1556,0.5776],[22.4167,0.6669,0.1373,0.156,0.5798],[22.4583,0.6664,0.1361,0.1563,0.5819],[22.5,0.6659,0.1349,0.1568,0.584],[22.5417,0.6655,0.134,0.1572,0.5853],[22.5833,0.6651,0.1335,0.1576,0.586],[22.625,0.6649,0.1333,0.1577,0.5861],[22.6667,0.6648,0.1333,0.1578,0.5861],[22.7083,0.6648,0.1333,0.1578,0.5861],[22.75,0.6648,0.1333,0.1578,0.5861],[22.7917,0.6648,0.1333,0.1578,0.5861],[22.8333,0.6648,0.1333,0.1578,0.5861],[22.875,0.6648,0.1333,0.1578,0.5861],[22.9167,0.6648,0.1333,0.1578,0.5861],[22.9583,0.6648,0.1333,0.1578,0.5861],[23.04,0.6648,0.1333,0.1578,0.5861]];
   const REVEAL_AT = 20.2, HIDE_AT = 19.9;                  // the store comes on while the camera is still approaching the phone
   const VW = 1280, VH = 720;
   const SEG = [[0, 6, 1.1], [6, 11, .9], [11, 17, 1.3], [17, 23, 1.1]];   // the camera move along the cable gets more scroll
@@ -210,7 +257,8 @@
     if (reflCss) { reflCss = ""; RF = null; refl.style.display = "none"; }
     if (reflTCss) { reflTCss = ""; RT = null; reflT.style.display = "none"; }
     if (sideCss) { sideCss = ""; SD = null; sideL.style.display = sideR.style.display = "none"; }
-    const r = film.getBoundingClientRect(), s = Math.max(r.width / VW, r.height / VH);
+    // the film's own size, not its on-screen box: the slow "breathing" scale would otherwise push the store off the phone screen
+    const r = { width: film.offsetWidth, height: film.offsetHeight }, s = Math.max(r.width / VW, r.height / VH);
     const over = r.width - VW * s;
     const dx = over * .3;                                  // desktop: keep the scene off the headline
     film.style.setProperty("--hw-pos", `${dx}px 50%`);
@@ -219,6 +267,11 @@
   }
   // pin the store to the screen at film time t
   let G = null;
+  // the film frame on screen: seeking a video lags the scroll by a frame or two, so the store follows the frame that is
+  // actually shown (requestVideoFrameCallback), which keeps it locked to the phone while the camera moves
+  let shownT = null;
+  if (!still && "requestVideoFrameCallback" in take) { const vf = (n, m) => { shownT = m.mediaTime; take.requestVideoFrameCallback(vf); }; take.requestVideoFrameCallback(vf); }
+  const storeT = () => (shownT !== null && Math.abs(shownT - cur) < 1.5 ? shownT : cur);
   function place(t) {
     if (!G) return;
     const [fx, fy, fw, fh] = screenAt(t), { s, dx, dy } = G;
@@ -239,6 +292,12 @@
   const filmEnd = () => track.offsetTop + filmSpan();
   const pinEnd = () => track.offsetTop + baseH + extra - innerHeight;   // the hero unpins after this
   const progress = () => clamp((scrollY - track.offsetTop) / filmSpan());
+  const HAND_S = .8;                                         // the loop finishes within about this long once scrolling starts
+  let loopState = still ? "film" : "play", handAt = 0, handRate = 1;
+  const handOver = () => { loopState = "film"; loop.pause(); loop.style.opacity = "0"; };
+  const BACK_BY = .25;                                       // how far back (film seconds) counts as scrolling back
+  let peak = 0, hiding = false, hdrMini = false;
+  const hdr = document.querySelector("header.site-header-common");
   var cur = still ? DUR : 0; let vel = 0, last = performance.now(), onAt = 0, ready = still;
   const held = () => !ready && scrollY >= filmEnd() - 2;
   let scrolledAt = 0, touching = false;
@@ -251,7 +310,29 @@
   function frame(now) {
     const dt = Math.min(.05, (now - last) / 1000); last = now;
     const p = progress(), want = timeAt(clamp(p / END)), have = loadedTo();
-    const target = have >= DUR ? want : Math.min(want, Math.max(0, have - .2));
+    // The storm loop and the film (owner, 6 Dec 2026): the loop is its own movement of the cards that starts and ends on
+    // the film's first frame, so cutting or fading to the film mid-loop shows another scene. On the first scroll the
+    // loop instead plays on, faster, to its last frame (the film's first), and only then hands over: the same cards
+    // carry straight on. The film waits at its start meanwhile and then glides to where the scroll is.
+    const topNow = p < .004;
+    if (loopState === "play" && !topNow && !still) {
+      const rem = (loop.duration || 5.04) - loop.currentTime;
+      if (loop.readyState < 2 || rem < .06) handOver();
+      else { loopState = "hand"; handAt = now; loop.loop = false; handRate = clamp(rem / HAND_S * 1.3, 1, 4); if (loop.paused) loop.play().catch(() => {}); }
+    }
+    if (loopState === "hand") {
+      // the cards pick up speed smoothly (no jump in their pace) over the first 0.35s
+      const k = clamp((now - handAt) / 350), r = 1 + (handRate - 1) * k * k * (3 - 2 * k);
+      if (Math.abs(r - loop.playbackRate) > .05) loop.playbackRate = r;
+    }
+    if (loopState === "hand" && (loop.ended || loop.currentTime >= (loop.duration || 5.04) - .04 || now - handAt > 2500)) handOver();
+    if (loopState === "film" && topNow && cur < .04 && !still) {
+      // back at the very top: the film is on its first frame, which is where the loop starts, so the loop takes over again
+      loopState = "play"; loop.loop = true; loop.playbackRate = 1; loop.currentTime = 0; loop.style.opacity = "1"; loop.play().catch(() => {});
+    }
+    if (cur > 8) loadEmbed();
+    const holdStart = loopState !== "film";
+    const target = holdStart ? 0 : (have >= DUR ? want : Math.min(want, Math.max(0, have - .2)));
     // waiting for the film: a thin coral line shows how much has arrived
     const waiting = want - target > .4;
     hero.classList.toggle("hw-wait", waiting);
@@ -263,10 +344,7 @@
     if ((target - cur > 0) === (out > target)) { out = target; vel = 0; }
     cur = out;
     if (take.readyState >= 2 && !take.seeking && Math.abs(take.currentTime - cur) > 1 / 48) take.currentTime = Math.min(cur, DUR - .04);
-    // the storm loop plays until the first scroll
-    const atTop = cur < .04 && p < .004;
-    loop.style.opacity = atTop ? 1 : 0;
-    if (atTop && loop.paused) loop.play().catch(() => {});
+    const atTop = loopState !== "film";
     film.style.transform = `scale(${1 + .006 * Math.sin(now / 1000 * .6)})`;
     if (hero.classList.contains("hw-t")) {
       if (p > .006) hero.classList.add("hw-read"); else if (p < .002) hero.classList.remove("hw-read");
@@ -283,12 +361,25 @@
       const dk = clamp((cur - 19) / 3.5), e = dk * dk * (3 - 2 * dk);
       if (Math.abs(e - lastDk) > .002) { lastDk = e; hero.style.setProperty("--hw-dk", e.toFixed(3)); }
     }
-    // the store comes on while the camera is still approaching, and rides the screen in
+    // the store comes on while the camera is still approaching and rides the screen in. Scrolling back (owner, 6 Dec
+    // 2026): it does not try to follow the phone in reverse; as soon as the visitor moves back it fades out and stays
+    // out, and it builds again when they come forward to the phone. A quick fade first, then the wipe closes unseen.
+    if (cur > peak) peak = cur;
     const was = app.classList.contains("on");
-    const on = was ? cur > HIDE_AT : cur > REVEAL_AT;
-    if (on && !was) onAt = now;
-    app.classList.toggle("on", on);
-    if (on || cur > HIDE_AT - .3) place(cur);
+    if (!was && !hiding) peak = cur;
+    if (!was && !hiding && cur > REVEAL_AT) { app.classList.add("on"); onAt = now; const m = mk(); if (m) m.replay(); chip.classList.add("pending"); showChip(true); }
+    if (was && !hiding && peak - cur > BACK_BY) {
+      hiding = true; app.classList.add("hw-out"); chip.classList.remove("pending"); showChip(false);
+      setTimeout(() => { app.classList.remove("on"); }, 320);
+      setTimeout(() => { app.classList.remove("hw-out"); hiding = false; }, 950);
+    }
+    const on = app.classList.contains("on") && !hiding;
+    if (on || hiding || cur > HIDE_AT - .3) { place(storeT()); if (!mobile()) placeChip(); }
+    // desktop and tablet: while the film plays, the header steps back to the logo alone; it opens again with the store
+    if (hdr) {
+      const mini = innerWidth >= 600 && p > .004 && cur < REVEAL_AT && scrollY < pinEnd();
+      if (mini !== hdrMini) { hdrMini = mini; hdr.classList.toggle("hw-nav-min", mini); }
+    }
     ready = on && now - onAt > HOLD_MS && cur > DUR - .15;
     // hold: keep a screen's height of pinned track ahead of the visitor until the store is up (a fast swipe moves less than that per frame)
     if (!ready && scrollY + innerHeight > pinEnd()) setExtra(Math.ceil(scrollY + innerHeight - (track.offsetTop + baseH - innerHeight)));
@@ -308,7 +399,7 @@
   setTimeout(layout, 600); setTimeout(layout, 1600);   // the site's phone layer settles after load
   if (document.fonts) document.fonts.ready.then(layout);
   layout();
-  if (still) app.classList.add("on");   // the store is already on the phone; nothing runs per frame
+  if (still) { app.classList.add("on"); loadEmbed(); }   // the store is already on the phone; nothing runs per frame
   else requestAnimationFrame(frame);
-  window.__HW = () => ({ p: progress(), extra, cur, ready: take.readyState, loaded: +loadedTo().toFixed(2), on: app.classList.contains("on") });
+  window.__HW = () => ({ p: progress(), extra, cur, shown: shownT, g: G && { ...G }, ready: take.readyState, loaded: +loadedTo().toFixed(2), on: app.classList.contains("on") });
 })();

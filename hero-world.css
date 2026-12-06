@@ -5,6 +5,8 @@
 /* reduce motion (hero-world.js adds .hw-still): one screen, the last frame with the store on, nothing to scroll through */
 .hw-track.hw-still{height:auto!important}
 .hw-still .hw-cue,.hw-still .hw-load{display:none!important}
+/* iOS draws its own play button over a video it will not play on its own (Low Power Mode); the hero never shows it */
+.hw-track video::-webkit-media-controls,.hw-track video::-webkit-media-controls-start-playback-button,.hw-track video::-webkit-media-controls-overlay-play-button{display:none!important;-webkit-appearance:none;opacity:0!important}
 .hw-track #home{position:sticky!important;top:0;height:100vh!important;height:100svh!important;min-height:0!important;max-height:none!important;background:#100d0e!important;overflow:hidden!important}
 #home .bv2-hero-visual{visibility:hidden}
 #home .bv2-hero-layout{position:relative;z-index:3}
@@ -13,7 +15,7 @@
 .hw-film{position:absolute;left:0;right:0;top:0;bottom:0;z-index:0;transform-origin:74% 50%;will-change:transform;pointer-events:none}
 .hw-refl{display:none}
 .hw-film video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--hw-pos,50% 50%)}
-#hw-loop{transition:opacity .35s}
+#hw-loop{transition:none}   /* hero-world.js dissolves it into the film frame by frame */
 .hw-shade{position:absolute;inset:0;z-index:1;pointer-events:none;
   background:linear-gradient(90deg,#0e0a0bf2 0%,#0e0a0bcc 28%,#0e0a0b55 44%,transparent 58%),linear-gradient(180deg,#0e0a0b99 0%,transparent 16%)}
 
@@ -23,6 +25,7 @@
 
 /* the White-Label store on the lit screen, pinned to the film */
 .hw-app{position:absolute;z-index:2;left:0;top:0;overflow:hidden;clip-path:inset(0 0 100% 0);transition:clip-path .55s cubic-bezier(.65,0,.35,1)}
+.hw-app.hw-out{opacity:0;transition:opacity .3s ease,clip-path 0s .32s}   /* scrolling back: fade out, then close unseen */
 .hw-app.on{clip-path:inset(0 0 0 0)}
 .hw-ui{position:absolute;left:0;top:0;width:300px;height:634px;transform-origin:0 0;padding:48px 16px 0;color:#fff8f1;font-family:Sofia,sans-serif;text-align:left;
   background:radial-gradient(ellipse at 100% 0,#f466493d,transparent 38%),linear-gradient(160deg,#2c1d1c,#180f10 55%,#21151a)}
@@ -91,7 +94,7 @@
   .hw-track #home.hw-m.hw-read .hw-cue{opacity:0}
 
   /* the opening, about 1.6 s: the hall lights up, the headline rises line by line, "every customer." lights up last */
-  .hw-track #home.hw-m:not(.hw-go) :is(.hw-film,.bv2-hero-eyebrow,#hero-title,#hero-title em,.bv2-hero-copy>p,.bv2-hero-actions>*,.hw-cue){animation-play-state:paused!important}
+  .hw-track #home.hw-m:not(.hw-go) :is(.hw-film,.bv2-hero-eyebrow,#hero-title,#hero-title em,#hero-title hw-last,.bv2-hero-copy>p,.bv2-hero-actions>*,.hw-cue){animation-play-state:paused!important}
   .hw-track #home.hw-m:not(.hw-intro-done) .hw-film{animation:hw-lights .9s cubic-bezier(.2,.7,.2,1) both}
   .hw-track #home.hw-m:not(.hw-intro-done) .bv2-hero-eyebrow{animation:hw-up .5s ease .3s both}
   .hw-track #home.hw-m:not(.hw-intro-done) #hero-title{animation:hw-wipe .95s cubic-bezier(.2,.8,.2,1) .35s both}
@@ -152,3 +155,61 @@
   -webkit-mask-image:linear-gradient(180deg,#0000 0,#000 10%,#000 88%,#0000 100%),linear-gradient(90deg,#0000 0,#000 7%,#000 93%,#0000 100%);-webkit-mask-composite:source-in;
   mask-image:linear-gradient(180deg,#0000 0,#000 10%,#000 88%,#0000 100%),linear-gradient(90deg,#0000 0,#000 7%,#000 93%,#0000 100%);mask-composite:intersect}
 .hw-track #home.hw-t .hw-side{filter:blur(30px) brightness(.95) saturate(.95)}
+
+/* phones (up to 599px): the title in four lines, "One connection." / "A million+ travel" / "experiences, matched" /
+   "to every customer.", and "to" shares the gradient of "every customer." (one gradient across the last line).
+   The copy block rises by the line it saved, so the buttons sit higher and the film keeps its size.
+   The second break also carries .ad-br, so the phone layer (mobile/pages/index-v2.js) sees the title as already broken
+   and does not add its own break after "million+". <hw-last> is a wrapper no site rule styles; off phones it has no box and the title wraps as before. */
+#hero-title br.hw-br-m{display:none}
+#hero-title hw-last{display:contents}
+@media (max-width:599px){
+  .hw-track #home.hw-m #hero-title{text-wrap:wrap!important}
+  .hw-track #home.hw-m #hero-title :is(br.hw-br-m,br.bf-br-desk){display:inline!important}
+  .hw-track #home.hw-m #hero-title hw-last{display:inline;color:#f48b73;background-image:linear-gradient(110deg,#f46649 0%,#ff967b 23%,#ffe2c6 43%,#f88b72 60%,#f46649 78%,#ffb49a 100%);background-size:240% 100%;
+    -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:v2-ink-flow 5s ease-in-out infinite alternate}
+  .hw-track #home.hw-m:not(.hw-intro-done) #hero-title hw-last{animation:hw-glow 1.5s ease 1s both}
+  .hw-track #home.hw-m #hero-title hw-last em{background:none!important;-webkit-text-fill-color:transparent;animation:none!important;filter:none!important}
+  html body .hw-track #home.hw-m.bv2-hero .bv2-hero-layout{bottom:calc(22px + 1.1 * clamp(28px,7.7vw,34px) + env(safe-area-inset-bottom))!important}
+}
+
+/* Header during the film (owner, 6 Dec 2026), desktop and tablet: once the film starts, the menu, Log in, Book a demo
+   and the menu button step back and only the logo stays, on a clear bar; everything comes back as the store comes on
+   in the phone (hero-world.js toggles .hw-nav-min). Phones keep their own header. */
+@media (min-width:600px){
+  html body header.top.site-header-common :is(nav,.nav-actions,.ad-menu-btn,.tablet-menu-btn){transition:opacity .45s cubic-bezier(.22,1,.36,1),transform .5s cubic-bezier(.22,1,.36,1),visibility 0s 0s}
+  html body header.top.site-header-common.hw-nav-min :is(nav,.nav-actions,.ad-menu-btn,.tablet-menu-btn){opacity:0!important;transform:translateY(-10px)!important;visibility:hidden!important;pointer-events:none!important;transition:opacity .3s ease,transform .4s cubic-bezier(.22,1,.36,1),visibility 0s .4s}
+  /* tablets tuck the whole header away while reading down; during the film the logo stays */
+  html body header.top.site-header-common.site-header-common.hw-nav-min.is-tucked{transform:none!important}
+  html body header.top.site-header-common.site-header-common.hw-nav-min.hw-nav-min.hw-nav-min{background:transparent!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+}
+@media (prefers-reduced-motion:reduce){html body header.top.site-header-common :is(nav,.nav-actions,.ad-menu-btn,.tablet-menu-btn){transition:none!important}}
+
+/* The phone screen shows the White-Label Marketplace hero demo itself (owner, 6 Dec 2026): marketplace.html in its
+   embed=phone mode, a 390x824 phone page scaled into the 300x634 screen. It loads as the camera nears the phone. */
+.hw-embed{position:absolute;left:0;top:0;width:390px;height:824px;border:0;transform:scale(.76923);transform-origin:0 0;pointer-events:none;background:#180F10;opacity:0;transition:opacity .4s ease}
+.hw-embed.is-ready{opacity:1}
+.hw-ui:has(.hw-embed){padding:0}
+
+/* Brand chip beside the phone (owner, 6 Dec 2026, a first look): a small glass pill, "Try a brand" and four colours;
+   it rises in once the store in the phone shows its results. Desktop and tablet only. */
+.hw-brandchip{position:absolute;z-index:6;display:flex;flex-direction:column;gap:10px;padding:14px 16px;border-radius:16px;
+  background:linear-gradient(115deg,rgba(255,248,241,.07),transparent 45%),rgba(20,13,11,.62);backdrop-filter:blur(14px) saturate(1.2);-webkit-backdrop-filter:blur(14px) saturate(1.2);
+  border:1px solid rgba(246,200,181,.22);box-shadow:inset 0 1px 1px rgba(255,241,218,.18),0 18px 40px rgba(0,0,0,.35);
+  opacity:0;transform:translateY(10px);pointer-events:none;transition:opacity .5s cubic-bezier(.22,1,.36,1),transform .6s cubic-bezier(.22,1,.36,1)}
+.hw-brandchip.on{opacity:1;transform:none;pointer-events:auto}
+.hw-bc-label{font:600 11px/1.2 "Sofia Sans",Sofia,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#B9A99F;display:flex;flex-direction:column;gap:4px}
+.hw-bc-label b{font:300 18px/1.1 Chillax,sans-serif;letter-spacing:0;text-transform:none;color:#EEE9DE}
+.hw-bc-dots{display:flex;gap:10px}
+.hw-bc-dots button{width:26px;height:26px;padding:0;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:var(--c);cursor:pointer;
+  box-shadow:inset 0 1px 2px rgba(255,255,255,.45),inset 0 -2px 3px rgba(0,0,0,.25);outline:1px solid transparent;outline-offset:4px;transition:transform .25s,outline-color .25s}
+.hw-bc-dots button:hover{transform:scale(1.12)}
+.hw-bc-dots button.is-pressing{transform:scale(.82);outline-color:rgba(238,233,222,.95);transition:transform .14s ease-in,outline-color .14s}   /* the automatic press */
+.hw-bc-dots button[aria-pressed="true"]{outline-color:rgba(238,233,222,.7)}
+.hw-bc-dots button:focus-visible{outline-color:#F46649}
+/* a quiet invitation until the visitor tries one: the next colour breathes */
+
+@keyframes hw-bc-hint{0%,100%{box-shadow:inset 0 1px 2px rgba(255,255,255,.45),inset 0 -2px 3px rgba(0,0,0,.25),0 0 0 0 rgba(57,116,219,0)}50%{box-shadow:inset 0 1px 2px rgba(255,255,255,.45),inset 0 -2px 3px rgba(0,0,0,.25),0 0 0 7px rgba(57,116,219,.22)}}
+@media (max-width:760px){.hw-brandchip{display:none}}
+@media (prefers-reduced-motion:reduce){.hw-brandchip{transition:none}.hw-brandchip .hw-bc-dots button{animation:none!important}}
+

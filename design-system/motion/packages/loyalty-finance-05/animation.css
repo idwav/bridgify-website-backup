@@ -1,0 +1,209 @@
+/* loyalty-finance-05: every rule from the page's stylesheets that applies to this package, in the page's order. */
+@font-face { font-family: Chillax; src: url("../../../../Chillax_Complete/Fonts/OTF/Chillax-Light.otf"); font-weight: 300; }
+@font-face { font-family: Chillax; src: url("../../../../Chillax_Complete/Fonts/OTF/Chillax-Medium.otf"); font-weight: 500; }
+@font-face { font-family: Sofia; src: url("../../../../Sofia_Sans/SofiaSans-VariableFont_wght.ttf"); font-weight: 100 900; }
+@font-face { font-family: Chillax; src: url("../../../../Chillax_Complete/Fonts/OTF/Chillax-Light.otf"); font-style: normal; font-weight: 300; font-display: swap; }
+@font-face { font-family: Sofia; src: url("../../../../Sofia_Sans/SofiaSans-VariableFont_wght.ttf"); font-style: normal; font-weight: 100 900; font-display: swap; }
+@font-face { font-family: Chillax; src: url("../../../../Chillax_Complete/Fonts/OTF/Chillax-Light.otf"); font-weight: 300; font-display: swap; }
+@font-face { font-family: Sofia; src: url("../../../../Sofia_Sans/SofiaSans-VariableFont_wght.ttf"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: LoyaltySofia; src: url("../../../../assets/fonts/sofia-regular.ttf"); font-weight: 400; font-display: swap; }
+@font-face { font-family: ChoiceSofia; src: url("../../../../assets/fonts/sofia-regular.ttf") format("truetype"); font-weight: 400; font-display: swap; }
+@font-face { font-family: Chillax; src: url("../../../../Chillax_Complete/Fonts/WEB/fonts/Chillax-Regular.woff2") format("woff2"), url("../../../../Chillax_Complete/Fonts/OTF/Chillax-Regular.otf") format("opentype"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Sofia Sans"; src: url("../../../../Sofia_Sans/SofiaSans-VariableFont_wght.ttf") format("truetype"); font-weight: 100 900; font-display: swap; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0px; background: rgb(238, 233, 222); color: rgb(24, 15, 16); font-family: Sofia, Arial, sans-serif; }
+:is(h1, [data-copy-display]), h2, h3 { font-family: Chillax, Arial, sans-serif; font-weight: 300; }
+.eyebrow { color: rgb(166, 71, 52); font-size: 11px; font-weight: 700; letter-spacing: 2px; display: flex; gap: 10px; align-items: center; }
+.eyebrow::before { content: ""; width: 6px; height: 6px; background: rgb(244, 102, 73); border-radius: 50%; }
+@media (prefers-reduced-motion: reduce){html { scroll-behavior: auto; }}
+body[data-copy-page="personalization"] #faq :is(.copy-inner, h2, details, p) { max-width: none; }
+.lf-main { background: rgb(238, 233, 222); color: rgb(24, 15, 16); }
+.lf-section { padding: 80px 5.5%; width: 100%; box-sizing: border-box; }
+.lf-main h1, .lf-main h2, .lf-main h3 { font-family: Chillax, sans-serif; font-weight: 300; line-height: 1.18; margin: 0px 0px 22px; }
+.lf-main h2 { font-size: clamp(30px, 2.8vw, 50px); }
+.lf-main h3 { font-size: 24px; }
+.lf-main p { font-size: 18px; line-height: 1.65; margin: 0px 0px 24px; }
+@media (max-width: 700px){.lf-section { padding: 50px 6%; }}
+@media (max-width: 700px){.lf-main p { font-size: 16px; }}
+:root { --type-hero: clamp(40px,3.6vw,60px); --type-section: clamp(36px,3vw,44px); --type-card: clamp(24px,1.9vw,28px); --type-lead: 16px; --type-body: 16px; --type-small: 15px; --type-cta: 16px; --type-eyebrow: 12px; }
+@media (max-width: 760px){:root { --type-hero: clamp(34px,8.8vw,42px); --type-section: clamp(30px,7.6vw,34px); --type-card: clamp(22px,5.8vw,24px); --type-lead: 16px; --type-body: 16px; --type-eyebrow: 12px; }}
+html body.brand-inner-page[data-copy-page] { --type-body: 16px; --type-lead: 16px; --inner-prose-size: 16px; }
+@media (max-width: 760px){html body.brand-inner-page[data-copy-page] { --type-body: 16px; --type-lead: 16px; --inner-prose-size: 16px; }}
+html body[data-copy-page] :is(.trust-footnote > p, .pb-intro > p, .wy-copy > p, .home-intent-copy > p, .pr-guide, .audiences-intro, .v2e-copy > p, .hc2-copy > p, .market-product-tour > header > p, .wl-heading > p, .wo-heading > p, .launch-heading > p, .bc-heading > p, .bc-card > p, .intent-heading > p, .match-head > p, .embed-heading > p, .day-demo > header > p, .ms-head > p, .rc-head p, .rc-step p, .xc-head > p, .xc-desc, .earn-heading > p, .earn-bottom > p, .al-loyalty > p, .al-faq-answer > p, .hi-heading > p, .hj-intro, .lf-heading p, .lf-hero p, .lu-explanation-inner > p, .lp-origin > header > p, .lm-need > p, .lm-body, .te-intro > p, .th-intro > p, .th-comparison > p, .ad-copy, .ad-foot > p, .sc-hero-copy > p, .sc-how-intro, .sc-step-description, .up-story-copy > p, .copy-faq p, .dev-intro, .dev-docs p, .lt-head > p, .lt-topics p, .press-intro > p, .press-feature-copy > p, .press-grid p, .team-head > p) { font-family: Sofia, sans-serif !important; font-size: 16px !important; font-weight: 400 !important; line-height: 1.55 !important; }
+html body .brand-section-label { align-items: center; text-transform: uppercase; display: flex !important; gap: 12px !important; font: 550 12px / 1.4 Sofia, sans-serif !important; letter-spacing: 0.16em !important; background: linear-gradient(105deg, rgb(255, 216, 189), rgb(255, 177, 148) 42%, rgb(244, 102, 73)) text !important; color: transparent !important; -webkit-text-fill-color: transparent !important; padding-left: 0px !important; }
+html body .brand-section-label::before { content: "" !important; position: static !important; display: block !important; width: 7px !important; height: 7px !important; flex: 0 0 7px !important; border: 0px !important; border-radius: 50% !important; background: linear-gradient(135deg, rgb(255, 177, 148), rgb(244, 102, 73)) !important; box-shadow: rgba(244, 102, 73, 0.2) 0px 0px 8px !important; transform: none !important; }
+html body .brand-section-label::after { display: none !important; }
+@media (max-width: 760px){html body .brand-section-label { font-size: 12px !important; }}
+html body .brand-coral-frame { border-color: rgb(244, 102, 73) !important; }
+.brand-wire-contacts { pointer-events: none; filter: drop-shadow(rgba(244, 102, 73, 0.25) 0px 0px 2px); fill: rgb(255, 248, 241) !important; stroke: rgb(244, 102, 73) !important; stroke-width: 1.2 !important; }
+html body .brand-section-label.brand-label-light { background-image: linear-gradient(105deg, rgb(166, 61, 41), rgb(207, 80, 53) 45%, rgb(183, 65, 45)) !important; }
+html body .brand-coral-frame.brand-outer-frame { border-color: rgba(244, 102, 73, 0.32) !important; }
+#market-signal { padding: 80px 4vw; background: rgb(238, 233, 222); color: rgb(24, 15, 16); color-scheme: light; }
+#market-signal h2 { font: 300 clamp(34px, 3vw, 44px) / 1.2 Chillax, sans-serif; margin: 20px 0px 0px; text-wrap: balance; }
+#market-signal h2 span { background: linear-gradient(105deg, rgb(166, 69, 48), rgb(212, 92, 63)) text; color: transparent; }
+.lm2-grid { display: grid; grid-template-columns: minmax(0px, 5fr) minmax(0px, 7fr); gap: clamp(32px, 5vw, 80px); align-items: stretch; margin-top: 56px; }
+.lm2-list { list-style: none; margin: 0px; padding: 0px; display: grid; grid-auto-rows: 1fr; border-bottom: 1px solid rgba(185, 93, 56, 0.2); }
+.lm2-list li { position: relative; display: flex; align-items: center; gap: 24px; min-height: 96px; border-top: 1px solid rgba(185, 93, 56, 0.2); cursor: pointer; outline-offset: -2px; }
+.lm2-ic { display: grid; place-items: center; width: 56px; height: 56px; flex: 0 0 auto; border: 1px solid rgba(244, 102, 73, 0.5); border-radius: 13px; color: rgb(207, 80, 53); transition: background 0.4s, color 0.4s, border-color 0.4s; }
+.lm2-ic svg { width: 28px; height: 28px; fill: none; stroke: currentcolor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+#market-signal .lm2-list h3 { margin: 0px; font: 300 clamp(24px, 2vw, 28px) / 1.25 Chillax, sans-serif; color: rgb(139, 122, 112); transition: color 0.4s; }
+.lm2-list li::after { content: ""; position: absolute; left: 0px; bottom: -1px; height: 2px; width: 0px; background: rgb(244, 102, 73); }
+.lm2-grid[data-step="1"] .lm2-list li:nth-child(1), .lm2-grid[data-step="2"] .lm2-list li:nth-child(2), .lm2-grid[data-step="3"] .lm2-list li:nth-child(3) { }
+.lm2-grid[data-step="1"] li:nth-child(1) h3, .lm2-grid[data-step="2"] li:nth-child(2) h3, .lm2-grid[data-step="3"] li:nth-child(3) h3 { color: rgb(24, 15, 16); }
+.lm2-grid[data-step="1"] li:nth-child(1) .lm2-ic, .lm2-grid[data-step="2"] li:nth-child(2) .lm2-ic, .lm2-grid[data-step="3"] li:nth-child(3) .lm2-ic { background: rgb(244, 102, 73); color: rgb(24, 15, 16); border-color: rgb(244, 102, 73); }
+.lm2-grid[data-step="1"] li:nth-child(1)::after, .lm2-grid[data-step="2"] li:nth-child(2)::after, .lm2-grid[data-step="3"] li:nth-child(3)::after { width: 100%; transition: width 6.2s linear; }
+.lm2-stage { position: relative; display: flex; flex-direction: column; gap: clamp(44px, 6vh, 64px); padding: clamp(24px, 3vw, 40px); border: 1px solid rgba(244, 102, 73, 0.5); border-radius: 20px; background: radial-gradient(at 15% 0px, rgba(255, 191, 152, 0.14), transparent 60%), linear-gradient(135deg, rgb(48, 36, 38), rgb(29, 21, 23)); color: rgb(238, 233, 222); box-shadow: rgba(255, 216, 189, 0.27) 0px 1px inset, rgba(80, 52, 44, 0.15) 0px 14px 30px; }
+.lm2-cap { position: absolute; top: 14px; right: 20px; font: 400 11px Sofia, sans-serif; letter-spacing: 0.12em; text-transform: uppercase; color: rgb(189, 169, 156); }
+.lm2-views { position: relative; display: grid; min-height: clamp(210px, 28vh, 260px); place-items: center; }
+.lm2-view { grid-area: 1 / 1; display: flex; flex-direction: column; align-items: center; gap: 16px; width: 100%; opacity: 0; transform: translateY(10px); visibility: hidden; transition: opacity 0.45s, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.45s; }
+.lm2-grid[data-step="1"] .v1, .lm2-grid[data-step="2"] .v2, .lm2-grid[data-step="3"] .v3 { opacity: 1; transform: none; visibility: visible; }
+.lm2-tile { display: flex; align-items: center; gap: 16px; width: min(100%, 420px); padding: 12px; border: 1px solid rgba(244, 102, 73, 0.4); border-radius: 14px; background: rgba(255, 255, 255, 0.05); transition: box-shadow 0.4s, border-color 0.4s; }
+.lm2-tile img { width: 84px; height: 84px; object-fit: cover; border-radius: 10px; flex: 0 0 auto; }
+.lm2-tile small { display: block; font: 500 11px Sofia, sans-serif; letter-spacing: 0.12em; color: rgb(255, 181, 148); }
+.lm2-tile b { display: block; margin: 6px 0px 4px; font: 300 21px / 1.25 Chillax, sans-serif; }
+.lm2-tile span { font: 400 15px Sofia, sans-serif; color: rgb(211, 193, 184); }
+.lm2-browser { width: min(100%, 460px); border: 1px solid rgba(244, 102, 73, 0.4); border-radius: 14px; background: rgba(0, 0, 0, 0.15); padding-bottom: 16px; display: grid; justify-items: center; gap: 16px; }
+.lm2-bar { display: flex; align-items: center; gap: 6px; width: 100%; box-sizing: border-box; padding: 10px 14px; border-bottom: 1px solid rgba(244, 102, 73, 0.2); font: 400 13px Sofia, sans-serif; color: rgb(211, 193, 184); }
+.lm2-bar i { width: 7px; height: 7px; border-radius: 50%; background: rgb(244, 102, 73); opacity: 0.8; }
+.lm2-bar span { margin-left: 10px; }
+.lm2-browser .lm2-tile { width: calc(100% - 32px); }
+.lm2-phone { position: relative; width: min(100%, 250px); padding: 26px 12px 14px; border: 1px solid rgba(244, 102, 73, 0.6); border-radius: 30px; background: rgba(0, 0, 0, 0.2); display: grid; justify-items: center; }
+.lm2-notch { position: absolute; top: 9px; left: 50%; width: 54px; height: 6px; margin-left: -27px; border-radius: 3px; background: rgba(244, 102, 73, 0.4); }
+.lm2-phone .lm2-tile { flex-direction: column; align-items: flex-start; width: 100%; }
+.lm2-phone .lm2-tile img { width: 100%; height: 96px; }
+.lm2-card { width: min(100%, 320px); aspect-ratio: 1.586 / 1; max-height: 150px; padding: 20px 22px; border: 1px solid rgba(244, 102, 73, 0.6); border-radius: 16px; background: linear-gradient(135deg, rgb(74, 52, 48), rgb(42, 28, 29)); display: flex; flex-direction: column; justify-content: space-between; box-shadow: rgba(255, 216, 189, 0.2) 0px 1px inset; }
+.lm2-card small { font: 500 11px Sofia, sans-serif; letter-spacing: 0.14em; color: rgb(255, 181, 148); }
+.lm2-card strong { font: 300 30px / 1 Chillax, sans-serif; }
+.lm2-card strong span { font: 400 14px Sofia, sans-serif; color: rgb(211, 193, 184); }
+.lm2-hub { position: relative; z-index: 1; padding: clamp(22px, 2.4vw, 32px); border: 1px solid rgba(244, 102, 73, 0.6); border-radius: 16px; background: rgba(29, 21, 23, 0.6); text-align: left; box-shadow: 0 0 calc(var(--arrival,0)*26px) #f4664955; transition: border-color 0.3s; }
+.lm2-hub small { font: 400 12px Sofia, sans-serif; letter-spacing: 0.12em; color: rgb(255, 181, 148); }
+#market-signal .lm2-hub h3 { margin: 14px 0px 8px; font: 300 clamp(26px, 2.3vw, 34px) / 1.2 Chillax, sans-serif; color: rgb(238, 233, 222); }
+.lm2-hub p { margin: 0px; font: 400 16px / 1.5 Sofia, sans-serif; color: rgb(211, 193, 184); }
+.lm2-wire { position: absolute; inset: 0px; width: 100%; height: 100%; overflow: visible; pointer-events: none; z-index: 2; }
+#market-signal .lm-body { margin: 40px 0px 0px; max-width: 80ch; color: rgb(74, 58, 53); font: 400 16px / 1.55 Sofia, sans-serif; }
+@media (max-width: 900px){.lm2-grid { grid-template-columns: 1fr; margin-top: 40px; }}
+@media (max-width: 900px){.lm2-list li { min-height: 80px; }}
+@media (max-width: 599px){#market-signal { padding: 64px 24px; }}
+@media (max-width: 599px){.lm2-stage { padding: 20px 16px; gap: 44px; }}
+@media (max-width: 599px){.lm2-views { min-height: 230px; }}
+@media (max-width: 599px){.lm2-tile b { font-size: 18px; }}
+@media (max-width: 599px){.lm2-tile img { width: 72px; height: 72px; }}
+@media (max-width: 599px){.lm2-phone .lm2-tile img { width: 100%; height: 84px; }}
+@media (prefers-reduced-motion: reduce){.lm2-view, .lm2-list li::after { transition: none; }}
+.lm2-list li:last-child { border-bottom: 1px solid rgba(185, 93, 56, 0.2); }
+.lm2-views { min-height: clamp(200px, 26vh, 240px); }
+.lm2-stage { gap: clamp(36px, 5vh, 52px); }
+.lm2-pin { position: relative; height: calc(2.6 * 100svh); }
+.lm2-sticky { position: sticky; top: 88px; padding-top: 24px; }
+.lm2-pin.is-flat { height: auto; }
+.lm2-pin.is-flat .lm2-sticky { position: static; }
+.lm2-list li::after { transition: none !important; }
+.lm2-grid[data-step] .lm2-list li::after { width: calc(var(--p,0)*100%); }
+.lm2-sticky > header { margin: 0px; }
+html body #market-signal > div.lm2-pin > div.lm2-sticky > div.lm2-grid { margin-top: clamp(24px, 4vh, 48px) !important; }
+.lm2-views { min-height: clamp(180px, 24vh, 230px); }
+.lm2-stage { gap: clamp(28px, 4vh, 44px); padding: clamp(20px, 2.4vw, 32px); }
+.lm2-list { grid-auto-rows: clamp(80px, 11vh, 104px); }
+.lm2-views { min-height: clamp(168px, 22vh, 210px); }
+.lm2-tile { padding: 10px; gap: 14px; }
+.lm2-tile img { width: 64px; height: 64px; }
+.lm2-tile b { font-size: 19px; margin: 4px 0px 2px; }
+.lm2-tile span { font-size: 14px; }
+.lm2-browser { padding-bottom: 12px; gap: 12px; }
+.lm2-phone { width: min(100%, 320px); padding: 24px 10px 12px; }
+.lm2-phone .lm2-tile { flex-direction: row; align-items: center; }
+.lm2-phone .lm2-tile img { width: 64px; height: 64px; }
+.lm2-card { width: min(100%, 280px); aspect-ratio: auto; height: 96px; max-height: none; padding: 14px 18px; }
+.lm2-card strong { font-size: 26px; }
+.lm2-view { gap: 12px; }
+.lm2-hub { padding: clamp(16px, 2vh, 22px) clamp(20px, 2vw, 28px); }
+#market-signal .lm2-hub h3 { margin: 8px 0px 4px; font-size: clamp(24px, 2.1vw, 30px); }
+.lm2-stage { gap: clamp(24px, 3.4vh, 40px); }
+.lm2-list { grid-auto-rows: clamp(72px, 10vh, 96px); }
+@media (max-width: 599px){.lm2-phone .lm2-tile img { width: 56px; height: 56px; }}
+html body #market-signal > div.lm2-pin > div.lm2-sticky > div.lm2-grid > ol.lm2-list { display: grid; gap: 14px; grid-auto-rows: auto; align-content: center; border: 0px; margin: 0px !important; }
+.lm2-list li { position: relative; min-height: 72px; padding: 14px 24px; gap: 16px; border: 1px solid rgba(200, 106, 72, 0.17); border-radius: 10px; background: linear-gradient(135deg, rgba(255, 248, 241, 0.5), rgb(238, 233, 222)); box-shadow: rgba(255, 248, 241, 0.627) 0px 1px inset; transition: background 0.3s, border-color 0.3s; }
+.lm2-list li:last-child { border-bottom: 1px solid rgba(200, 106, 72, 0.17); }
+.lm2-list li:hover { border-color: rgba(195, 93, 60, 0.533); }
+.lm2-ic { width: 32px; height: 32px; border: 0px; border-radius: 0px; background: none !important; color: rgb(24, 15, 16) !important; }
+.lm2-ic svg { width: 32px; height: 32px; stroke-width: 1.3; }
+#market-signal .lm2-list h3 { flex: 1 1 0%; font: 300 24px / 1.25 Chillax, sans-serif; color: rgb(24, 15, 16) !important; }
+.lm2-chev { width: 18px; height: 18px; flex: 0 0 auto; fill: none; stroke: rgb(24, 15, 16); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; transition: transform 0.3s; }
+.lm2-grid[data-step="1"] li:nth-child(1), .lm2-grid[data-step="2"] li:nth-child(2), .lm2-grid[data-step="3"] li:nth-child(3) { background: linear-gradient(105deg, rgba(255, 218, 185, 0.3), rgba(244, 102, 73, 0.055)); border-color: rgba(195, 93, 60, 0.4); }
+.lm2-grid[data-step="1"] li:nth-child(1) .lm2-chev, .lm2-grid[data-step="2"] li:nth-child(2) .lm2-chev, .lm2-grid[data-step="3"] li:nth-child(3) .lm2-chev { transform: rotate(90deg); }
+.lm2-grid[data-step="1"] li:nth-child(1) .lm2-ic, .lm2-grid[data-step="2"] li:nth-child(2) .lm2-ic, .lm2-grid[data-step="3"] li:nth-child(3) .lm2-ic { border: 0px; color: rgb(207, 80, 53) !important; }
+.lm2-list li::after { left: 24px; right: auto; bottom: 6px; height: 2px; border-radius: 2px; max-width: calc(100% - 48px); }
+.lm2-grid[data-step] .lm2-list li::after { width: calc(var(--p,0)*(100% - 48px)); }
+.lm2-sticky { display: flex; flex-direction: column; justify-content: center; min-height: calc(-100px + 100svh); padding-top: 0px; }
+.lm2-views { min-height: clamp(230px, 34vh, 330px); }
+.lm2-stage { gap: clamp(36px, 5vh, 56px); }
+.lm2-tile img { width: clamp(64px, 8vh, 88px); height: clamp(64px, 8vh, 88px); }
+.lm2-browser { width: min(100%, 500px); }
+.lm2-phone { width: min(100%, 340px); }
+.lm2-card { width: min(100%, 320px); height: clamp(96px, 13vh, 128px); }
+@media (max-width: 599px){.lm2-views { min-height: 230px; }}
+@media (max-width: 599px){.lm2-tile img { width: 64px; height: 64px; }}
+html body #market-signal > div.lm2-pin > div.lm2-sticky > div.lm2-grid > ol.lm2-list { align-content: start !important; }
+html body #market-signal .lm2-sticky > p.lm-body { max-width: 80ch; font-size: 15px; line-height: 1.5; margin: clamp(16px, 2.6vh, 28px) 0px 0px !important; }
+.lm2-views { min-height: clamp(200px, 29vh, 300px); }
+.lm2-stage { gap: clamp(28px, 4.2vh, 48px); }
+@media (max-height: 830px){.lm2-views { min-height: 190px; }}
+@media (max-height: 830px){.lm2-stage { padding: 22px 28px; gap: 28px; }}
+@media (max-height: 830px){.lm2-sticky > header h2 { font-size: clamp(30px, 2.6vw, 38px) !important; }}
+@media (max-height: 830px){html body #market-signal > div.lm2-pin > div.lm2-sticky > div.lm2-grid { margin-top: 20px !important; }}
+.lm2-list li::after, .lm2-grid[data-step] .lm2-list li::after { display: none !important; content: none !important; }
+.shared-choice .ch-icon :is(path, rect, circle) { vector-effect: non-scaling-stroke; }
+@media (max-width: 599px){@layer tokens{:root { --bf-space-4: 4px; --bf-space-8: 8px; --bf-space-12: 12px; --bf-space-16: 16px; --bf-space-20: 20px; --bf-space-24: 24px; --bf-space-32: 32px; --bf-space-48: 48px; --bf-space-64: 64px; }}}
+@media (max-width: 599px){@layer tokens{@media (max-width: 599px){:root { --bf-gutter: var(--bf-space-24); --bf-section-y: var(--bf-space-64); --bf-hero-top: var(--bf-space-48); --bf-gap-label-title: var(--bf-space-16); --bf-gap-title-text: var(--bf-space-24); --bf-gap-title-sub: var(--bf-space-8); --bf-gap-to-foot: var(--bf-space-24); --bf-gap-text-text: var(--bf-space-16); --bf-gap-text-more: var(--bf-space-8); --bf-gap-to-actions: var(--bf-space-32); --bf-gap-to-link: var(--bf-space-16); --bf-gap-actions-inner: var(--bf-space-12); --bf-gap-to-control: var(--bf-space-32); --bf-gap-control-content: var(--bf-space-16); --bf-gap-to-content: var(--bf-space-32); --bf-gap-to-visual: var(--bf-space-48); --bf-card-gap: var(--bf-space-16); --bf-card-pad: var(--bf-space-20); }}}}
+@media (max-width: 599px){:root { --ad-gutter: calc(3vw + 10px); --ad-header-h: 78px; --ad-touch: 44px; --ad-section-y: clamp(64px,8vw,96px); }}
+@media (max-width: 599px){@media (max-width: 1023px){:root { --ad-gutter: 40px; --ad-header-h: 64px; --ad-section-y: 72px; }}}
+@media (max-width: 599px){@media (max-width: 1023px){html body { --home-gutter: var(--ad-gutter) !important; }}}
+@media (max-width: 599px){@media (max-width: 599px){:root { --ad-gutter: 24px; --ad-header-h: 52px; --ad-section-y: 56px; --ad-title: 28px; }}}
+@media (max-width: 599px){@media (max-width: 1023px){html, body { overflow-x: clip; }}}
+@media (max-width: 599px){@media (max-width: 1023px){html body main > section, html body > section { overflow-x: clip; }}}
+@media (max-width: 599px){@media (max-width: 1023px){html body :is(h1, h2, h3, h4, summary) { text-wrap: balance; }}}
+@media (max-width: 599px){@media (max-width: 1023px){html body :is(p, li, figcaption, dd) { text-wrap: pretty; }}}
+@media (max-width: 599px){@media (max-width: 599px){html body :is(main > section, body > section):not(:first-of-type):not(.page-hero):not(.brand-cta) { padding-top: 64px !important; padding-bottom: 64px !important; }}}
+@media (max-width: 599px){@media (max-width: 599px){html body .ad-hero-title:not(#ad-x):not(#ad-y):not(#ad-z) { font-size: var(--ad-title) !important; line-height: 1.15 !important; font-weight: 400 !important; letter-spacing: -0.7px !important; }}}
+@media (max-width: 599px){@media (max-width: 599px){html body .ad-hero-title:not(#ad-x):not(#ad-y):not(#ad-z) :is(span, em, strong, b) { font-size: inherit !important; }}}
+@media (max-width: 599px){@media (max-width: 599px){html body #bf-cta-title:not(#ad-x):not(#ad-y) :is(span, em, strong, b) { font-size: inherit !important; }}}
+@media (max-width: 599px){@media (max-width: 599px){html body section :is([class*="eyebrow"], [class*="kicker"], .brand-section-label) { font-size: 11px !important; }}}
+@media (max-width: 599px){@media (max-width: 599px){html body section:is(#section-2, #section-3, #section-4, #market-signal, #we-started-here):not(#ad-x):not(#ad-y) { padding-top: 64px !important; padding-bottom: 64px !important; }}}
+@media (max-width: 599px){@media (max-width: 599px){html body section:is(#section-2, #section-3, #section-4, #market-signal, #we-started-here):not(#ad-x) h2 { font-size: 28px !important; line-height: 1.15 !important; font-weight: 400 !important; }}}
+@media (max-width: 599px){@media (max-width: 599px){html body section:is(#section-1, #section-2, #section-3, #section-4, #market-signal, #we-started-here):not(#ad-x) :is([class*="head"], [class*="heading"], [class*="copy"], header) > p:not([class*="eyebrow"]):not([class*="kicker"]):not([class*="label"]) { font-size: 15px !important; line-height: 24px !important; }}}
+@media (max-width: 599px){@media (max-width: 599px){html body .xc-card .xc-vis :is(span, small, em, b, i, p, div, strong, u) { font-size: max(11px, 1em); }}}
+@media (max-width: 599px){@media (max-width: 599px){html body #market-signal .lm-body { margin-top: 16px !important; }}}
+@media (max-width: 599px){@media (max-width: 1023px){html body section#we-started-here:not(#ad-x), html body section#market-signal:not(#ad-x), html body section.lf-section:not(#ad-x) { padding-left: var(--ad-gutter) !important; padding-right: var(--ad-gutter) !important; }}}
+@media (min-width: 600px){@media (min-width: 600px){:where(html) { --try-margin: 4vw; }}}
+@media (min-width: 600px){@media (min-width: 600px) and (max-width: 1023px){:root { --bf-section-y: 80px; --bf-hero-top: 64px; --bf-gap-label-title: 16px; --bf-gap-title-text: 24px; --bf-gap-title-sub: 8px; --bf-gap-to-foot: 32px; --bf-gap-text-text: 16px; --bf-gap-text-more: 8px; --bf-gap-to-actions: 40px; --bf-gap-to-link: 16px; --bf-gap-actions-inner: 12px; --bf-gap-to-control: 40px; --bf-gap-control-content: 24px; --bf-gap-to-content: 48px; --bf-gap-to-visual: 64px; --bf-card-gap: 24px; --bf-card-pad: 24px; }}}
+@media (min-width: 600px){@media (min-width: 1024px){:root { --bf-section-y: 96px; --bf-hero-top: 80px; --bf-gap-label-title: 24px; --bf-gap-title-text: 32px; --bf-gap-title-sub: 8px; --bf-gap-to-foot: 32px; --bf-gap-text-text: 16px; --bf-gap-text-more: 8px; --bf-gap-to-actions: 48px; --bf-gap-to-link: 24px; --bf-gap-actions-inner: 16px; --bf-gap-to-control: 48px; --bf-gap-control-content: 32px; --bf-gap-to-content: 64px; --bf-gap-to-visual: 64px; --bf-card-gap: 32px; --bf-card-pad: 32px; }}}
+@media (min-width: 600px){@media (min-width: 600px) and (max-width: 1023px){html:root, html body[data-copy-page], html body :is(#products.pr2, #why-bridgify.wy2, #opportunity-study.pb2) { --type-hero: 40px; --type-section: 36px; --type-card: 24px; --type-body: 16px; --type-lead: 16px; --type-cta: 16px; --type-eyebrow: 12px; }}}
+@media (min-width: 600px){@media (min-width: 1024px){html:root, html body[data-copy-page], html body :is(#products.pr2, #why-bridgify.wy2, #opportunity-study.pb2) { --type-hero: clamp(40px, 3.6vw, 60px); --type-section: clamp(36px, 3vw, 44px); --type-card: clamp(24px, 1.9vw, 28px); --type-body: 16px; --type-lead: 16px; --type-cta: 16px; --type-eyebrow: 12px; }}}
+@media (min-width: 600px){:root { --bf-text-on-dark: #D7C9BD; --bf-text-on-light: #544440; }}
+@media (min-width: 600px){@media (min-width: 600px){html body[data-copy-page="about-us"]:not(#bf-lab) #our-story .ab-story-3 > p, html body[data-copy-page="api"]:not(#bf-lab) #customer-experience .cj-copy > p, html body[data-copy-page="careers"]:not(#bf-lab) #what-makes-bridgify div > p, html body[data-copy-page="careers"]:not(#bf-lab) #why-now .cw-body > p, html body[data-copy-page="careers"]:not(#bf-lab) #why-now .cw-head > p, html body[data-copy-page="contact"]:not(#bf-lab) #enquiry .form > p.form-note, html body[data-copy-page="contact"]:not(#bf-lab) #section-1 .block-copy > p.lead, html body[data-copy-page="contact"]:not(#bf-lab) #section-2 .block-copy > p.lead, html body[data-copy-page="contact"]:not(#bf-lab) #section-4 .block-copy > p.lead, html body[data-copy-page="contact"]:not(#bf-lab) #section-5 .block-copy > p.lead, html body[data-copy-page="index"]:not(#bf-lab) #airlines .audience-card > p, html body[data-copy-page="index"]:not(#bf-lab) #audiences .audience-card > p, html body[data-copy-page="index"]:not(#bf-lab) #loyalty-finance .audience-card > p, html body[data-copy-page="index"]:not(#bf-lab) #otas .audience-card > p, html body[data-copy-page="index"]:not(#bf-lab) #personalization .home-intent-copy > p, html body[data-copy-page="index"]:not(#bf-lab) #sources .trust-footnote > p, html body[data-copy-page="index"]:not(#bf-lab) #travel-technology .audience-card > p, html body[data-copy-page="loyalty-finance"]:not(#bf-lab) #market-signal .lm2-sticky > p.lm-body, html body[data-copy-page="loyalty-finance"]:not(#bf-lab) #section-2 .lp-copy > p, html body[data-copy-page="loyalty-finance"]:not(#bf-lab) #section-3 .lu-explanation-inner > p, html body[data-copy-page="loyalty-finance"]:not(#bf-lab) #we-started-here header > p, html body[data-copy-page="marketplace"]:not(#bf-lab) #section-3 .wl-heading > p, html body[data-copy-page="super-apps"]:not(#bf-lab) #section-2 .sc-info-heading > p.sc-how-intro, html body[data-copy-page="super-apps"]:not(#bf-lab) #section-2 .sc-info-item > p.sc-step-description, html body[data-copy-page="marketplace"]:not(#bf-lab) #section-4 .wo-heading > p, html body[data-copy-page="travel-technology"]:not(#bf-lab) #section-2 .th-intro > p { color: var(--bf-text-on-light) !important; }}}
+@media (min-width: 600px){@media (min-width: 600px) and (max-width: 1023px){html:root { --try-margin: 32px; }}}
+@media (min-width: 600px){@media (min-width: 1024px){html:root { --try-margin: max(clamp(40px, 4vw, 64px), calc((100vw - 1560px) / 2)); }}}
+@media (min-width: 600px){@media (min-width: 600px){html body :is(section#section-1, section#section-2, section#section-3, section#section-4, section#we-started-here, section#market-signal, section#faq) { padding-left: var(--try-margin) !important; padding-right: var(--try-margin) !important; }}}
+@media (min-width: 600px){@media (min-width: 600px){html body :is(#section-2 h2:not(.lp-x), #section-3 > h2, #xc-title, #we-started-here header h2, #market-signal header h2, #faq .copy-inner > h2) { font-size: var(--type-section) !important; line-height: 1.2 !important; }}}
+@media (min-width: 600px){@media (min-width: 600px){html body[data-copy-page="api"] #top h2 em.api-coral-ink, html body[data-copy-page="api"] #an-title em, html body[data-copy-page="api"] #ak-title em.ex-ink, html body[data-copy-page="api"] #am-title em, html body[data-copy-page="api"] #af-title em.ck-ink, html body[data-copy-page="api"] #ae-title em.en-ink, html body[data-copy-page="api"] #bf-cta-title span, html body[data-copy-page="marketplace"] #section-1 h2 span.brand-coral-ink, html body[data-copy-page="marketplace"] #section-2 h2.tour-title em, html body[data-copy-page="marketplace"] #commerce-title span.brand-coral-ink, html body[data-copy-page="marketplace"] #launch-title span.brand-coral-ink, html body[data-copy-page="marketplace"] #bb-title span.brand-coral-ink, html body[data-copy-page="marketplace"] #bf-cta-title span, html body[data-copy-page="personalization"] #section-2 h2 em.product-gradient-ink, html body[data-copy-page="personalization"] #section-3 h2 em.product-gradient-ink, html body[data-copy-page="personalization"] #bf-cta-title span, html body[data-copy-page="otas"] #ys-title span, html body[data-copy-page="otas"] #ms-title span.ota-text-accent, html body[data-copy-page="otas"] #rc-title span.ota-text-accent, html body[data-copy-page="otas"] #xc-title span, html body[data-copy-page="otas"] #faq h2 span.ota-text-accent, html body[data-copy-page="otas"] #bf-cta-title span, html body[data-copy-page="airlines"] #al-title span.al-gradient, html body[data-copy-page="airlines"] #al-earn-title span.al-gradient, html body[data-copy-page="airlines"] #al-journey-title span.al-gradient, html body[data-copy-page="airlines"] #xc-title span, html body[data-copy-page="airlines"] #bf-cta-title span, html body[data-copy-page="hotels"] #hm-title span.brand-coral-ink, html body[data-copy-page="hotels"] #hr-title span.brand-coral-ink, html body[data-copy-page="hotels"] #hs-title span.brand-coral-ink, html body[data-copy-page="hotels"] #xc-title span, html body[data-copy-page="hotels"] #bf-cta-title span, html body[data-copy-page="loyalty-finance"] #section-1 h1 span.lf-emphasis, html body[data-copy-page="loyalty-finance"] #xc-title span, html body[data-copy-page="loyalty-finance"] #bf-cta-title span, html body[data-copy-page="super-apps"] #section-1 h1 span, html body[data-copy-page="super-apps"] #sc-title span, html body[data-copy-page="super-apps"] #xc-title span, html body[data-copy-page="super-apps"] #faq h2 span, html body[data-copy-page="super-apps"] #bf-cta-title span, html body[data-copy-page="travel-technology"] #te-title span.brand-coral-ink, html body[data-copy-page="travel-technology"] #ad-title span.brand-coral-ink, html body[data-copy-page="travel-technology"] #xc-title span, html body[data-copy-page="travel-technology"] #bf-cta-title span, html body[data-copy-page="api"] #cx-title em.cj-ink, html body[data-copy-page="marketplace"] #section-3 h2 span, html body[data-copy-page="marketplace"] #ma-title span, html body[data-copy-page="marketplace"] #results-title span.brand-coral-ink, html body[data-copy-page="loyalty-finance"] #section-2 h2 span, html body[data-copy-page="loyalty-finance"] #section-3 h2 span, html body[data-copy-page="loyalty-finance"] #we-started-here h2 span, html body[data-copy-page="loyalty-finance"] #market-signal h2 span, html body[data-copy-page="super-apps"] #ma-title span, html body[data-copy-page="travel-technology"] #th-title span.th-emphasis { font-style: normal !important; color: rgb(244, 139, 115) !important; -webkit-text-fill-color: transparent !important; background-image: linear-gradient(110deg, rgb(244, 102, 73) 0%, rgb(255, 150, 123) 23%, rgb(255, 226, 198) 43%, rgb(248, 139, 114) 60%, rgb(244, 102, 73) 78%, rgb(255, 180, 154) 100%) !important; background-size: 240% 100% !important; background-repeat: repeat !important; background-clip: text !important; animation: 5s ease-in-out 0s infinite alternate none running bf-ink-flow !important; }}}
+@media (min-width: 600px){@media (min-width: 600px){html body[data-copy-page="api"] #cx-title em.cj-ink, html body[data-copy-page="marketplace"] #section-3 h2 span, html body[data-copy-page="marketplace"] #ma-title span, html body[data-copy-page="marketplace"] #results-title span.brand-coral-ink, html body[data-copy-page="loyalty-finance"] #section-2 h2 span, html body[data-copy-page="loyalty-finance"] #section-3 h2 span, html body[data-copy-page="loyalty-finance"] #we-started-here h2 span, html body[data-copy-page="loyalty-finance"] #market-signal h2 span, html body[data-copy-page="super-apps"] #ma-title span, html body[data-copy-page="travel-technology"] #th-title span.th-emphasis { color: rgb(217, 72, 44) !important; background-image: linear-gradient(110deg, rgb(207, 63, 37) 0%, rgb(229, 87, 58) 30%, rgb(232, 96, 63) 50%, rgb(217, 72, 44) 72%, rgb(207, 63, 37) 100%) !important; }}}
+@media (min-width: 600px){@media (min-width: 600px) and (prefers-reduced-motion: reduce){html body[data-copy-page="api"] #top h2 em.api-coral-ink, html body[data-copy-page="api"] #an-title em, html body[data-copy-page="api"] #ak-title em.ex-ink, html body[data-copy-page="api"] #am-title em, html body[data-copy-page="api"] #af-title em.ck-ink, html body[data-copy-page="api"] #ae-title em.en-ink, html body[data-copy-page="api"] #bf-cta-title span, html body[data-copy-page="marketplace"] #section-1 h2 span.brand-coral-ink, html body[data-copy-page="marketplace"] #section-2 h2.tour-title em, html body[data-copy-page="marketplace"] #commerce-title span.brand-coral-ink, html body[data-copy-page="marketplace"] #launch-title span.brand-coral-ink, html body[data-copy-page="marketplace"] #bb-title span.brand-coral-ink, html body[data-copy-page="marketplace"] #bf-cta-title span, html body[data-copy-page="personalization"] #section-2 h2 em.product-gradient-ink, html body[data-copy-page="personalization"] #section-3 h2 em.product-gradient-ink, html body[data-copy-page="personalization"] #bf-cta-title span, html body[data-copy-page="otas"] #ys-title span, html body[data-copy-page="otas"] #ms-title span.ota-text-accent, html body[data-copy-page="otas"] #rc-title span.ota-text-accent, html body[data-copy-page="otas"] #xc-title span, html body[data-copy-page="otas"] #faq h2 span.ota-text-accent, html body[data-copy-page="otas"] #bf-cta-title span, html body[data-copy-page="airlines"] #al-title span.al-gradient, html body[data-copy-page="airlines"] #al-earn-title span.al-gradient, html body[data-copy-page="airlines"] #al-journey-title span.al-gradient, html body[data-copy-page="airlines"] #xc-title span, html body[data-copy-page="airlines"] #bf-cta-title span, html body[data-copy-page="hotels"] #hm-title span.brand-coral-ink, html body[data-copy-page="hotels"] #hr-title span.brand-coral-ink, html body[data-copy-page="hotels"] #hs-title span.brand-coral-ink, html body[data-copy-page="hotels"] #xc-title span, html body[data-copy-page="hotels"] #bf-cta-title span, html body[data-copy-page="loyalty-finance"] #section-1 h1 span.lf-emphasis, html body[data-copy-page="loyalty-finance"] #xc-title span, html body[data-copy-page="loyalty-finance"] #bf-cta-title span, html body[data-copy-page="super-apps"] #section-1 h1 span, html body[data-copy-page="super-apps"] #sc-title span, html body[data-copy-page="super-apps"] #xc-title span, html body[data-copy-page="super-apps"] #faq h2 span, html body[data-copy-page="super-apps"] #bf-cta-title span, html body[data-copy-page="travel-technology"] #te-title span.brand-coral-ink, html body[data-copy-page="travel-technology"] #ad-title span.brand-coral-ink, html body[data-copy-page="travel-technology"] #xc-title span, html body[data-copy-page="travel-technology"] #bf-cta-title span, html body[data-copy-page="api"] #cx-title em.cj-ink, html body[data-copy-page="marketplace"] #section-3 h2 span, html body[data-copy-page="marketplace"] #ma-title span, html body[data-copy-page="marketplace"] #results-title span.brand-coral-ink, html body[data-copy-page="loyalty-finance"] #section-2 h2 span, html body[data-copy-page="loyalty-finance"] #section-3 h2 span, html body[data-copy-page="loyalty-finance"] #we-started-here h2 span, html body[data-copy-page="loyalty-finance"] #market-signal h2 span, html body[data-copy-page="super-apps"] #ma-title span, html body[data-copy-page="travel-technology"] #th-title span.th-emphasis { animation: auto ease 0s 1 normal none running none !important; }}}
+@media (min-width: 600px){@media (min-width: 600px) and (max-width: 1023px){html body #market-signal { padding-top: 80px !important; padding-bottom: 80px !important; }}}
+@media (min-width: 600px){@media (min-width: 600px) and (max-width: 1023px){html body #market-signal > div:nth-child(1) { margin-top: 0px !important; margin-bottom: 0px !important; padding-top: 0px !important; padding-bottom: 0px !important; }}}
+@media (min-width: 600px){@media (min-width: 600px) and (max-width: 1023px){html body #market-signal > div:nth-child(1) > div:nth-child(1) { margin-top: 0px !important; margin-bottom: 0px !important; padding-top: 0px !important; padding-bottom: 0px !important; row-gap: 0px !important; }}}
+@media (min-width: 600px){@media (min-width: 600px) and (max-width: 1023px){html body #market-signal > div:nth-child(1) > div:nth-child(1) > header:nth-child(1) { margin-top: 0px !important; margin-bottom: 0px !important; padding-top: 0px !important; padding-bottom: 0px !important; row-gap: 0px !important; }}}
+@media (min-width: 600px){@media (min-width: 600px) and (max-width: 1023px){html body #market-signal > div:nth-child(1) > div:nth-child(1) > header:nth-child(1) > div:nth-child(1) { margin-top: 0px !important; margin-bottom: 0px !important; }}}
+@media (min-width: 600px){@media (min-width: 600px) and (max-width: 1023px){html body #market-signal > div:nth-child(1) > div:nth-child(1) > header:nth-child(1) > h2:nth-child(2) { margin-top: 16px !important; margin-bottom: 0px !important; }}}
+@media (min-width: 600px){@media (min-width: 600px) and (max-width: 1023px){html body #market-signal > div:nth-child(1) > div:nth-child(1) > div:nth-child(2) { margin-top: 48px !important; margin-bottom: 0px !important; }}}
+@media (min-width: 600px){@media (min-width: 1024px){html body #market-signal { padding-top: 96px !important; padding-bottom: 96px !important; }}}
+@media (min-width: 600px){@media (min-width: 1024px){html body #market-signal > div:nth-child(1) { margin-top: 0px !important; margin-bottom: 0px !important; padding-top: 0px !important; padding-bottom: 0px !important; }}}
+@media (min-width: 600px){@media (min-width: 1024px){html body #market-signal > div:nth-child(1) > div:nth-child(1) { margin-top: 0px !important; margin-bottom: 0px !important; padding-top: 0px !important; padding-bottom: 0px !important; row-gap: 0px !important; }}}
+@media (min-width: 600px){@media (min-width: 1024px){html body #market-signal > div:nth-child(1) > div:nth-child(1) > header:nth-child(1) { margin-top: 0px !important; margin-bottom: 0px !important; padding-top: 0px !important; padding-bottom: 0px !important; row-gap: 0px !important; }}}
+@media (min-width: 600px){@media (min-width: 1024px){html body #market-signal > div:nth-child(1) > div:nth-child(1) > header:nth-child(1) > div:nth-child(1) { margin-top: 0px !important; margin-bottom: 0px !important; }}}
+@media (min-width: 600px){@media (min-width: 1024px){html body #market-signal > div:nth-child(1) > div:nth-child(1) > header:nth-child(1) > h2:nth-child(2) { margin-top: 24px !important; margin-bottom: 0px !important; }}}
+@media (min-width: 600px){@media (min-width: 1024px){html body #market-signal > div:nth-child(1) > div:nth-child(1) > div:nth-child(2) { margin-top: 64px !important; margin-bottom: 0px !important; }}}
+@keyframes bf-ink-flow { 
+  0% { background-position: 0% 50%; }
+  100% { background-position: 100% 50%; }
+}

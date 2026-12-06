@@ -1,0 +1,83 @@
+/* careers-01: every rule from the page's stylesheets that applies to this package, in the page's order. */
+@font-face { font-family: Chillax; src: url("../../../../Chillax_Complete/Fonts/OTF/Chillax-Light.otf"); font-weight: 300; }
+@font-face { font-family: Chillax; src: url("../../../../Chillax_Complete/Fonts/OTF/Chillax-Medium.otf"); font-weight: 500; }
+@font-face { font-family: Sofia; src: url("../../../../Sofia_Sans/SofiaSans-VariableFont_wght.ttf"); font-weight: 100 900; }
+@font-face { font-family: Chillax; src: url("../../../../Chillax_Complete/Fonts/OTF/Chillax-Light.otf"); font-style: normal; font-weight: 300; font-display: swap; }
+@font-face { font-family: Sofia; src: url("../../../../Sofia_Sans/SofiaSans-VariableFont_wght.ttf"); font-style: normal; font-weight: 100 900; font-display: swap; }
+@font-face { font-family: Chillax; src: url("../../../../Chillax_Complete/Fonts/OTF/Chillax-Light.otf"); font-weight: 300; font-display: swap; }
+@font-face { font-family: Sofia; src: url("../../../../Sofia_Sans/SofiaSans-VariableFont_wght.ttf"); font-weight: 100 900; font-display: swap; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0px; background: rgb(238, 233, 222); color: rgb(24, 15, 16); font-family: Sofia, Arial, sans-serif; }
+:is(h1, [data-copy-display]), h2, h3 { font-family: Chillax, Arial, sans-serif; font-weight: 300; }
+@media (prefers-reduced-motion: reduce){html { scroll-behavior: auto; }}
+:root { --ce: cubic-bezier(.16,1,.3,1); }
+body { background: rgb(24, 15, 16); color: rgb(238, 233, 222); }
+.careers-page { overflow: clip; background: rgb(24, 15, 16); color: rgb(238, 233, 222); }
+.careers-page h1, .careers-page h2, .careers-page h3 { font-family: Chillax, sans-serif; font-weight: 300; letter-spacing: -0.025em; margin: 0px; }
+.careers-page em { font-style: normal; }
+.ink, .cw-ink { background: linear-gradient(105deg, rgb(255, 216, 189), rgb(255, 177, 148) 42%, rgb(244, 102, 73)) text; -webkit-text-fill-color: transparent; }
+.cw .cw-ink { background: linear-gradient(105deg, rgb(134, 68, 49), rgb(185, 79, 53) 55%, rgb(198, 75, 48)) text; }
+.career-label, .cw-label { display: inline-flex; align-items: center; gap: 10px; font: 550 12px / 1.4 Sofia, sans-serif; letter-spacing: 0.16em; text-transform: uppercase; }
+.cw-label { color: rgb(183, 65, 45); }
+.career-label::before, .cw-label::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: rgb(244, 102, 73); flex: 0 0 auto; }
+.careers-page h2 { font-size: clamp(34px, 2.9vw, 48px); line-height: 1.2; margin-top: 14px; }
+.careers-page section p { font: 400 18px / 1.55 Sofia, sans-serif; }
+.cw { box-sizing: border-box; padding: clamp(64px, 7vw, 104px) 3.3%; background: radial-gradient(at 85% 85%, rgba(244, 102, 73, 0.03), transparent 65%), rgb(238, 233, 222); color: rgb(24, 15, 16); }
+.cw p { color: rgb(84, 68, 64); }
+.cw-grid { display: grid; grid-template-columns: minmax(0px, 0.8fr) minmax(0px, 1.2fr); gap: clamp(32px, 5vw, 88px); align-items: start; }
+.cw-head { position: sticky; top: 110px; }
+.cw-head h2 { max-width: 13em; }
+.cw-head p { margin: 18px 0px 0px; max-width: 46ch; }
+.cw-spine { position: relative; margin: 0px; padding: 0px; list-style: none; display: grid; gap: clamp(34px, 5vw, 56px); }
+.cw-rail { position: absolute; left: 27px; top: 28px; bottom: 28px; width: 1px; background: rgba(24, 16, 16, 0.133); }
+.cw-rail span { position: absolute; left: 0px; top: 0px; width: 100%; height: var(--p,0%); background: linear-gradient(rgb(244, 102, 73), rgba(244, 102, 73, 0.667)); transition: height 0.2s linear; }
+.cw-shift { position: relative; display: grid; grid-template-columns: 56px minmax(0px, 1fr); gap: 26px; opacity: 0.38; transition: opacity .6s var(--ce); }
+.cw-shift.on { opacity: 1; }
+.cw-node i { display: grid; place-items: center; width: 56px; height: 56px; border: 1px solid rgba(24, 16, 16, 0.2); border-radius: 50%; background: rgb(238, 233, 222); font: 600 15px Sofia, sans-serif; color: rgb(155, 139, 128); transition: all .5s var(--ce); }
+.cw-shift.on .cw-node i { border-color: rgb(244, 102, 73); background: rgb(244, 102, 73); color: rgb(255, 248, 241); box-shadow: rgba(244, 102, 73, 0.125) 0px 0px 0px 6px; }
+.cw-body { padding: 16px 0px 0px; }
+.cw-body h3 { font-size: clamp(24px, 2.2vw, 32px); line-height: 1.2; color: rgb(24, 15, 16); max-width: 20em; }
+.cw-body p { margin: 12px 0px 0px; max-width: 52ch; }
+.cw-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+.cw-chips span { padding: 8px 14px; border: 1px solid rgba(244, 102, 73, 0.267); border-radius: 20px; background: linear-gradient(135deg, rgba(255, 248, 241, 0.8), rgb(238, 233, 222)); font: 500 14px Sofia, sans-serif; color: rgb(24, 15, 16); box-shadow: rgb(255, 248, 241) 0px 1px inset; }
+@media (min-width: 1101px){.cw:not(.cw-values), .cr, .cp { min-height: 100svh; display: flex; flex-direction: column; justify-content: center; padding-block: clamp(48px, 6.5svh, 96px); }}
+@media (min-width: 1101px){.cw:not(.cw-values) > *, .cr > *, .cp > * { width: 100%; }}
+@media (max-width: 1100px){.cw-grid, .cr-grid, .cm { grid-template-columns: 1fr; }}
+@media (max-width: 1100px){.cw-head { position: static; }}
+@media (max-width: 760px){.cw, .cr, .cp { padding-inline: 7%; }}
+@media (max-width: 760px){.cw-shift { grid-template-columns: 44px minmax(0px, 1fr); gap: 16px; }}
+@media (max-width: 760px){.cw-node i { width: 44px; height: 44px; }}
+@media (max-width: 760px){.cw-rail { left: 22px; }}
+@media (prefers-reduced-motion: reduce){.cw-shift, .cv-steps li, .cv-book, .career-cta, .cm-view, .cm-list p { transition: none; }}
+@media (prefers-reduced-motion: reduce){.cw-shift { opacity: 1; }}
+.cw-rail { bottom: auto; height: var(--end,100%); }
+.cw-rail { width: 2px; left: 27px; background: rgba(178, 138, 104, 0.24); border-radius: 2px; }
+.cw-rail span { border-radius: 2px; }
+.cw-spine { gap: clamp(40px, 4vw, 56px); }
+.cw-node i { border: 1px solid rgba(244, 102, 73, 0.333); background: linear-gradient(135deg, rgb(255, 250, 243), rgb(238, 233, 222)); box-shadow: rgb(255, 255, 255) 0px 1px 1px inset, rgba(74, 42, 26, 0.08) 0px 6px 14px; }
+.cw-shift.on .cw-node i { border-color: rgb(255, 182, 155); background: linear-gradient(105deg, rgb(255, 152, 98), rgb(244, 102, 73)); color: rgb(255, 248, 241); box-shadow: rgba(255, 228, 206, 0.6) 0px 1px 1px inset, rgba(244, 102, 73, 0.125) 0px 0px 0px 6px, rgba(244, 102, 73, 0.25) 0px 8px 20px; }
+.cw-body p { margin-top: 16px; }
+.cw-chips { gap: 8px; margin-top: 24px; }
+.cw-body .cw-chips span { border: 1px solid rgba(244, 102, 73, 0.333); background: linear-gradient(115deg, rgb(255, 250, 243), rgb(238, 233, 222)); box-shadow: rgb(255, 255, 255) 0px 1px 1px inset, rgba(74, 42, 26, 0.06) 0px 4px 10px; }
+:root { --type-hero: clamp(40px,3.6vw,60px); --type-section: clamp(36px,3vw,44px); --type-card: clamp(24px,1.9vw,28px); --type-lead: 16px; --type-body: 16px; --type-small: 15px; --type-cta: 16px; --type-eyebrow: 12px; }
+@media (max-width: 760px){:root { --type-hero: clamp(34px,8.8vw,42px); --type-section: clamp(30px,7.6vw,34px); --type-card: clamp(22px,5.8vw,24px); --type-lead: 16px; --type-body: 16px; --type-eyebrow: 12px; }}
+html body.brand-inner-page[data-copy-page] { --type-body: 16px; --type-lead: 16px; --inner-prose-size: 16px; }
+@media (max-width: 760px){html body.brand-inner-page[data-copy-page] { --type-body: 16px; --type-lead: 16px; --inner-prose-size: 16px; }}
+html body .brand-coral-frame { border-color: rgb(244, 102, 73) !important; }
+@media (prefers-reduced-motion: reduce), print{[data-scroll-enter] { opacity: 1 !important; translate: none !important; will-change: auto !important; }}
+@media (min-width: 600px){@media (min-width: 600px){:where(html) { --try-margin: 4vw; }}}
+@media (min-width: 600px){@media (min-width: 600px) and (max-width: 1023px){html:root { --try-margin: 32px; }}}
+@media (min-width: 600px){@media (min-width: 1024px){html:root { --try-margin: max(clamp(40px, 4vw, 64px), calc((100vw - 1560px) / 2)); }}}
+@media (min-width: 600px){@media (min-width: 600px) and (max-width: 1023px){:root { --bf-section-y: 80px; --bf-hero-top: 64px; --bf-gap-label-title: 16px; --bf-gap-title-text: 24px; --bf-gap-title-sub: 8px; --bf-gap-to-foot: 32px; --bf-gap-text-text: 16px; --bf-gap-text-more: 8px; --bf-gap-to-actions: 40px; --bf-gap-to-link: 16px; --bf-gap-actions-inner: 12px; --bf-gap-to-control: 40px; --bf-gap-control-content: 24px; --bf-gap-to-content: 48px; --bf-gap-to-visual: 64px; --bf-card-gap: 24px; --bf-card-pad: 24px; }}}
+@media (min-width: 600px){@media (min-width: 1024px){:root { --bf-section-y: 96px; --bf-hero-top: 80px; --bf-gap-label-title: 24px; --bf-gap-title-text: 32px; --bf-gap-title-sub: 8px; --bf-gap-to-foot: 32px; --bf-gap-text-text: 16px; --bf-gap-text-more: 8px; --bf-gap-to-actions: 48px; --bf-gap-to-link: 24px; --bf-gap-actions-inner: 16px; --bf-gap-to-control: 48px; --bf-gap-control-content: 32px; --bf-gap-to-content: 64px; --bf-gap-to-visual: 64px; --bf-card-gap: 32px; --bf-card-pad: 32px; }}}
+@media (min-width: 600px){@media (min-width: 600px) and (max-width: 1023px){html:root, html body[data-copy-page], html body :is(#products.pr2, #why-bridgify.wy2, #opportunity-study.pb2) { --type-hero: 40px; --type-section: 36px; --type-card: 24px; --type-body: 16px; --type-lead: 16px; --type-cta: 16px; --type-eyebrow: 12px; }}}
+@media (min-width: 600px){@media (min-width: 1024px){html:root, html body[data-copy-page], html body :is(#products.pr2, #why-bridgify.wy2, #opportunity-study.pb2) { --type-hero: clamp(40px, 3.6vw, 60px); --type-section: clamp(36px, 3vw, 44px); --type-card: clamp(24px, 1.9vw, 28px); --type-body: 16px; --type-lead: 16px; --type-cta: 16px; --type-eyebrow: 12px; }}}
+@media (min-width: 600px){@media (min-width: 600px){html body:not(#bf-lab) .about-page :is(section#top, section#our-story, section#hbx, .ab-pin), html body:not(#bf-lab) .careers-page :is(section#top, section#why-now, section#reach, .cm-wrap, section#problems, section#open-roles), html body:not(#bf-lab)[data-copy-page="contact"] main > section, html body:not(#bf-lab) main:is(.nr-main, .blog-main) { padding-left: var(--try-margin) !important; padding-right: var(--try-margin) !important; }}}
+@media (min-width: 600px){@media (min-width: 600px){html body:not(#bf-lab) :is(main.about-page, main.careers-page, body[data-copy-page="contact"] main, main.nr-main, main.blog-main) :is(.ab-label, .cw-label, .career-label, .eyebrow):has(+ :is(h1, h2)) { margin-bottom: 0px !important; }}}
+@media (min-width: 600px){@media (min-width: 600px){html body:not(#bf-lab) :is(main.about-page, main.careers-page, body[data-copy-page="contact"] main, main.nr-main, main.blog-main) :is(.ab-label, .cw-label, .career-label, .eyebrow) + :is(h1, h2) { margin-top: var(--bf-gap-label-title) !important; }}}
+@media (min-width: 600px){@media (min-width: 600px){html body:not(#bf-lab) :is(main.about-page, main.careers-page, body[data-copy-page="contact"] main, main.nr-main, main.blog-main) :is(h1, h2):has(+ p) { margin-bottom: 0px !important; }}}
+@media (min-width: 600px){@media (min-width: 600px){html body:not(#bf-lab) :is(main.about-page, main.careers-page, body[data-copy-page="contact"] main, main.nr-main, main.blog-main) :is(h1, h2) + p { margin-top: var(--bf-gap-title-text) !important; }}}
+@media (min-width: 600px){@media (min-width: 600px){html body:not(#bf-lab) .about-page :is(.ab-story-3 > p, p.ab-hbx-p), html body:not(#bf-lab) .careers-page :is(.cw-head > p, .cw-body > p, .cr-copy > p), html body:not(#bf-lab) #section-2 .ar-heading > p { font-size: var(--type-body) !important; line-height: 1.55 !important; }}}
+@media (min-width: 600px){:root { --bf-text-on-dark: #D7C9BD; --bf-text-on-light: #544440; }}
+@media (min-width: 600px){@media (min-width: 600px){html body[data-copy-page="about-us"]:not(#bf-lab) #our-story .ab-story-3 > p, html body[data-copy-page="api"]:not(#bf-lab) #customer-experience .cj-copy > p, html body[data-copy-page="careers"]:not(#bf-lab) #what-makes-bridgify div > p, html body[data-copy-page="careers"]:not(#bf-lab) #why-now .cw-body > p, html body[data-copy-page="careers"]:not(#bf-lab) #why-now .cw-head > p, html body[data-copy-page="contact"]:not(#bf-lab) #enquiry .form > p.form-note, html body[data-copy-page="contact"]:not(#bf-lab) #section-1 .block-copy > p.lead, html body[data-copy-page="contact"]:not(#bf-lab) #section-2 .block-copy > p.lead, html body[data-copy-page="contact"]:not(#bf-lab) #section-4 .block-copy > p.lead, html body[data-copy-page="contact"]:not(#bf-lab) #section-5 .block-copy > p.lead, html body[data-copy-page="index"]:not(#bf-lab) #airlines .audience-card > p, html body[data-copy-page="index"]:not(#bf-lab) #audiences .audience-card > p, html body[data-copy-page="index"]:not(#bf-lab) #loyalty-finance .audience-card > p, html body[data-copy-page="index"]:not(#bf-lab) #otas .audience-card > p, html body[data-copy-page="index"]:not(#bf-lab) #personalization .home-intent-copy > p, html body[data-copy-page="index"]:not(#bf-lab) #sources .trust-footnote > p, html body[data-copy-page="index"]:not(#bf-lab) #travel-technology .audience-card > p, html body[data-copy-page="loyalty-finance"]:not(#bf-lab) #market-signal .lm2-sticky > p.lm-body, html body[data-copy-page="loyalty-finance"]:not(#bf-lab) #section-2 .lp-copy > p, html body[data-copy-page="loyalty-finance"]:not(#bf-lab) #section-3 .lu-explanation-inner > p, html body[data-copy-page="loyalty-finance"]:not(#bf-lab) #we-started-here header > p, html body[data-copy-page="marketplace"]:not(#bf-lab) #section-3 .wl-heading > p, html body[data-copy-page="super-apps"]:not(#bf-lab) #section-2 .sc-info-heading > p.sc-how-intro, html body[data-copy-page="super-apps"]:not(#bf-lab) #section-2 .sc-info-item > p.sc-step-description, html body[data-copy-page="marketplace"]:not(#bf-lab) #section-4 .wo-heading > p, html body[data-copy-page="travel-technology"]:not(#bf-lab) #section-2 .th-intro > p { color: var(--bf-text-on-light) !important; }}}

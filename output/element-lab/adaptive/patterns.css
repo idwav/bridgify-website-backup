@@ -161,6 +161,12 @@
 @media (max-width:599px){
   html body header.top.site-header-common{inset:8px 10px auto!important;width:auto!important;max-width:none!important;padding:0 10px 0 14px!important;border-radius:14px!important}
   html body .site-header-common img.brand-logo-full{height:24px!important;width:auto!important}
+  /* Logo at the top of the page (owner, 6 Dec 2026): larger while the page has not moved, then it settles to the
+     24px compact bar as soon as the page scrolls (shared-navigation.js adds .is-stuck past 24px). Phones only. */
+  html body header.top.site-header-common{transition:height .3s ease,background-color .3s ease!important}
+  html body .site-header-common img.brand-logo-full{transition:height .3s ease}
+  html body header.top.site-header-common:not(.is-stuck){height:64px!important}
+  html body header.top.site-header-common:not(.is-stuck) img.brand-logo-full{height:36px!important}
   html body .site-header-common .nav-actions{gap:4px!important}
   html body .site-header-common .nav-actions>a.nav-contact{height:32px!important;min-height:32px!important;padding:0 12px!important;font-size:11px!important;letter-spacing:.07em!important;border-radius:9px!important;line-height:1!important}
   .ad-menu-btn{width:40px;height:40px;margin-right:-4px;border-radius:10px}
@@ -365,6 +371,11 @@
 /* Footer, phones (owner, 22 Nov 2026): the tagline in full brand coral (it read as see-through in the lighter #f88260). */
 @media (max-width:599px){
   html body .bf-footer #bf-footer-title span:not(#ad-z){color:#F46649!important}
+}
+
+/* Phones, reduced motion: the logo changes size without the slide. */
+@media (max-width:599px) and (prefers-reduced-motion:reduce){
+  html body header.top.site-header-common,html body .site-header-common img.brand-logo-full{transition:none!important}
 }
 
 /* (5 Dec 2026, owner) phones: "Read more" has no hover or pressed effect, and on light sections it is the brand orange */

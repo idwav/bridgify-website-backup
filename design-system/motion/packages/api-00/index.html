@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Experiences API · Experiences API: one travel API for tours, attractions, acti</title>
+<!-- Standalone package of one animated section of bridgify.io (api-00). Plain HTML, CSS and JavaScript, no build step.
+     Open it from a local server at the repo root (python3 -m http.server) so images and fonts resolve:
+     http://localhost:8000/design-system/motion/packages/api-00/ -->
+<base href="../../../../">
+<link rel="stylesheet" href="design-system/motion/packages/api-00/animation.css">
+</head>
+<body data-copy-page="api" class="brand-inner-page">
+<svg width="0" height="0" aria-hidden="true" style="position:absolute;pointer-events:none"><defs><filter id="brand-knockout" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 -1 0 1"></feColorMatrix><feComponentTransfer><feFuncA type="linear" slope="2" intercept="-0.12"></feFuncA></feComponentTransfer><feComposite in2="SourceAlpha" operator="in"></feComposite></filter></defs></svg>
+<main class="shell">
+<section class="hero api-hero-code" id="top"><div class="hero-copy reveal"><div class="eyebrow">Experiences API: one travel API for tours, attractions, activities and events</div><h1 class="copy-seo">Experiences API: one travel API for tours, attractions, activities and events</h1><h2 data-copy-display="">One API. More than a <em class="api-coral-ink">million travel experiences.</em></h2><p>The largest experiences catalog available through a single integration. Build discovery and booking into your own product. One schema. Real-time availability and pricing. Your checkout, your brand.</p><div class="hero-actions"><a class="button" href="contact.html?context=api">Discuss your integration ↗</a><a class="button alt" href="developers.html">Read the docs ↗</a></div></div><div class="ahc-visual">
+<div class="ahc-code" data-api-hero-code="">
+<div class="ahc-bar"><div class="ahc-tabs" role="tablist" aria-label="Request language"><button type="button" role="tab" aria-selected="true" data-lang="curl">cURL</button><button type="button" role="tab" aria-selected="false" data-lang="node" tabindex="-1">Node.js</button><button type="button" role="tab" aria-selected="false" data-lang="python" tabindex="-1">Python</button></div><button class="ahc-copybtn" type="button" data-copy="" aria-label="Copy request">Copy</button></div>
+<div class="ahc-pane"><span class="ahc-label">Request</span><pre class="ahc-req" tabindex="0"></pre></div>
+<div class="ahc-status" data-at="1.5"><span class="ahc-ok"><i></i>200 OK</span><span>application/json</span><span class="ahc-ms">142 ms</span></div>
+<div class="ahc-pane ahc-pane-res"><span class="ahc-label">Response</span><pre class="ahc-res" tabindex="0"><span data-at="1.8">{</span><span data-at="1.95">  <b class="k">"id"</b>: <i class="s">"exp_louvre_7hk2"</i>,</span><span data-at="2.1" data-k="title">  <b class="k">"title"</b>: <i class="s">"Louvre Museum: timed entry"</i>,</span><span data-at="2.25" data-k="category">  <b class="k">"category"</b>: <i class="s">"attraction_ticket"</i>,</span><span data-at="2.4" data-k="city">  <b class="k">"location"</b>: { <b class="k">"city"</b>: <i class="s">"Paris"</i>, <b class="k">"country"</b>: <i class="s">"FR"</i> },</span><span data-at="2.55" data-k="rating">  <b class="k">"rating"</b>: <i class="n">4.7</i>,</span><span data-at="2.7" data-k="price">  <b class="k">"price"</b>: { <b class="k">"amount"</b>: <i class="n">22.00</i>, <b class="k">"currency"</b>: <i class="s">"EUR"</i> },</span><span data-at="2.85" data-k="slots">  <b class="k">"availability"</b>: [{ <b class="k">"date"</b>: <i class="s">"2026-11-20"</i>, <b class="k">"slots"</b>: <i class="n">14</i> }],</span><span data-at="3.0" data-k="cancel">  <b class="k">"cancellation"</b>: <i class="s">"free_24h"</i>,</span><span data-at="3.15" data-k="merged">  <b class="k">"sources_merged"</b>: <i class="n">5</i></span><span data-at="3.3">}</span></pre></div>
+<div class="ahc-card" data-at="3.7" aria-hidden="true"><span class="ahc-card-tag">Rendered in your app</span><img style="object-position:58% 65%" src="assets/v2/02-louvre-480.jpg" alt=""><div class="ahc-card-body"><small data-k="category">Attraction ticket</small><span class="ahc-dot">·</span><small data-k="city">Paris</small><b data-k="title">Louvre Museum: timed entry</b><div class="ahc-card-meta"><span data-k="rating">★ 4.7</span><span data-k="slots">14 slots · Nov 20</span></div><div class="ahc-card-meta"><span data-k="cancel">Free cancellation 24h</span><span data-k="merged">1 listing · 5 sources</span></div><div class="ahc-card-buy"><em data-k="price">€22.00</em><i>Book</i></div></div></div>
+</div>
+
+</div></section>
+</main>
+<script>const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;const items=document.querySelectorAll('.reveal');if(reduced){items.forEach(x=>x.classList.add('visible'))}else{const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target)}}),{threshold:.12});items.forEach(x=>observer.observe(x))}requestAnimationFrame(()=>requestAnimationFrame(()=>document.body.classList.add('page-ready')));document.addEventListener('click',event=>{const link=event.target.closest('a');if(!link||event.defaultPrevented||link.target||link.hasAttribute('download')||link.protocol==='mailto:'||link.protocol==='tel:')return;const next=new URL(link.href,location.href);if(next.origin!==location.origin||next.pathname===location.pathname)return;event.preventDefault();document.body.classList.remove('page-ready');document.body.classList.add('page-reset');document.querySelector('.page-wipe').offsetHeight;document.body.classList.remove('page-reset');document.body.classList.add('page-leaving');setTimeout(()=>location.href=next.href,reduced?0:720)});addEventListener('pageshow',()=>{document.body.classList.remove('page-leaving','page-reset');requestAnimationFrame(()=>document.body.classList.add('page-ready'))});</script><script>
+(()=>{
+ const root=document.querySelector('.integration-visual');if(!root)return;
+ const routes=[0,1,2,3].map(i=>document.getElementById('api-route-'+i)), lengths=routes.map(p=>p.getTotalLength());
+ const dots=[...root.querySelectorAll('.api-particle')],waves=[...root.querySelectorAll('.api-wave')];
+ const hub=document.getElementById('api-hub-face'),product=document.getElementById('api-product-face');
+ const arrival=document.getElementById('api-arrival-glow');
+ const base=document.getElementById('api-photo-base'),next=document.getElementById('api-photo-next');
+ const photos=['assets/v2/17-hotel-london-1600.jpg','assets/v2/16-live-music-960.jpg','assets/v2/12-london-eye-1600.jpg'];
+ const motion=matchMedia('(prefers-reduced-motion: reduce)');
+ let frame=0,elapsed=0,last=0,visible=false,cycle=-1,active=0;
+ const clamp=x=>Math.max(0,Math.min(1,x));
+ const smooth=x=>{x=clamp(x);return x*x*(3-2*x)};
+ function position(dot,route,t,alpha){const p=routes[route].getPointAtLength(lengths[route]*clamp(t));dot.setAttribute('cx',p.x);dot.setAttribute('cy',p.y);dot.setAttribute('opacity',alpha)}
+ function reset(){dots.forEach(d=>d.setAttribute('opacity','0'));waves.forEach(w=>w.setAttribute('opacity','0'));hub.style.filter='';product.style.filter='';arrival.setAttribute('opacity','0');hub.setAttribute('stroke','#d9876c');product.setAttribute('stroke','#c9b7a5')}
+ function tick(now){frame=0;if(!visible||document.hidden||motion.matches){last=0;return}if(last)elapsed+=Math.min(now-last,60);last=now;
+ const turn=Math.floor(elapsed/5300),t=elapsed%5300;
+ if(turn!==cycle){cycle=turn;active=(turn+1)%3;next.setAttribute('href',photos[active]);next.setAttribute('opacity','0')}
+ reset();
+ dots.forEach((dot,i)=>{const local=t-i*90;
+ if(local>=0&&local<1600){const u=local/1600;position(dot,active,smooth(u),Math.min(1,u*10)*(1-i*.065))}
+ // The stream travels behind the opaque API body before emerging on its right.
+ else if(local>=1600&&local<2150){position(dot,3,0,0)}
+ else if(local>=2150&&local<3050){const u=(local-2150)/900;position(dot,3,u,(1-i*.065)*Math.min(1,(1-u)*12))}
+ });
+ waves.forEach((wave,i)=>{const u=(t-1450-i*180)/1300;if(u>=0&&u<=1){wave.setAttribute('r',74+48*(1-Math.pow(1-u,3)));wave.setAttribute('opacity',String(.38*Math.sin(Math.PI*u)*(1-u)));wave.style.filter='drop-shadow(0 0 3px #f4664966)'}});
+ const energy=clamp((t-1400)/350)*(1-smooth((t-2200)/600));
+ if(energy>0){hub.setAttribute('stroke','#f46649')}
+ if(t>=3050){const u=clamp((t-3050)/620);next.setAttribute('opacity',String(smooth(u)));if(u===1)base.setAttribute('href',photos[active]);const glow=Math.pow(Math.sin(Math.PI*clamp((t-3050)/850)),2);arrival.setAttribute('opacity',String(glow*.95));
+   product.style.filter=glow>0?'drop-shadow(0 0 '+(glow*16)+'px #f46649)':'';
+   product.setAttribute('stroke',t<3900?'#ffd3b0':'#c9b7a5')}
+ frame=requestAnimationFrame(tick)}
+ function resume(){if(frame)cancelAnimationFrame(frame);frame=0;last=0;if(visible&&!document.hidden&&!motion.matches)frame=requestAnimationFrame(tick);else reset()}
+ new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;resume()},{threshold:.1}).observe(root);
+ document.addEventListener('visibilitychange',resume);motion.addEventListener('change',resume);
+ photos.forEach(src=>{const im=new Image();im.src=src});
+})();
+</script><script src="design-system/motion/packages/api-00/brand-section-labels.js" ></script><script src="design-system/motion/packages/api-00/brand-consistency.js" ></script><script src="design-system/motion/packages/api-00/brand-flow-motion.js" ></script><script src="design-system/motion/packages/api-00/api-hero-code.js" ></script><script src="design-system/motion/packages/api-00/mobile/load.js" data-page="api" data-v="2"></script>
+</body>
+</html>

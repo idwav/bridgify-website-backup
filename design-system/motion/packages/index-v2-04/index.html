@@ -1,0 +1,28 @@
+<!doctype html>
+<html data-home-version="2" lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Home · Don&#x27;t give travelers a library. Give them the right book.</title>
+<!-- Standalone package of one animated section of bridgify.io (index-v2-04). Plain HTML, CSS and JavaScript, no build step.
+     Open it from a local server at the repo root (python3 -m http.server) so images and fonts resolve:
+     http://localhost:8000/design-system/motion/packages/index-v2-04/ -->
+<base href="../../../../">
+<link rel="stylesheet" href="design-system/motion/packages/index-v2-04/animation.css">
+</head>
+<body data-copy-page="index">
+<svg width="0" height="0" aria-hidden="true" style="position:absolute;pointer-events:none"><defs><filter id="brand-knockout" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 -1 0 1"></feColorMatrix><feComponentTransfer><feFuncA type="linear" slope="2" intercept="-0.12"></feFuncA></feComponentTransfer><feComposite in2="SourceAlpha" operator="in"></feComposite></filter></defs></svg>
+
+<section class="v4-section v4-personal home-intent" id="personalization" aria-labelledby="home-intent-title">
+  <div class="home-intent-heading">
+    <div><span class="v4-kicker">AIYELET / PERSONALIZATION</span><h2 id="home-intent-title">Don't give travelers a library.<br>Give them <em class="v2-ink">the right book.</em></h2></div>
+    <div class="home-intent-copy"><p>A million experiences are only useful if each traveler finds the right one. Type “something romantic in Paris” and AIyelet returns a short list of experiences that fit, not ten thousand results. Relevance is what turns supply into bookings.</p><a class="v4-text-link brand-action" href="personalization.html">Meet AIyelet <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"></path></svg></a></div>
+  </div>
+  <div class="intent-stage"><svg class="intent-wires" aria-hidden="true"></svg><div class="intent-sentence" aria-label="I want to do something romantic in Paris."><span aria-hidden="true" class="intent-typed">I want to do something <mark>romantic</mark> in <mark>Paris</mark>.</span></div><div class="intent-fields"><div class="intent-field" data-field="intent"><i></i><small>INTENT</small><strong>Romantic</strong></div><div class="intent-field" data-field="destination"><i></i><small>DESTINATION</small><strong>Paris</strong></div><div class="intent-field" data-field="context"><i></i><small>CONTEXT</small><strong>Traveler request</strong></div></div><div class="intent-bottom"><button class="intent-pause" type="button" aria-label="Pause animation">Pause Ⅱ</button></div></div>
+</section>
+
+<script src="design-system/motion/packages/index-v2-04/scroll-entrances.js" defer=""></script><script src="design-system/motion/packages/index-v2-04/homepage-v2.js" defer=""></script><script src="design-system/motion/packages/index-v2-04/opportunity-v2.js" defer=""></script><script src="design-system/motion/packages/index-v2-04/personalization-intent.js" defer=""></script><script src="design-system/motion/packages/index-v2-04/wide__pages__index-v2.js" defer=""></script><script>
+const pageTransitionReduced=matchMedia('(prefers-reduced-motion: reduce)').matches;requestAnimationFrame(()=>requestAnimationFrame(()=>document.body.classList.add('page-ready')));document.addEventListener('click',event=>{const link=event.target.closest('a');if(!link||event.defaultPrevented||link.target||link.hasAttribute('download')||link.protocol==='mailto:'||link.protocol==='tel:')return;const next=new URL(link.href,location.href);if(next.origin!==location.origin||next.pathname===location.pathname)return;event.preventDefault();document.body.classList.remove('page-ready');document.body.classList.add('page-reset');document.querySelector('.page-wipe').offsetHeight;document.body.classList.remove('page-reset');document.body.classList.add('page-leaving');setTimeout(()=>location.href=next.href,pageTransitionReduced?0:720)});addEventListener('pageshow',()=>{document.body.classList.remove('page-leaving','page-reset');requestAnimationFrame(()=>document.body.classList.add('page-ready'))});
+</script><script src="design-system/motion/packages/index-v2-04/brand-section-labels.js" ></script><script src="design-system/motion/packages/index-v2-04/brand-consistency.js" ></script><script src="design-system/motion/packages/index-v2-04/mobile/load.js" data-page="index-v2" data-v="photos6"></script>
+</body>
+</html>
