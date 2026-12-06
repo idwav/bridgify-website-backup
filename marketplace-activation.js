@@ -10,7 +10,12 @@ var items=[].slice.call(s.querySelectorAll('.act-item')),scenes=[].slice.call(s.
 var still=matchMedia('(prefers-reduced-motion: reduce)'),wide=matchMedia('(min-width:600px)'),DUR=7000,cur=0,t=0,last=0,raf=0,seen=false,held=false,driven=false;
 s.classList.add('act-js');
 /* the scenes are drawn on a fixed canvas (720 wide; 360 on phones) and scaled to the stage */
-function fit(){var w=canvas.offsetWidth||720;canvas.style.setProperty('--s',stage.clientWidth/w)}
+/* (6 Dec 2026, owner) phones: the scene can be given less height than its width asks for (so the held block fits a
+   short screen); it is then scaled to fit both ways and centred, never cut */
+var phone=matchMedia('(max-width:599px)');
+function fit(){var w=canvas.offsetWidth||720,h=canvas.offsetHeight||486,sc=stage.clientWidth/w;
+  if(phone.matches&&stage.clientHeight){sc=Math.min(sc,stage.clientHeight/h);canvas.style.left=Math.max(0,(stage.clientWidth-w*sc)/2)+'px'}else canvas.style.removeProperty('left');
+  canvas.style.setProperty('--s',sc)}
 if('ResizeObserver' in window)new ResizeObserver(fit).observe(stage);fit();addEventListener('resize',fit);
 /* 01-04 pills (tablet and phone) */
 var nums=document.createElement('div');nums.className='act-nums';nums.setAttribute('role','tablist');

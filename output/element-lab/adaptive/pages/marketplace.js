@@ -179,4 +179,14 @@
     jumpTo(stepY(i), true); }, true));
   A.pin([nums, body], {steps: n, per: PER, className: 'ad-act-pin', title: sec.querySelector('.ma-eyebrow'), onStep: i => { if (isOpen()) return; cur = i; Act.open(i); }});
   pin = sec.querySelector('.ad-act-pin'); st = pin && pin.querySelector('.ad-pin-stage'); Act.open(0);
+  /* (6 Dec 2026, owner: "everything inside the box is cut") the held block fits the visible screen: the scene gives up
+     height when the pills, title, three lines and Read more need it (marketplace-activation.js scales the scene to fit
+     and centres it), so nothing runs under the bottom of the screen */
+  const scene = sec.querySelector('.act-stage');
+  const fitScene = () => { if (!st || !scene || isOpen()) return; scene.style.removeProperty('height'); scene.style.removeProperty('aspect-ratio');
+    const nat = scene.offsetHeight, rest = st.offsetHeight - nat, hh = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--ad-header-h')) || 64;
+    const h = Math.round(Math.max(240, Math.min(nat, window.BridgifyVH() - hh - 12 - 16 - rest)));
+    if (h < nat) { scene.style.setProperty('aspect-ratio', 'auto', 'important'); scene.style.setProperty('height', h + 'px', 'important'); } };
+  fitScene(); addEventListener('load', fitScene); addEventListener('resize', fitScene); [300, 1200].forEach(ms => setTimeout(fitScene, ms));
+  sec.addEventListener('act:open', () => requestAnimationFrame(fitScene));
 })();
