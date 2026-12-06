@@ -114,3 +114,45 @@
 /* rc-clear-5dec · Recommend on phones (owner note): the held block had its own darker ground, visible as a rectangle
    behind it now that the title stays above. The block is clear. */
 @media (max-width:599px){ html body #section-3 .ad-rc-pin .ad-pin-stage:not(#ad-x):not(#ad-y){background:transparent!important} }
+
+/* rc-pills-6dec (6 Dec 2026, owner) phones: Recommend throughout the trip. The six moments are our pills with the
+   text inside (number + name, as on Hotels): fully round, a soft cream hairline, the chosen one in the orange
+   gradient with dark text. They were square-ish boxes with an orange outline. */
+@media (max-width:599px){
+  html body #section-3 .rc-stages.ad-stops>div:not(#ad-x):not(#ad-y):not(#ad-z):not(#ad-w){border:1px solid rgba(246,200,181,.25)!important;border-radius:999px!important;background:none!important;box-shadow:none!important;padding:0 16px!important;opacity:1!important;transition:background .4s,border-color .4s!important}
+  html body #section-3 .rc-stages.ad-stops>div.ad-past:not(#ad-x):not(#ad-y):not(#ad-z):not(#ad-w){border-color:rgba(246,200,181,.5)!important}
+  html body #section-3 .rc-stages.ad-stops>div.ad-on:not(#ad-x):not(#ad-y):not(#ad-z):not(#ad-w){background:linear-gradient(105deg,#ff9862,#f46649)!important;border-color:#ffb69b!important}
+  html body #section-3 .rc-stages.ad-stops>div:not(#ad-x):not(#ad-y):not(#ad-z):not(#ad-w)::before{color:#ffb194!important}
+  html body #section-3 .rc-stages.ad-stops>div.ad-on:not(#ad-x):not(#ad-y):not(#ad-z):not(#ad-w)::before,html body #section-3 .rc-stages.ad-stops>div.ad-on>span:not(#ad-x):not(#ad-y):not(#ad-z):not(#ad-w){color:#180F10!important}
+}
+
+/* rc-cover-6dec (6 Dec 2026, owner) phones: Recommend throughout the trip tag and title stay on top and the running text glides up
+   under the title as the page scrolls (the reader can go on reading), so the scene is the screen minus header, tag, title and the pills row. */
+@media (max-width:599px){
+  html body #section-3 .ad-rc-pin .rc-six .rc-stage:not(#ad-x):not(#ad-y):not(#ad-z):not(#ad-w),html body #section-3 .ad-rc-pin .rc-stage:not(#ad-x):not(#ad-y):not(#ad-z):not(#ad-w){height:clamp(380px,calc(100svh - var(--ad-header-h,64px) - 216px),560px)!important;container-type:size!important}
+}
+
+/* rs-rows-6dec (6 Dec 2026, owner) phones: At booking. The three suggestions are rows (picture, name, Add to trip),
+   not three narrow columns: in a column the picture was a tall strip of a wide photo, stretched and blurred. Each
+   picture now keeps the photo's own shape and shows all of it. */
+@media (max-width:599px){
+ /* only when the scene is tall enough for three rows; on short screens the three columns stay (their pictures are short there, not strips) */
+ @container (min-height:470px){
+  html body #section-3 .rc-stage .rs-book .rs-cards:not(#ad-x):not(#ad-y):not(#ad-z):not(#ad-w){display:flex!important;flex-direction:column!important;gap:8px!important;flex:1 1 0!important;min-height:0!important}
+  html body #section-3 .rc-stage .rs-book .rs-card:not(#ad-x):not(#ad-y):not(#ad-z):not(#ad-w){flex:1 1 0!important;max-height:116px!important;min-height:64px!important;display:grid!important;grid-template-columns:132px minmax(0,1fr) auto!important;grid-template-rows:minmax(0,1fr)!important;align-items:center!important;gap:12px!important;padding:8px 12px 8px 8px!important;box-sizing:border-box!important}
+  html body #section-3 .rc-stage .rs-book .rs-card .rs-img:not(#ad-x):not(#ad-y):not(#ad-z):not(#ad-w){flex:none!important;height:100%!important;width:132px!important;aspect-ratio:auto!important;min-height:0!important;margin:0!important;border-radius:8px!important}
+  html body #section-3 .rc-stage .rs-book .rs-card b:not(#ad-x):not(#ad-y):not(#ad-z):not(#ad-w){min-height:0!important;font-size:15px!important;line-height:1.25!important}
+  html body #section-3 .rc-stage .rs-book .rs-card .rs-btn:not(#ad-x):not(#ad-y):not(#ad-z):not(#ad-w){margin:0!important;padding:8px 12px!important;white-space:nowrap!important}
+ }
+}
+
+/* rs-booked-6dec (6 Dec 2026, owner) phones: At booking. "Booked" sat too far right: its tick started where the
+   title starts, so the word was pushed in. Now the tick sits under the card's icon and the word under the title. */
+@media (max-width:599px){
+  html body #section-3 .rc-stage .rs-booked em:not(#ad-x):not(#ad-y):not(#ad-z):not(#ad-w){margin-left:0!important;gap:8px!important}
+  html body #section-3 .rc-stage .rs-booked em>svg:not(#ad-x):not(#ad-y):not(#ad-z):not(#ad-w){flex:none!important;width:15px!important;margin:0!important}
+}
+
+/* rs-short-6dec (6 Dec 2026) phones: on short screens the scene is short (tag and title stay above it), so the two
+   email scenes drop their small print; their offers were running into it. */
+@media (max-width:599px){ @container (max-height:469px){ html body #section-3 .rc-stage .rs-efoot:not(#ad-x):not(#ad-y),html body #section-3 .rc-stage .rs-emore>.rs-near:nth-of-type(n+2):not(#ad-x):not(#ad-y){display:none!important} } }

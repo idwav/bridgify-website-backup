@@ -6,6 +6,9 @@
    On the live site the same map becomes classes (.bf-label, .bf-title ...) and these rules become plain CSS in
    @layer system. In the lab the old CSS still fights back with !important, so the engine writes inline
    !important values, and removes them when the screen leaves the mobile range. */
+/* (6 Dec 2026, owner) five lines at most on phones: the shared fold runs here, after the page's own script and before
+   any spacing is measured */
+try { window.BridgifyAdaptive && window.BridgifyAdaptive.foldAll && window.BridgifyAdaptive.foldAll(); } catch (e) {}
 (() => {
   const MAP = window.BridgifyRoles; if (!MAP) return;
   const MQ = matchMedia('(max-width:599px)');
