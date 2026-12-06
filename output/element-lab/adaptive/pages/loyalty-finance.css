@@ -190,3 +190,9 @@
   html body #market-signal:has(.ad-ms-pin.is-on) .lm4-stage[data-s~="card-toast"] .lm4-toast:not(#ad-x){max-height:96px!important;padding-block:12px!important;border-width:1px!important;margin-bottom:0!important;opacity:1!important;transform:none!important}
   html body #market-signal:has(.ad-ms-pin.is-on) .lm4-strip:not(#ad-x){margin-top:12px!important;border:1px solid rgba(246,200,181,.22)!important;border-radius:22px!important;overflow:hidden!important}
 }
+/* (owner, 6 Dec 2026) Read more on the dark parts of the page was dark on dark (the page's own `.lf-main button` colour
+   won over the light Read more), so it could not be seen and sat over the card's link. Heroes left as they are. */
+@media (max-width:599px){
+  html body .lf-main section:not(#section-1) .ad-more:not(.ad-more-light):not(#ad-x):not(#ad-y){color:#FFB194!important}
+  html body .xc .xc-card .ad-more+.xc-cta:not(#ad-x):not(#ad-y):not(#ad-z){margin-top:8px!important}
+}

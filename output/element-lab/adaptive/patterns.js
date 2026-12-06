@@ -557,7 +557,11 @@
     all.forEach(c => c.style.setProperty('position', 'static', 'important'));      // measure the resting layout
     const hh = (parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--ad-header-h')) || 52) + 16;
     const hr = head ? head.getBoundingClientRect() : null, c0 = cards[0].getBoundingClientRect();
-    const lead = hr ? c0.top - hr.top : 0, T = Math.max(hh, Math.round((window.BridgifyVH() - lead - c0.height) / 2));
+    const lead = hr ? c0.top - hr.top : 0, ch = cards.map(c => c.getBoundingClientRect().height);
+    /* (owner, 6 Dec 2026) short screens: when title + card do not fit under the header, the pile stops higher (the title
+       goes up under the header) so each card's bottom and its link are on screen; before, the next card covered them */
+    const fit = Math.round(window.BridgifyVH() - 8 - lead - Math.max(...ch.map((h, i) => h + i * 12)));
+    const T = Math.min(Math.max(hh, Math.round((window.BridgifyVH() - lead - c0.height) / 2)), fit);
     all.forEach(c => c.style.removeProperty('position'));
     if (head) head.style.setProperty('--xc-top', T + 'px');
     cards.forEach((c, i) => { const t = T + lead + i * 12; c.style.setProperty('--xc-top', t + 'px'); if (i === cards.length - 1) lastTop = t; });
