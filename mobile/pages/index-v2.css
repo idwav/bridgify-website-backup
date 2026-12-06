@@ -956,4 +956,8 @@
   html body #why-bridgify #wy-pers .ps-body small:not(#a1):not(#a2):not(#a3):not(#a4){font-size:12px!important}
   html body #why-bridgify #wy-pers .ps-head>span:not(#a1):not(#a2):not(#a3):not(#a4){font-size:12px!important}
   html body #why-bridgify #wy-pers .ps-ai:not(#a1):not(#a2):not(#a3):not(#a4){font-size:12px!important}
+  html body #why-bridgify #wy-agg .hm-stage.ag:not(#a1):not(#a2):not(#a3):not(#a4){row-gap:6px!important}
+  html body #why-bridgify #wy-agg .ad-src-photo:not(#a1):not(#a2):not(#a3):not(#a4){width:24px!important;height:24px!important}
+  html body #why-bridgify #wy-agg .ag-engine:not(#a1):not(#a2):not(#a3):not(#a4){padding:8px 16px!important}
+  html body #why-bridgify #wy-agg .ag-out:not(#a1):not(#a2):not(#a3):not(#a4){padding:10px 14px!important}
 }

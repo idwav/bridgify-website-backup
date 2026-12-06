@@ -126,11 +126,16 @@
         st.style.setProperty('width', (v.clientWidth - PAD * 2) + 'px', 'important'); st.style.setProperty('max-width', 'none', 'important');
         /* the diagram's visible extent, both ways (labels that hang below its box included), read through its current
            scale and offset, then centred in the frame */
-        const k0 = parseFloat(st.style.scale) || 1, sr = st.getBoundingClientRect(); let hi = Infinity, lo = -Infinity, le = Infinity, ri = -Infinity;
-        st.querySelectorAll('*').forEach(e => { const r = e.getBoundingClientRect(); if (r.height && r.width && getComputedStyle(e).visibility !== 'hidden') { /* parts that fade in later (opacity 0) count, so the size does not change while the diagram plays */
-          hi = Math.min(hi, r.top); lo = Math.max(lo, r.bottom); le = Math.min(le, r.left); ri = Math.max(ri, r.right); } });
-        if (!isFinite(hi)) { hi = sr.top; lo = sr.top + st.offsetHeight * k0; le = sr.left; ri = sr.left + st.offsetWidth * k0; }
-        hi = (hi - sr.top) / k0; lo = (lo - sr.top) / k0; le = (le - sr.left) / k0; ri = (ri - sr.left) / k0;
+        /* (6 Dec 2026) the diagram's extent is read from layout positions (offsets), not painted ones: parts that are
+           moving in their animation (the sources sliding into the funnel, cards being re-ranked) no longer change the
+           measure, so the diagram keeps one size and one place (it shook and slid sideways). */
+        let hi = Infinity, lo = -Infinity, le = Infinity, ri = -Infinity;
+        st.querySelectorAll('*').forEach(e => { if (!(e instanceof HTMLElement) || !e.offsetWidth || !e.offsetHeight) return;
+          const g = getComputedStyle(e); if (g.visibility === 'hidden') return;
+          let x = 0, y = 0, a = e; while (a && a !== st) { x += a.offsetLeft; y += a.offsetTop; a = a.offsetParent; }
+          if (a !== st) return;
+          hi = Math.min(hi, y); lo = Math.max(lo, y + e.offsetHeight); le = Math.min(le, x); ri = Math.max(ri, x + e.offsetWidth); });
+        if (!isFinite(hi)) { hi = 0; lo = st.offsetHeight; le = 0; ri = st.offsetWidth; }
         const natH = lo - hi, natW = ri - le, room = h - 2 - PAD * 2, wroom = v.clientWidth - PAD * 4;
         /* (6 Dec 2026, owner: "everything is too small, this is not mobile") the diagram is laid out at the frame's own
            width and shown at its real size; it is only made smaller when it is taller than its frame (short phones),
@@ -144,7 +149,7 @@
         st.style.setProperty('scale', k.toFixed(3), 'important');
         /* the stage scales from its top centre; move it so the content's box lands centred in the frame */
         const dy = (h - 2 - natH * k) / 2 - hi * k;
-        const cx = (le + ri) / 2, sw = st.offsetWidth, dx = (v.clientWidth / 2 - sw / 2) - (cx - sw / 2) * k;
+        const cx = (le + ri) / 2, sw = st.offsetWidth, dx = -(cx - sw / 2) * k; /* the frame already centres the stage */
         st.style.setProperty('translate', dx.toFixed(1) + 'px ' + dy.toFixed(1) + 'px', 'important');
         /* diagrams finish their entrance and fill in (Personalize adds lines to its cards): fit again as they settle */
         if (!fitStep.again) {
