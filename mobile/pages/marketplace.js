@@ -139,10 +139,16 @@
   const sizeTour = () => { if (!screens) return;
     const short = window.BridgifyVH() < 820; sec.classList.toggle('ad-tour-short', short);
     const tH = h2.offsetHeight, gH = tag && !short ? tag.offsetHeight + 16 : 0, other = tour.offsetHeight - screens.offsetHeight;
-    const h = Math.round(Math.max(340, Math.min(520, window.BridgifyVH() - hh() - 8 - gH - tH - 16 - other - 24)));
+    const h = Math.round(Math.max(340, Math.min(520, window.BridgifyVH() - hh() - 8 - gH - tH + 8 - other - 24)));
     screens.style.setProperty('height', h + 'px', 'important'); };
   sizeTour(); addEventListener('load', sizeTour); addEventListener('resize', sizeTour); [400, 1500].forEach(ms => setTimeout(sizeTour, ms));
-  A.pin([tour], {steps: 4, per: .7, className: 'ad-tour-pin', title: h2, titleGap: 16, onProgress: p => window.BridgifyTour.drive(p)});
+  /* (6 Dec 2026, owner: "why is there no animation in Search") the search types and its result arrives in the first
+     ~2s of a 5.2s step, which on a phone was over in a flick. On the held scroll the typing gets about half the step
+     and the result the next part, so they are seen. The other steps keep their times. */
+  const slowSearch = p => { if (p >= .25) return p; const f = p * 4, K = [[0, 0], [.08, 350], [.5, 1550], [.66, 2300], [1, 5200]];
+    for (let i = 1; i < K.length; i++) if (f <= K[i][0]) { const [f0, t0] = K[i - 1], [f1, t1] = K[i]; return (t0 + (f - f0) / (f1 - f0) * (t1 - t0)) / 5200 / 4; }
+    return p; };
+  A.pin([tour], {steps: 4, per: .7, className: 'ad-tour-pin', title: h2, titleGap: -8, /* the pills carry their own 20px (rhythm) + 4px stage pad: 16px under the title once the text is gone */ onProgress: p => window.BridgifyTour.drive(slowSearch(p))});
   new MutationObserver(() => { const b = nav.querySelector('[aria-pressed="true"]'); if (b) nav.scrollTo({left: b.offsetLeft - (nav.clientWidth - b.offsetWidth) / 2, behavior: 'smooth'}); })
     .observe(nav, {subtree: true, attributes: true, attributeFilter: ['aria-pressed']});
 })();
