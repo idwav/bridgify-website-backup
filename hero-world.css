@@ -5,6 +5,8 @@
 /* reduce motion (hero-world.js adds .hw-still): one screen, the last frame with the store on, nothing to scroll through */
 .hw-track.hw-still{height:auto!important}
 .hw-still .hw-cue,.hw-still .hw-load{display:none!important}
+/* iOS draws its own play button over a video it will not play on its own (Low Power Mode); the hero never shows it */
+.hw-track video::-webkit-media-controls,.hw-track video::-webkit-media-controls-start-playback-button,.hw-track video::-webkit-media-controls-overlay-play-button{display:none!important;-webkit-appearance:none;opacity:0!important}
 .hw-track #home{position:sticky!important;top:0;height:100vh!important;height:100svh!important;min-height:0!important;max-height:none!important;background:#100d0e!important;overflow:hidden!important}
 #home .bv2-hero-visual{visibility:hidden}
 #home .bv2-hero-layout{position:relative;z-index:3}
