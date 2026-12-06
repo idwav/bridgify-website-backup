@@ -132,10 +132,10 @@
   const sizeTour = () => { if (!screens) return;
     const short = window.BridgifyVH() < 820; sec.classList.toggle('ad-tour-short', short);
     const tH = h2.offsetHeight, gH = tag && !short ? tag.offsetHeight + 16 : 0, other = tour.offsetHeight - screens.offsetHeight;
-    const h = Math.round(Math.max(340, Math.min(520, window.BridgifyVH() - hh() - 8 - gH - tH - 16 - other - 24)));
+    const h = Math.round(Math.max(340, Math.min(520, window.BridgifyVH() - hh() - 8 - gH - tH + 8 - other - 24)));
     screens.style.setProperty('height', h + 'px', 'important'); };
   sizeTour(); addEventListener('load', sizeTour); addEventListener('resize', sizeTour); [400, 1500].forEach(ms => setTimeout(sizeTour, ms));
-  A.pin([tour], {steps: 4, per: .7, className: 'ad-tour-pin', title: h2, titleGap: 16, onProgress: p => window.BridgifyTour.drive(p)});
+  A.pin([tour], {steps: 4, per: .7, className: 'ad-tour-pin', title: h2, titleGap: -8, /* the pills carry their own 20px (rhythm) + 4px stage pad: 16px under the title once the text is gone */ onProgress: p => window.BridgifyTour.drive(p)});
   new MutationObserver(() => { const b = nav.querySelector('[aria-pressed="true"]'); if (b) nav.scrollTo({left: b.offsetLeft - (nav.clientWidth - b.offsetWidth) / 2, behavior: 'smooth'}); })
     .observe(nav, {subtree: true, attributes: true, attributeFilter: ['aria-pressed']});
 })();
