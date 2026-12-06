@@ -285,10 +285,24 @@
        block is alone on the screen while the scroll steps through it. The heading steps back (a little smaller and
        dimmer) by how much of it is covered. Nothing is kept above the block, so o.title only says where the heading
        is. If the heading is taller than the screen it is not held and simply scrolls away. */
-    const C = o.cover && T ? {on: false, H: 0, els: []} : null;
+    /* o.cover === 'text' (owner, 6 Dec 2026, later the same day): the tag and the title stay on top; the block
+       rises over the text under the title only (intro, Read more, link) and stops under the title. */
+    const C = o.cover && T ? {on: false, H: 0, els: [], under: [], kept: [], text: o.cover === 'text'} : null;
     const coverOff = () => { if (!C) return; C.on = false; w.classList.remove('ad-pin-cover'); st.style.removeProperty('min-height'); st.style.removeProperty('--ad-cover-bg');
-      C.els.forEach(e => ['position', 'top', 'z-index', 'scale', 'filter', 'visibility', 'transform-origin'].forEach(k => e.style.removeProperty(k))); };
+      st.style.removeProperty('--ad-cover-fade');
+      C.els.concat(C.under).forEach(e => ['position', 'top', 'z-index', 'scale', 'filter', 'visibility', 'transform-origin', 'transform'].forEach(k => e.style.removeProperty(k))); };
+    const coverBg = () => { let bg = 'rgb(24,15,16)';
+      for (let e = w.parentElement; e; e = e.parentElement) { const c = getComputedStyle(e).backgroundColor; if (c && c !== 'rgba(0, 0, 0, 0)' && c !== 'transparent') { bg = c; break; } }
+      st.style.setProperty('--ad-cover-bg', bg); };
     const coverFit = () => { coverOff(); collect();
+      if (C.text) { const lt = e => { let y = 0; for (; e; e = e.offsetParent) y += e.offsetTop; return y; };
+        const elY = lt(T.el), tH = T.t.offsetHeight, off = lt(T.t) - elY, tagOff = T.tag ? elY - lt(T.tag) : 0, base = head() + 8, gap = 16;
+        const stick = (e, y) => { e.style.setProperty('position', 'sticky', 'important'); e.style.setProperty('top', y + 'px', 'important'); e.style.setProperty('z-index', '0'); };
+        C.kept = [T.tag, T.el].filter(Boolean); C.under = T.after.concat(T.mid); C.els = C.kept.concat(T.mid);
+        top = base + tagOff + off + tH + gap;
+        w.classList.add('ad-pin-cover'); st.style.setProperty('min-height', (VH() - top) + 'px', 'important'); st.style.setProperty('--ad-cover-fade', gap + 'px'); coverBg();
+        if (T.tag) stick(T.tag, base); stick(T.el, base + tagOff); T.mid.forEach(e => stick(e, base + tagOff + lt(e) - elY));
+        C.on = true; return; }
       C.els = [T.tag, T.el].concat(T.mid).filter(Boolean);
       const lt = e => { let y = 0; for (; e; e = e.offsetParent) y += e.offsetTop; return y; };
       const y0 = lt(C.els[0]), end = C.els[C.els.length - 1]; C.H = lt(end) + end.offsetHeight - y0;
@@ -300,6 +314,13 @@
       C.on = true;
       C.els.forEach(e => { const y = top + lt(e) - y0; e.style.setProperty('position', 'sticky', 'important'); e.style.setProperty('top', y + 'px', 'important'); e.style.setProperty('z-index', '0'); e.style.transformOrigin = '50% 0'; }); };
     const coverTick = () => { if (!C || !C.on) return;
+      if (C.text) { const sr = st.getBoundingClientRect().top;
+        C.under.forEach(e => { const r = e.getBoundingClientRect(), cov = Math.max(0, Math.min(1, (r.bottom - sr) / Math.max(1, r.height)));
+          if (cov) e.style.setProperty('filter', `brightness(${(1 - cov * .5).toFixed(3)})`); else e.style.removeProperty('filter');
+          e.style.visibility = sr <= r.top + 2 ? 'hidden' : ''; });
+        /* at the end the tag and title leave together with the block */
+        const ex = Math.min(0, Math.round(w.getBoundingClientRect().bottom - (top + st.offsetHeight))), tf = ex ? `translate3d(0,${ex}px,0)` : '';
+        C.kept.forEach(e => { e.style.transform = tf; }); return; }
       const a = C.els[0].getBoundingClientRect().top, sr = st.getBoundingClientRect().top, cov = Math.max(0, Math.min(1, (a + C.H - sr) / C.H));
       C.els.forEach(e => { if (cov) { e.style.setProperty('scale', String(1 - cov * .06)); e.style.setProperty('filter', `brightness(${(1 - cov * .5).toFixed(3)})`); } else { e.style.removeProperty('scale'); e.style.removeProperty('filter'); }
         e.style.visibility = sr <= a + 6 ? 'hidden' : ''; }); };

@@ -15,7 +15,7 @@
     const bar = $('#section-3 .rc-stages'), scr = $('#section-3 .rc-stage');
     if (bar && scr) {
       const stops = [...bar.children].filter(e => e.tagName === 'DIV');
-      const P = A.pin([bar, scr], {steps: stops.length, per: .5, className: 'ad-rc-pin', title: document.querySelector('#section-3 h2'), cover: true,
+      const P = A.pin([bar, scr], {steps: stops.length, per: .5, className: 'ad-rc-pin', title: document.querySelector('#section-3 h2'), cover: 'text',
         onStep: i => {
           stops.forEach((d, k) => { d.classList.toggle('ad-on', k === i); d.classList.toggle('ad-past', k < i); });
           bar.dispatchEvent(new CustomEvent('rc-step', {detail: i}));
