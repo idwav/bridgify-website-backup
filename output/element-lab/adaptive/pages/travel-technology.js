@@ -123,5 +123,9 @@
   const show = i => { cols.forEach((c, k) => c.classList.toggle('is-on', k === i)); btns.forEach((b, k) => { b.classList.toggle('is-on', k === i); b.setAttribute('aria-selected', k === i); }); };
   btns.forEach((b, i) => b.addEventListener('click', () => show(i)));
   show(0);
+  /* (6 Dec 2026, owner: nothing cut) the wire into the Experiences API is 20px instead of the rhythm's 32, so on a
+     short phone the API box ends inside the screen instead of on its edge */
+  const wire = () => net.style.setProperty('margin-top', '20px', 'important'); wire();
   A.pin([bar, row, net], {steps: cols.length, per: .6, className: 'ad-ac-pin', title: document.querySelector('#ad-title'), onStep: show});
+  addEventListener('load', wire); setTimeout(wire, 1500);
 })();
