@@ -226,6 +226,20 @@
     expander(el, {lines, trigger: more});
   }
 
+  /* 7d. (6 Dec 2026, owner) Phones: no text runs past five lines. After the page's own folds, any paragraph still
+     longer than five lines gets Read more at five. Left alone: FAQ answers (they already open on tap), the body of a
+     blog article, drawings, and anything inside a held (pinned) stage. Called by the spacing engine before it
+     measures, so the button gets its normal spacing. */
+  function foldAll() {
+    if (!MQ.mobile.matches) return;
+    document.querySelectorAll('main p, main li, main dd, main blockquote, section p, section li, section dd, header p').forEach(el => {
+      if (el.classList.contains('ad-exp') || !el.offsetHeight || el.textContent.trim().length < 90) return;
+      if (el.closest('footer, nav, .site-nav, details, #faq, [class*="faq"], .blog-prose, .blog-post-header, [aria-hidden="true"], [role="img"], .ad-pin-stage')) return;
+      if (el.querySelector('p, li, div, ul, ol, button, table')) return;
+      fold(el, 5, {always: true});
+    });
+  }
+
   /* 11. Pinned stations (phones): the stage stays on screen while the page scrolls, and the scroll moves the reader
      through its stations one by one (a trip, a passenger journey). The page's own height grows by one "step" per
      station, so the reader is never trapped: scrolling past the last station simply carries on. Off with reduced
@@ -366,7 +380,7 @@
     return {wrap: w, stage: st, measure};
   }
 
-  window.BridgifyAdaptive = {MQ, menu, scroller, tabs, rowLinks, footer, fit, zoomFit, expander, reduce, fold, pin, hold};
+  window.BridgifyAdaptive = {MQ, menu, scroller, tabs, rowLinks, footer, fit, zoomFit, expander, reduce, fold, foldAll, pin, hold};
   const boot = () => { menu(); footer(); };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();
