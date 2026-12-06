@@ -116,7 +116,13 @@
 
   // The film streams (phones get a lighter cut). It never runs ahead of what has arrived: on a slow connection the
   // hero stays pinned and the camera moves on as the film comes in, instead of the page passing a frozen frame.
-  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // A phone in Low Power Mode (or a browser saving data) refuses to play video on its own. iOS then lays its own play
+  // button over the film and never loads it, so the hero would pin the page on a frozen frame and the scroll would seem
+  // stuck. When the browser refuses, the hero becomes the reduce-motion still instead: the last frame with the store
+  // already on the phone, and the page scrolls normally.
+  let gaveUp = false;
+  const refused = e => { if (!still && !gaveUp && e && e.name === "NotAllowedError") goStill(); };
   const END_IMG = "assets/hero-world/end.jpg";
   let endImg = null;
   if (still) {
@@ -127,12 +133,12 @@
     endImg = new Image(); endImg.onload = () => layout(); endImg.src = END_IMG;
   } else {
     // the storm loop starts here rather than from the HTML, so a reduce-motion visit never downloads it
-    if (!loop.getAttribute("src") && loop.dataset.src) { loop.src = loop.dataset.src; loop.play().catch(() => {}); }
+    if (!loop.getAttribute("src") && loop.dataset.src) { loop.src = loop.dataset.src; loop.play().catch(refused); }
     take.preload = "auto";
     take.src = mobile() ? "assets/hero-world/take-m.mp4" : "assets/hero-world/take-d.mp4";
     take.load();
     // iOS loads little more than metadata until a video has played once; a muted play/pause starts the download
-    const prime = () => { const pr = take.play(); if (pr && pr.then) pr.then(() => take.pause()).catch(() => {}); };
+    const prime = () => { const pr = take.play(); if (pr && pr.then) pr.then(() => take.pause()).catch(refused); };
     take.addEventListener("loadedmetadata", prime, { once: true });
   }
   // how far the film has arrived; it only grows (the browser briefly reports less while it seeks)
@@ -307,7 +313,21 @@
   addEventListener("touchcancel", () => { touching = false; }, { passive: true });
   addEventListener("wheel", e => { if (e.deltaY > 0 && held() && e.cancelable) e.preventDefault(); }, { passive: false });
   addEventListener("keydown", e => { if (["PageDown", "ArrowDown", " ", "End"].includes(e.key) && held()) e.preventDefault(); });
+  function goStill() {
+    gaveUp = true; still = true;
+    track.classList.add("hw-still");
+    take.pause(); take.removeAttribute("src"); take.preload = "none"; take.poster = END_IMG; take.load();
+    loop.pause(); loop.style.display = "none";
+    endImg = new Image(); endImg.onload = () => layout(); endImg.src = END_IMG;
+    loopState = "film"; cur = DUR; vel = 0; ready = true; setExtra(0);
+    hero.classList.remove("hw-wait", "hw-read");
+    if (hdr) { hdrMini = false; hdr.classList.remove("hw-nav-min"); }
+    if (hero.classList.contains("hw-m")) { hero.classList.add("hw-go", "hw-intro-done"); hero.style.setProperty("--hw-dk", "1"); }
+    app.classList.remove("hw-out"); app.classList.add("on"); loadEmbed();
+    layout();
+  }
   function frame(now) {
+    if (still) return;   // the hero became the still (playback refused): nothing runs per frame
     const dt = Math.min(.05, (now - last) / 1000); last = now;
     const p = progress(), want = timeAt(clamp(p / END)), have = loadedTo();
     // The storm loop and the film (owner, 6 Dec 2026): the loop is its own movement of the cards that starts and ends on
