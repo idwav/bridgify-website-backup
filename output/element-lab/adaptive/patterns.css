@@ -383,3 +383,10 @@
   html body :is(#why-bridgify .wy-tabs,#section-3 .al-touchpoints,#section-3 .hs-steps) :is(button,[role=tab])[aria-selected="true"] *:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5){color:#180F10!important;opacity:1!important}
   html body :is(#why-bridgify .wy-tabs,#section-3 .al-touchpoints,#section-3 .hs-steps) :is(button,[role=tab])::before,html body :is(#why-bridgify .wy-tabs,#section-3 .al-touchpoints,#section-3 .hs-steps) :is(button,[role=tab])::after{display:none!important}
 }
+
+/* ad-pin-cover (6 Dec 2026, owner; the OTAs hero is the model): a held block that rises over its section's heading.
+   It is a panel as wide as the screen with the section's own colour, a round top, a soft cream hairline and a shadow
+   on the heading it covers; while held it fills the screen under the header. patterns.js pin({cover:true}). */
+@media (max-width:599px){
+  html body .ad-pin.ad-pin-cover.is-on>.ad-pin-stage:not(#ad-x):not(#ad-y):not(#ad-z){box-sizing:border-box!important;margin-inline:calc(var(--ad-gutter,24px) * -1)!important;padding:20px var(--ad-gutter,24px) 16px!important;border-radius:24px 24px 0 0!important;border-top:1px solid rgba(246,200,181,.2)!important;box-shadow:0 -24px 48px rgba(0,0,0,.45)!important;background:var(--ad-cover-bg,#180f10)!important}
+}

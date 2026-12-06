@@ -269,17 +269,44 @@
        o.titleGap: space between title and block (default 16; negative when the block has its own space on top). */
     let T = null;
     if (o.title) { let el = o.title; while (el.parentElement && !el.parentElement.contains(w)) el = el.parentElement;
-      if (el.parentElement) { const after = [], pre = [], mid = [];
-        for (let e = o.title; e !== el; e = e.parentElement) {
-          for (let n = e.nextElementSibling; n; n = n.nextElementSibling) after.push(n);
-          for (let q = e.previousElementSibling; q; q = q.previousElementSibling) pre.push(q); }
-        for (let n = el.nextElementSibling; n && !n.contains(w); n = n.nextElementSibling) mid.push(n);
+      if (el.parentElement) {
         const pv = el.previousElementSibling, tag = pv && /eyebrow|section-label/.test(String(pv.className)) ? pv : null;
-        T = {el, t: o.title, after, pre, mid, tag, on: false, keepPre: true, keepTag: false, Dn: 0, stick: 0}; } }
+        T = {el, t: o.title, after: [], pre: [], mid: [], tag, on: false, keepPre: true, keepTag: false, Dn: 0, stick: 0}; } }
+    /* collected again on every layout: a Read more button can be added under the intro after the pin is made */
+    const collect = () => { if (!T) return; const after = [], pre = [], mid = [];
+      for (let e = T.t; e !== T.el; e = e.parentElement) {
+        for (let n = e.nextElementSibling; n; n = n.nextElementSibling) after.push(n);
+        for (let q = e.previousElementSibling; q; q = q.previousElementSibling) pre.push(q); }
+      for (let n = T.el.nextElementSibling; n && !n.contains(w); n = n.nextElementSibling) mid.push(n);
+      T.after = after; T.pre = pre; T.mid = mid; };
+    collect();
+    /* o.cover (owner, 6 Dec 2026; the OTAs hero is the model): the section's heading block (tag, title, intro,
+       buttons) stays where it is, the held block rises over it as a panel with its own background, and then the
+       block is alone on the screen while the scroll steps through it. The heading steps back (a little smaller and
+       dimmer) by how much of it is covered. Nothing is kept above the block, so o.title only says where the heading
+       is. If the heading is taller than the screen it is not held and simply scrolls away. */
+    const C = o.cover && T ? {on: false, H: 0, els: []} : null;
+    const coverOff = () => { if (!C) return; C.on = false; w.classList.remove('ad-pin-cover'); st.style.removeProperty('min-height'); st.style.removeProperty('--ad-cover-bg');
+      C.els.forEach(e => ['position', 'top', 'z-index', 'scale', 'filter', 'visibility', 'transform-origin'].forEach(k => e.style.removeProperty(k))); };
+    const coverFit = () => { coverOff(); collect();
+      C.els = [T.tag, T.el].concat(T.mid).filter(Boolean);
+      const lt = e => { let y = 0; for (; e; e = e.offsetParent) y += e.offsetTop; return y; };
+      const y0 = lt(C.els[0]), end = C.els[C.els.length - 1]; C.H = lt(end) + end.offsetHeight - y0;
+      top = head() + 8; w.classList.add('ad-pin-cover'); st.style.setProperty('min-height', (VH() - top) + 'px', 'important');
+      let bg = 'rgb(24,15,16)';
+      for (let e = w.parentElement; e; e = e.parentElement) { const c = getComputedStyle(e).backgroundColor; if (c && c !== 'rgba(0, 0, 0, 0)' && c !== 'transparent') { bg = c; break; } }
+      st.style.setProperty('--ad-cover-bg', bg);
+      if (C.H > VH() - top - 8) return;
+      C.on = true;
+      C.els.forEach(e => { const y = top + lt(e) - y0; e.style.setProperty('position', 'sticky', 'important'); e.style.setProperty('top', y + 'px', 'important'); e.style.setProperty('z-index', '0'); e.style.transformOrigin = '50% 0'; }); };
+    const coverTick = () => { if (!C || !C.on) return;
+      const a = C.els[0].getBoundingClientRect().top, sr = st.getBoundingClientRect().top, cov = Math.max(0, Math.min(1, (a + C.H - sr) / C.H));
+      C.els.forEach(e => { if (cov) { e.style.setProperty('scale', String(1 - cov * .06)); e.style.setProperty('filter', `brightness(${(1 - cov * .5).toFixed(3)})`); } else { e.style.removeProperty('scale'); e.style.removeProperty('filter'); }
+        e.style.visibility = sr <= a + 6 ? 'hidden' : ''; }); };
     const clearText = e => { ['translate', 'visibility', 'pointer-events', 'mask-image', '-webkit-mask-image'].forEach(k => e.style.removeProperty(k)); };
     const unstick = e => { ['position', 'top', 'transform'].forEach(k => e.style.removeProperty(k)); };
     const titleOff = () => { if (!T) return; T.on = false; T.el.classList.remove('ad-kept-title'); unstick(T.el); if (T.tag) unstick(T.tag); T.after.concat(T.pre, T.mid).forEach(clearText); };
-    const titleFit = () => { if (!T) return;
+    const titleFit = () => { if (!T) return; collect();
       unstick(T.el); if (T.tag) unstick(T.tag); T.after.forEach(e => e.style.removeProperty('translate'));
       /* layout positions, not painted ones: reveal animations move the heading while it enters, and a measurement
          taken then would bake that offset into the held gap (tag and title drifting apart) */
@@ -317,17 +344,17 @@
     const layout = () => {
       const on = MQ.mobile.matches && !reduced.matches;
       w.classList.toggle('is-on', on);
-      if (!on) { w.style.height = ''; st.style.top = ''; titleOff(); return; }
+      if (!on) { w.style.height = ''; st.style.top = ''; titleOff(); coverOff(); return; }
       /* o.top: a page can say where the held block starts under the header (Why Bridgify on the homepage) */
       top = o.top ? o.top() : Math.max(head() + 12, Math.round((VH() - st.offsetHeight) / 2));
-      titleFit();
+      if (C) { titleOff(); coverFit(); } else titleFit();
       st.style.top = top + 'px';
       w.style.height = (st.offsetHeight + per() * (steps - 1)) + 'px';
       tick();
     };
     const tick = () => {
       raf = 0; if (!w.classList.contains('is-on')) return;
-      titleTick();
+      titleTick(); coverTick();
       const run = Math.max(1, w.offsetHeight - st.offsetHeight);
       const p = Math.max(0, Math.min(1, (top - w.getBoundingClientRect().top) / run));
       if (o.onProgress) o.onProgress(p);
