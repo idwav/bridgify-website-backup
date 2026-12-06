@@ -782,3 +782,13 @@
 @media (max-width:599px){
   html body #section-2 header p.ad-exp[style*="visibility: hidden"]+.ad-more:not(#m1):not(#m2):not(#m3):not(#m4){visibility:hidden!important}
 }
+
+/* tour-polish-6dec (owner, 6 Dec 2026) phones: Experience: the price on the left, Read reviews on the right.
+   Reviews: the two reviews share the window's height and Choose your tickets sits right under them, not stranded. */
+@media (max-width:599px){
+  html body #section-2 .detail .buy:not(#m1):not(#m2):not(#m3):not(#m4){display:flex!important;justify-content:space-between!important;align-items:center!important;width:100%!important}
+  html body #section-2 .detail .buy button:not(#m1):not(#m2):not(#m3):not(#m4){margin-left:auto!important}
+  html body #section-2 .review-list:not(#m1):not(#m2):not(#m3):not(#m4){display:grid!important;grid-template-rows:auto minmax(0,1fr) minmax(0,1fr) auto!important;align-content:stretch!important}
+  html body #section-2 .review-list article:not(#m1):not(#m2):not(#m3):not(#m4){height:auto!important}
+  html body #section-2 .review-layout>.review-list:not(#m1):not(#m2):not(#m3):not(#m4){align-self:stretch!important;height:100%!important;min-height:0!important}
+}
