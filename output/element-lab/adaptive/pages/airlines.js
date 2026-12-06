@@ -60,6 +60,8 @@
     const tp = $('#section-3 .al-touchpoints'), ph = $('#section-3 .al-phone');
     if (tp && ph) {
       const tabs = [...tp.querySelectorAll('button')];
+      /* (6 Dec 2026, owner: nothing cut) short phones (under 760 of visible height) get tighter gaps inside the phone */
+      const jsec = $('#section-3'), jshort = () => jsec.classList.toggle('ad-jp-short', window.BridgifyVH() < 760); jshort(); addEventListener('resize', jshort);
       A.pin([tp, ph], {steps: tabs.length, per: .5, className: 'ad-jp-pin', title: document.querySelector('#section-3 h2'), titleGap: -16, onStep: i => {
         tabs[i].click();
         const c = tabs[i]; tp.scrollTo({left: c.offsetLeft - tp.offsetLeft - (tp.clientWidth - c.offsetWidth) / 2, behavior: 'smooth'});
