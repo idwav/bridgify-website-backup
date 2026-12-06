@@ -395,11 +395,3 @@
   html body :is(#why-bridgify .wy-tabs,#section-3 .al-touchpoints,#section-3 .hs-steps) :is(button,[role=tab])::before,html body :is(#why-bridgify .wy-tabs,#section-3 .al-touchpoints,#section-3 .hs-steps) :is(button,[role=tab])::after{display:none!important}
 }
 
-/* ad-pin-cover (6 Dec 2026, owner; the OTAs hero is the model): a held block that rises over its section's heading.
-   It must not read as a container of its own (owner: "a container inside a container"): no frame, no round corners,
-   no shadow. It is only the section's own colour, as wide as the screen, and its top edge is a soft fade, so the
-   heading dissolves under it. While held it fills the screen under the header. patterns.js pin({cover:true}). */
-@media (max-width:599px){
-  html body .ad-pin.ad-pin-cover.is-on>.ad-pin-stage:not(#ad-x):not(#ad-y):not(#ad-z){box-sizing:border-box!important;margin-inline:calc(var(--ad-gutter,24px) * -1)!important;padding:8px var(--ad-gutter,24px) 16px!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:var(--ad-cover-bg,#180f10)!important}
-  html body .ad-pin.ad-pin-cover.is-on>.ad-pin-stage::before{content:""!important;display:block!important;position:absolute!important;left:0!important;right:0!important;bottom:100%!important;top:auto!important;width:auto!important;height:56px!important;background:linear-gradient(to bottom,transparent,var(--ad-cover-bg,#180f10))!important;border:0!important;pointer-events:none!important}
-}

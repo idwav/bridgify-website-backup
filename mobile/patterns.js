@@ -280,29 +280,27 @@
       for (let n = T.el.nextElementSibling; n && !n.contains(w); n = n.nextElementSibling) mid.push(n);
       T.after = after; T.pre = pre; T.mid = mid; };
     collect();
-    /* o.cover (owner, 6 Dec 2026; the OTAs hero is the model): the section's heading block (tag, title, intro,
-       buttons) stays where it is, the held block rises over it as a panel with its own background, and then the
-       block is alone on the screen while the scroll steps through it. The heading steps back (a little smaller and
-       dimmer) by how much of it is covered. Nothing is kept above the block, so o.title only says where the heading
-       is. If the heading is taller than the screen it is not held and simply scrolls away. */
-    const C = o.cover && T ? {on: false, H: 0, els: []} : null;
-    const coverOff = () => { if (!C) return; C.on = false; w.classList.remove('ad-pin-cover'); st.style.removeProperty('min-height'); st.style.removeProperty('--ad-cover-bg');
-      C.els.forEach(e => ['position', 'top', 'z-index', 'scale', 'filter', 'visibility', 'transform-origin'].forEach(k => e.style.removeProperty(k))); };
+    /* o.keep (owner, 6 Dec 2026): nothing above the held block disappears. The section's heading block (tag, title,
+       intro, link) scrolls in as usual; when the block reaches its place the whole section stops exactly as it is,
+       heading above and block under it, with the page's own gaps, and the scroll only steps through the block. Nothing
+       fades, slides out or is covered. The block is told how much room is left under the heading (--ad-pin-room on
+       the wrapper) so the page's CSS can size its visual to fit the screen; when even the smallest visual does not
+       fit, the block stays whole on screen and the top of the heading goes under the header. */
+    const C = (o.keep || o.cover) && T ? {on: false, els: []} : null;
+    const coverOff = () => { if (!C) return; C.on = false; w.classList.remove('ad-pin-keep'); w.style.removeProperty('--ad-pin-room');
+      C.els.forEach(e => ['position', 'top', 'z-index', 'transform'].forEach(k => e.style.removeProperty(k))); };
     const coverFit = () => { coverOff(); collect();
       C.els = [T.tag, T.el].concat(T.mid).filter(Boolean);
       const lt = e => { let y = 0; for (; e; e = e.offsetParent) y += e.offsetTop; return y; };
-      const y0 = lt(C.els[0]), end = C.els[C.els.length - 1]; C.H = lt(end) + end.offsetHeight - y0;
-      top = head() + 8; w.classList.add('ad-pin-cover'); st.style.setProperty('min-height', (VH() - top) + 'px', 'important');
-      let bg = 'rgb(24,15,16)';
-      for (let e = w.parentElement; e; e = e.parentElement) { const c = getComputedStyle(e).backgroundColor; if (c && c !== 'rgba(0, 0, 0, 0)' && c !== 'transparent') { bg = c; break; } }
-      st.style.setProperty('--ad-cover-bg', bg);
-      if (C.H > VH() - top - 8) return;
-      C.on = true;
-      C.els.forEach(e => { const y = top + lt(e) - y0; e.style.setProperty('position', 'sticky', 'important'); e.style.setProperty('top', y + 'px', 'important'); e.style.setProperty('z-index', '0'); e.style.transformOrigin = '50% 0'; }); };
+      const y0 = lt(C.els[0]), D = lt(st) - y0, base = head() + 8;
+      w.classList.add('ad-pin-keep'); w.style.setProperty('--ad-pin-room', Math.max(0, Math.round(VH() - base - D - 8)) + 'px');
+      const g = Math.min(base, Math.round(VH() - 8 - st.offsetHeight - D));
+      top = g + D; C.on = true;
+      C.els.forEach(e => { e.style.setProperty('position', 'sticky', 'important'); e.style.setProperty('top', (g + lt(e) - y0) + 'px', 'important'); e.style.setProperty('z-index', '0'); }); };
+    /* at the end the heading leaves together with the block */
     const coverTick = () => { if (!C || !C.on) return;
-      const a = C.els[0].getBoundingClientRect().top, sr = st.getBoundingClientRect().top, cov = Math.max(0, Math.min(1, (a + C.H - sr) / C.H));
-      C.els.forEach(e => { if (cov) { e.style.setProperty('scale', String(1 - cov * .06)); e.style.setProperty('filter', `brightness(${(1 - cov * .5).toFixed(3)})`); } else { e.style.removeProperty('scale'); e.style.removeProperty('filter'); }
-        e.style.visibility = sr <= a + 6 ? 'hidden' : ''; }); };
+      const ex = Math.min(0, Math.round(w.getBoundingClientRect().bottom - (top + st.offsetHeight))), tf = ex ? `translate3d(0,${ex}px,0)` : '';
+      C.els.forEach(e => { e.style.transform = tf; }); };
     const clearText = e => { ['translate', 'visibility', 'pointer-events', 'mask-image', '-webkit-mask-image'].forEach(k => e.style.removeProperty(k)); };
     const unstick = e => { ['position', 'top', 'transform'].forEach(k => e.style.removeProperty(k)); };
     const titleOff = () => { if (!T) return; T.on = false; T.el.classList.remove('ad-kept-title'); unstick(T.el); if (T.tag) unstick(T.tag); T.after.concat(T.pre, T.mid).forEach(clearText); };
