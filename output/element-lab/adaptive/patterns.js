@@ -195,6 +195,10 @@
     const toggle = e => {
       if (!(opts.when || MQ.mobile).matches) return;
       if (e && e.target.closest('a') && el.classList.contains('ad-open')) return;
+      /* (6 Dec 2026, owner) Read more opens downwards: the first lines stay where they are and what follows moves
+         down. The browser's scroll anchoring otherwise holds the content below still and pushes the text up. */
+      const de = document.documentElement; de.style.setProperty('overflow-anchor', 'none'); clearTimeout(de._adAnchor);
+      de._adAnchor = setTimeout(() => de.style.removeProperty('overflow-anchor'), 700);
       const on = el.classList.toggle('ad-open'); (opts.trigger || el).setAttribute('aria-expanded', String(on));
     };
     t.addEventListener('click', toggle);
@@ -226,6 +230,23 @@
     expander(el, {lines, trigger: more});
   }
 
+  /* 7d. (6 Dec 2026, owner) Phones: no text runs past five lines. After the page's own folds, any paragraph still
+     longer than five lines gets Read more at five. Left alone: FAQ answers (they already open on tap), the body of a
+     blog article, drawings, and anything inside a held (pinned) stage. Called by the spacing engine before it
+     measures, so the button gets its normal spacing. */
+  function foldAll() {
+    if (!MQ.mobile.matches) return;
+    const hero = document.querySelector('main > section, body > section:not(.bf-cta-shell)');
+    document.querySelectorAll('main p, main li, main dd, main blockquote, section p, section li, section dd, header p').forEach(el => {
+      if (el.classList.contains('ad-exp') || !el.offsetHeight || el.textContent.trim().length < 90) return;
+      if (el.closest('footer, nav, .site-nav, details, #faq, [class*="faq"], .blog-prose, .blog-post-header, [aria-hidden="true"], [role="img"], .ad-pin-stage')) return;
+      /* (owner, 6 Dec 2026) the heroes are left exactly as they are: nothing in a page's first section is folded */
+      if (el.closest('#section-1, #home') || (hero && hero.contains(el))) return;
+      if (el.querySelector('p, li, div, ul, ol, button, table')) return;
+      fold(el, 5, {always: true});
+    });
+  }
+
   /* 11. Pinned stations (phones): the stage stays on screen while the page scrolls, and the scroll moves the reader
      through its stations one by one (a trip, a passenger journey). The page's own height grows by one "step" per
      station, so the reader is never trapped: scrolling past the last station simply carries on. Off with reduced
@@ -255,17 +276,65 @@
        o.titleGap: space between title and block (default 16; negative when the block has its own space on top). */
     let T = null;
     if (o.title) { let el = o.title; while (el.parentElement && !el.parentElement.contains(w)) el = el.parentElement;
-      if (el.parentElement) { const after = [], pre = [], mid = [];
-        for (let e = o.title; e !== el; e = e.parentElement) {
-          for (let n = e.nextElementSibling; n; n = n.nextElementSibling) after.push(n);
-          for (let q = e.previousElementSibling; q; q = q.previousElementSibling) pre.push(q); }
-        for (let n = el.nextElementSibling; n && !n.contains(w); n = n.nextElementSibling) mid.push(n);
+      if (el.parentElement) {
         const pv = el.previousElementSibling, tag = pv && /eyebrow|section-label/.test(String(pv.className)) ? pv : null;
-        T = {el, t: o.title, after, pre, mid, tag, on: false, keepPre: true, keepTag: false, Dn: 0, stick: 0}; } }
+        T = {el, t: o.title, after: [], pre: [], mid: [], tag, on: false, keepPre: true, keepTag: false, Dn: 0, stick: 0}; } }
+    /* collected again on every layout: a Read more button can be added under the intro after the pin is made */
+    const collect = () => { if (!T) return; const after = [], pre = [], mid = [];
+      for (let e = T.t; e !== T.el; e = e.parentElement) {
+        for (let n = e.nextElementSibling; n; n = n.nextElementSibling) after.push(n);
+        for (let q = e.previousElementSibling; q; q = q.previousElementSibling) pre.push(q); }
+      for (let n = T.el.nextElementSibling; n && !n.contains(w); n = n.nextElementSibling) mid.push(n);
+      T.after = after; T.pre = pre; T.mid = mid; };
+    collect();
+    /* o.cover (owner, 6 Dec 2026; the OTAs hero is the model): the section's heading block (tag, title, intro,
+       buttons) stays where it is, the held block rises over it as a panel with its own background, and then the
+       block is alone on the screen while the scroll steps through it. The heading steps back (a little smaller and
+       dimmer) by how much of it is covered. Nothing is kept above the block, so o.title only says where the heading
+       is. If the heading is taller than the screen it is not held and simply scrolls away. */
+    /* o.cover === 'text' (owner, 6 Dec 2026, later the same day): the tag and the title stay on top; the block
+       rises over the text under the title only (intro, Read more, link) and stops under the title. */
+    const C = o.cover && T ? {on: false, H: 0, els: [], under: [], kept: [], text: o.cover === 'text'} : null;
+    const coverOff = () => { if (!C) return; C.on = false; w.classList.remove('ad-pin-cover'); st.style.removeProperty('min-height'); st.style.removeProperty('--ad-cover-bg');
+      st.style.removeProperty('--ad-cover-fade');
+      C.els.concat(C.under).forEach(e => ['position', 'top', 'z-index', 'scale', 'filter', 'visibility', 'transform-origin', 'transform'].forEach(k => e.style.removeProperty(k))); };
+    const coverBg = () => { let bg = 'rgb(24,15,16)';
+      for (let e = w.parentElement; e; e = e.parentElement) { const c = getComputedStyle(e).backgroundColor; if (c && c !== 'rgba(0, 0, 0, 0)' && c !== 'transparent') { bg = c; break; } }
+      st.style.setProperty('--ad-cover-bg', bg); };
+    const coverFit = () => { coverOff(); collect();
+      if (C.text) { const lt = e => { let y = 0; for (; e; e = e.offsetParent) y += e.offsetTop; return y; };
+        const elY = lt(T.el), tH = T.t.offsetHeight, off = lt(T.t) - elY, tagOff = T.tag ? elY - lt(T.tag) : 0, base = head() + 8, gap = 16;
+        const stick = (e, y) => { e.style.setProperty('position', 'sticky', 'important'); e.style.setProperty('top', y + 'px', 'important'); e.style.setProperty('z-index', '0'); };
+        C.kept = [T.tag, T.el].filter(Boolean); C.under = T.after.concat(T.mid); C.els = C.kept.concat(T.mid);
+        top = base + tagOff + off + tH + gap;
+        w.classList.add('ad-pin-cover'); st.style.setProperty('min-height', (VH() - top) + 'px', 'important'); st.style.setProperty('--ad-cover-fade', gap + 'px'); coverBg();
+        if (T.tag) stick(T.tag, base); stick(T.el, base + tagOff); T.mid.forEach(e => stick(e, base + tagOff + lt(e) - elY));
+        C.on = true; return; }
+      C.els = [T.tag, T.el].concat(T.mid).filter(Boolean);
+      const lt = e => { let y = 0; for (; e; e = e.offsetParent) y += e.offsetTop; return y; };
+      const y0 = lt(C.els[0]), end = C.els[C.els.length - 1]; C.H = lt(end) + end.offsetHeight - y0;
+      top = head() + 8; w.classList.add('ad-pin-cover'); st.style.setProperty('min-height', (VH() - top) + 'px', 'important');
+      let bg = 'rgb(24,15,16)';
+      for (let e = w.parentElement; e; e = e.parentElement) { const c = getComputedStyle(e).backgroundColor; if (c && c !== 'rgba(0, 0, 0, 0)' && c !== 'transparent') { bg = c; break; } }
+      st.style.setProperty('--ad-cover-bg', bg);
+      if (C.H > VH() - top - 8) return;
+      C.on = true;
+      C.els.forEach(e => { const y = top + lt(e) - y0; e.style.setProperty('position', 'sticky', 'important'); e.style.setProperty('top', y + 'px', 'important'); e.style.setProperty('z-index', '0'); e.style.transformOrigin = '50% 0'; }); };
+    const coverTick = () => { if (!C || !C.on) return;
+      if (C.text) { const sr = st.getBoundingClientRect().top;
+        C.under.forEach(e => { const r = e.getBoundingClientRect(), cov = Math.max(0, Math.min(1, (r.bottom - sr) / Math.max(1, r.height)));
+          if (cov) e.style.setProperty('filter', `brightness(${(1 - cov * .5).toFixed(3)})`); else e.style.removeProperty('filter');
+          e.style.visibility = sr <= r.top + 2 ? 'hidden' : ''; });
+        /* at the end the tag and title leave together with the block */
+        const ex = Math.min(0, Math.round(w.getBoundingClientRect().bottom - (top + st.offsetHeight))), tf = ex ? `translate3d(0,${ex}px,0)` : '';
+        C.kept.forEach(e => { e.style.transform = tf; }); return; }
+      const a = C.els[0].getBoundingClientRect().top, sr = st.getBoundingClientRect().top, cov = Math.max(0, Math.min(1, (a + C.H - sr) / C.H));
+      C.els.forEach(e => { if (cov) { e.style.setProperty('scale', String(1 - cov * .06)); e.style.setProperty('filter', `brightness(${(1 - cov * .5).toFixed(3)})`); } else { e.style.removeProperty('scale'); e.style.removeProperty('filter'); }
+        e.style.visibility = sr <= a + 6 ? 'hidden' : ''; }); };
     const clearText = e => { ['translate', 'visibility', 'pointer-events', 'mask-image', '-webkit-mask-image'].forEach(k => e.style.removeProperty(k)); };
     const unstick = e => { ['position', 'top', 'transform'].forEach(k => e.style.removeProperty(k)); };
     const titleOff = () => { if (!T) return; T.on = false; T.el.classList.remove('ad-kept-title'); unstick(T.el); if (T.tag) unstick(T.tag); T.after.concat(T.pre, T.mid).forEach(clearText); };
-    const titleFit = () => { if (!T) return;
+    const titleFit = () => { if (!T) return; collect();
       unstick(T.el); if (T.tag) unstick(T.tag); T.after.forEach(e => e.style.removeProperty('translate'));
       /* layout positions, not painted ones: reveal animations move the heading while it enters, and a measurement
          taken then would bake that offset into the held gap (tag and title drifting apart) */
@@ -303,17 +372,17 @@
     const layout = () => {
       const on = MQ.mobile.matches && !reduced.matches;
       w.classList.toggle('is-on', on);
-      if (!on) { w.style.height = ''; st.style.top = ''; titleOff(); return; }
+      if (!on) { w.style.height = ''; st.style.top = ''; titleOff(); coverOff(); return; }
       /* o.top: a page can say where the held block starts under the header (Why Bridgify on the homepage) */
       top = o.top ? o.top() : Math.max(head() + 12, Math.round((VH() - st.offsetHeight) / 2));
-      titleFit();
+      if (C) { titleOff(); coverFit(); } else titleFit();
       st.style.top = top + 'px';
       w.style.height = (st.offsetHeight + per() * (steps - 1)) + 'px';
       tick();
     };
     const tick = () => {
       raf = 0; if (!w.classList.contains('is-on')) return;
-      titleTick();
+      titleTick(); coverTick();
       const run = Math.max(1, w.offsetHeight - st.offsetHeight);
       const p = Math.max(0, Math.min(1, (top - w.getBoundingClientRect().top) / run));
       if (o.onProgress) o.onProgress(p);
@@ -366,7 +435,7 @@
     return {wrap: w, stage: st, measure};
   }
 
-  window.BridgifyAdaptive = {MQ, menu, scroller, tabs, rowLinks, footer, fit, zoomFit, expander, reduce, fold, pin, hold};
+  window.BridgifyAdaptive = {MQ, menu, scroller, tabs, rowLinks, footer, fit, zoomFit, expander, reduce, fold, foldAll, pin, hold};
   const boot = () => { menu(); footer(); };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();

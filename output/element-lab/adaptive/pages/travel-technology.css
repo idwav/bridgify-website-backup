@@ -203,3 +203,11 @@
   html body #section-1 .te-visual:not(#ad-x):not(#ad-y):not(#ad-z){background:#180f10!important;position:relative;z-index:1}
   html body #section-1 .te-visual>.nt-window:not(#ad-x):not(#ad-y):not(#ad-z){background-color:#140d0b!important}
 }
+
+/* ac-fit-6dec · Add experience discovery on phones (owner, 6 Dec 2026: "broken, not by the mobile rules"). On a short
+   phone the preview window was 224px, too low for its own content: the experience's name ran up into the tabs. The
+   window is now at least 256px (its content needs 253), and the pills sit 16px above the step, not 32 (rule S6). */
+@media (max-width:599px){
+  html body #section-3 .ad-journey .ad-column>:is(.ad-window,.ad-phone):not(#ad-x):not(#ad-y):not(#ad-z):not(#ad-w){height:clamp(256px,calc(100svh - 566px),300px)!important}
+  html body #section-3 .ad-ac-pin .ad-steps:not(#ad-x):not(#ad-y):not(#ad-z):not(#ad-w){margin-bottom:16px!important}
+}
