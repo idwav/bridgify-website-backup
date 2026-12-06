@@ -46,7 +46,11 @@
       /* Owner, 5 Dec 2026: the tag and title stay above the held block, so the block is the screen minus the header,
          the title's block, 16px under it and 24px at the bottom. */
       const wyHead = document.querySelector('#why-bridgify .wy-head');
-      const TOP = 32, H = () => (probe.offsetHeight || innerHeight) - head() - 8 - (wyHead ? wyHead.offsetHeight : 0) - 16 - 24;
+      /* (6 Dec 2026, owner: everything must be readable on the phone as seen live) on a short screen (an iPhone's
+         visible area in Safari is about 664px) keeping the title left the diagrams a third of their size. There the
+         title scrolls away with the page and the held block takes the screen under the header. */
+      const VHs = () => probe.offsetHeight || innerHeight, SHORT = 760;
+      const TOP = 32, H = () => VHs() < SHORT ? VHs() - head() - TOP - 24 : VHs() - head() - 8 - (wyHead ? wyHead.offsetHeight : 0) - 16 - 24;
       const FRAME = ['border', 'border-radius', 'background-image', 'background-color', 'box-shadow'];
       const visuals = steps.map(s => $('.wy-visual', s)), stages = visuals.map(v => v && $('.hm-stage', v));
       const copies = steps.map(s => $('.wy-copy', s));
@@ -119,23 +123,19 @@
         v.style.setProperty('display', 'flex', 'important'); v.style.setProperty('align-items', 'flex-start', 'important');
         v.style.setProperty('justify-content', 'center', 'important');
         st.style.setProperty('flex', 'none', 'important');
+        st.style.setProperty('width', (v.clientWidth - PAD * 2) + 'px', 'important'); st.style.setProperty('max-width', 'none', 'important');
         /* the diagram's visible extent, both ways (labels that hang below its box included), read through its current
-           scale and offset; it is then scaled to fill the frame's width (owner, 22 Nov 2026: Distribute and
-           Personalize were drawn small in the middle) as far as the frame's height allows, and centred */
+           scale and offset, then centred in the frame */
         const k0 = parseFloat(st.style.scale) || 1, sr = st.getBoundingClientRect(); let hi = Infinity, lo = -Infinity, le = Infinity, ri = -Infinity;
-        st.querySelectorAll('*').forEach(e => { const r = e.getBoundingClientRect(); if (r.height && r.width && getComputedStyle(e).visibility !== 'hidden' && getComputedStyle(e).opacity !== '0') {
+        st.querySelectorAll('*').forEach(e => { const r = e.getBoundingClientRect(); if (r.height && r.width && getComputedStyle(e).visibility !== 'hidden') { /* parts that fade in later (opacity 0) count, so the size does not change while the diagram plays */
           hi = Math.min(hi, r.top); lo = Math.max(lo, r.bottom); le = Math.min(le, r.left); ri = Math.max(ri, r.right); } });
         if (!isFinite(hi)) { hi = sr.top; lo = sr.top + st.offsetHeight * k0; le = sr.left; ri = sr.left + st.offsetWidth * k0; }
         hi = (hi - sr.top) / k0; lo = (lo - sr.top) / k0; le = (le - sr.left) / k0; ri = (ri - sr.left) / k0;
         const natH = lo - hi, natW = ri - le, room = h - 2 - PAD * 2, wroom = v.clientWidth - PAD * 4;
-        const k = Math.min(1.6, room / natH, wroom / natW);
-        /* Aggregate (owner, 5 Dec 2026): its list is tall and narrow, so fitting it by height left empty sides. It is
-           laid out wider instead (rows stretch, heights stay), so that at the fitted scale it fills the frame's width. */
-        if (st.classList.contains('ag') && !st.dataset.adWide && k < wroom / natW - .03) {
-          st.dataset.adWide = '1'; st.style.setProperty('max-width', 'none', 'important');
-          st.style.setProperty('width', Math.floor(st.offsetWidth * (wroom / natW) / k) + 'px', 'important');
-          requestAnimationFrame(fitStep); return;
-        }
+        /* (6 Dec 2026, owner: "everything is too small, this is not mobile") the diagram is laid out at the frame's own
+           width and shown at its real size; it is only made smaller when it is taller than its frame (short phones),
+           never larger. Before, the desktop drawing was fitted into the frame and came out at 0.7 (text 7-11px). */
+        const k = Math.min(1, room / natH, (v.clientWidth - PAD * 2) / natW);
         /* (6 Dec 2026) a later fit of the same step only acts when the diagram has outgrown its frame; otherwise the
            first fit stands, so the diagram does not shift while its own animation plays */
         const fkey = h + 'x' + v.clientWidth;
@@ -144,7 +144,7 @@
         st.style.setProperty('scale', k.toFixed(3), 'important');
         /* the stage scales from its top centre; move it so the content's box lands centred in the frame */
         const dy = (h - 2 - natH * k) / 2 - hi * k;
-        const cx = (le + ri) / 2, sw = st.offsetWidth, dx = (st.dataset.adWide ? 0 : v.clientWidth / 2 - sw / 2) - (cx - sw / 2) * k; /* a widened stage is already centred by the frame */
+        const cx = (le + ri) / 2, sw = st.offsetWidth, dx = (v.clientWidth / 2 - sw / 2) - (cx - sw / 2) * k;
         st.style.setProperty('translate', dx.toFixed(1) + 'px ' + dy.toFixed(1) + 'px', 'important');
         /* diagrams finish their entrance and fill in (Personalize adds lines to its cards): fit again as they settle */
         if (!fitStep.again) {

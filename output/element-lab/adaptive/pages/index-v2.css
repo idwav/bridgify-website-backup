@@ -915,3 +915,45 @@
   html body #audiences .audience-icon:not(#ad-x):not(#ad-y):not(#ad-z){grid-column:1!important;justify-self:start!important;margin:0!important}
   html body #audiences .audience-card>:is(h3,p,a):not(#ad-x):not(#ad-y):not(#ad-z){grid-column:2!important;min-width:0!important}
 }
+
+/* wy-real-6dec · Everything between global supply and your customer, phones (owner, 6 Dec 2026: "everything is too
+   small, this is not mobile"). The four diagrams are shown at their real size, as wide as their frame (the page script
+   no longer shrinks them to fit). To fit the frame's height at that size: Aggregate keeps its sources, a shorter funnel,
+   the engine and the 1M+ figure (the two detail rows go); Distribute is the same drawing packed closer; Personalize
+   loses its side padding and shows its top four picks in two rows. No text under 11px. */
+@media (max-width:599px){
+  html body #why-bridgify #wy-agg .hm-stage.ag:not(#a1):not(#a2):not(#a3):not(#a4){row-gap:8px!important;padding:10px 12px!important}
+  html body #why-bridgify #wy-agg .ag-funnel:not(#a1):not(#a2):not(#a3):not(#a4){height:22px!important}
+  html body #why-bridgify #wy-agg .ag-out>ul:not(#a1):not(#a2):not(#a3):not(#a4){display:none!important}
+  html body #why-bridgify #wy-agg .ag-out:not(#a1):not(#a2):not(#a3):not(#a4){padding:12px 14px!important}
+  html body #why-bridgify #wy-agg .ag-src-body b:not(#a1):not(#a2):not(#a3):not(#a4){font-size:14px!important}
+  html body #why-bridgify #wy-agg .ag-src-body small:not(#a1):not(#a2):not(#a3):not(#a4){font-size:12px!important}
+  html body #why-bridgify #wy-agg .ag-engine small:not(#a1):not(#a2):not(#a3):not(#a4){font-size:12px!important}
+  html body #why-bridgify #wy-agg .ag-out small:not(#a1):not(#a2):not(#a3):not(#a4){font-size:12px!important}
+  html body #why-bridgify #wy-norm .nm-flag:not(#a1):not(#a2):not(#a3):not(#a4){font-size:11px!important}
+  html body #why-bridgify #wy-norm .nm-buy span:not(#a1):not(#a2):not(#a3):not(#a4){font-size:12px!important}
+  html body #why-bridgify #wy-norm .nm-buy em:not(#a1):not(#a2):not(#a3):not(#a4){font-size:12px!important}
+  html body #why-bridgify #wy-dist .hm-stage.ds:not(#a1):not(#a2):not(#a3):not(#a4){height:121cqw!important}
+  html body #why-bridgify #wy-dist .ds-engine:not(#a1):not(#a2):not(#a3):not(#a4){top:1cqw!important;height:44px!important}
+  html body #why-bridgify #wy-dist .ds-split:not(#a1):not(#a2):not(#a3):not(#a4){top:18cqw!important}
+  html body #why-bridgify #wy-dist .ds-phone:not(#a1):not(#a2):not(#a3):not(#a4){top:25cqw!important;height:48cqw!important}
+  html body #why-bridgify #wy-dist .ds-kiosk:not(#a1):not(#a2):not(#a3):not(#a4){top:27cqw!important;height:25cqw!important}
+  html body #why-bridgify #wy-dist .ds-kiosk:not(#a1):not(#a2):not(#a3):not(#a4)::after{height:6cqw!important}
+  html body #why-bridgify #wy-dist .ds-kiosk:not(#a1):not(#a2):not(#a3):not(#a4)::before{top:calc(100% + 6cqw)!important}
+  html body #why-bridgify #wy-dist .ds-kiosk .ds-label:not(#a1):not(#a2):not(#a3):not(#a4){top:calc(100% + 9.6cqw)!important}
+  html body #why-bridgify #wy-dist .ds-web:not(#a1):not(#a2):not(#a3):not(#a4){top:81cqw!important;height:34cqw!important}
+  html body #why-bridgify #wy-dist .ds-web .ds-bar:not(#a1):not(#a2):not(#a3):not(#a4){display:none!important}
+  html body #why-bridgify #wy-dist .ds-web .ds-tile img:not(#a1):not(#a2):not(#a3):not(#a4){aspect-ratio:16/7!important}
+  html body #why-bridgify #wy-dist .ds-bar:not(#a1):not(#a2):not(#a3):not(#a4){font-size:11px!important}
+  html body #why-bridgify #wy-dist .ds-bar span:not(#a1):not(#a2):not(#a3):not(#a4){font-size:11px!important}
+  html body #why-bridgify #wy-dist .ds-chrome span:not(#a1):not(#a2):not(#a3):not(#a4){font-size:11px!important}
+  html body #why-bridgify #wy-pers .hm-stage.ps:not(#a1):not(#a2):not(#a3):not(#a4){padding:12px 0 0!important}
+  html body #why-bridgify #wy-pers .ps-caption:not(#a1):not(#a2):not(#a3):not(#a4){font-size:14px!important;line-height:1.35!important;margin:8px 0 10px!important;min-height:0!important}
+  html body #why-bridgify #wy-pers .ps-grid:not(#a1):not(#a2):not(#a3):not(#a4){gap:10px!important}
+  html body #why-bridgify #wy-pers .ps-card:is([style*="order: 4"],[style*="order: 5"]):not(#a1):not(#a2):not(#a3):not(#a4){display:none!important}
+  html body #why-bridgify #wy-pers .ps-thumb:not(#a1):not(#a2):not(#a3):not(#a4){aspect-ratio:16/8.5!important}
+  html body #why-bridgify #wy-pers .ps-rank:not(#a1):not(#a2):not(#a3):not(#a4){font-size:11px!important}
+  html body #why-bridgify #wy-pers .ps-body small:not(#a1):not(#a2):not(#a3):not(#a4){font-size:12px!important}
+  html body #why-bridgify #wy-pers .ps-head>span:not(#a1):not(#a2):not(#a3):not(#a4){font-size:12px!important}
+  html body #why-bridgify #wy-pers .ps-ai:not(#a1):not(#a2):not(#a3):not(#a4){font-size:12px!important}
+}
