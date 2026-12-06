@@ -154,3 +154,32 @@
   html body #section-4.xc .xc-swatches i:not(#x):not(#y):not(#z){width:2.6cqw!important;height:2.6cqw!important;border:2px solid #f1ebe2!important;box-shadow:0 0 0 1px #18101026!important}
   html body #section-4.xc .xc-swatches i.is-on:not(#x):not(#y):not(#z){box-shadow:0 0 0 1.5px #180f10!important}
 }
+
+/* Owner, 6 Dec 2026: the API and White-Label cards use the homepage Products mockups (home-products-v2.css),
+   each page keeping its own brand, domain and city. Same proportions as the homepage cards. */
+.xc .pr-vis{position:relative;aspect-ratio:16/10.5;container-type:inline-size;border-bottom:1px solid #EEE9DE1f;background:radial-gradient(80% 70% at 50% 40%,#5a24152e,transparent 70%),#110a08;overflow:hidden}
+.xc .pr-code{position:absolute;inset:5cqw 6cqw;border:1px solid #EEE9DE24;border-radius:2.4cqw;background:#0b0706;box-shadow:0 3cqw 6cqw #000b;overflow:hidden}
+.xc .pr-code header{display:flex;align-items:center;gap:1.4cqw;padding:2.2cqw 3cqw;border-bottom:1px solid #EEE9DE14}
+.xc .pr-code header i{width:1.8cqw;height:1.8cqw;border-radius:50%;background:#3a2a24}
+.xc .pr-code header span{margin-left:auto;font:500 2.6cqw/1 Sofia,sans-serif;color:#a89a90}
+.xc .pr-code pre{margin:0;padding:2.6cqw 3.4cqw;font:400 3.1cqw/1.55 ui-monospace,SFMono-Regular,Menlo,monospace;color:#EEE9DE;white-space:pre}
+.xc .pr-code pre>span{display:block;opacity:0;transform:translateX(-1cqw);transition:opacity .3s,transform .5s cubic-bezier(.16,1,.3,1)}
+.xc .pr-code pre>span.is-on{opacity:1;transform:none}
+.xc .pr-code .k{color:#FFB194}.xc .pr-code .n{color:#F46649}.xc .pr-code .c{color:#8d7f76}.xc .pr-code .m{color:#FFF8F1;font-weight:700}
+.xc .pr-store{--brand:#F46649;position:absolute;inset:6cqw 7cqw 0;border:1px solid #EEE9DE24;border-bottom:0;border-radius:2.4cqw 2.4cqw 0 0;background:#FFF8F1;color:#180F10;overflow:hidden;box-shadow:0 3cqw 6cqw #000b}
+.xc .pr-store .bar{display:flex;align-items:center;gap:1.2cqw;padding:2cqw 2.6cqw;background:#f1ebe2;font:500 2.4cqw/1 Sofia,sans-serif;color:#786B64}
+.xc .pr-store .bar i{width:1.6cqw;height:1.6cqw;border-radius:50%;background:#d7cbbd}
+.xc .pr-store .bar span{margin-left:1.4cqw;padding:.8cqw 2.6cqw;border-radius:1.2cqw;background:#fff}
+.xc .pr-store nav{display:flex;align-items:center;gap:1.6cqw;padding:2.4cqw 3cqw;font:600 3cqw/1 Sofia,sans-serif}
+.xc .pr-store nav i{width:3.4cqw;height:3.4cqw;border-radius:1cqw;background:var(--brand);transition:background .7s}
+.xc .pr-store nav em{margin-left:auto;font-style:normal;padding:1.2cqw 2.4cqw;border-radius:1.2cqw;background:var(--brand);color:#fff;font-size:2.3cqw;transition:background .7s}
+.xc .pr-store h5{margin:.6cqw 3cqw 2cqw;font:300 4.6cqw/1.1 Chillax,sans-serif;letter-spacing:-.02em}
+.xc .pr-store .search{margin:0 3cqw 2.6cqw;padding:2cqw 2.4cqw;border:1px solid #18101024;border-radius:1.4cqw;font:400 2.4cqw/1 Sofia,sans-serif;color:#8a7a70}
+.xc .pr-store .cards{display:grid;grid-template-columns:1fr 1fr;gap:2cqw;padding:0 3cqw}
+.xc .pr-store .cards div{border-radius:1.4cqw;overflow:hidden;border:1px solid #1810101a}
+.xc .pr-store .cards img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.xc .pr-store .cards span{display:block;height:1.4cqw;margin:1.4cqw 1.6cqw;border-radius:1cqw;background:var(--brand);width:40%;transition:background .7s}
+.xc .pr-swatches{position:absolute;right:9.6cqw;top:9cqw;display:flex;gap:1cqw;z-index:2}
+.xc .pr-swatches i{width:2.4cqw;height:2.4cqw;border-radius:50%;border:2px solid #f1ebe2;box-shadow:0 0 0 1px #18101026;transition:box-shadow .4s}
+.xc .pr-swatches i.is-on{box-shadow:0 0 0 1.5px #180f10}
+@media (prefers-reduced-motion:reduce){.xc .pr-code pre>span{transition:none}}
