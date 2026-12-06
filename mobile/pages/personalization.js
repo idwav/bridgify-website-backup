@@ -89,37 +89,18 @@
     }
   };
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  /* Owner, 5 Dec 2026: the hero scrolls like the other held sections. The tag and title stay under the header; the
-     intro and the buttons go on moving with the page and slide out under the title's line (soft mask); the chat
-     arrives under the title and is held for half a screen; then title and chat leave together. Everything is inside
-     the frame, so the frame is made taller by the hold and the pieces are carried by `translate`. */
-  let cT = 0, cS = 0, maxH = 0;
   const paint = () => {
-    if (!copyEl || !scene || !main) return;
-    const tag = copyEl.querySelector('.eyebrow'), h1 = copyEl.querySelector('h1'), rest = [...copyEl.children].filter(x => x !== tag && x !== h1);
-    copyEl.style.translate = ''; copyEl.style.scale = ''; copyEl.style.opacity = '';
-    const unmask = x => { x.style.removeProperty('mask-image'); x.style.removeProperty('-webkit-mask-image'); x.style.visibility = ''; x.style.pointerEvents = ''; };
-    if (!A.MQ.mobile.matches || reduced.matches || !h1) { [tag, h1, scene].forEach(x => { if (x) { x.style.translate = ''; x.style.scale = ''; } }); rest.forEach(unmask); main.style.removeProperty('padding-bottom'); main.__hold = 0; cT = cS = 0; return; }
-    const head = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--ad-header-h')) || 52, base = head + 8, hold = Math.round(innerHeight * .5);
-    if (main.__hold !== hold) { main.__hold = hold; main.style.setProperty('padding-bottom', hold + 'px', 'important'); }
-    const r = fr.getBoundingClientRect(), first = tag || h1;
-    const tTop = first.getBoundingClientRect().top - cT, headH = h1.getBoundingClientRect().bottom - cT - tTop, sTop = scene.getBoundingClientRect().top - cS;
-    /* a chat taller than the room under the title is drawn smaller, from its top edge */
-    /* sized for the tallest state the chat has shown (the results), so it does not change size while it plays */
-    maxH = Math.max(maxH, scene.offsetHeight || 1);
-    const z = Math.max(.6, Math.min(1, (innerHeight - base - headH - 16 - 24) / maxH));
-    const D = Math.max(0, sTop - tTop - headH - 16);
-    cT = Math.max(0, Math.min(D + hold, base - (r.top + tTop))); cS = Math.max(0, Math.min(hold, base + headH + 16 - (r.top + sTop)));
-    [tag, h1].forEach(x => { if (x) x.style.translate = `0 ${cT}px`; });
-    scene.style.transformOrigin = '50% 0'; scene.style.translate = `0 ${cS}px`; scene.style.scale = z < 1 ? String(z) : '';
-    const line = tTop + cT + headH + 6;
-    rest.forEach(x => { const q = x.getBoundingClientRect(), y = line - q.top;
-      if (y <= -28) { unmask(x); return; }
-      if (y >= q.height) { x.style.visibility = 'hidden'; return; }
-      const m = `linear-gradient(to bottom,transparent ${Math.round(y)}px,#000 ${Math.round(y) + 28}px)`;
-      x.style.visibility = ''; x.style.pointerEvents = y > 0 ? 'none' : ''; x.style.setProperty('-webkit-mask-image', m); x.style.setProperty('mask-image', m); });
+    if (!copyEl || !scene) return;
+    if (!A.MQ.mobile.matches || reduced.matches) { copyEl.style.translate = ''; copyEl.style.scale = ''; copyEl.style.opacity = ''; scene.style.scale = ''; return; }
+    const r = fr.getBoundingClientRect(), head = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--ad-header-h')) || 64;
+    const run = Math.max(1, scene.offsetTop - copyEl.offsetTop);                // scroll it takes the finder to reach the copy's top
+    const y = Math.max(0, Math.min(run, head + 12 - (r.top + copyEl.offsetTop)));  // how far the copy has been carried
+    const p = y / run;
+    copyEl.style.translate = `0 ${y}px`; copyEl.style.scale = String(1 - .06 * p);
+    copyEl.style.opacity = String(1 - .9 * p);
+    const w = scene.offsetWidth || 1, g = Math.min(1.14, (w + 48) / w);       // edge to edge: 24px each side
+    scene.style.scale = String(1 + (g - 1) * p);   // `scale`, not `transform`: the frame's own fitAI() rewrites transform on resize
   };
-
   let raf = 0; addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; paint(); }); }, {passive: true});
   if (fr) { fr.addEventListener('load', tune); tune(); addEventListener('resize', tune); }
   // the section's padding is set later by the spacing layer: measure again once the page is shown

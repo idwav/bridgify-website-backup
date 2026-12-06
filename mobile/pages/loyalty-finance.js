@@ -3,7 +3,7 @@
   const A = window.BridgifyAdaptive; if (!A) return;
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
   if (A.MQ.mobile.matches) {
-    /* Owner, 5 Dec 2026: no Read more on the hero intro; the whole paragraph shows. */
+    A.fold($('#section-1 .lf-heading > div > p'), 3);
     A.scroller($('#section-2 .lp-demo'), {card: '88%'});
     $$('#section-3 .lu-explanation p').forEach(p => A.fold(p, 3));
     A.fold($('#we-started-here > header > p'), 3);
@@ -21,9 +21,12 @@
   /* Hero, as OTAs and White-Label: the copy stays and steps back; the rewards demo rises over it, then the page goes on. */
   const copy = $('#section-1 .lf-heading'), demo = $('#section-1 .lr-demo');
   if (copy && demo) {
-    /* Owner, 5 Dec 2026: the tag and title stay; the intro and buttons move up with the page and slide out under the
-       title (not a fade, so they stay readable); the rewards demo arrives under the title and is held a moment. */
-    A.pin([demo], {steps: 2, per: .35, className: 'ad-lf-pin', title: copy.querySelector('h1')});
+    clip(copy); let raf = 0;
+    const paint = () => { raf = 0;
+      if (reduced.matches) { copy.style.removeProperty('scale'); copy.style.removeProperty('filter'); return; }
+      const c = copy.getBoundingClientRect(), d = demo.getBoundingClientRect(), cov = Math.max(0, Math.min(1, (c.bottom - d.top) / c.height));
+      copy.style.setProperty('scale', String(1 - cov * .06)); copy.style.setProperty('filter', `brightness(${1 - cov * .5})`); };
+    addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(paint); }, {passive: true}); paint();
   }
   /* The redemption problem: points leave the ledger and become a reward. The two cards are a sequence, so the page's
      scroll carries the reader from one to the other (pinned), instead of a sideways swipe. */

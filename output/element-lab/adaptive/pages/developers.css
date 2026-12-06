@@ -85,17 +85,6 @@
 @media (max-width:599px){
   html body #performance a.dp3-cta:not(#ad-x):not(#ad-y){min-height:40px!important;height:40px!important;padding:0 16px!important;border-radius:10px!important;font-size:15px!important;line-height:20px!important;gap:8px!important}
 }
-
-/* dv-plain-5dec (5 Dec 2026, owner) phones: Build with Bridgify. The code window keeps the page's 24px margins (it
-   used to open to the screen edges), nothing inside it scrolls (long lines wrap, the response shows in full), and
-   the hero copy is not held: the page simply goes on. */
-@media (max-width:599px){
-  html body #section-1 .dev-code-copy:not(#ad-x):not(#ad-y):not(#ad-z):not(#g1){position:static!important;scale:none!important;filter:none!important}
-  html body #section-1 .ahc-code:not(#ad-x):not(#ad-y):not(#ad-z):not(#g1){margin-left:0!important;margin-right:0!important;border-radius:18px!important;box-shadow:0 18px 40px rgba(0,0,0,.4)!important}
-  html body #section-1 .ahc-pane-res:not(#ad-x):not(#ad-y):not(#ad-z):not(#g1){max-height:none!important;overflow:visible!important;-webkit-mask-image:none!important;mask-image:none!important}
-  html body #section-1 :is(.ahc-req,.ahc-res):not(#ad-x):not(#ad-y):not(#ad-z):not(#g1){overflow:visible!important;white-space:pre-wrap!important;overflow-wrap:anywhere!important;word-break:break-word!important}
-}
-
 /* dv-docs-5dec (5 Dec 2026, owner) phones: Find what you need at one screen, in the desktop's form. Five plain rows
    with a line between them (no chunky cards): the icon in its outlined box, the name in the light title face, the
    number at the right. The rows share the screen's height. */

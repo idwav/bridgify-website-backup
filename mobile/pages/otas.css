@@ -100,24 +100,6 @@
   html body #section-2 .sc.ad-sc-build:not(.ad-sc-full) .sc-wires circle{opacity:0!important}
 }
 
-/* Owner, 4 Dec 2026 (phones): the trip ticket is a boarding pass again. It no longer opens to the screen edges: it keeps
-   the page margin on both sides, its rounded corners and its frame, and every tear line runs edge to edge with a notch
-   at each end, as on the tablet (otas-tablet.css). It still rises over the hero copy. */
-@media (max-width:599px){
-  html body #section-1 .ys-ticket:not(#ad-x):not(#ad-y){margin-inline:0!important;width:100%!important;padding:20px 18px 18px!important;border-radius:24px!important;border:1px solid #f6c8b58c!important;overflow:visible!important}
-  html body #section-1 .ys-ticket>*:not(#ad-x):not(#ad-y){position:relative!important}
-  html body #section-1 .ys-ticket>:is(.ys-day,.ys-retain,.ys-ticket-bottom):not(#ad-x):not(#ad-y){margin-inline:-18px!important;padding-inline:18px!important;border-left:0!important;border-top:1px dashed #f6c8b559!important}
-  html body #section-1 .ys-ticket>.ys-booked:not(#ad-x):not(#ad-y){margin-left:-18px!important;padding-left:18px!important}
-  html body #section-1 .ys-ticket>.ys-bridge:not(#ad-x):not(#ad-y){margin-right:-18px!important;padding-right:18px!important}
-  html body #section-1 .ys-ticket>.ys-bridge:not(#ad-x):not(#ad-y)::before{content:none!important}
-  html body #section-1 .ys-ticket .ys-barcode:not(#ad-x):not(#ad-y){display:flex!important;flex-direction:column!important;align-items:center!important;margin-inline:auto!important}
-  html body #section-1 .ys-ticket .ys-barcode>span:not(#ad-x):not(#ad-y){white-space:nowrap!important;text-align:center!important}
-  html body #section-1 .ys-ticket>:is(.ys-day,.ys-retain,.ys-ticket-bottom):not(#ad-x):not(#ad-y)::before,
-  html body #section-1 .ys-ticket>:is(.ys-day,.ys-retain,.ys-ticket-bottom):not(#ad-x):not(#ad-y)::after{content:""!important;display:block!important;position:absolute!important;top:-10px!important;bottom:auto!important;width:20px!important;height:20px!important;margin:0!important;border-radius:50%!important;background:#180f10!important;border:1px solid #f6c8b58c!important;box-shadow:none!important;transform:none!important;z-index:2!important}
-  html body #section-1 .ys-ticket>:is(.ys-day,.ys-retain,.ys-ticket-bottom):not(#ad-x):not(#ad-y)::before{left:-11px!important;right:auto!important;border-left-color:transparent!important;clip-path:inset(-2px -2px -2px 50%)!important}
-  html body #section-1 .ys-ticket>:is(.ys-day,.ys-retain,.ys-ticket-bottom):not(#ad-x):not(#ad-y)::after{right:-11px!important;left:auto!important;border-right-color:transparent!important;clip-path:inset(-2px 50% -2px -2px)!important}
-}
-
 /* Supply diagram on phones (owner note 4 Dec 2026): the section is one screen (it was 76px taller). The text keeps its
    spacing; the diagram gives the height: lower source boxes, 3:2 photos instead of squares, tighter steps. */
 @media (max-width:599px){

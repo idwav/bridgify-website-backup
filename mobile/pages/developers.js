@@ -11,7 +11,6 @@
    from the bottom of the screen to 45% up it. With reduced motion the window simply sits full width. */
 (() => {
   const A = window.BridgifyAdaptive; if (!A) return;
-  return; /* (5 Dec 2026, owner) switched off: the code window stays inside the page margins and the page simply goes on */
   const v = document.querySelector('#section-1 .ahc-visual'), c = document.querySelector('#section-1 .dev-code-copy'); if (!v || !c) return;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   let raf = 0;

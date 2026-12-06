@@ -3,7 +3,7 @@
   const A = window.BridgifyAdaptive; if (!A) return;
   const $ = (s, r = document) => r.querySelector(s);
   if (A.MQ.mobile.matches) {
-    /* hero intro is open (owner, 5 Dec 2026: no Read more on held sections) */
+    A.fold($('#section-1 .sc-hero-copy > p'), 3);
   }
   /* Choose how: the two product cards stack as on the homepage (patterns.js "Product cards as a stack"). */
 })();
@@ -27,10 +27,8 @@
     addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(paint); }, {passive: true}); paint();
   };
 
-  /* Owner, 5 Dec 2026: the hero works like the other held sections. The tag and title stay; the intro and buttons move
-     up with the page and slide out under the title; the phone arrives under the title and is held a moment. */
-  { const pv = $('#section-1 .sc-preview'), h1 = $('#section-1 h1');
-    if (pv && h1) A.pin([pv], {steps: 2, per: .35, className: 'ad-sc-pin', title: h1}); }
+  /* Phone hero rise restored as before 4-5 Dec (owner, 6 Dec 2026): the visual rises over the copy and covers the first screen. */
+  rise($('#section-1 .sc-hero-copy'), $('#section-1 .sc-preview'));
   /* Connect experiences to what users are planning: the three moments are stations. The steps, the words for the
      chosen one and the phone stay on screen; the page's scroll moves from one to the next. */
   const steps = $('#section-3 .up-story-steps'), phone = $('#section-3 .up-story-phone');

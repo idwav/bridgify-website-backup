@@ -58,7 +58,8 @@
 @media (max-width:599px){
   /* 2 · How do I avoid integrating: copy holds, the comparison rises over it */
   html body #section-2.th-section:not(#ad-x){overflow:clip!important}
-  html body #section-2 .ti:not(#ad-x){position:relative;z-index:1;gap:20px!important;padding:16px 14px 20px!important}
+  html body #section-2 .ad-th-copy{position:sticky;top:calc(var(--ad-header-h) + 8px);z-index:0;transform-origin:50% 0}
+  html body #section-2 .ti:not(#ad-x){position:relative;z-index:1;gap:20px!important;padding:16px 14px 20px!important;box-shadow:0 -20px 40px rgba(24,15,16,.18)}
   /* the two ways as one switch; the chosen way's points under it */
   html body #section-2 .ti-copy:not(#ad-x){position:relative;display:grid!important;grid-template-columns:1fr 1fr!important;gap:4px!important;
     padding:4px 4px calc(var(--ad-list-h,88px) + 20px)!important;border-radius:14px;background:#ffffff06;box-shadow:inset 0 0 0 1px #eee9de1a}
@@ -107,18 +108,20 @@
   html body #section-3 :is(.ad-feedback,.process-preview):not(#ad-x){display:none!important}
 }
 
-/* (5 Dec 2026, owner; replaces Round 14) phones: the comparison stays a glass panel inside the page margins, at its
-   own height, held under the kept title (travel-technology.js). It never grows to the screen's edges. The map is
-   compact so tag, title and panel fit one screen. */
-@media (max-width:599px){
-  html body #section-2 .ti:not(#ad-x):not(#ad-y){position:relative!important;top:auto!important;margin:0!important;height:auto!important;min-height:0!important;display:flex!important;flex-direction:column!important;border-radius:23px!important}
-  html body #section-2 .ti-map:not(#ad-x):not(#ad-y){flex:none!important;min-height:0!important;justify-content:flex-start!important;gap:38px!important}
-  html body #section-2 .ti-app-body:not(#ad-x):not(#ad-y){height:158px!important}
-  html body #section-2 .ti-layer:not(#ad-x){padding:8px 12px!important}
-  /* (5 Dec 2026, owner) more air inside: the points sit clear of the two tabs and of one another */
-  html body #section-2 .ti:not(#ad-x):not(#ad-y){gap:18px!important;padding:18px 14px 18px!important}
-  html body #section-2 .ti-copy:not(#ad-x):not(#ad-y){padding:6px 6px calc(var(--ad-list-h,88px) + 34px)!important}
-  html body #section-2 .ti-opt ul:not(#ad-x):not(#ad-y){top:72px!important;gap:10px!important;left:14px!important;right:10px!important}
+/* Round 14 (17 Nov 2026), phones: the comparison opens to the screen's edges as it rises (its side margins shrink
+   from the gutter to 0, corners to square), then holds under the header while the scroll turns it to With Bridgify */
+@media (max-width:599px) and (prefers-reduced-motion:no-preference){
+  html body #section-2.th-section:not(#ad-x){padding-bottom:0!important}
+  html body #section-2 .ti:not(#ad-x){position:sticky!important;top:0;z-index:1;
+    margin:0 calc(var(--ad-gutter) * -1 * var(--ad-ti-open, 0))!important;
+    padding:calc(var(--ad-header-h) + 24px) calc(12px + (var(--ad-gutter) - 12px) * var(--ad-ti-open, 0)) 20px!important;
+    height:100svh;align-content:start;
+    border-radius:calc(23px * (1 - var(--ad-ti-open, 0)))!important;box-shadow:none!important}
+  html body #section-2 .ad-ti-hold{height:70svh}
+  /* the map takes the rest of the screen: sources at the top, the catalogue at the bottom, Bridgify in the middle
+     with the same space above and below it */
+  html body #section-2 .ti:not(#ad-x){display:flex!important;flex-direction:column;padding-bottom:24px!important}
+  html body #section-2 .ti-map:not(#ad-x){flex:1 1 auto;min-height:0!important;justify-content:space-between!important;gap:24px!important}
 }
 
 /* Add experience discovery (17 Nov 2026), phones: no icons beside the three titles (they pushed the titles off the
@@ -192,15 +195,4 @@
   html body #section-3 .ad-columns.ad-journey:not(#ad-x):not(#ad-y):not(#ad-z){margin-bottom:0!important;padding-bottom:0!important}
   html body #section-3 .ad-journey>.ad-column:not(#ad-x):not(#ad-y):not(#ad-z){margin-bottom:0!important;padding-bottom:0!important}
   html body #section-3 .ad-network .ad-api:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5){background:radial-gradient(at 100% 0%,#ff89622e,#0000 24%),radial-gradient(at 0% 100%,#ff78532b,#0000 22%),linear-gradient(115deg,#fff8f10c,#0000 40%,#fff8f108),#120b0ad9!important;border:1px solid #f6c8b594!important;box-shadow:inset 0 1px 1px #fff1da94,inset 0 -1px 1px #ff997b75,0 0 2px #ffb09b55,0 0 32px #f4664930,0 16px 36px #0006!important}
-}
-
-/* te-pin-5dec (5 Dec 2026, owner) phones: the hero's drawing is held under the kept tag and title (it used to rise over the copy) */
-@media (max-width:599px){
-  html body #section-1 .te-visual:not(#ad-x):not(#ad-y):not(#ad-z){background:none!important;box-shadow:none!important;margin-top:0!important;margin-bottom:0!important}
-  /* the drawing a little tighter, so tag, title and the whole drawing share one screen */
-  html body #section-1 .te-visual:not(#ad-x):not(#ad-y):not(#ad-z){padding-top:0!important;padding-bottom:0!important;gap:14px!important}
-  html body #section-1 .te-visual .nt-bridge:not(#ad-x):not(#ad-y):not(#ad-z){padding-block:4px!important}
-  html body #section-1 .te-visual .nt-code-lines:not(#ad-x):not(#ad-y):not(#ad-z){padding-block:10px!important}
-  html body #section-1 .te-visual .nt-product-head:not(#ad-x):not(#ad-y):not(#ad-z){padding-top:8px!important}
-  html body #section-1 .te-visual .nt-tabs:not(#ad-x):not(#ad-y):not(#ad-z){padding-bottom:8px!important}
 }
