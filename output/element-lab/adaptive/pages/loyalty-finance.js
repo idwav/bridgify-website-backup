@@ -23,7 +23,9 @@
   if (copy && demo) {
     /* Owner, 5 Dec 2026: the tag and title stay; the intro and buttons move up with the page and slide out under the
        title (not a fade, so they stay readable); the rewards demo arrives under the title and is held a moment. */
-    A.pin([demo], {steps: 2, per: .35, className: 'ad-lf-pin', title: copy.querySelector('h1')});
+    /* (6 Dec 2026, owner) now as the OTAs hero: the whole copy stays and steps back, the card rises over it, is caught
+       under the header and held a moment (cover). */
+    A.pin([demo], {steps: 2, per: .35, className: 'ad-lf-pin', cover: true, title: copy.querySelector('h1')});
   }
   /* The redemption problem: points leave the ledger and become a reward. The two cards are a sequence, so the page's
      scroll carries the reader from one to the other (pinned), instead of a sideways swipe. */

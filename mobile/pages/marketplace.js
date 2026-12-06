@@ -13,7 +13,9 @@
      Read more) and the buttons move up with the page and slide out under the title; the store arrives under the
      title and is held a moment. */
   { const demo = $('#section-1 .market-demo'), t = $('#section-1 .block-copy [data-copy-display]') || $('#section-1 .block-copy h1');
-    if (demo && t && A.MQ.mobile.matches) A.pin([demo], {steps: 2, per: .35, className: 'ad-mk-pin', title: t}); }
+    /* (6 Dec 2026, owner) now as the OTAs hero: the whole copy stays and steps back, the card rises over it, is caught
+       under the header and held a moment (cover). */
+    if (demo && t && A.MQ.mobile.matches) A.pin([demo], {steps: 2, per: .35, className: 'ad-mk-pin', cover: true, title: t}); }
 
   /* 2 · Discovery to checkout: intro folds; the four-stage store fits a 420px budget. */
   A.fold($('#section-2 header > p'), 3);

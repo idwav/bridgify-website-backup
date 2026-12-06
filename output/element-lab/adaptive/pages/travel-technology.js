@@ -34,7 +34,9 @@
   /* (5 Dec 2026, owner) the hero is held like the other sections: tag and title stay, the intro and buttons slide out
      under the title, the drawing takes the rest of the screen, then the page goes on. */
   const vis = $('#section-1 .te-visual'), h1 = $('#te-title');
-  if (eb && hd && vis && h1 && A.pin) A.pin([vis], {steps: 2, per: .35, className: 'ad-te-pin', title: h1});
+  /* (6 Dec 2026, owner) now as the OTAs hero: the whole copy stays and steps back, the card rises over it, is caught
+     under the header and held a moment (cover). */
+  if (eb && hd && vis && h1 && A.pin) A.pin([vis], {steps: 2, per: .35, className: 'ad-te-pin', cover: true, title: h1});
 })();
 
 /* Round 13 (17 Nov 2026), phones */

@@ -30,7 +30,9 @@
   /* Owner, 5 Dec 2026: the hero works like the other held sections. The tag and title stay; the intro and buttons move
      up with the page and slide out under the title; the phone arrives under the title and is held a moment. */
   { const pv = $('#section-1 .sc-preview'), h1 = $('#section-1 h1');
-    if (pv && h1) A.pin([pv], {steps: 2, per: .35, className: 'ad-sc-pin', title: h1}); }
+    /* (6 Dec 2026, owner) now as the OTAs hero: the whole copy stays and steps back, the card rises over it, is caught
+       under the header and held a moment (cover). */
+    if (pv && h1) A.pin([pv], {steps: 2, per: .35, className: 'ad-sc-pin', cover: true, title: h1}); }
   /* Connect experiences to what users are planning: the three moments are stations. The steps, the words for the
      chosen one and the phone stay on screen; the page's scroll moves from one to the next. */
   const steps = $('#section-3 .up-story-steps'), phone = $('#section-3 .up-story-phone');
