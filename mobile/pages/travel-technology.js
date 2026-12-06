@@ -116,6 +116,7 @@
   if (!row || !net) return;
   const cols = [...row.children], bar = document.createElement('div');
   bar.className = 'ad-steps'; bar.setAttribute('role', 'tablist');
+  bar.dataset.bfRole = 'control'; /* (6 Dec 2026) the spacing engine then puts the step 16px under the pills (rule S6), not 32 */
   const btns = cols.map((c, i) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = '0' + (i + 1);
     b.setAttribute('role', 'tab'); b.setAttribute('aria-label', (c.querySelector('h3') || c).textContent.trim()); bar.append(b); return b; });
   row.before(bar); row.classList.add('ad-journey');
