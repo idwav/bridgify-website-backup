@@ -131,11 +131,6 @@
      dropped and the gaps tighten, so every screen shows whole at real size (no shrinking) */
   const sizeTour = () => { if (!screens) return;
     const short = window.BridgifyVH() < 820; sec.classList.toggle('ad-tour-short', short);
-    /* the phone rhythm writes the gaps above the pills (20) and the window (32) inline; short phones take 0 and 12 */
-    const stg = tour.querySelector('.stages'), pres = tour.querySelector('.presentation');
-    if (short && stg && pres) { stg.dataset.adMt = stg.dataset.adMt || stg.style.marginTop; pres.dataset.adMt = pres.dataset.adMt || pres.style.marginTop;
-      stg.style.setProperty('margin-top', '0px', 'important'); pres.style.setProperty('margin-top', '12px', 'important'); }
-    else if (stg && pres && stg.dataset.adMt != null) { stg.style.setProperty('margin-top', stg.dataset.adMt, 'important'); pres.style.setProperty('margin-top', pres.dataset.adMt, 'important'); }
     const tH = h2.offsetHeight, gH = tag && !short ? tag.offsetHeight + 16 : 0, other = tour.offsetHeight - screens.offsetHeight;
     const h = Math.round(Math.max(340, Math.min(520, window.BridgifyVH() - hh() - 8 - gH - tH - 16 - other - 24)));
     screens.style.setProperty('height', h + 'px', 'important'); };

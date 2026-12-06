@@ -359,7 +359,8 @@
       /* how far the title's block has been held back: the text after the title is moved on by that much */
       const s = Math.max(0, Math.round(T.stick - (wr.top - T.Dn))), line = T.t.getBoundingClientRect().bottom + 6;
       const out = e => { const r = e.getBoundingClientRect(), y = line - r.top;
-        if (y <= -28) { e.style.removeProperty('mask-image'); e.style.removeProperty('-webkit-mask-image'); e.style.visibility = ''; e.style.pointerEvents = ''; return; }
+        /* (6 Dec 2026, owner) no fade while the text still sits below the title line: it fades only as it passes under it */
+        if (y <= 0) { e.style.removeProperty('mask-image'); e.style.removeProperty('-webkit-mask-image'); e.style.visibility = ''; e.style.pointerEvents = ''; return; }
         if (y >= r.height) { e.style.visibility = 'hidden'; return; }
         const m = `linear-gradient(to bottom,transparent ${Math.round(y)}px,#000 ${Math.round(y) + 28}px)`;
         e.style.visibility = ''; e.style.pointerEvents = y > 0 ? 'none' : ''; e.style.setProperty('-webkit-mask-image', m, 'important'); e.style.setProperty('mask-image', m, 'important'); };
