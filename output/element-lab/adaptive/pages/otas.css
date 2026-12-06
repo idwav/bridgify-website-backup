@@ -144,10 +144,10 @@
   html body #section-3 .rc-stages.ad-stops>div.ad-on:not(#ad-x):not(#ad-y):not(#ad-z):not(#ad-w)::before,html body #section-3 .rc-stages.ad-stops>div.ad-on>span:not(#ad-x):not(#ad-y):not(#ad-z):not(#ad-w){color:#180F10!important}
 }
 
-/* rc-cover-6dec (6 Dec 2026, owner) phones: Recommend throughout the trip rises over the text under its title; tag and title
-   stay on top (pin cover 'text'), so the scene is the screen minus header, tag, title and the pills row. */
+/* rc-cover-6dec (6 Dec 2026, owner) phones: Recommend throughout the trip tag and title stay on top and the running text glides up
+   under the title as the page scrolls (the reader can go on reading), so the scene is the screen minus header, tag, title and the pills row. */
 @media (max-width:599px){
-  html body #section-3 .ad-rc-pin.ad-pin-cover .rc-six .rc-stage:not(#ad-x):not(#ad-y):not(#ad-z):not(#ad-w),html body #section-3 .ad-rc-pin.ad-pin-cover .rc-stage:not(#ad-x):not(#ad-y):not(#ad-z):not(#ad-w){height:clamp(380px,calc(100svh - var(--ad-header-h,64px) - 216px),560px)!important;container-type:size!important}
+  html body #section-3 .ad-rc-pin .rc-six .rc-stage:not(#ad-x):not(#ad-y):not(#ad-z):not(#ad-w),html body #section-3 .ad-rc-pin .rc-stage:not(#ad-x):not(#ad-y):not(#ad-z):not(#ad-w){height:clamp(380px,calc(100svh - var(--ad-header-h,64px) - 216px),560px)!important;container-type:size!important}
 }
 
 /* rs-rows-6dec (6 Dec 2026, owner) phones: At booking. The three suggestions are rows (picture, name, Add to trip),
@@ -173,4 +173,4 @@
 
 /* rs-short-6dec (6 Dec 2026) phones: on short screens the scene is short (tag and title stay above it), so the two
    email scenes drop their small print; their offers were running into it. */
-@media (max-width:599px){ @container (max-height:469px){ html body #section-3 .rc-stage .rs-efoot:not(#ad-x):not(#ad-y){display:none!important} } }
+@media (max-width:599px){ @container (max-height:469px){ html body #section-3 .rc-stage .rs-efoot:not(#ad-x):not(#ad-y),html body #section-3 .rc-stage .rs-emore>.rs-near:nth-of-type(n+2):not(#ad-x):not(#ad-y){display:none!important} } }
