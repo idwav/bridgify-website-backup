@@ -292,9 +292,16 @@
     const coverFit = () => { coverOff(); collect();
       C.els = [T.tag, T.el].concat(T.mid).filter(Boolean);
       const lt = e => { let y = 0; for (; e; e = e.offsetParent) y += e.offsetTop; return y; };
-      const y0 = lt(C.els[0]), D = lt(st) - y0, base = head() + 8;
+      /* the wrapper, not the stage: a stuck stage reports its stuck position, and measured during the hold that sent
+         the heading far off the screen (Read more "flew away") */
+      const y0 = lt(C.els[0]), D = lt(w) - y0, base = head() + 8;
       w.classList.add('ad-pin-keep'); w.style.setProperty('--ad-pin-room', Math.max(0, Math.round(VH() - base - D - 8)) + 'px');
-      const g = Math.min(base, Math.round(VH() - 8 - st.offsetHeight - D));
+      /* Read more in the heading opens in place: the heading keeps the position it has with the text folded, and the
+         block under it moves down by what the text grew. The browser must not "correct" the scroll for that. */
+      const open = C.els.some(e => e.matches('.ad-exp.ad-open') || e.querySelector('.ad-exp.ad-open'));
+      if (!open || C.D0 == null) C.D0 = D;
+      w.parentElement.style.setProperty('overflow-anchor', 'none');
+      const g = Math.min(base, Math.round(VH() - 8 - st.offsetHeight - C.D0));
       top = g + D; C.on = true;
       C.els.forEach(e => { e.style.setProperty('position', 'sticky', 'important'); e.style.setProperty('top', (g + lt(e) - y0) + 'px', 'important'); e.style.setProperty('z-index', '0'); }); };
     /* at the end the heading leaves together with the block */
