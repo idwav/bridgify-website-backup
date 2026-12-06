@@ -40,12 +40,19 @@
     if (res && bal && res.parentElement !== bal.parentElement) bal.after(res);
     const dots = lp.nextElementSibling && lp.nextElementSibling.classList.contains('ad-dots') ? lp.nextElementSibling : null;
     const hh = () => parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--ad-header-h')) || 52;
+    /* (owner, 6 Dec 2026) on short screens (visible height under ~710px) the card was given less height than its own
+       content, so the slider was squeezed onto "Outstanding points". The card never goes below what the ledger needs. */
+    const ledger = $('#section-2 .lp-ledger');
+    const need = () => { if (!ledger) return 300; const was = ledger.style.getPropertyValue('height');
+      ledger.style.setProperty('height', 'auto', 'important'); const n = Math.ceil(ledger.getBoundingClientRect().height);
+      if (was) ledger.style.setProperty('height', was); else ledger.style.removeProperty('height'); return n; };
     const size = () => { const head = (h2 ? h2.offsetHeight : 0) + (tag ? tag.offsetHeight + 16 : 0);
-      sec.style.setProperty('--lp-h', Math.round(Math.max(300, Math.min(580, window.BridgifyVH() - hh() - 8 - head - 16 - 38 - 52))) + 'px'); };
-    size(); addEventListener('resize', size);
+      sec.style.setProperty('--lp-h', Math.round(Math.max(300, need(), Math.min(580, window.BridgifyVH() - hh() - 8 - head - 16 - 38 - 52))) + 'px'); };
+    size(); addEventListener('resize', size); if (document.fonts) document.fonts.ready.then(size);
     const sm = x => { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); };
     A.pin([lp, dots], {steps: 2, per: .7, className: 'ad-lp-pin', title: h2,
       onProgress: p => { lp.scrollLeft = sm((p - .15) / .7) * (lp.scrollWidth - lp.clientWidth); }});
+    size(); requestAnimationFrame(size);
   }
 })();
 
