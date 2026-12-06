@@ -56,7 +56,7 @@
         FRAME.concat(['height', 'display', 'align-items', 'justify-content']).forEach(k => v.style.removeProperty(k));
         if (copies[i]) { copies[i].style.removeProperty('padding-bottom'); copies[i].style.removeProperty('margin-bottom'); }
         if (st) {
-          st.classList.remove('ad-wy-bare'); ['scale', 'translate', 'flex', 'width', 'max-width'].forEach(k => st.style.removeProperty(k)); delete st.dataset.adWide;
+          st.classList.remove('ad-wy-bare'); ['scale', 'translate', 'flex', 'width', 'max-width'].forEach(k => st.style.removeProperty(k)); delete st.dataset.adWide; delete st.dataset.adSettled; delete st.dataset.adFit;
           if ('adMt' in st.dataset) { st.style.removeProperty('margin-top'); if (st.dataset.adMt) st.style.setProperty('margin-top', st.dataset.adMt, 'important'); delete st.dataset.adMt; }
         }
         delete v.dataset.adFramed;
@@ -136,6 +136,11 @@
           st.style.setProperty('width', Math.floor(st.offsetWidth * (wroom / natW) / k) + 'px', 'important');
           requestAnimationFrame(fitStep); return;
         }
+        /* (6 Dec 2026) a later fit of the same step only acts when the diagram has outgrown its frame; otherwise the
+           first fit stands, so the diagram does not shift while its own animation plays */
+        const fkey = h + 'x' + v.clientWidth;
+        if (fitStep.again && st.dataset.adFit === fkey && k >= (parseFloat(st.style.scale) || 0) - .02) return;
+        st.dataset.adFit = fkey;
         st.style.setProperty('scale', k.toFixed(3), 'important');
         /* the stage scales from its top centre; move it so the content's box lands centred in the frame */
         const dy = (h - 2 - natH * k) / 2 - hi * k;
@@ -145,7 +150,14 @@
         if (!fitStep.again) {
           (fitStep.t || []).forEach(clearTimeout);
           /* the text lines are measured again each time: the first measure can run before the step row has its final height */
-          fitStep.t = [700, 1800, 3600].map(ms => setTimeout(() => { fitStep.again = 1; measured = false; fitStep(); fitStep.again = 0; }, ms));
+          /* (6 Dec 2026, owner: "strange jumps") the later fits no longer measure the text again. Measuring shows and
+             hides every step in turn, which replayed the open step's entrance each time: the text and the diagram
+             twitched a few pixels at 0.7s, 1.8s and 3.6s (and, on Aggregate, every 0.7s without end). The text lines
+             are measured once, again when the fonts and the page have loaded, and on a real resize. A step that has
+             settled once is not fitted again while its frame keeps its size. */
+          const key = h + 'x' + v.clientWidth;
+          if (st.dataset.adSettled !== key) fitStep.t = [700, 1800, 3600].map(ms => setTimeout(() => { fitStep.again = 1; fitStep(); fitStep.again = 0;
+            if (ms === 3600) st.dataset.adSettled = key; }, ms));
         }
       };
       /* The frames inside the four diagrams take the site's 30% frame too (owner, 22 Nov 2026): the light line and the
@@ -186,7 +198,8 @@
           lastH = h; lastW = innerWidth;
           body.style.setProperty('--wy-stage-h', h + 'px'); measured = false; unframe(); fitStep();
         });
-        addEventListener('load', fitStep); fitStep();
+        const again = () => { measured = false; fitStep(); };
+        addEventListener('load', again); if (document.fonts && document.fonts.ready) document.fonts.ready.then(again); fitStep();
       }
     }
 
