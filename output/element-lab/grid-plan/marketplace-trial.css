@@ -303,7 +303,9 @@
 @media (min-width: 1024px) {
   html body:not(#bf-lab) #section-5 .launch-workspace:not(#x):not(#y):not(#z) { height: clamp(440px, calc(100vh - 440px), 690px) !important; min-height: 0 !important; align-items: stretch !important; }
   html body:not(#bf-lab) #section-5 .launch-store:not(#x):not(#y):not(#z) { height: 100% !important; min-height: 0 !important; overflow: hidden !important; }
-  html body:not(#bf-lab) #section-5 .launch-store .launch-cover:not(#x):not(#y):not(#z) { height: calc(100% - 85px - 76px - 6px - 64px) !important; min-height: 200px !important; }
+  html body:not(#bf-lab) #section-5 .launch-store .launch-cover:not(#x):not(#y):not(#z) { height: calc(100% - 85px - 76px - 6px - 24px) !important; min-height: 200px !important; }
+  /* (6 Dec 2026, owner) Featured experiences removed from the store: cut off at the bottom and the products mean nothing to the reader; the cover takes its place */
+  html body:not(#bf-lab) #section-5 .launch-store .launch-catalog:not(#x):not(#y):not(#z) { display: none !important; }
   html body:not(#bf-lab) #section-5 .launch-setup:not(#x):not(#y):not(#z) { height: 100% !important; min-height: 0 !important; padding: 20px 24px !important; gap: 8px !important; box-sizing: border-box !important; overflow: hidden !important; }
   html body:not(#bf-lab) #section-5 .launch-setup h3:not(#x):not(#y):not(#z) { margin: 0 !important; }
   html body:not(#bf-lab) #section-5 .launch-days:not(#x):not(#y):not(#z) { flex: 1 1 0 !important; min-height: 0 !important; gap: 8px !important; grid-auto-rows: minmax(0, 1fr) !important; margin: 0 !important; }
@@ -320,4 +322,15 @@
   html body #section-5 .launch-days>button.complete:not(#o1):not(#o2):not(#o3):not(#o4):not(#o5):not(#o6):not(#o7){border-color:rgba(246,200,181,.34)!important;box-shadow:none!important}
   html body #section-5 .launch-days>button.active:not(#o1):not(#o2):not(#o3):not(#o4):not(#o5):not(#o6):not(#o7){border-color:rgba(246,200,181,.6)!important;background:linear-gradient(120deg,#f4664926,#160e0b 70%)!important;box-shadow:0 0 24px #f4664933!important}
   html body #section-5 .launch-products article:not(#o1):not(#o2):not(#o3):not(#o4):not(#o5):not(#o6):not(#o7){border-color:rgba(120,130,150,.22)!important;box-shadow:none!important}
+}
+
+/* launch-nofeatured (6 Dec 2026, owner) tablets too: no Featured experiences row in the store window. */
+/* on tablets the store window is as tall as the timeline beside it, so the cover fills it (no empty white below) */
+@media (min-width: 600px) and (max-width: 1023px) {
+  html body:not(#bf-lab) #section-5 .launch-store:not(#x):not(#y):not(#z) { display: flex !important; flex-direction: column !important; }
+  html body:not(#bf-lab) #section-5 .launch-store > :not(.launch-cover):not(#x):not(#y):not(#z) { flex: none !important; }
+  html body:not(#bf-lab) #section-5 .launch-store .launch-cover:not(#x):not(#y):not(#z) { flex: 1 1 auto !important; height: auto !important; min-height: 200px !important; margin-bottom: 26px !important; }
+}
+@media (min-width: 600px) {
+  html body:not(#bf-lab) #section-5 .launch-store .launch-catalog:not(#x):not(#y):not(#z) { display: none !important; }
 }

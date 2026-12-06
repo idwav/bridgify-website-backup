@@ -164,13 +164,8 @@
   A.pin([lay], {steps: 2, per: .35, className: 'ad-wl-pin', title: h2});
 })();
 
-/* (5 Dec 2026, owner) phones: Live in 3 business days is held as one screen under its kept tag and title */
-(() => {
-  const A = window.BridgifyAdaptive; if (!A || !A.MQ.mobile.matches || !A.pin) return;
-  const sec = document.querySelector('#section-5'), ws = sec && sec.querySelector('.launch-workspace'), h2 = sec && sec.querySelector('#launch-title');
-  if (!ws || !h2) return;
-  A.pin([ws], {steps: 2, per: .35, className: 'ad-launch-pin', title: h2});
-})();
+/* (6 Dec 2026, owner) phones: Live in 3 business days is not held. It scrolls as one still block like ordinary
+   content; the launch timeline plays on its own while it is on screen (marketplace-launch.js), as on desktop. */
 
 /* (5 Dec 2026, owner) phones: Activation and growth is held like the other sections. The tag stays, the 01-04 pills
    sit on top and the page's scroll walks through the four items (marketplace-activation.js opens them). Each item
