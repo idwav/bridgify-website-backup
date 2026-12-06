@@ -149,3 +149,14 @@
 @media (max-width:599px){
   html body #section-3 .ad-rc-pin.ad-pin-cover .rc-six .rc-stage:not(#ad-x):not(#ad-y):not(#ad-z):not(#ad-w),html body #section-3 .ad-rc-pin.ad-pin-cover .rc-stage:not(#ad-x):not(#ad-y):not(#ad-z):not(#ad-w){height:clamp(380px,calc(100svh - var(--ad-header-h,64px) - 132px),680px)!important}
 }
+
+/* rs-rows-6dec (6 Dec 2026, owner) phones: At booking. The three suggestions are rows (picture, name, Add to trip),
+   not three narrow columns: in a column the picture was a tall strip of a wide photo, stretched and blurred. Each
+   picture now keeps the photo's own shape and shows all of it. */
+@media (max-width:599px){
+  html body #section-3 .rc-stage .rs-book .rs-cards:not(#ad-x):not(#ad-y):not(#ad-z):not(#ad-w){display:flex!important;flex-direction:column!important;gap:8px!important;flex:1 1 0!important;min-height:0!important}
+  html body #section-3 .rc-stage .rs-book .rs-card:not(#ad-x):not(#ad-y):not(#ad-z):not(#ad-w){flex:1 1 0!important;max-height:116px!important;min-height:64px!important;display:grid!important;grid-template-columns:132px minmax(0,1fr) auto!important;grid-template-rows:minmax(0,1fr)!important;align-items:center!important;gap:12px!important;padding:8px 12px 8px 8px!important;box-sizing:border-box!important}
+  html body #section-3 .rc-stage .rs-book .rs-card .rs-img:not(#ad-x):not(#ad-y):not(#ad-z):not(#ad-w){flex:none!important;height:100%!important;width:132px!important;aspect-ratio:auto!important;min-height:0!important;margin:0!important;border-radius:8px!important}
+  html body #section-3 .rc-stage .rs-book .rs-card b:not(#ad-x):not(#ad-y):not(#ad-z):not(#ad-w){min-height:0!important;font-size:15px!important;line-height:1.25!important}
+  html body #section-3 .rc-stage .rs-book .rs-card .rs-btn:not(#ad-x):not(#ad-y):not(#ad-z):not(#ad-w){margin:0!important;padding:8px 12px!important;white-space:nowrap!important}
+}
