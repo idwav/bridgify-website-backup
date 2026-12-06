@@ -110,3 +110,11 @@
   html body #section-2 .dev-docs>article>h3:not(#ad-x):not(#ad-y):not(#ad-z):not(#g1){order:2!important;font-family:Chillax,sans-serif!important;font-weight:300!important;font-size:22px!important;line-height:28px!important;color:#180F10!important;flex:1 1 auto!important}
   html body #section-2 .dev-docs .dev-doc-icon>span:not(#ad-x):not(#ad-y):not(#ad-z):not(#g1){order:3!important;margin:0 0 0 auto!important;font:500 12px/1 "Sofia Sans",Sofia,sans-serif!important;letter-spacing:.12em!important;color:#8d7f76!important;position:static!important}
 }
+
+/* rows-regular-6dec (6 Dec 2026, owner) phones: the row lists (icon box, name, number) share one name style: Chillax
+   Regular 18px, between the Light it was and the Medium that was too bold. Same on Marketplace Who it's for,
+   Developers Find what you need, Loyalty We started here and the homepage Who it's for. */
+@font-face{font-family:Chillax;src:url(../../Chillax_Complete/Fonts/WEB/fonts/Chillax-Regular.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@media (max-width:599px){
+  html body #section-2 .dev-docs>article>h3:not(#rg1):not(#rg2):not(#rg3):not(#rg4):not(#rg5):not(#rg6){font-family:Chillax,sans-serif!important;font-weight:400!important;font-size:18px!important;line-height:22.5px!important;letter-spacing:-.025em!important}
+}
