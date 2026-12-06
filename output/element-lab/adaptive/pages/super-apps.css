@@ -43,16 +43,6 @@
   html body #section-3 .ad-up-pin .up-story-phone:not(#ad-x){height:clamp(300px,calc(100svh - var(--ad-header-h) - 290px),520px)!important;overflow:hidden!important;zoom:1!important}
 }
 @media (max-width:599px) and (prefers-reduced-motion:reduce){ html body #section-1 .sc-hero-copy{position:static!important} }
-
-/* sc-hero-5dec · Super apps hero on phones (owner, 5 Dec 2026): kept title (see the page script). The copy is no longer
-   the old dimming sticky block: the pin holds the tag and title itself, and the phone has no ground of its own. */
-@media (max-width:599px){
-  html body #section-1.sc-consumer-hero:not(#ad-x):not(#ad-y){display:block!important;padding-top:calc(var(--ad-header-h) + 8px)!important}
-  html body #section-1 .sc-hero-copy:not(#ad-x):not(#ad-y){position:static;scale:1!important;filter:none!important;margin-bottom:0!important}
-  html body #section-1 .ad-sc-pin>.ad-pin-stage{background:transparent!important}
-  html body #section-1 .ad-sc-pin .sc-preview:not(#ad-x):not(#ad-y){margin-top:0!important;padding-top:0!important;padding-bottom:0!important;background:none!important}
-}
-
 /* sc-how-5dec · How to add tours and activities, phones (owner, 5 Dec 2026): the section takes one phone screen (under
    the header) and its content sits in the middle; on a short phone it simply keeps its own height. */
 @media (max-width:599px){

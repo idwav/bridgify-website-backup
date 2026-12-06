@@ -105,14 +105,6 @@
   html body #section-1 .hm-stay li svg:not(#ad-x),html body #section-1 .hm-stay li>span:not(#ad-x){width:13px!important;height:13px!important}
   html body #section-1 .hm-map:not(#ad-x):not(#ad-y):not(#ad-z){border:0!important;border-radius:0!important;box-shadow:none!important;margin:0!important;max-width:none!important}
 }
-
-/* Owner, 4 Dec 2026 (phones): the card no longer rides over the hero heading (the heading stayed and the card covered
-   it, which read as things running over each other). The heading scrolls away normally and the card follows it with
-   the hero's spacing. */
-@media (max-width:599px){
-  html body #section-1 .hm-heading:not(#ad-x):not(#ad-y):not(#ad-z){position:static!important;scale:1!important;filter:none!important}
-}
-
 /* The one card keeps the hero's 48px gap above it: the frame is drawn by the two parts themselves (the hotel row is the
    top of the card, the map its bottom), not by the wrapper, and only the margin between the two parts is taken back. */
 @media (max-width:599px){

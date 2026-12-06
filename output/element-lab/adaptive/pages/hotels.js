@@ -28,13 +28,6 @@
       head.style.setProperty('scale', String(1 - cov * .06)); head.style.setProperty('filter', `brightness(${1 - cov * .5})`); };
     addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(paint); }, {passive: true}); paint();
   }
-  /* Owner, 5 Dec 2026: the map moves from one experience to the next by itself (the page's own timer), not with the
-     scroll. The tag and title stay while the card passes; the card is held only for a moment, then the page goes on. */
-  if (lay) {
-    const hh = () => parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--ad-header-h')) || 52;
-    A.pin([lay], {steps: 2, per: .3, className: 'ad-hm-pin', title: document.querySelector('#section-1 h1'), titleGap: -32,
-      top: () => { const st = lay.closest('.ad-pin-stage'), h = st ? st.offsetHeight : 0; return Math.round(Math.max(hh() + 8 - 48, hh() + (innerHeight - hh() - h - 48) / 2)); }});
-  }
   /* Make experiences part of the stay: the three moments are stations. The preview leads and stays on screen; the
      steps run above it as one row, and the page's scroll moves from one to the next. */
   const steps = $('#section-3 .hs-steps'), prev = $('#section-3 .hs-preview');

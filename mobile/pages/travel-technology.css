@@ -193,14 +193,3 @@
   html body #section-3 .ad-journey>.ad-column:not(#ad-x):not(#ad-y):not(#ad-z){margin-bottom:0!important;padding-bottom:0!important}
   html body #section-3 .ad-network .ad-api:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5){background:radial-gradient(at 100% 0%,#ff89622e,#0000 24%),radial-gradient(at 0% 100%,#ff78532b,#0000 22%),linear-gradient(115deg,#fff8f10c,#0000 40%,#fff8f108),#120b0ad9!important;border:1px solid #f6c8b594!important;box-shadow:inset 0 1px 1px #fff1da94,inset 0 -1px 1px #ff997b75,0 0 2px #ffb09b55,0 0 32px #f4664930,0 16px 36px #0006!important}
 }
-
-/* te-pin-5dec (5 Dec 2026, owner) phones: the hero's drawing is held under the kept tag and title (it used to rise over the copy) */
-@media (max-width:599px){
-  html body #section-1 .te-visual:not(#ad-x):not(#ad-y):not(#ad-z){background:none!important;box-shadow:none!important;margin-top:0!important;margin-bottom:0!important}
-  /* the drawing a little tighter, so tag, title and the whole drawing share one screen */
-  html body #section-1 .te-visual:not(#ad-x):not(#ad-y):not(#ad-z){padding-top:0!important;padding-bottom:0!important;gap:14px!important}
-  html body #section-1 .te-visual .nt-bridge:not(#ad-x):not(#ad-y):not(#ad-z){padding-block:4px!important}
-  html body #section-1 .te-visual .nt-code-lines:not(#ad-x):not(#ad-y):not(#ad-z){padding-block:10px!important}
-  html body #section-1 .te-visual .nt-product-head:not(#ad-x):not(#ad-y):not(#ad-z){padding-top:8px!important}
-  html body #section-1 .te-visual .nt-tabs:not(#ad-x):not(#ad-y):not(#ad-z){padding-bottom:8px!important}
-}
