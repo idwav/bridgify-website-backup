@@ -44,7 +44,7 @@
     const sec3 = $('#section-3'), h2 = $('#section-3 h2'), tag = $('#section-3 .sc-eyebrow');
     const hh = () => parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--ad-header-h')) || 52;
     const size = () => { const head = (h2 ? h2.offsetHeight : 0) + (tag ? tag.offsetHeight + 16 : 0);
-      const room = innerHeight - hh() - 8 - head - 16 - 24 - (48 + 16 + 132 + 32);
+      const room = window.BridgifyVH() - hh() - 8 - head - 16 - 24 - (48 + 16 + 132 + 32);
       /* (6 Dec 2026, owner) the scenes are no longer scaled down: they are laid out at phone size (super-apps.css,
          up-real-6dec). The phone is as tall as its scene (BASE), and takes what the screen leaves on top of that. */
       const BASE = 330, h = Math.round(Math.max(BASE, Math.min(room, BASE + 90)));

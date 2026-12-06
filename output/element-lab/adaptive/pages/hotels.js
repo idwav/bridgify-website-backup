@@ -35,7 +35,7 @@
     /* (6 Dec 2026, owner) now as the OTAs hero: the whole copy stays and steps back, the card rises over it, is caught
        under the header and held a moment (cover). */
     A.pin([lay], {steps: 2, per: .3, className: 'ad-hm-pin', cover: true, title: document.querySelector('#section-1 h1'), titleGap: -32,
-      top: () => { const st = lay.closest('.ad-pin-stage'), h = st ? st.offsetHeight : 0; return Math.round(Math.max(hh() + 8 - 48, hh() + (innerHeight - hh() - h - 48) / 2)); }});
+      top: () => { const st = lay.closest('.ad-pin-stage'), h = st ? st.offsetHeight : 0; return Math.round(Math.max(hh() + 8 - 48, hh() + (window.BridgifyVH() - hh() - h - 48) / 2)); }});
   }
   /* Make experiences part of the stay: the three moments are stations. The preview leads and stays on screen; the
      steps run above it as one row, and the page's scroll moves from one to the next. */

@@ -40,7 +40,7 @@
     const dots = lp.nextElementSibling && lp.nextElementSibling.classList.contains('ad-dots') ? lp.nextElementSibling : null;
     const hh = () => parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--ad-header-h')) || 52;
     const size = () => { const head = (h2 ? h2.offsetHeight : 0) + (tag ? tag.offsetHeight + 16 : 0);
-      sec.style.setProperty('--lp-h', Math.round(Math.max(300, Math.min(580, innerHeight - hh() - 8 - head - 16 - 38 - 52))) + 'px'); };
+      sec.style.setProperty('--lp-h', Math.round(Math.max(300, Math.min(580, window.BridgifyVH() - hh() - 8 - head - 16 - 38 - 52))) + 'px'); };
     size(); addEventListener('resize', size);
     const sm = x => { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); };
     A.pin([lp, dots], {steps: 2, per: .7, className: 'ad-lp-pin', title: h2,
@@ -90,7 +90,7 @@
     const h2 = $('#market-signal h2'), n = msCols.length;
     const hh = () => parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--ad-header-h')) || 52;
     /* the cards are drawn as large as the screen leaves under the tag and title (full size on a tall phone) */
-    const size = () => msSec.style.setProperty('--ms-z', Math.max(.7, Math.min(1, (innerHeight - hh() - 8 - (h2 ? h2.offsetHeight + 35 : 0) - 16 - 24 - 30) / 520)).toFixed(3));
+    const size = () => msSec.style.setProperty('--ms-z', Math.max(.7, Math.min(1, (window.BridgifyVH() - hh() - 8 - (h2 ? h2.offsetHeight + 35 : 0) - 16 - 24 - 30) / 520)).toFixed(3));
     size(); addEventListener('resize', size);
     const sm = x => { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); };
     let cur = -1, tm = [], seen = false;

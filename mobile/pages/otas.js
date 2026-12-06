@@ -6,7 +6,7 @@
   if (m) {
     const copy = $('#section-1 .ys-copy');
     A.fold($('#section-1 .ys-copy > p'), 3);
-    A.zoomFit($('#section-1 .ys-ticket'), () => Math.max(560, innerHeight - (copy ? copy.offsetHeight : 420) - 60 - 28 - 24 - 28));
+    A.zoomFit($('#section-1 .ys-ticket'), () => Math.max(560, window.BridgifyVH() - (copy ? copy.offsetHeight : 420) - 60 - 28 - 24 - 28));
     A.fold($('#section-2 .ms-head > p:not(.sp-sub)'), 3);
     A.zoomFit($("#section-2 .sc"), 470);
     /* Dec 2026: Through the trip shows the six scenes of the desktop stage (.rc-stage), one at a time, as Hotels

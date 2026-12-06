@@ -100,14 +100,14 @@
     copyEl.style.translate = ''; copyEl.style.scale = ''; copyEl.style.opacity = '';
     const unmask = x => { x.style.removeProperty('mask-image'); x.style.removeProperty('-webkit-mask-image'); x.style.visibility = ''; x.style.pointerEvents = ''; };
     if (!A.MQ.mobile.matches || reduced.matches || !h1) { [tag, h1, scene].forEach(x => { if (x) { x.style.translate = ''; x.style.scale = ''; } }); rest.forEach(unmask); main.style.removeProperty('padding-bottom'); main.__hold = 0; cT = cS = 0; return; }
-    const head = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--ad-header-h')) || 52, base = head + 8, hold = Math.round(innerHeight * .5);
+    const head = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--ad-header-h')) || 52, base = head + 8, hold = Math.round(window.BridgifyVH() * .5);
     if (main.__hold !== hold) { main.__hold = hold; main.style.setProperty('padding-bottom', hold + 'px', 'important'); }
     const r = fr.getBoundingClientRect(), first = tag || h1;
     const tTop = first.getBoundingClientRect().top - cT, headH = h1.getBoundingClientRect().bottom - cT - tTop, sTop = scene.getBoundingClientRect().top - cS;
     /* a chat taller than the room under the title is drawn smaller, from its top edge */
     /* sized for the tallest state the chat has shown (the results), so it does not change size while it plays */
     maxH = Math.max(maxH, scene.offsetHeight || 1);
-    const z = Math.max(.6, Math.min(1, (innerHeight - base - headH - 16 - 24) / maxH));
+    const z = Math.max(.6, Math.min(1, (window.BridgifyVH() - base - headH - 16 - 24) / maxH));
     const D = Math.max(0, sTop - tTop - headH - 16);
     cT = Math.max(0, Math.min(D + hold, base - (r.top + tTop))); cS = Math.max(0, Math.min(hold, base + headH + 16 - (r.top + sTop)));
     [tag, h1].forEach(x => { if (x) x.style.translate = `0 ${cT}px`; });

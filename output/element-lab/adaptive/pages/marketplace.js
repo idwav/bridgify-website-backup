@@ -165,7 +165,7 @@
   if (!nums || !body) return;
   const pills = [...nums.children], n = pills.length, PER = .55; let pin = null, st = null, cur = 0;
   const jumpTo = (y, smooth) => scrollTo({top: Math.round(y), behavior: smooth ? 'smooth' : 'instant'});
-  const stepY = i => pin.getBoundingClientRect().top + scrollY - (parseFloat(st.style.top) || 0) + Math.round(innerHeight * PER) * i;
+  const stepY = i => pin.getBoundingClientRect().top + scrollY - (parseFloat(st.style.top) || 0) + Math.round(window.BridgifyVH() * PER) * i;
   const more = document.createElement('button'); more.type = 'button'; more.className = 'ad-more act-more';
   const label = on => { more.setAttribute('aria-expanded', on); more.innerHTML = (on ? 'Read less ' : 'Read more ') + '<span aria-hidden="true">+</span>'; };
   const isOpen = () => sec.classList.contains('act-more-open');
