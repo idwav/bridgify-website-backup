@@ -174,3 +174,45 @@
 /* rs-short-6dec (6 Dec 2026) phones: on short screens the scene is short (tag and title stay above it), so the two
    email scenes drop their small print; their offers were running into it. */
 @media (max-width:599px){ @container (max-height:469px){ html body #section-3 .rc-stage .rs-efoot:not(#ad-x):not(#ad-y),html body #section-3 .rc-stage .rs-emore>.rs-near:nth-of-type(n+2):not(#ad-x):not(#ad-y){display:none!important} } }
+
+/* rc-fit-6dec (6 Dec 2026, owner) phones: Recommend throughout the trip. Nothing in the six scenes may overlap or be
+   cut on a real phone: the checkout cards keep their buttons inside, the email tiles sit under the text, the pre-trip
+   badge clears the caption, the app scene is a full-width phone (the narrow one put one word per line), the agent's
+   picks are real rows, and the itinerary's store rows have their height. On short screens (scene under 470 tall) the
+   scenes drop a line of small print each instead of squeezing. */
+@media (max-width:599px){
+  html body #section-3 .rc-stage .rs-card .rs-img:not(#m1):not(#m2):not(#m3):not(#m4):not(#m5){min-height:0!important}
+  html body #section-3 .rc-stage .rs-esug .rs-img:not(#m1):not(#m2):not(#m3):not(#m4):not(#m5){min-height:0!important}
+  html body #section-3 .rc-stage .rs-esugs:not(#m1):not(#m2):not(#m3):not(#m4):not(#m5){flex:none!important;grid-template-rows:auto!important}
+  html body #section-3 .rc-stage .rs-esug:not(#m1):not(#m2):not(#m3):not(#m4):not(#m5){grid-template:44px auto auto/minmax(0,1fr)!important;align-content:start!important}
+  html body #section-3 .rc-stage .rs-esug .rs-img:not(#m1):not(#m2):not(#m3):not(#m4):not(#m5){height:44px!important}
+  html body #section-3 .rc-stage .rs-mail-b .rs-ehero small:not(#m1):not(#m2):not(#m3):not(#m4):not(#m5){display:none!important}
+  html body #section-3 .rc-stage .rs-mail-b .rs-ehero:not(#m1):not(#m2):not(#m3):not(#m4):not(#m5){min-height:60px!important}
+  html body #section-3 .rc-stage .rs-mail-b .rs-ehero>i:not(#m1):not(#m2):not(#m3):not(#m4):not(#m5){top:8px!important}
+  html body #section-3 .rc-stage .rs-mail-b .rs-ehero>div:not(#m1):not(#m2):not(#m3):not(#m4):not(#m5){bottom:8px!important}
+  html body #section-3 .rc-stage .rs-push:not(#m1):not(#m2):not(#m3):not(#m4):not(#m5){background:#1b1210!important;top:12px!important;left:24px!important;right:24px!important;width:auto!important}
+  html body #section-3 .rc-stage .rs-app>.rs-phone:not(#m1):not(#m2):not(#m3):not(#m4):not(#m5){flex:1 1 auto!important;width:auto!important;aspect-ratio:auto!important;border-radius:24px!important}
+  html body #section-3 .rc-stage .rs-map text:not(#m1):not(#m2):not(#m3):not(#m4):not(#m5){display:none!important}
+  html body #section-3 .rc-stage .rs-app .rs-near:not(#m1):not(#m2):not(#m3):not(#m4):not(#m5){flex:none!important}
+  html body #section-3 .rc-stage .rs-app .rs-near>span:not(#m1):not(#m2):not(#m3):not(#m4):not(#m5){min-width:0!important}
+  html body #section-3 .rc-stage .rs-row:not(#m1):not(#m2):not(#m3):not(#m4):not(#m5){flex:1 1 0!important;min-height:36px!important;padding:4px 6px!important}
+  html body #section-3 .rc-stage .rs-row .rs-img:not(#m1):not(#m2):not(#m3):not(#m4):not(#m5){height:100%!important;min-height:0!important;flex:0 0 64px!important;width:64px!important}
+  html body #section-3 .rc-stage .rs-store .rs-near:not(#m1):not(#m2):not(#m3):not(#m4):not(#m5){flex:none!important;min-height:40px!important}
+  html body #section-3 .rc-stage .rs-store .rs-near .rs-img:not(#m1):not(#m2):not(#m3):not(#m4):not(#m5){height:32px!important}
+  html body #section-3 .rc-stage .rs-mail .rs-ebody:not(#m1):not(#m2):not(#m3):not(#m4):not(#m5){flex:none!important}
+  html body #section-3 .rc-stage .rs-mail .rs-emore:not(#m1):not(#m2):not(#m3):not(#m4):not(#m5){flex:none!important}
+  html body #section-3 .rc-stage .rs-mail .rs-ehero:not(#m1):not(#m2):not(#m3):not(#m4):not(#m5){flex:1 1 0!important}
+  @container (max-height:469px){
+    html body #section-3 .rc-stage .rs-mail-a .rs-ebody>p:not(#m1):not(#m2):not(#m3):not(#m4):not(#m5){display:none!important}
+    html body #section-3 .rc-stage .rs-book .rs-ai:not(#m1):not(#m2):not(#m3):not(#m4):not(#m5){display:none!important}
+    html body #section-3 .rc-stage .rs-agent-body dl:not(#m1):not(#m2):not(#m3):not(#m4):not(#m5){display:none!important}
+    html body #section-3 .rc-stage .rs-docs:not(#m1):not(#m2):not(#m3):not(#m4):not(#m5){gap:12px!important}
+    html body #section-3 .rc-stage .rs-store:not(#m1):not(#m2):not(#m3):not(#m4):not(#m5){gap:6px!important;padding:8px 12px!important}
+    html body #section-3 .rc-stage .rs-store .rs-near:not(#m1):not(#m2):not(#m3):not(#m4):not(#m5){min-height:36px!important;padding:3px 7px!important}
+    html body #section-3 .rc-stage .rs-store .rs-near .rs-img:not(#m1):not(#m2):not(#m3):not(#m4):not(#m5){height:28px!important}
+    html body #section-3 .rc-stage .rs-paper li:not(#m1):not(#m2):not(#m3):not(#m4):not(#m5){padding:2px 0!important}
+    html body #section-3 .rc-stage .rs-paper .rc-scan:not(#m1):not(#m2):not(#m3):not(#m4):not(#m5){margin-top:6px!important;padding:6px 10px!important}
+    html body #section-3 .rc-stage .rs-qr:not(#m1):not(#m2):not(#m3):not(#m4):not(#m5),html body #section-3 .rc-stage .rs-qr .rc-qr:not(#m1):not(#m2):not(#m3):not(#m4):not(#m5){flex-basis:44px!important;width:44px!important;height:44px!important}
+    html body #section-3 .rc-stage .rs-store>.rs-s3:not(#m1):not(#m2):not(#m3):not(#m4):not(#m5){display:none!important}
+  }
+}
