@@ -62,15 +62,41 @@
      scroll moves the stage from one to the other (Round 14 below). */
   const eb = $('#section-2 .th-eyebrow'), hd = $('#th-title'), intro = $('#section-2 .th-intro'), ti = $('#section-2 .ti');
   if (eb && hd && intro && ti) {
+    const box = document.createElement('div'); box.className = 'ad-th-copy'; eb.before(box); box.append(eb, hd, intro);
+    for (let a = box.parentElement; a && a !== document.body; a = a.parentElement) {
+      const c = getComputedStyle(a); if (/hidden|auto|scroll/.test(c.overflowX + c.overflowY)) a.style.setProperty('overflow', 'clip', 'important'); }
+    let raf = 0;
+    const paint = () => { raf = 0;
+      if (reduced.matches) { box.style.removeProperty('scale'); box.style.removeProperty('opacity'); return; }
+      const c = box.getBoundingClientRect(), d = ti.getBoundingClientRect(), cov = Math.max(0, Math.min(1, (c.bottom - d.top) / c.height));
+      box.style.setProperty('scale', String(1 - cov * .06)); box.style.setProperty('opacity', String(1 - cov * .6)); };
+    addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(paint); }, {passive: true}); paint();
+
     const copy = $('.ti-copy', ti), opts = $$('.ti-opt', ti);
     const fitList = () => copy && copy.style.setProperty('--ad-list-h', Math.max(...opts.map(b => { const u = $('ul', b); return u ? u.offsetHeight : 0; })) + 'px');
     fitList(); addEventListener('resize', fitList); if (document.fonts) document.fonts.ready.then(fitList);
-    /* Owner, 5 Dec 2026: a held section like the others (the comparison no longer grows to fill the screen). The tag
-       and title stay; the intro and buttons slide out under the title; the comparison is held under the title and
-       the page's scroll turns "Integrating suppliers yourself" into "With Bridgify". A tap still works. */
-    const press = to => { const b = opts.find(x => x.dataset.to === to); if (b && b.getAttribute('aria-pressed') !== 'true') b.click(); };
-    press('diy');
-    if (A.MQ.mobile.matches) A.pin([ti], {steps: 2, per: .6, className: 'ad-ti-pin', title: hd, onStep: i => press(i ? 'bridgify' : 'diy')});
+
+    /* Round 14: the comparison opens as it rises. It starts inside the margins and grows until it fills the
+       screen edge to edge (the light ground is gone); then it holds, and the next stretch of scroll turns
+       "Integrating suppliers yourself" into "With Bridgify". Scrolling back turns it back; a tap still works. */
+    if (!reduced.matches) {
+      const hold = document.createElement('div'); hold.className = 'ad-ti-hold ad-hold-space'; ti.classList.add('ad-bleed'); hold.setAttribute('aria-hidden', 'true'); ti.after(hold);
+      const press = to => { const b = opts.find(x => x.dataset.to === to); if (b && b.getAttribute('aria-pressed') !== 'true') b.click(); };
+      press('diy');                                                    // the reader meets the problem first
+      const clamp = x => Math.max(0, Math.min(1, x));
+      let side = 'diy', raf2 = 0;
+      const step = () => { raf2 = 0;
+        const H = innerHeight, top = parseFloat(getComputedStyle(ti).top) || 0, r = ti.getBoundingClientRect();
+        const open = clamp(1 - (r.top - top) / (H * .55));               // 0 as it enters, 1 when it reaches the header
+        // the stage really widens (its side margins shrink to 0), so the page's own script re-measures its map
+        ti.style.setProperty('--ad-ti-open', open.toFixed(3));
+        const held = clamp((H - hold.getBoundingClientRect().top) / hold.offsetHeight);  // how far into the hold
+        const want = held > .3 ? 'bridgify' : 'diy';
+        if (want !== side) { side = want; press(want); }
+      };
+      addEventListener('scroll', () => { if (!raf2) raf2 = requestAnimationFrame(step); }, {passive: true});
+      addEventListener('resize', step); step();
+    }
   }
 
   /* Add experience discovery: the three products line up row by row (title, words, label, preview) whatever
