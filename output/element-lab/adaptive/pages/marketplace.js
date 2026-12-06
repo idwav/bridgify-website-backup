@@ -130,7 +130,19 @@
   const A = window.BridgifyAdaptive; if (!A || !A.MQ.mobile.matches || !A.pin) return;
   const sec = document.querySelector('#section-2'), tour = sec && sec.querySelector('.tour'), h2 = sec && sec.querySelector('.tour-title'), nav = tour && tour.querySelector('.stages');
   if (!tour || !h2 || !nav || !window.BridgifyTour) return;
-  A.pin([tour], {steps: 4, per: .7, className: 'ad-tour-pin', title: h2, onProgress: p => window.BridgifyTour.drive(p)});
+  /* (6 Dec 2026, owner) the title stays on a short phone too and only the running text glides up under it (as on
+     OTAs): the window takes the height the screen leaves under the kept tag and title. */
+  const screens = tour.querySelector('.screens'), tag = sec.querySelector('.tour-eyebrow, [class*=eyebrow]');
+  const hh = () => parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--ad-header-h')) || 64;
+  /* short phones (under 760 of visible height): the tag gives its place to the window, the store's dots bar is
+     dropped and the gaps tighten, so every screen shows whole at real size (no shrinking) */
+  const sizeTour = () => { if (!screens) return;
+    const short = window.BridgifyVH() < 820; sec.classList.toggle('ad-tour-short', short);
+    const tH = h2.offsetHeight, gH = tag && !short ? tag.offsetHeight + 16 : 0, other = tour.offsetHeight - screens.offsetHeight;
+    const h = Math.round(Math.max(340, Math.min(520, window.BridgifyVH() - hh() - 8 - gH - tH - 16 - other - 24)));
+    screens.style.setProperty('height', h + 'px', 'important'); };
+  sizeTour(); addEventListener('load', sizeTour); addEventListener('resize', sizeTour); [400, 1500].forEach(ms => setTimeout(sizeTour, ms));
+  A.pin([tour], {steps: 4, per: .7, className: 'ad-tour-pin', title: h2, titleGap: 16, onProgress: p => window.BridgifyTour.drive(p)});
   new MutationObserver(() => { const b = nav.querySelector('[aria-pressed="true"]'); if (b) nav.scrollTo({left: b.offsetLeft - (nav.clientWidth - b.offsetWidth) / 2, behavior: 'smooth'}); })
     .observe(nav, {subtree: true, attributes: true, attributeFilter: ['aria-pressed']});
 })();
@@ -172,7 +184,7 @@
   if (!nums || !body) return;
   const pills = [...nums.children], n = pills.length, PER = .55; let pin = null, st = null, cur = 0;
   const jumpTo = (y, smooth) => scrollTo({top: Math.round(y), behavior: smooth ? 'smooth' : 'instant'});
-  const stepY = i => pin.getBoundingClientRect().top + scrollY - (parseFloat(st.style.top) || 0) + Math.round(innerHeight * PER) * i;
+  const stepY = i => pin.getBoundingClientRect().top + scrollY - (parseFloat(st.style.top) || 0) + Math.round(window.BridgifyVH() * PER) * i;
   const more = document.createElement('button'); more.type = 'button'; more.className = 'ad-more act-more';
   const label = on => { more.setAttribute('aria-expanded', on); more.innerHTML = (on ? 'Read less ' : 'Read more ') + '<span aria-hidden="true">+</span>'; };
   const isOpen = () => sec.classList.contains('act-more-open');
@@ -186,4 +198,14 @@
     jumpTo(stepY(i), true); }, true));
   A.pin([nums, body], {steps: n, per: PER, className: 'ad-act-pin', title: sec.querySelector('.ma-eyebrow'), onStep: i => { if (isOpen()) return; cur = i; Act.open(i); }});
   pin = sec.querySelector('.ad-act-pin'); st = pin && pin.querySelector('.ad-pin-stage'); Act.open(0);
+  /* (6 Dec 2026, owner: "everything inside the box is cut") the held block fits the visible screen: the scene gives up
+     height when the pills, title, three lines and Read more need it (marketplace-activation.js scales the scene to fit
+     and centres it), so nothing runs under the bottom of the screen */
+  const scene = sec.querySelector('.act-stage');
+  const fitScene = () => { if (!st || !scene || isOpen()) return; scene.style.removeProperty('height'); scene.style.removeProperty('aspect-ratio');
+    const nat = scene.offsetHeight, rest = st.offsetHeight - nat, hh = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--ad-header-h')) || 64;
+    const h = Math.round(Math.max(240, Math.min(nat, window.BridgifyVH() - hh - 12 - 16 - rest)));
+    if (h < nat) { scene.style.setProperty('aspect-ratio', 'auto', 'important'); scene.style.setProperty('height', h + 'px', 'important'); } };
+  fitScene(); addEventListener('load', fitScene); addEventListener('resize', fitScene); [300, 1200].forEach(ms => setTimeout(fitScene, ms));
+  sec.addEventListener('act:open', () => requestAnimationFrame(fitScene));
 })();

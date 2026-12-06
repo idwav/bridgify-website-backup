@@ -36,7 +36,7 @@
     const ar = $('#section-2 .ar-layout'), arh = $('#section-2 .ar-heading');
     if (ar && arh) A.pin([arh, ar, ar.nextElementSibling && ar.nextElementSibling.classList.contains('ad-dots') ? ar.nextElementSibling : null].filter(Boolean),
       {steps: ar.children.length, per: .9, className: 'ad-ar-pin',
-       top: () => { const st = ar.closest('.ad-pin-stage'); return Math.round(Math.min(hh() + 12, innerHeight - (st ? st.offsetHeight : 0) - 8)); },
+       top: () => { const st = ar.closest('.ad-pin-stage'); return Math.round(Math.min(hh() + 12, window.BridgifyVH() - (st ? st.offsetHeight : 0) - 8)); },
        onProgress: p => { p = keepAt(S2, p, ar); const q = Math.min(1, Math.max(0, (p - .2) / .6)); const e = q * q * (3 - 2 * q);
          if (ar.closest('.ad-pin.is-on')) { /* (6 Dec 2026) not a scroll box while held (its glow was cut): slide until the last card's right edge is on the content line */
            const cur = parseFloat(ar.style.getPropertyValue('--ar-x')) || 0, max = Math.max(0, Math.round(ar.lastElementChild.getBoundingClientRect().right + cur - (innerWidth - 24)));

@@ -262,9 +262,13 @@
       const c = getComputedStyle(a); if (/hidden|auto|scroll/.test(c.overflowX + c.overflowY)) a.style.setProperty('overflow', 'clip', 'important');
     }
     const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-    /* o.vh: the height to lay out against (default innerHeight); a page can pass the small viewport so Safari's moving
+    /* o.vh: the height to lay out against (default the small viewport, see vh()); a page can pass the small viewport so Safari's moving
        toolbar does not move the stage or change the scroll per step */
-    const VH = () => (o.vh ? o.vh() : innerHeight);
+    /* (owner, 6 Dec 2026) the heroes are left exactly as they are: a block held inside a page's first section keeps
+       laying out against innerHeight, as before; every other held block uses the small viewport. */
+    const first = document.querySelector('main > section, body > section:not(.bf-cta-shell)');
+    const inHero = els.some(e => e && (e.closest('#section-1, #home') || (first && first.contains(e))));
+    const VH = () => (o.vh ? o.vh() : inHero ? innerHeight : window.BridgifyVH());
     const steps = o.steps || 2, per = () => Math.round(VH() * (o.per || .5));
     const head = () => parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--ad-header-h')) || 64;
     let last = -1, raf = 0, top = 0;
@@ -362,7 +366,8 @@
       /* how far the title's block has been held back: the text after the title is moved on by that much */
       const s = Math.max(0, Math.round(T.stick - (wr.top - T.Dn))), line = T.t.getBoundingClientRect().bottom + 6;
       const out = e => { const r = e.getBoundingClientRect(), y = line - r.top;
-        if (y <= -28) { e.style.removeProperty('mask-image'); e.style.removeProperty('-webkit-mask-image'); e.style.visibility = ''; e.style.pointerEvents = ''; return; }
+        /* (6 Dec 2026, owner) no fade while the text still sits below the title line: it fades only as it passes under it */
+        if (y <= 0) { e.style.removeProperty('mask-image'); e.style.removeProperty('-webkit-mask-image'); e.style.visibility = ''; e.style.pointerEvents = ''; return; }
         if (y >= r.height) { e.style.visibility = 'hidden'; return; }
         const m = `linear-gradient(to bottom,transparent ${Math.round(y)}px,#000 ${Math.round(y) + 28}px)`;
         e.style.visibility = ''; e.style.pointerEvents = y > 0 ? 'none' : ''; e.style.setProperty('-webkit-mask-image', m, 'important'); e.style.setProperty('mask-image', m, 'important'); };
@@ -435,7 +440,16 @@
     return {wrap: w, stage: st, measure};
   }
 
-  window.BridgifyAdaptive = {MQ, menu, scroller, tabs, rowLinks, footer, fit, zoomFit, expander, reduce, fold, foldAll, pin, hold};
+  /* (6 Dec 2026, owner: "jumps and shaking on the phone") the height held sections lay out against is the small
+     viewport (100svh), which does not change while Safari's toolbar slides in and out during the scroll. innerHeight
+     does: every held block re-measured itself, moved and changed its steps mid-scroll. */
+  let svhProbe = null;
+  const vh = () => { if (!svhProbe && document.body) { svhProbe = document.createElement('div');
+      svhProbe.style.cssText = 'position:fixed;top:0;left:0;width:0;height:100svh;visibility:hidden;pointer-events:none';
+      svhProbe.setAttribute('aria-hidden', 'true'); document.body.append(svhProbe); }
+    return (svhProbe && svhProbe.offsetHeight) || innerHeight; };
+  window.BridgifyVH = vh;
+  window.BridgifyAdaptive = {MQ, vh, menu, scroller, tabs, rowLinks, footer, fit, zoomFit, expander, reduce, fold, foldAll, pin, hold};
   const boot = () => { menu(); footer(); };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();
@@ -543,7 +557,7 @@
     all.forEach(c => c.style.setProperty('position', 'static', 'important'));      // measure the resting layout
     const hh = (parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--ad-header-h')) || 52) + 16;
     const hr = head ? head.getBoundingClientRect() : null, c0 = cards[0].getBoundingClientRect();
-    const lead = hr ? c0.top - hr.top : 0, T = Math.max(hh, Math.round((innerHeight - lead - c0.height) / 2));
+    const lead = hr ? c0.top - hr.top : 0, T = Math.max(hh, Math.round((window.BridgifyVH() - lead - c0.height) / 2));
     all.forEach(c => c.style.removeProperty('position'));
     if (head) head.style.setProperty('--xc-top', T + 'px');
     cards.forEach((c, i) => { const t = T + lead + i * 12; c.style.setProperty('--xc-top', t + 'px'); if (i === cards.length - 1) lastTop = t; });
