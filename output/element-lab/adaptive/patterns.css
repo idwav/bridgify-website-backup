@@ -403,3 +403,25 @@
   html body .ad-pin.ad-pin-cover.is-on>.ad-pin-stage:not(#ad-x):not(#ad-y):not(#ad-z){box-sizing:border-box!important;margin-inline:calc(var(--ad-gutter,24px) * -1)!important;padding:8px var(--ad-gutter,24px) 16px!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:var(--ad-cover-bg,#180f10)!important}
   html body .ad-pin.ad-pin-cover.is-on>.ad-pin-stage::before{content:""!important;display:block!important;position:absolute!important;left:0!important;right:0!important;bottom:100%!important;top:auto!important;width:auto!important;height:var(--ad-cover-fade,56px)!important;background:linear-gradient(to bottom,transparent,var(--ad-cover-bg,#180f10))!important;border:0!important;pointer-events:none!important}
 }
+
+/* Solution pages, "two ways" cards (owner, 6 Dec 2026): they use the homepage Products mockups, so on phones they take the
+   homepage's phone sizes too (index-v2.css, Products). API: the request and the answer at 12.5px. Store: one experience. */
+@media (max-width:599px){
+  html body .xc .pr-vis:not(#ad-x){aspect-ratio:auto!important;height:208px!important}
+  html body .xc .pr-code:not(#ad-x){inset:14px!important;width:auto!important;height:auto!important}
+  html body .xc .pr-code header span{font-size:11px!important;width:auto!important}
+  html body .xc .pr-code pre{font-size:12.5px!important;line-height:1.6!important;padding:10px 12px!important;white-space:pre-wrap!important;overflow-wrap:anywhere!important;overflow:visible!important}
+  html body .xc .pr-code pre>span{line-height:1.6!important;height:auto!important}
+  html body .xc .pr-code pre>span:nth-child(3),html body .xc .pr-code pre>span:nth-child(n+6){display:none!important}
+  html body .xc .pr-store:not(#ad-x){inset:14px 14px auto!important;width:auto!important;height:auto!important}
+  html body .xc .pr-store .bar{height:26px!important;font-size:11px!important}
+  html body .xc .pr-store .bar span{font-size:11px!important;width:auto!important}
+  html body .xc .pr-store nav{font-size:13px!important;height:auto!important;padding:6px 10px!important}
+  html body .xc .pr-store nav em{font-size:11px!important;width:auto!important}
+  html body .xc .pr-store h5{font-size:17px!important;line-height:1.25!important;margin:6px 10px!important}
+  html body .xc .pr-store .search{font-size:12px!important;height:auto!important;padding:7px 10px!important;margin:0 10px!important;width:auto!important}
+  html body .xc .pr-store .cards{grid-template-columns:1fr!important;padding:8px 10px!important}
+  html body .xc .pr-store .cards>div:nth-child(n+2){display:none!important}
+  html body .xc .pr-store .cards img{height:58px!important;width:100%!important;object-fit:cover!important}
+  html body .xc .pr-swatches:not(#ad-x){right:24px!important;top:21px!important}
+}
