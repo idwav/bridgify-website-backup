@@ -15,14 +15,11 @@ Paths for images and fonts are relative to the repo root (see `<base>` in index.
 
 ## Files
 - `index.html`: the section's markup from the page source, with its wrappers and the SVG symbols it uses.
-- `animation.css`: every CSS rule from the site that can apply to this section (246 rules), with media queries,
+- `animation.css`: every CSS rule from the site that can apply to this section (282 rules), with media queries,
   keyframes and fonts. Values follow the site today; the design system tokens are the target values.
 - `brand-flow-motion.js`: from `brand-flow-motion.js`.
 - `super-apps-bring.js`: from `super-apps-bring.js`.
-- `brand-section-labels.js`: from `brand-section-labels.js`.
-- `brand-consistency.js`: from `brand-consistency.js`.
 - `super-apps-consumer-hero.js`: from `super-apps-consumer-hero.js`.
-- `scroll-entrances.js`: from `scroll-entrances.js`.
 - `experience-choice-v2.js`: from `experience-choice-v2.js`.
 - `mobile/`: from `mobile/load.js`.
 

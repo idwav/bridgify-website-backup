@@ -1,4 +1,4 @@
-/* personalization-04: every rule from the page's stylesheets that applies to this package, in the page's order. */
+/* personalization-04: extracted from the live page. Every rule here can apply to this section. */
 @font-face { font-family: Chillax; src: url("../../../../Chillax_Complete/Fonts/OTF/Chillax-Light.otf"); font-weight: 300; }
 @font-face { font-family: Chillax; src: url("../../../../Chillax_Complete/Fonts/OTF/Chillax-Medium.otf"); font-weight: 500; }
 @font-face { font-family: Sofia; src: url("../../../../Sofia_Sans/SofiaSans-VariableFont_wght.ttf"); font-weight: 100 900; }
@@ -14,6 +14,13 @@ body { margin: 0px; background: rgb(238, 233, 222); color: rgb(24, 15, 16); font
 :is(h1, [data-copy-display]), h2, h3 { font-family: Chillax, Arial, sans-serif; font-weight: 300; }
 @media (prefers-reduced-motion: reduce){html { scroll-behavior: auto; }}
 body { background: rgb(238, 233, 222); }
+body:is([data-copy-page="marketplace"], [data-copy-page="personalization"], [data-copy-page="loyalty-finance"], [data-copy-page="api"]) .copy-faq { background: rgb(24, 15, 16); color: rgb(238, 233, 222); }
+body:is([data-copy-page="marketplace"], [data-copy-page="personalization"], [data-copy-page="loyalty-finance"], [data-copy-page="api"]) .copy-faq p { color: rgb(238, 233, 222); }
+body:is([data-copy-page="marketplace"], [data-copy-page="personalization"], [data-copy-page="loyalty-finance"], [data-copy-page="api"]) .copy-faq details { border-color: rgba(238, 233, 222, 0.15); }
+body:is([data-copy-page="marketplace"], [data-copy-page="personalization"], [data-copy-page="loyalty-finance"], [data-copy-page="api"]) .copy-faq summary { color: rgb(238, 233, 222); }
+body:is([data-copy-page="marketplace"], [data-copy-page="personalization"], [data-copy-page="loyalty-finance"], [data-copy-page="api"]) .copy-faq summary::marker { color: rgb(244, 102, 73); }
+body:is([data-copy-page="marketplace"], [data-copy-page="personalization"], [data-copy-page="loyalty-finance"], [data-copy-page="api"]) .copy-faq details[open] summary, body:is([data-copy-page="marketplace"], [data-copy-page="personalization"], [data-copy-page="loyalty-finance"], [data-copy-page="api"]) .copy-faq summary:hover { color: rgb(244, 102, 73); }
+body:is([data-copy-page="marketplace"], [data-copy-page="personalization"], [data-copy-page="loyalty-finance"], [data-copy-page="api"]) .copy-faq summary:focus-visible { outline: rgb(244, 102, 73) solid 2px; outline-offset: 6px; border-radius: 3px; }
 body[data-copy-page="personalization"] #faq :is(.copy-inner, h2, details, p) { max-width: none; }
 body[data-copy-page="personalization"] { background: rgb(24, 15, 16); }
 .day-demo { padding: 70px 4%; color: rgb(238, 233, 222); background: none rgb(24, 15, 16) !important; }
@@ -28,7 +35,6 @@ body[data-copy-page="personalization"] { background: rgb(24, 15, 16); }
 .day-demo svg { width: 30px; height: 30px; fill: none; stroke: rgb(249, 148, 117); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
 .day-museum { background: linear-gradient(145deg, rgba(73, 50, 44, 0.333), rgb(24, 15, 16)); border-radius: 14px; display: grid; place-items: center; min-height: 140px; }
 .day-start > .day-museum { height: 240px; }
-.day-museum svg { width: 85%; height: 85%; max-height: 220px; stroke-width: 1; }
 .day-period { display: flex; align-items: center; gap: 10px; color: rgb(255, 172, 141); margin: 14px 0px 8px; }
 .day-period time { margin-left: auto; color: rgb(238, 233, 222); }
 .day-select, .day-reset { background: transparent; border: 1px solid rgb(244, 102, 73); border-radius: 30px; color: rgb(238, 233, 222); padding: 12px 20px; cursor: pointer; }
@@ -39,10 +45,8 @@ body[data-copy-page="personalization"] { background: rgb(24, 15, 16); }
 .day-stop p { font-size: 15px; line-height: 1.45; margin: 7px 0px; }
 .day-stop .day-period { margin-top: 0px; }
 .day-stop.is-waiting { opacity: 0.12; transform: translateY(18px); visibility: hidden; }
-.day-stop.is-active { border-color: rgb(249, 148, 117); box-shadow: rgba(244, 102, 73, 0.125) 0px 0px 22px; }
 .day-branches svg { width: 100%; height: 520px; stroke: rgb(244, 102, 73); stroke-width: 1.8; overflow: visible; }
 .day-branches path { stroke-dasharray: 1000; stroke-dashoffset: 1000; transition: stroke-dashoffset 1.4s; }
-.day-demo.is-selected .day-branches path { stroke-dashoffset: 0; filter: drop-shadow(rgb(244, 102, 73) 0px 0px 4px); }
 .day-progress { color: rgb(228, 180, 161); font-size: 16px; }
 .day-demo::before, .day-demo::after { display: none !important; }
 @media (max-width: 850px){.day-layout { grid-template-columns: 1fr; gap: 25px; }}
@@ -57,15 +61,24 @@ body[data-copy-page="personalization"] { background: rgb(24, 15, 16); }
 @media (prefers-reduced-motion: reduce){.day-stop, .day-branches path { transition: none; }}
 .day-museum { overflow: hidden; }
 .day-museum > img { display: block; width: 100%; height: 100%; min-height: 0px; object-fit: cover; border-radius: inherit; }
+html body #day-itinerary :is(.day-start, .day-plan):not(#dg1):not(#dg2) { position: relative; background: radial-gradient(at 0px 0px, rgba(255, 191, 152, 0.07), transparent 55%), rgb(19, 12, 11) !important; backdrop-filter: none !important; }
+html body #day-itinerary .day-stop:not(#dg1):not(#dg2) { background: rgb(26, 17, 16) !important; }
+.day-branches circle { fill: rgb(238, 233, 222); stroke: rgb(244, 102, 73); stroke-width: 1.2; stroke-dasharray: none; }
+html body #day-itinerary .day-select { pointer-events: none !important; cursor: default !important; }
+.day-branches svg path.wire { stroke-dasharray: 100 !important; stroke-dashoffset: 100 !important; transition: none !important; filter: none !important; }
+.day-branches svg circle.end { opacity: 0; transform-box: fill-box; transform-origin: center center; transform: scale(0.2); }
+.day-branches svg path.flow { stroke-linecap: round; opacity: 0; filter: drop-shadow(rgb(244, 102, 73) 0px 0px 4px); stroke: rgb(255, 217, 194) !important; stroke-width: 2 !important; stroke-dasharray: 9, 91 !important; stroke-dashoffset: 100 !important; transition: none !important; }
+html body #day-itinerary .day-stop { transition: opacity 0.55s cubic-bezier(0.45, 0, 0.2, 1), transform 0.55s cubic-bezier(0.45, 0, 0.2, 1), border-color 0.4s, box-shadow 0.4s, visibility; }
+@media (prefers-reduced-motion: reduce){.day-branches svg path.flow { display: none; }}
 body:is([data-copy-page="hotels"], [data-copy-page="personalization"], [data-copy-page="marketplace"]), body[data-brand-material="ai-hero"] { --brand-glass: radial-gradient(ellipse at 100% 0,#ff89623d,transparent 19%),radial-gradient(ellipse at 0 100%,#ff785334,transparent 18%),linear-gradient(115deg,#fff8f10c,transparent 36%,#fff8f106 74%,#fff8f110); --brand-inner: radial-gradient(ellipse at 0 0,#ffac8b20,transparent 50%),linear-gradient(135deg,#fff8f10b,transparent 55%,#fff8f10a); --brand-floor: #211719; --brand-edge: #f6c8b594; --brand-bevel: inset 0 1px 1px #fff1da94,inset 1px 0 1px #ffb6a32d,inset 0 -1px 1px #ff997b75,0 0 2px #ffb09b33,0 15px 36px #0002; --brand-inner-bevel: inset 0 1px 1px #ffe4ce4d,inset 0 -1px 1px #f466492c,0 5px 18px #0002; }
 body:is([data-copy-page="hotels"], [data-copy-page="personalization"], [data-copy-page="marketplace"]) :is(.brand-coral-ink, .eyebrow, .product-gradient-ink, .copy-footer-navigation h4, .hi-managed h3 > span, .hi-connection > span, .hi-hotel header > span, .hj-step header > span, .hj-tabs .selected, .hgi-kicker, .hgi-mini-heading, .hgi-text-action, .hgi-footer a, .intent-field:not([data-field="context"]) strong, .intent-ink, .match-control.resolved label, .embed-plan > span, .embed-rec-label, .day-period > span, .day-progress, .journey-step-label, .journey-rating, .journey-result small, .journey-discover-list small, .mr-number, .commerce-margin dd, .launch-brand, .bb-task small, .ma-number, .ma-arrow, .hc-tab.is-active > .brand-control-label, .hi-tabs button[aria-pressed="true"] > .brand-control-label, .hj-tabs button[aria-selected="true"] > .brand-control-label, .embed-switch button[aria-pressed="true"] > .brand-control-label), body[data-brand-material="ai-hero"] :is(.eyebrow, .prompt em, .detected span, .result-grid article > small, .frame-chrome b) { color: rgb(244, 139, 115); background-image: linear-gradient(110deg, rgb(244, 102, 73) 0%, rgb(255, 150, 123) 23%, rgb(255, 226, 198) 43%, rgb(248, 139, 114) 60%, rgb(244, 102, 73) 78%, rgb(255, 180, 154) 100%); background-size: 240% 100%; background-clip: text; -webkit-text-fill-color: transparent; animation: 5s ease-in-out 0s infinite alternate none running brand-coral-flow; }
 body[data-copy-page="personalization"] :is(.match-controls, .embed-shell, .day-start, .day-plan) { background: var(--brand-glass),var(--brand-floor); border-color: var(--brand-edge); box-shadow: var(--brand-bevel); backdrop-filter: blur(14px); }
-body[data-copy-page="personalization"] .match-card[data-position="0"], body[data-copy-page="personalization"] .day-stop.is-active { border-color: rgb(255, 155, 119); box-shadow: var(--brand-bevel),0 0 18px #f4664920; }
 body[data-copy-page="personalization"] :is(.embed-view, .embed-pause, .day-select, .day-reset, .day-pause, .match-nav button, .intent-pause) { background: var(--brand-inner),#2b1c1b; border-color: rgba(246, 159, 130, 0.65); box-shadow: var(--brand-inner-bevel); color: rgb(238, 233, 222); }
 body:is([data-copy-page="hotels"], [data-copy-page="personalization"], [data-copy-page="marketplace"]) :is(.commerce-paid, .commerce-module summary, .hgi-search-action, .hgi-app-nav > span:nth-child(2), .hgi-cta > span, .hgi-ready > span) > .brand-coral-ink { display: inline; background-clip: text; }
 body:is([data-copy-page="personalization"], [data-copy-page="marketplace"]) .final-cta { background: rgb(24, 15, 16); }
 body:is([data-copy-page="personalization"], [data-copy-page="marketplace"]) .final-cta-panel { background: var(--brand-glass),#180f10; box-shadow: var(--brand-bevel); }
 @media (prefers-reduced-motion: reduce){body:is([data-copy-page="hotels"], [data-copy-page="personalization"], [data-copy-page="marketplace"]) :is(.brand-coral-ink, .eyebrow, .product-gradient-ink, .copy-footer-navigation h4, .hi-managed h3 > span, .hi-connection > span, .hi-hotel header > span, .hj-step header > span, .hj-tabs .selected, .hgi-kicker, .hgi-mini-heading, .hgi-text-action, .hgi-footer a, .intent-field strong, .intent-ink, .match-control.resolved label, .embed-plan > span, .embed-rec-label, .day-period > span, .day-progress, .journey-step-label, .journey-rating, .journey-result small, .journey-discover-list small, .mr-number, .commerce-margin dd, .launch-brand, .bb-task small, .ma-number, .ma-arrow, .brand-control-label), body[data-brand-material="ai-hero"] :is(.eyebrow, .prompt em, .detected span, .result-grid article > small, .frame-chrome b) { animation: auto ease 0s 1 normal none running none; }}
+[data-scroll-enter].scroll-enter-active { will-change: opacity, translate; }
 @media (prefers-reduced-motion: reduce), print{[data-scroll-enter] { opacity: 1 !important; translate: none !important; will-change: auto !important; }}
 body[data-copy-page] .brand-light-section :is(.mr-heading, .mr-copy, .intent-heading, .embed-heading) :is(h2, h3, p) { color: rgb(24, 15, 16) !important; }
 :root { --type-hero: clamp(40px,3.6vw,60px); --type-section: clamp(36px,3vw,44px); --type-card: clamp(24px,1.9vw,28px); --type-lead: 16px; --type-body: 16px; --type-small: 15px; --type-cta: 16px; --type-eyebrow: 12px; }
@@ -78,96 +91,191 @@ html body .brand-coral-frame { border-color: rgb(244, 102, 73) !important; }
 html body .brand-action, html body .brand-action-primary { --brand-button-start: #513029; --brand-button-end: #241718; --brand-button-angle: 135deg; background: linear-gradient(var(--brand-button-angle),var(--brand-button-start),var(--brand-button-end)) !important; color: rgb(255, 248, 241) !important; -webkit-text-fill-color: currentcolor !important; border: 1px solid rgb(244, 102, 73) !important; border-radius: 11px !important; box-shadow: rgba(255, 177, 148, 0.333) 0px 1px 1px inset, rgba(24, 15, 16, 0.125) 0px 5px 18px !important; text-decoration: none !important; font-family: Sofia, sans-serif !important; font-weight: 550 !important; transition: --brand-button-start 0.48s cubic-bezier(0.16, 1, 0.3, 1), --brand-button-end 0.48s cubic-bezier(0.16, 1, 0.3, 1), --brand-button-angle 0.48s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.48s cubic-bezier(0.16, 1, 0.3, 1), color 0.48s cubic-bezier(0.16, 1, 0.3, 1) !important; }
 html body .brand-action:hover, html body .brand-action:focus-visible { --brand-button-start: #ff9862; --brand-button-end: #f46649; --brand-button-angle: 105deg; color: rgb(24, 15, 16) !important; -webkit-text-fill-color: currentcolor !important; box-shadow: rgba(255, 216, 189, 0.4) 0px 1px 1px inset, rgba(244, 102, 73, 0.19) 0px 0px 18px !important; }
 html body .brand-action * { color: inherit; -webkit-text-fill-color: inherit; }
-html body .brand-coral-frame.brand-outer-frame { border-color: rgba(244, 102, 73, 0.32) !important; }
 @media (prefers-reduced-motion: reduce){html body .brand-action { transition: none !important; }}
 body[data-page="personalization"] section h2 { font-family: Chillax, sans-serif !important; font-weight: 300 !important; font-size: clamp(36px, 3vw, 44px) !important; line-height: 1.2 !important; }
 body[data-page="personalization"] section h3 { font-size: clamp(24px, 2vw, 28px); line-height: 1.25; font-family: Chillax, sans-serif !important; font-weight: 300 !important; }
 body[data-page="personalization"] section p { font-size: 18px; line-height: 1.55; font-family: Sofia, "Sofia Sans", sans-serif !important; font-weight: 400 !important; }
 body[data-page="personalization"] section button, body[data-page="personalization"] section .btn { font-family: Sofia, sans-serif; font-weight: 400; font-size: 16px; }
 @media (max-width: 700px){body[data-page="personalization"] section h2 { font-size: 32px !important; }}
-@media (max-width: 599px){@layer tokens{:root { --bf-space-4: 4px; --bf-space-8: 8px; --bf-space-12: 12px; --bf-space-16: 16px; --bf-space-20: 20px; --bf-space-24: 24px; --bf-space-32: 32px; --bf-space-48: 48px; --bf-space-64: 64px; }}}
-@media (max-width: 599px){@layer tokens{@media (max-width: 599px){:root { --bf-gutter: var(--bf-space-24); --bf-section-y: var(--bf-space-64); --bf-hero-top: var(--bf-space-48); --bf-gap-label-title: var(--bf-space-16); --bf-gap-title-text: var(--bf-space-24); --bf-gap-title-sub: var(--bf-space-8); --bf-gap-to-foot: var(--bf-space-24); --bf-gap-text-text: var(--bf-space-16); --bf-gap-text-more: var(--bf-space-8); --bf-gap-to-actions: var(--bf-space-32); --bf-gap-to-link: var(--bf-space-16); --bf-gap-actions-inner: var(--bf-space-12); --bf-gap-to-control: var(--bf-space-32); --bf-gap-control-content: var(--bf-space-16); --bf-gap-to-content: var(--bf-space-32); --bf-gap-to-visual: var(--bf-space-48); --bf-card-gap: var(--bf-space-16); --bf-card-pad: var(--bf-space-20); }}}}
-@media (max-width: 599px){:root { --ad-gutter: calc(3vw + 10px); --ad-header-h: 78px; --ad-touch: 44px; --ad-section-y: clamp(64px,8vw,96px); }}
-@media (max-width: 599px){@media (max-width: 1023px){:root { --ad-gutter: 40px; --ad-header-h: 64px; --ad-section-y: 72px; }}}
-@media (max-width: 599px){@media (max-width: 1023px){html body { --home-gutter: var(--ad-gutter) !important; }}}
-@media (max-width: 599px){@media (max-width: 599px){:root { --ad-gutter: 24px; --ad-header-h: 52px; --ad-section-y: 56px; --ad-title: 28px; }}}
-@media (max-width: 599px){@media (max-width: 1023px){html, body { overflow-x: clip; }}}
-@media (max-width: 599px){@media (max-width: 1023px){html body main > section, html body > section { overflow-x: clip; }}}
-@media (max-width: 599px){@media (max-width: 1023px){html body :is(h1, h2, h3, h4, summary) { text-wrap: balance; }}}
-@media (max-width: 599px){@media (max-width: 1023px){html body :is(p, li, figcaption, dd) { text-wrap: pretty; }}}
-@media (max-width: 599px){@media (max-width: 599px){html body :is(main > section, body > section):not(:first-of-type):not(.page-hero):not(.brand-cta) { padding-top: 64px !important; padding-bottom: 64px !important; }}}
-@media (max-width: 599px){@media (max-width: 599px){html body .ad-hero-title:not(#ad-x):not(#ad-y):not(#ad-z) { font-size: var(--ad-title) !important; line-height: 1.15 !important; font-weight: 400 !important; letter-spacing: -0.7px !important; }}}
-@media (max-width: 599px){@media (max-width: 599px){html body section :is(h1, h2) ~ p:not([class*="eyebrow"]):not([class*="kicker"]), html body section header p:not([class*="eyebrow"]):not([class*="kicker"]), html body .block-copy > p { font-size: 15px !important; line-height: 24px !important; }}}
-@media (max-width: 599px){@media (max-width: 599px){html body section:is(#section-1, #section-2, #section-3, #section-4, #market-signal, #we-started-here):not(#ad-x) :is([class*="head"], [class*="heading"], [class*="copy"], header) > p:not([class*="eyebrow"]):not([class*="kicker"]):not([class*="label"]) { font-size: 15px !important; line-height: 24px !important; }}}
-@media (max-width: 599px){@media (max-width: 599px){html body .xc-card .xc-vis :is(span, small, em, b, i, p, div, strong, u) { font-size: max(11px, 1em); }}}
-@media (max-width: 599px){@media (max-width: 1023px){html body :is(#section-2, #section-3, #section-4, #day-itinerary, #faq) { padding-left: var(--ad-gutter) !important; padding-right: var(--ad-gutter) !important; }}}
-@media (max-width: 599px){@media (max-width: 599px){html body :is(#section-2, #section-3, #section-4, #day-itinerary, #faq) { padding-top: 48px !important; padding-bottom: 48px !important; }}}
-@media (max-width: 599px){@media (max-width: 599px){html body #day-itinerary > header { gap: 12px !important; margin-bottom: 20px !important; }}}
-@media (max-width: 599px){@media (max-width: 599px){html body #day-itinerary .day-layout { gap: 14px !important; height: auto !important; }}}
-@media (max-width: 599px){@media (max-width: 599px){html body #day-itinerary :is(.day-start, .day-plan) { box-sizing: border-box; width: auto !important; max-width: 100% !important; min-width: 0px !important; }}}
-@media (max-width: 599px){@media (max-width: 599px){html body #day-itinerary .day-start > * { min-width: 0px !important; width: auto !important; }}}
-@media (max-width: 599px){@media (max-width: 599px){html body #day-itinerary .day-start { grid-template-columns: 112px 1fr; column-gap: 14px; align-items: start; display: grid !important; padding: 16px !important; height: auto !important; }}}
-@media (max-width: 599px){@media (max-width: 599px){html body #day-itinerary .day-start > * { grid-column: 2; margin: 0px !important; }}}
-@media (max-width: 599px){@media (max-width: 599px){html body #day-itinerary .day-start > h3:first-child, html body #day-itinerary .day-start > .day-context { grid-column: 1 / -1; }}}
-@media (max-width: 599px){@media (max-width: 599px){html body #day-itinerary .day-start > .day-context { margin-bottom: 12px !important; }}}
-@media (max-width: 599px){@media (max-width: 599px){html body #day-itinerary .day-start > .day-museum { grid-area: 3 / 1 / span 3; height: 112px !important; }}}
-@media (max-width: 599px){@media (max-width: 599px){html body #day-itinerary .day-start > .day-museum img { height: 112px !important; object-fit: cover; }}}
-@media (max-width: 599px){@media (max-width: 599px){html body #day-itinerary .day-start > .day-select { grid-column: 1 / -1; margin-top: 14px !important; }}}
-@media (max-width: 599px){@media (max-width: 599px){html body #day-itinerary .day-plan { padding: 16px 0px 16px 16px !important; height: auto !important; min-height: 0px !important; }}}
-@media (max-width: 599px){@media (max-width: 599px){html body #day-itinerary .day-plan > h3, html body #day-itinerary .day-plan > .day-progress { padding-right: 16px; }}}
-@media (max-width: 599px){@media (max-width: 599px){html body #day-itinerary .ad-day-track { display: flex; gap: 10px; padding-right: 16px; }}}
-@media (max-width: 599px){@media (max-width: 599px){html body #day-itinerary .ad-day-track .day-stop { margin: 0px !important; height: auto !important; }}}
-@media (max-width: 599px){@media (max-width: 599px){html body #day-itinerary .ad-day-track .day-stop .day-museum, html body #day-itinerary .ad-day-track .day-stop > img { height: 120px !important; }}}
-@media (max-width: 599px){@media (max-width: 599px){html body #day-itinerary .ad-day-track .day-stop img { height: 120px !important; object-fit: cover; }}}
-@media (max-width: 599px){@media (max-width: 599px){html body #day-itinerary .ad-day-track .day-stop { grid-template-columns: 96px minmax(0px, 1fr); column-gap: 12px; align-items: start; display: grid !important; padding: 12px !important; }}}
-@media (max-width: 599px){@media (max-width: 599px){html body #day-itinerary .ad-day-track .day-stop .day-museum { height: 96px !important; width: 96px !important; margin: 0px !important; }}}
-@media (max-width: 599px){@media (max-width: 599px){html body #day-itinerary .ad-day-track .day-stop .day-museum :is(img, svg) { object-fit: cover; width: 96px !important; height: 96px !important; }}}
-@media (max-width: 599px){@media (max-width: 599px){html body #day-itinerary .ad-day-track .day-stop-copy { min-width: 0px; padding: 0px !important; }}}
-@media (max-width: 599px){@media (max-width: 599px){html body #day-itinerary .ad-day-track .day-stop-copy h3 { font-size: 19px !important; margin: 4px 0px 2px !important; line-height: 1.2 !important; }}}
-@media (max-width: 599px){@media (max-width: 599px){html body #day-itinerary .ad-day-track .day-stop-copy p { font-size: 14px !important; line-height: 1.4 !important; margin: 2px 0px 0px !important; }}}
-@media (max-width: 599px){@media (max-width: 599px){html body #day-itinerary .day-plan > h3 { margin-bottom: 4px !important; }}}
-@media (max-width: 599px){@media (max-width: 599px){html body #day-itinerary .day-plan > .day-progress { margin-bottom: 12px !important; }}}
-@media (max-width: 599px){@media (max-width: 599px){html body #day-itinerary .day-start { padding: 14px !important; }}}
-@media (max-width: 599px){@media (max-width: 599px){html body #day-itinerary :is(.day-start, .day-plan) > h3 { font-size: 22px !important; line-height: 1.2 !important; }}}
-@media (max-width: 599px){@media (max-width: 599px){html body #day-itinerary .day-start > .day-museum, html body #day-itinerary .day-start > .day-museum img { height: 92px !important; }}}
-@media (max-width: 599px){@media (max-width: 599px){html body #day-itinerary .day-start { grid-template-columns: 92px 1fr; }}}
-@media (max-width: 599px){@media (max-width: 599px){html body #day-itinerary .day-plan > .day-progress { font-size: 16px !important; line-height: 1.35 !important; }}}
-@media (max-width: 599px){@media (max-width: 599px){html body #day-itinerary .ad-day-track { flex-direction: column !important; padding-right: 16px !important; overflow: visible !important; }}}
-@media (max-width: 599px){@media (max-width: 599px){html body #day-itinerary .ad-day-track .day-stop { width: 100% !important; flex: 0 0 auto !important; }}}
-@media (max-width: 599px){@media (max-width: 599px){html body #section-3 .match-workspace :is(span, small, em, b, i, p, label, strong, div) { font-size: max(11px, 1em) !important; }}}
-@media (max-width: 599px){@media (max-width: 599px){html body #day-itinerary .day-start:not(#ad-x) { top: calc(var(--ad-header-h) + 12px); z-index: 1; position: sticky !important; }}}
-@media (max-width: 599px){@media (max-width: 599px){html body #day-itinerary .day-plan:not(#ad-x) { position: relative; z-index: 2; background-color: rgb(29, 19, 18) !important; box-shadow: rgba(0, 0, 0, 0.55) 0px -20px 44px !important; }}}
-@media (max-width: 599px){@media (max-width: 599px) and (prefers-reduced-motion: reduce){html body #day-itinerary .day-start { position: static !important; }}}
-@media (max-width: 599px){@media (max-width: 599px){html body #day-itinerary .day-museum:not(#ad-x) { align-self: stretch; overflow: hidden !important; }}}
-@media (max-width: 599px){@media (max-width: 599px){html body #day-itinerary .day-museum img:not(#ad-x) { border-radius: inherit; width: 100% !important; height: 100% !important; object-fit: cover !important; margin: 0px !important; }}}
-@media (min-width: 600px){@media (min-width: 600px){:where(html) { --try-margin: 4vw; }}}
-@media (min-width: 600px){@media (min-width: 600px) and (max-width: 1023px){:root { --bf-section-y: 80px; --bf-hero-top: 64px; --bf-gap-label-title: 16px; --bf-gap-title-text: 24px; --bf-gap-title-sub: 8px; --bf-gap-to-foot: 32px; --bf-gap-text-text: 16px; --bf-gap-text-more: 8px; --bf-gap-to-actions: 40px; --bf-gap-to-link: 16px; --bf-gap-actions-inner: 12px; --bf-gap-to-control: 40px; --bf-gap-control-content: 24px; --bf-gap-to-content: 48px; --bf-gap-to-visual: 64px; --bf-card-gap: 24px; --bf-card-pad: 24px; }}}
-@media (min-width: 600px){@media (min-width: 1024px){:root { --bf-section-y: 96px; --bf-hero-top: 80px; --bf-gap-label-title: 24px; --bf-gap-title-text: 32px; --bf-gap-title-sub: 8px; --bf-gap-to-foot: 32px; --bf-gap-text-text: 16px; --bf-gap-text-more: 8px; --bf-gap-to-actions: 48px; --bf-gap-to-link: 24px; --bf-gap-actions-inner: 16px; --bf-gap-to-control: 48px; --bf-gap-control-content: 32px; --bf-gap-to-content: 64px; --bf-gap-to-visual: 64px; --bf-card-gap: 32px; --bf-card-pad: 32px; }}}
-@media (min-width: 600px){@media (min-width: 600px) and (max-width: 1023px){html:root, html body[data-copy-page], html body :is(#products.pr2, #why-bridgify.wy2, #opportunity-study.pb2) { --type-hero: 40px; --type-section: 36px; --type-card: 24px; --type-body: 16px; --type-lead: 16px; --type-cta: 16px; --type-eyebrow: 12px; }}}
-@media (min-width: 600px){@media (min-width: 1024px){html:root, html body[data-copy-page], html body :is(#products.pr2, #why-bridgify.wy2, #opportunity-study.pb2) { --type-hero: clamp(40px, 3.6vw, 60px); --type-section: clamp(36px, 3vw, 44px); --type-card: clamp(24px, 1.9vw, 28px); --type-body: 16px; --type-lead: 16px; --type-cta: 16px; --type-eyebrow: 12px; }}}
-@media (min-width: 600px){:root { --bf-text-on-dark: #D7C9BD; --bf-text-on-light: #544440; }}
-@media (min-width: 600px){@media (min-width: 600px){html body:is([data-copy-page="marketplace"], [data-copy-page="personalization"], [data-copy-page="otas"], [data-copy-page="airlines"], [data-copy-page="hotels"], [data-copy-page="travel-technology"], [data-copy-page="super-apps"], [data-copy-page="developers"]):not(#bf-lab) #faq details :is(p, li) { color: var(--bf-text-on-dark) !important; }}}
-@media (min-width: 600px){@media (min-width: 600px) and (max-width: 1023px){html:root { --try-margin: 32px; }}}
-@media (min-width: 600px){@media (min-width: 1024px){html:root { --try-margin: max(clamp(40px, 4vw, 64px), calc((100vw - 1560px) / 2)); }}}
-@media (min-width: 600px){@media (min-width: 600px){html body :is(#section-2 .intent-heading h2, #section-3 .match-head h2, #section-4 .embed-heading h2, #day-itinerary header h2, #faq .copy-inner > h2) { font-size: var(--type-section) !important; line-height: 1.2 !important; }}}
-@media (min-width: 600px){@media (min-width: 600px){html body :is(#section-4 .embed-shell h3, #day-itinerary :is(.day-start, .day-plan) h3) { font-size: var(--type-card) !important; line-height: 1.25 !important; }}}
-@media (min-width: 600px){@media (min-width: 600px){html body :is(#day-itinerary header > p, #section-4 .embed-heading > p) { font-size: var(--type-lead) !important; }}}
-@media (min-width: 600px){@media (min-width: 600px){html body #day-itinerary .day-layout { align-items: start !important; }}}
-@media (min-width: 600px){@media (min-width: 600px) and (max-width: 1023px){html body #day-itinerary { padding-top: 80px !important; padding-bottom: 80px !important; row-gap: 0px !important; }}}
-@media (min-width: 600px){@media (min-width: 600px) and (max-width: 1023px){html body #day-itinerary > header:nth-child(1) { margin-top: 0px !important; margin-bottom: 0px !important; padding-top: 0px !important; padding-bottom: 0px !important; row-gap: 0px !important; }}}
-@media (min-width: 600px){@media (min-width: 600px) and (max-width: 1023px){html body #day-itinerary > header:nth-child(1) > h2:nth-child(1) { margin-top: 0px !important; margin-bottom: 0px !important; }}}
-@media (min-width: 600px){@media (min-width: 600px) and (max-width: 1023px){html body #day-itinerary > header:nth-child(1) > p:nth-child(2) { margin-top: 24px !important; margin-bottom: 0px !important; }}}
-@media (min-width: 600px){@media (min-width: 600px) and (max-width: 1023px){html body #day-itinerary > div:nth-child(2) { margin-top: 0px !important; margin-bottom: 0px !important; padding-top: 0px !important; padding-bottom: 0px !important; border-top-width: 0px !important; row-gap: 0px !important; }}}
-@media (min-width: 600px){@media (min-width: 600px) and (max-width: 1023px){html body #day-itinerary > div:nth-child(2) > div:nth-child(1) { margin-top: 48px !important; margin-bottom: 0px !important; }}}
-@media (min-width: 600px){@media (min-width: 600px) and (max-width: 1023px){html body #day-itinerary > div:nth-child(2) > div:nth-child(3) { margin-top: 48px !important; margin-bottom: 0px !important; }}}
-@media (min-width: 600px){@media (min-width: 1024px){html body #day-itinerary { padding-top: 96px !important; padding-bottom: 96px !important; row-gap: 0px !important; }}}
-@media (min-width: 600px){@media (min-width: 1024px){html body #day-itinerary > header:nth-child(1) { margin-top: 0px !important; margin-bottom: 0px !important; padding-top: 0px !important; padding-bottom: 0px !important; row-gap: 0px !important; }}}
-@media (min-width: 600px){@media (min-width: 1024px){html body #day-itinerary > header:nth-child(1) > h2:nth-child(1) { margin-top: 0px !important; margin-bottom: 0px !important; }}}
-@media (min-width: 600px){@media (min-width: 1024px){html body #day-itinerary > header:nth-child(1) > p:nth-child(2) { margin-top: 32px !important; margin-bottom: 0px !important; }}}
-@media (min-width: 600px){@media (min-width: 1024px){html body #day-itinerary > div:nth-child(2) { margin-top: 0px !important; margin-bottom: 0px !important; padding-top: 0px !important; padding-bottom: 0px !important; border-top-width: 0px !important; }}}
-@media (min-width: 600px){@media (min-width: 1024px){html body #day-itinerary > div:nth-child(2) > div:nth-child(1) { margin-top: 64px !important; }}}
-@media (min-width: 600px){@media (min-width: 1024px){html body #day-itinerary > div:nth-child(2) > div:nth-child(3) { margin-top: 64px !important; margin-bottom: 0px !important; }}}
+:root { --bf-space-4: 4px; --bf-space-8: 8px; --bf-space-12: 12px; --bf-space-16: 16px; --bf-space-20: 20px; --bf-space-24: 24px; --bf-space-32: 32px; --bf-space-48: 48px; --bf-space-64: 64px; }
+@media (max-width: 599px){:root { --bf-gutter: var(--bf-space-24); --bf-section-y: var(--bf-space-64); --bf-hero-top: var(--bf-space-48); --bf-gap-label-title: var(--bf-space-16); --bf-gap-title-text: var(--bf-space-24); --bf-gap-title-sub: var(--bf-space-8); --bf-gap-to-foot: var(--bf-space-24); --bf-gap-text-text: var(--bf-space-16); --bf-gap-text-more: var(--bf-space-8); --bf-gap-to-actions: var(--bf-space-32); --bf-gap-to-link: var(--bf-space-16); --bf-gap-actions-inner: var(--bf-space-12); --bf-gap-actions-hero: var(--bf-space-8); --bf-gap-to-control: var(--bf-space-32); --bf-gap-control-content: var(--bf-space-16); --bf-gap-to-content: var(--bf-space-32); --bf-gap-to-visual: var(--bf-space-48); --bf-card-gap: var(--bf-space-16); --bf-card-pad: var(--bf-space-20); }}
+:root { --ad-gutter: calc(3vw + 10px); --ad-header-h: 78px; --ad-touch: 44px; --ad-section-y: clamp(64px,8vw,96px); }
+@media (max-width: 1023px){:root { --ad-gutter: 40px; --ad-header-h: 64px; --ad-section-y: 72px; }}
+@media (max-width: 1023px){html body { --home-gutter: var(--ad-gutter) !important; }}
+@media (max-width: 599px){:root { --ad-gutter: 24px; --ad-header-h: 52px; --ad-section-y: 56px; --ad-title: 28px; }}
+@media (max-width: 1023px){html, body { overflow-x: clip; }}
+@media (max-width: 1023px){html body main > section, html body > section { overflow-x: clip; }}
+@media (max-width: 1023px){html body :is(h1, h2, h3, h4, summary) { text-wrap: balance; }}
+@media (max-width: 1023px){html body :is(p, li, figcaption, dd) { text-wrap: pretty; }}
+@media (max-width: 599px){html body :is(main > section, body > section):not(:first-of-type):not(.page-hero):not(.brand-cta) { padding-top: 64px !important; padding-bottom: 64px !important; }}
+@media (max-width: 599px){html body section:not(:first-of-type) h2 { font-size: var(--ad-title) !important; line-height: 1.15 !important; font-weight: 400 !important; }}
+@media (max-width: 599px){html body section :is(h1, h2) ~ p:not([class*="eyebrow"]):not([class*="kicker"]), html body section header p:not([class*="eyebrow"]):not([class*="kicker"]), html body .block-copy > p { font-size: 15px !important; line-height: 24px !important; }}
+@media (max-width: 599px){html body section:is(#section-1, #section-2, #section-3, #section-4, #market-signal, #we-started-here):not(#ad-x) :is([class*="head"], [class*="heading"], [class*="copy"], header) > p:not([class*="eyebrow"]):not([class*="kicker"]):not([class*="label"]) { font-size: 15px !important; line-height: 24px !important; }}
+@media (max-width: 599px){html body .xc-card .xc-vis :is(span, small, em, b, i, p, div, strong, u) { font-size: max(11px, 1em); }}
+@media (max-width: 599px){html body .ad-more:is(:hover, :active, :focus, :focus-visible):not(#ad-x):not(#ad-y) { background: none !important; box-shadow: none !important; border: 0px !important; transform: none !important; translate: none !important; scale: 1 !important; filter: none !important; opacity: 1 !important; text-decoration: none !important; outline: 0px !important; }}
+@media (max-width: 599px){html body .ad-more.ad-more-light:not(#ad-x):not(#ad-y), html body .ad-more.ad-more-light:is(:hover, :active, :focus):not(#ad-x):not(#ad-y) { color: rgb(244, 102, 73) !important; }}
+@media (max-width: 599px){html body .ad-more:not(.ad-more-light):is(:hover, :active, :focus):not(#ad-x):not(#ad-y) { color: rgb(255, 177, 148) !important; }}
+@media (max-width: 1023px){html body :is(#section-2, #section-3, #section-4, #day-itinerary, #faq) { padding-left: var(--ad-gutter) !important; padding-right: var(--ad-gutter) !important; }}
+@media (max-width: 599px){html body :is(#section-2, #section-3, #section-4, #day-itinerary, #faq) { padding-top: 48px !important; padding-bottom: 48px !important; }}
+@media (max-width: 599px){html body #day-itinerary > header { gap: 12px !important; margin-bottom: 20px !important; }}
+@media (max-width: 599px){html body #day-itinerary .day-layout { gap: 14px !important; height: auto !important; }}
+@media (max-width: 599px){html body #day-itinerary :is(.day-start, .day-plan) { box-sizing: border-box; width: auto !important; max-width: 100% !important; min-width: 0px !important; }}
+@media (max-width: 599px){html body #day-itinerary .day-start > * { min-width: 0px !important; width: auto !important; }}
+@media (max-width: 599px){html body #day-itinerary .day-start { grid-template-columns: 112px 1fr; column-gap: 14px; align-items: start; display: grid !important; padding: 16px !important; height: auto !important; }}
+@media (max-width: 599px){html body #day-itinerary .day-start > * { grid-column: 2; margin: 0px !important; }}
+@media (max-width: 599px){html body #day-itinerary .day-start > h3:first-child, html body #day-itinerary .day-start > .day-context { grid-column: 1 / -1; }}
+@media (max-width: 599px){html body #day-itinerary .day-start > .day-context { margin-bottom: 12px !important; }}
+@media (max-width: 599px){html body #day-itinerary .day-start > .day-museum { grid-area: 3 / 1 / span 3; height: 112px !important; }}
+@media (max-width: 599px){html body #day-itinerary .day-start > .day-museum img { height: 112px !important; object-fit: cover; }}
+@media (max-width: 599px){html body #day-itinerary .day-start > .day-select { grid-column: 1 / -1; margin-top: 14px !important; }}
+@media (max-width: 599px){html body #day-itinerary .day-plan { padding: 16px 0px 16px 16px !important; height: auto !important; min-height: 0px !important; }}
+@media (max-width: 599px){html body #day-itinerary .day-plan > h3, html body #day-itinerary .day-plan > .day-progress { padding-right: 16px; }}
+@media (max-width: 599px){html body #day-itinerary .day-plan > h3 { margin-bottom: 4px !important; }}
+@media (max-width: 599px){html body #day-itinerary .day-plan > .day-progress { margin-bottom: 12px !important; }}
+@media (max-width: 599px){html body #day-itinerary .day-start { padding: 14px !important; }}
+@media (max-width: 599px){html body #day-itinerary :is(.day-start, .day-plan) > h3 { font-size: 22px !important; line-height: 1.2 !important; }}
+@media (max-width: 599px){html body #day-itinerary .day-start > .day-museum, html body #day-itinerary .day-start > .day-museum img { height: 92px !important; }}
+@media (max-width: 599px){html body #day-itinerary .day-start { grid-template-columns: 92px 1fr; }}
+@media (max-width: 599px){html body #day-itinerary .day-plan > .day-progress { font-size: 16px !important; line-height: 1.35 !important; }}
+@media (max-width: 599px){html body #section-3 .match-workspace :is(span, small, em, b, i, p, label, strong, div) { font-size: max(11px, 1em) !important; }}
+@media (max-width: 599px){html body #day-itinerary .day-start:not(#ad-x) { top: calc(var(--ad-header-h) + 12px); z-index: 1; position: sticky !important; }}
+@media (max-width: 599px){html body #day-itinerary .day-plan:not(#ad-x) { position: relative; z-index: 2; background-color: rgb(29, 19, 18) !important; box-shadow: rgba(0, 0, 0, 0.55) 0px -20px 44px !important; }}
+@media (max-width: 599px) and (prefers-reduced-motion: reduce){html body #day-itinerary .day-start { position: static !important; }}
+@media (max-width: 599px){html body #day-itinerary .day-museum:not(#ad-x) { align-self: stretch; overflow: hidden !important; }}
+@media (max-width: 599px){html body #day-itinerary .day-museum img:not(#ad-x) { border-radius: inherit; width: 100% !important; height: 100% !important; object-fit: cover !important; margin: 0px !important; }}
+@media (max-width: 599px){html body #day-itinerary .day-stop:not(#ad-x):not(#ad-y) { grid-template-columns: 72px minmax(0px, 1fr) !important; padding: 10px !important; column-gap: 12px !important; align-items: center !important; }}
+@media (max-width: 599px){html body #day-itinerary .day-stop :is(.day-museum, .day-museum img):not(#ad-x):not(#ad-y), html body #day-itinerary .ad-day-track .day-stop > img:not(#ad-x):not(#ad-y) { width: 72px !important; height: 72px !important; min-height: 0px !important; }}
+@media (max-width: 599px){html body #day-itinerary .day-stop .day-period:not(#ad-x) { margin-bottom: 2px !important; min-height: 0px !important; }}
+@media (max-width: 599px){html body #day-itinerary .day-stop .day-period svg:not(#ad-x) { width: 18px !important; height: 18px !important; }}
+@media (max-width: 599px){html body #day-itinerary .day-stop h3:not(#ad-x):not(#ad-y) { font-size: 17px !important; line-height: 1.25 !important; margin: 0px !important; }}
+@media (max-width: 599px){html body #day-itinerary .day-stop-copy p:not(#ad-x):not(#ad-y) { font-size: 13px !important; line-height: 18px !important; margin: 2px 0px 0px !important; }}
+@media (max-width: 599px){html body #day-itinerary .day-layout:not(#ad-x):not(#ad-y):not(#ad-z) { display: flex !important; flex-direction: column !important; align-items: stretch !important; gap: 0px !important; width: 100% !important; }}
+@media (max-width: 599px){html body #day-itinerary .day-start:not(#ad-x):not(#ad-y):not(#ad-z) { position: static !important; display: grid !important; grid-template-columns: 72px minmax(0px, 1fr) !important; gap: 0px 12px !important; padding: 14px !important; align-items: center !important; }}
+@media (max-width: 599px){html body #day-itinerary .day-start > h3:first-child:not(#ad-x):not(#ad-y):not(#ad-z) { grid-column: 1 / -1 !important; font-size: 18px !important; line-height: 24px !important; margin: 0px 0px 10px !important; }}
+@media (max-width: 599px){html body #day-itinerary .day-start > .day-context:not(#ad-x):not(#ad-y):not(#ad-z) { display: none !important; }}
+@media (max-width: 599px){html body #day-itinerary .day-start > .day-museum:not(#ad-x):not(#ad-y):not(#ad-z), html body #day-itinerary .day-start > .day-museum img:not(#ad-x):not(#ad-y):not(#ad-z) { width: 72px !important; height: 72px !important; min-height: 0px !important; }}
+@media (max-width: 599px){html body #day-itinerary .day-start > .day-museum:not(#ad-x):not(#ad-y):not(#ad-z) { grid-area: 2 / 1 / span 3 !important; }}
+@media (max-width: 599px){html body #day-itinerary .day-start > .day-period:not(#ad-x):not(#ad-y):not(#ad-z) { grid-column: 2 !important; margin: 0px !important; font-size: 13px !important; line-height: 18px !important; gap: 6px !important; }}
+@media (max-width: 599px){html body #day-itinerary .day-start > .day-period svg:not(#ad-x):not(#ad-y):not(#ad-z) { width: 18px !important; height: 18px !important; }}
+@media (max-width: 599px){html body #day-itinerary .day-start > h3:not(:first-child):not(#ad-x):not(#ad-y):not(#ad-z) { grid-column: 2 !important; font-size: 18px !important; line-height: 24px !important; margin: 2px 0px 0px !important; }}
+@media (max-width: 599px){html body #day-itinerary .day-start > p:not(#ad-x):not(#ad-y):not(#ad-z) { grid-column: 2 !important; font-size: 13px !important; line-height: 18px !important; margin: 2px 0px 0px !important; }}
+@media (max-width: 599px){html body #day-itinerary .day-start > .day-select:not(#ad-x):not(#ad-y):not(#ad-z) { grid-column: 1 / -1 !important; margin: 12px 0px 0px !important; min-height: 40px !important; height: 40px !important; padding: 0px 16px !important; align-items: center !important; font-size: 14px !important; }}
+@media (max-width: 599px){html body #day-itinerary .day-branches:not(#ad-x):not(#ad-y):not(#ad-z) { z-index: 3; display: block !important; position: relative !important; height: 56px !important; width: 100% !important; margin: 0px 0px -32px !important; }}
+@media (max-width: 599px){html body #day-itinerary .day-branches svg:not(#ad-x):not(#ad-y):not(#ad-z) { display: none !important; }}
+@media (max-width: 599px){html body #day-itinerary .day-branches:not(#ad-x):not(#ad-y):not(#ad-z)::before { content: ""; position: absolute; left: 50%; top: 0px; bottom: 0px; width: 1.2px; background: rgb(244, 134, 101); }}
+@media (max-width: 599px){html body #day-itinerary .day-branches:not(#ad-x):not(#ad-y):not(#ad-z)::after { content: ""; position: absolute; left: 50%; top: -3px; width: 6px; height: 6px; margin-left: -3px; border-radius: 50%; background: rgb(255, 227, 206); box-shadow: rgb(244, 102, 73) 0px 0px 0px 1px, rgb(255, 227, 206) 0px 56px 0px 0px, rgb(244, 102, 73) 0px 56px 0px 1px; z-index: 2; }}
+@media (max-width: 599px){html body #day-itinerary .day-plan:not(#ad-x):not(#ad-y):not(#ad-z) { padding: 14px !important; }}
+@media (max-width: 599px){html body #day-itinerary .day-plan:not(#g1):not(#g2):not(#g3):not(#g4):not(#g5) { box-shadow: rgba(255, 241, 218, 0.125) 0px 1px 1px 0px inset, rgba(255, 153, 123, 0.1) 0px -1px 1px 0px inset !important; border-color: rgba(246, 200, 181, 0.125) !important; }}
+@media (max-width: 599px){html body #day-itinerary .day-plan > h3:not(#ad-x):not(#ad-y):not(#ad-z) { font-size: 18px !important; line-height: 24px !important; margin: 0px 0px 2px !important; padding: 0px !important; }}
+@media (max-width: 599px){html body #day-itinerary .day-plan > .day-progress:not(#ad-x):not(#ad-y):not(#ad-z) { font-size: 14px !important; line-height: 20px !important; min-height: 40px !important; margin: 0px 0px 10px !important; padding: 0px !important; }}
+@media (max-width: 599px){html body #day-itinerary .day-stop:not(#ad-x):not(#ad-y):not(#ad-z) { grid-template-columns: 60px minmax(0px, 1fr) !important; padding: 8px !important; column-gap: 12px !important; }}
+@media (max-width: 599px){html body #day-itinerary .day-stop :is(.day-museum, .day-museum img):not(#ad-x):not(#ad-y):not(#ad-z), html body #day-itinerary .ad-day-track .day-stop > img:not(#ad-x):not(#ad-y):not(#ad-z) { width: 60px !important; height: 60px !important; min-height: 0px !important; }}
+@media (max-width: 599px){html body #day-itinerary .day-stop-copy p:not(.day-meta):not(#ad-x):not(#ad-y):not(#ad-z) { display: none !important; }}
+@media (min-width: 600px){:where(html) { --try-margin: 4vw; }}
+@media (min-width: 600px) and (max-width: 1023px){:root { --bf-section-y: 80px; --bf-hero-top: 64px; --bf-gap-label-title: 16px; --bf-gap-title-text: 24px; --bf-gap-title-sub: 8px; --bf-gap-to-foot: 32px; --bf-gap-text-text: 16px; --bf-gap-text-more: 8px; --bf-gap-to-actions: 40px; --bf-gap-to-link: 16px; --bf-gap-actions-inner: 12px; --bf-gap-to-control: 40px; --bf-gap-control-content: 24px; --bf-gap-to-content: 48px; --bf-gap-to-visual: 64px; --bf-card-gap: 24px; --bf-card-pad: 24px; }}
+@media (min-width: 1024px){:root { --bf-section-y: 96px; --bf-hero-top: 80px; --bf-gap-label-title: 24px; --bf-gap-title-text: 32px; --bf-gap-title-sub: 8px; --bf-gap-to-foot: 32px; --bf-gap-text-text: 16px; --bf-gap-text-more: 8px; --bf-gap-to-actions: 48px; --bf-gap-to-link: 24px; --bf-gap-actions-inner: 16px; --bf-gap-to-control: 48px; --bf-gap-control-content: 32px; --bf-gap-to-content: 64px; --bf-gap-to-visual: 64px; --bf-card-gap: 32px; --bf-card-pad: 32px; }}
+@media (min-width: 600px) and (max-width: 1023px){html:root, html body[data-copy-page], html body :is(#products.pr2, #why-bridgify.wy2, #opportunity-study.pb2) { --type-hero: 40px; --type-section: 36px; --type-card: 24px; --type-body: 16px; --type-lead: 16px; --type-cta: 16px; --type-eyebrow: 12px; }}
+@media (min-width: 1024px){html:root, html body[data-copy-page], html body :is(#products.pr2, #why-bridgify.wy2, #opportunity-study.pb2) { --type-hero: clamp(40px, 3.6vw, 60px); --type-section: clamp(36px, 3vw, 44px); --type-card: clamp(24px, 1.9vw, 28px); --type-body: 16px; --type-lead: 16px; --type-cta: 16px; --type-eyebrow: 12px; }}
+:root { --bf-text-on-dark: #D7C9BD; --bf-text-on-light: #544440; }
+@media (min-width: 600px){html body:is([data-copy-page="marketplace"], [data-copy-page="personalization"], [data-copy-page="otas"], [data-copy-page="airlines"], [data-copy-page="hotels"], [data-copy-page="travel-technology"], [data-copy-page="super-apps"], [data-copy-page="developers"]):not(#bf-lab) #faq details :is(p, li) { color: var(--bf-text-on-dark) !important; }}
+@media (min-width: 600px) and (max-width: 1023px){html:root { --try-margin: 32px; }}
+@media (min-width: 1024px){html:root { --try-margin: max(clamp(40px, 4vw, 64px), calc((100vw - 1560px) / 2)); }}
+@media (min-width: 600px){html body :is(#section-2 .intent-heading h2, #section-3 .match-head h2, #section-4 .embed-heading h2, #day-itinerary header h2, #faq .copy-inner > h2) { font-size: var(--type-section) !important; line-height: 1.2 !important; }}
+@media (min-width: 600px){html body :is(#section-4 .embed-shell h3, #day-itinerary :is(.day-start, .day-plan) h3) { font-size: var(--type-card) !important; line-height: 1.25 !important; }}
+@media (min-width: 600px){html body :is(#day-itinerary header > p, #section-4 .embed-heading > p) { font-size: var(--type-lead) !important; }}
+@media (min-width: 600px){html body #day-itinerary .day-layout { align-items: start !important; }}
+@media (min-width: 1025px){html body #day-itinerary .day-start .day-museum, html body #day-itinerary .day-start .day-museum img { height: 180px !important; }}
+@media (min-width: 1025px){html body #day-itinerary .day-plan .day-progress { margin-top: 8px !important; }}
+@media (min-width: 1025px){html body #day-itinerary .day-stop { grid-template-columns: 148px minmax(0px, 1fr) !important; padding: 10px !important; column-gap: 16px !important; margin-top: 10px !important; align-items: center !important; }}
+@media (min-width: 1025px){html body #day-itinerary .day-stop .day-museum, html body #day-itinerary .day-stop > img, html body #day-itinerary .day-stop .day-museum img { width: 148px !important; height: 104px !important; min-height: 0px !important; }}
+@media (min-width: 1025px){html body #day-itinerary .day-stop-copy { height: auto !important; }}
+@media (min-width: 1025px){html body #day-itinerary .day-stop-copy p { margin: 2px 0px 0px !important; font-size: 15px !important; line-height: 22px !important; }}
+@media (min-width: 1025px){html body #day-itinerary .day-stop .day-period { margin-bottom: 4px !important; }}
+@media (min-width: 1025px){html body #day-itinerary .day-stop .day-period svg { width: 20px !important; height: 20px !important; }}
+@media (min-width: 1025px){html body #day-itinerary .day-stop h3 { font-size: 22px !important; line-height: 1.25 !important; margin: 0px 0px 2px !important; }}
+@media (min-width: 1024px){html body #day-itinerary .day-layout:not(#x):not(#y) { align-items: stretch !important; }}
+@media (min-width: 1024px){html body #day-itinerary .day-start:not(#x):not(#y) { display: flex !important; flex-direction: column !important; }}
+@media (min-width: 1024px){html body #day-itinerary .day-start > .day-museum:not(#x):not(#y) { flex: 1 1 180px !important; height: auto !important; min-height: 180px !important; }}
+@media (min-width: 1024px){html body #day-itinerary .day-start > .day-museum img:not(#x):not(#y) { height: 100% !important; }}
+@media (min-width: 1024px){html body #day-itinerary .day-branches:not(#x):not(#y) { position: relative !important; align-self: stretch !important; }}
+@media (min-width: 1024px){html body #day-itinerary .day-branches svg:not(#x):not(#y) { position: absolute !important; inset: 0px !important; width: 100% !important; height: 100% !important; }}
+@media (min-width: 600px) and (max-width: 1023px){html body #day-itinerary { padding-top: 80px !important; padding-bottom: 80px !important; row-gap: 0px !important; }}
+@media (min-width: 600px) and (max-width: 1023px){html body #day-itinerary > header:nth-child(1) { margin-top: 0px !important; margin-bottom: 0px !important; padding-top: 0px !important; padding-bottom: 0px !important; row-gap: 0px !important; }}
+@media (min-width: 600px) and (max-width: 1023px){html body #day-itinerary > header:nth-child(1) > h2:nth-child(1) { margin-top: 0px !important; margin-bottom: 0px !important; }}
+@media (min-width: 600px) and (max-width: 1023px){html body #day-itinerary > header:nth-child(1) > p:nth-child(2) { margin-top: 24px !important; margin-bottom: 0px !important; }}
+@media (min-width: 600px) and (max-width: 1023px){html body #day-itinerary > div:nth-child(2) { margin-top: 0px !important; margin-bottom: 0px !important; padding-top: 0px !important; padding-bottom: 0px !important; border-top-width: 0px !important; row-gap: 0px !important; }}
+@media (min-width: 600px) and (max-width: 1023px){html body #day-itinerary > div:nth-child(2) > div:nth-child(1) { margin-bottom: 0px !important; }}
+@media (min-width: 600px) and (max-width: 1023px){html body #day-itinerary > div:nth-child(2) > div:nth-child(3) { margin-bottom: 0px !important; }}
+@media (min-width: 600px) and (max-width: 800px){html body #day-itinerary > div:nth-child(2) > div:nth-child(1) { margin-top: 48px !important; }}
+@media (min-width: 600px) and (max-width: 800px){html body #day-itinerary > div:nth-child(2) > div:nth-child(3) { margin-top: 48px !important; }}
+@media (min-width: 801px) and (max-width: 1023px){html body #day-itinerary > div:nth-child(2) > div:nth-child(1) { margin-top: 60px !important; }}
+@media (min-width: 801px) and (max-width: 1023px){html body #day-itinerary > div:nth-child(2) > div:nth-child(3) { margin-top: 0px !important; }}
+@media (min-width: 1024px){html body #day-itinerary { padding-top: 96px !important; padding-bottom: 96px !important; row-gap: 0px !important; }}
+@media (min-width: 1024px){html body #day-itinerary > header:nth-child(1) { margin-top: 0px !important; margin-bottom: 0px !important; padding-top: 0px !important; padding-bottom: 0px !important; row-gap: 0px !important; }}
+@media (min-width: 1024px){html body #day-itinerary > header:nth-child(1) > h2:nth-child(1) { margin-top: 0px !important; margin-bottom: 0px !important; }}
+@media (min-width: 1024px){html body #day-itinerary > header:nth-child(1) > p:nth-child(2) { margin-top: 32px !important; margin-bottom: 0px !important; }}
+@media (min-width: 1024px){html body #day-itinerary > div:nth-child(2) { margin-top: 0px !important; margin-bottom: 0px !important; padding-top: 0px !important; padding-bottom: 0px !important; border-top-width: 0px !important; }}
+@media (min-width: 1024px){html body #day-itinerary > div:nth-child(2) > div:nth-child(1) { margin-top: 64px !important; }}
+@media (min-width: 1024px){html body #day-itinerary > div:nth-child(2) > div:nth-child(3) { margin-top: 64px !important; margin-bottom: 0px !important; }}
+@media (min-width: 600px) and (max-width: 900px){html body #day-itinerary:not(#x) { min-height: calc(-64px + 100svh) !important; display: flex !important; flex-direction: column !important; justify-content: center !important; box-sizing: border-box !important; padding-top: 80px !important; padding-bottom: 80px !important; }}
+@media (min-width: 600px) and (max-width: 900px){html body #day-itinerary .day-layout:not(#x) { grid-template-columns: minmax(0px, 1fr) !important; gap: 0px !important; }}
+@media (min-width: 600px) and (max-width: 900px){html body #day-itinerary .day-start:not(#x) { display: grid !important; grid-template-columns: minmax(0px, 1fr) minmax(0px, 1fr) !important; column-gap: 24px !important; align-items: start !important; height: auto !important; }}
+@media (min-width: 600px) and (max-width: 900px){html body #day-itinerary .day-start > :not(.day-museum):not(#x) { grid-column: 2 !important; }}
+@media (min-width: 600px) and (max-width: 900px){html body #day-itinerary .day-start > .day-museum:not(#x) { grid-area: 1 / 1 / 8 !important; height: 100% !important; min-height: 170px !important; }}
+@media (min-width: 600px) and (max-width: 900px){html body #day-itinerary .day-plan:not(#x) { margin-top: 0px !important; display: grid !important; grid-template-columns: repeat(3, minmax(0px, 1fr)) !important; column-gap: 16px !important; height: auto !important; }}
+@media (min-width: 600px) and (max-width: 900px){html body #day-itinerary .day-plan > :not(.day-stop):not(#x) { grid-column: 1 / -1 !important; }}
+@media (min-width: 600px) and (max-width: 900px){html body #day-itinerary .day-stop:not(#x) { grid-template-columns: minmax(0px, 1fr) !important; height: auto !important; gap: 12px !important; }}
+@media (min-width: 600px) and (max-width: 900px){html body #day-itinerary .day-stop .day-museum:not(#x) { height: 96px !important; width: 100% !important; }}
+@media (min-width: 600px) and (max-width: 900px){html body #day-itinerary .day-branches:not(#x) { display: block !important; position: relative !important; width: 100% !important; height: 72px !important; margin: 0px !important; background: radial-gradient(circle at 50% 0px, rgb(255, 248, 241) 0px, rgb(255, 248, 241) 2.5px, rgb(244, 102, 73) 3px, rgb(244, 102, 73) 3.5px, transparent 4px), radial-gradient(circle at 50% 100%, rgb(255, 248, 241) 0px, rgb(255, 248, 241) 2.5px, rgb(244, 102, 73) 3px, rgb(244, 102, 73) 3.5px, transparent 4px) !important; }}
+@media (min-width: 600px) and (max-width: 900px){html body #day-itinerary .day-branches svg:not(#x) { display: none !important; }}
+@media (min-width: 600px) and (max-width: 900px){html body #day-itinerary .day-branches:not(#x)::before { content: ""; position: absolute; left: 50%; top: 0px; bottom: 0px; width: 1px; background: linear-gradient(rgb(244, 102, 73), rgba(244, 102, 73, 0.667)); }}
+@media (min-width: 600px) and (max-width: 900px){html body #day-itinerary .day-branches:not(#x)::after { content: ""; position: absolute; left: calc(50% - 4px); top: -4px; width: 9px; height: 9px; border-radius: 50%; background: rgb(255, 248, 241); border: 1px solid rgb(244, 102, 73); box-shadow: rgb(244, 102, 73) 0px 0px 12px; animation: 3.2s cubic-bezier(0.45, 0, 0.2, 1) 0s infinite normal none running dayflow; }}
+@media (min-width: 600px) and (max-width: 900px){html body #day-itinerary .day-layout:not(#x) { zoom: 0.8; }}
+html body #day-itinerary .day-start:not(#nf1):not(#nf2):not(#nf3):not(#nf4) { border-color: rgba(244, 102, 73, 0.22) !important; box-shadow: rgba(255, 241, 218, 0.13) 0px 1px 1px 0px inset, rgba(255, 182, 163, 0.04) 1px 0px 1px 0px inset, rgba(255, 153, 123, 0.1) 0px -1px 1px 0px inset, rgba(255, 176, 155, 0.043) 0px 0px 2px 0px, rgba(0, 0, 0, 0.133) 0px 15px 36px 0px !important; }
+@media (min-width: 600px) and (max-width: 1023px){html body #day-itinerary .day-start:not(#nf1):not(#nf2):not(#nf3):not(#nf4) { border-color: rgba(244, 102, 73, 0.07) !important; box-shadow: rgba(255, 241, 218, 0.13) 0px 1px 1px 0px inset, rgba(255, 182, 163, 0.04) 1px 0px 1px 0px inset, rgba(255, 153, 123, 0.1) 0px -1px 1px 0px inset, rgba(255, 176, 155, 0.043) 0px 0px 2px 0px, rgba(0, 0, 0, 0.133) 0px 15px 36px 0px !important; }}
+@media (max-width: 599px){html body #day-itinerary .day-start:not(#nf1):not(#nf2):not(#nf3):not(#nf4) { border-color: rgba(244, 102, 73, 0.07) !important; box-shadow: rgba(255, 241, 218, 0.13) 0px 1px 1px 0px inset, rgba(255, 182, 163, 0.04) 1px 0px 1px 0px inset, rgba(255, 153, 123, 0.1) 0px -1px 1px 0px inset, rgba(255, 176, 155, 0.043) 0px 0px 2px 0px, rgba(0, 0, 0, 0.133) 0px 15px 36px 0px !important; }}
+html body #day-itinerary .day-plan:not(#nf1):not(#nf2):not(#nf3):not(#nf4) { border-color: rgba(244, 102, 73, 0.22) !important; box-shadow: rgba(255, 241, 218, 0.13) 0px 1px 1px 0px inset, rgba(255, 182, 163, 0.04) 1px 0px 1px 0px inset, rgba(255, 153, 123, 0.1) 0px -1px 1px 0px inset, rgba(255, 176, 155, 0.043) 0px 0px 2px 0px, rgba(0, 0, 0, 0.133) 0px 15px 36px 0px !important; }
+@media (min-width: 600px) and (max-width: 1023px){html body #day-itinerary .day-plan:not(#nf1):not(#nf2):not(#nf3):not(#nf4) { border-color: rgba(244, 102, 73, 0.07) !important; box-shadow: rgba(255, 241, 218, 0.13) 0px 1px 1px 0px inset, rgba(255, 182, 163, 0.04) 1px 0px 1px 0px inset, rgba(255, 153, 123, 0.1) 0px -1px 1px 0px inset, rgba(255, 176, 155, 0.043) 0px 0px 2px 0px, rgba(0, 0, 0, 0.133) 0px 15px 36px 0px !important; }}
+@media (max-width: 599px){html body #day-itinerary .day-plan:not(#nf1):not(#nf2):not(#nf3):not(#nf4) { border-color: rgba(244, 102, 73, 0.07) !important; box-shadow: rgba(0, 0, 0, 0.55) 0px -20px 44px 0px !important; }}
+html body[data-copy-page="personalization"] :is(.match-engine, .match-card, .embed-recommendation, .embed-switch, .day-stop, #section-3 .match-controls .brand-coral-frame):not(#g1):not(#g2):not(#g3):not(#g4):not(#g5) { border-color: rgba(246, 200, 181, 0.22) !important; box-shadow: rgba(255, 241, 218, 0.16) 0px 1px 1px 0px inset, rgba(255, 153, 123, 0.1) 0px -1px 1px 0px inset, rgba(0, 0, 0, 0.133) 0px 6px 18px 0px !important; }
+html body[data-copy-page="personalization"] :is(#section-3, #section-4) :is(.match-photo, .match-photo > *, img, picture, figure):not(#g1):not(#g2):not(#g3):not(#g4):not(#g5) { box-shadow: none !important; }
+@media (min-width: 600px) and (max-width: 1023px){:root { --ad-header-h: 64px; --ad-touch: 44px; --ad-gutter: 32px; }}
+html body .brand-coral-frame.brand-outer-frame { border-color: rgba(244, 102, 73, 0.32) !important; }
+@media (max-width: 599px){.ad-pin.is-on > .ad-pin-stage { position: sticky; z-index: 1; }}
+@media (max-width: 599px){.ad-kept-title { z-index: 2; }}
+@media (max-width: 599px){.ad-kept-title, .ad-kept-title * { pointer-events: none; }}
+@media (max-width: 599px){html body #day-itinerary .ad-day-track { display: flex; gap: 10px; padding-right: 16px; }}
+@media (max-width: 599px){html body #day-itinerary .ad-day-track .day-stop { margin: 0px !important; height: auto !important; }}
+@media (max-width: 599px){html body #day-itinerary .ad-day-track .day-stop .day-museum, html body #day-itinerary .ad-day-track .day-stop > img { height: 120px !important; }}
+@media (max-width: 599px){html body #day-itinerary .ad-day-track .day-stop img { height: 120px !important; object-fit: cover; }}
+@media (max-width: 599px){html body #day-itinerary .ad-day-track .day-stop { grid-template-columns: 96px minmax(0px, 1fr); column-gap: 12px; align-items: start; display: grid !important; padding: 12px !important; }}
+@media (max-width: 599px){html body #day-itinerary .ad-day-track .day-stop .day-museum { height: 96px !important; width: 96px !important; margin: 0px !important; }}
+@media (max-width: 599px){html body #day-itinerary .ad-day-track .day-stop .day-museum :is(img, svg) { object-fit: cover; width: 96px !important; height: 96px !important; }}
+@media (max-width: 599px){html body #day-itinerary .ad-day-track .day-stop-copy { min-width: 0px; padding: 0px !important; }}
+@media (max-width: 599px){html body #day-itinerary .ad-day-track .day-stop-copy h3 { font-size: 19px !important; margin: 4px 0px 2px !important; line-height: 1.2 !important; }}
+@media (max-width: 599px){html body #day-itinerary .ad-day-track .day-stop-copy p { font-size: 14px !important; line-height: 1.4 !important; margin: 2px 0px 0px !important; }}
+@media (max-width: 599px){html body #day-itinerary .ad-day-track { flex-direction: column !important; padding-right: 16px !important; overflow: visible !important; }}
+@media (max-width: 599px){html body #day-itinerary .ad-day-track .day-stop { width: 100% !important; flex: 0 0 auto !important; }}
+@media (max-width: 599px){html body #day-itinerary .ad-day-track .day-stop img:not(#ad-x):not(#ad-y) { height: 72px !important; }}
+@media (max-width: 599px){html body #day-itinerary .ad-day-track:not(#ad-x) { gap: 8px !important; }}
+@media (max-width: 599px){html body #day-itinerary .day-branches > i { position: absolute; left: 50%; top: 0px; width: 7px; height: 7px; margin: -3.5px 0px 0px -3.5px; border-radius: 50%; background: rgb(255, 248, 241); box-shadow: rgb(244, 102, 73) 0px 0px 0px 1px, rgb(244, 102, 73) 0px 0px 10px; z-index: 3; animation: 2.6s cubic-bezier(0.45, 0, 0.2, 1) 0s infinite normal none running ad-dayflow; }}
+@media (max-width: 599px){html body #day-itinerary .ad-day-track:not(#ad-x):not(#ad-y):not(#ad-z) { padding-right: 0px !important; gap: 8px !important; }}
+@media (max-width: 599px){html body #day-itinerary .ad-day-pin .ad-pin-stage:not(#ad-x):not(#ad-y):not(#ad-z) { padding-top: 4px !important; box-sizing: border-box !important; }}
+@media (prefers-reduced-motion: reduce){html body #day-itinerary .day-branches > i { display: none; animation: auto ease 0s 1 normal none running none !important; }}
+.day-demo.is-selected .day-branches path { stroke-dashoffset: 0; filter: drop-shadow(rgb(244, 102, 73) 0px 0px 4px); }
+@keyframes ad-dayflow { 
+  0% { top: 0px; opacity: 0; }
+  15% { opacity: 1; }
+  85% { opacity: 1; }
+  100% { top: 100%; opacity: 0; }
+}
 @keyframes brand-coral-flow { 
   0% { background-position: 0% 50%; }
   100% { background-position: 100% 50%; }
+}
+@keyframes dayflow { 
+  0% { top: -4px; opacity: 0; }
+  15% { opacity: 1; }
+  85% { opacity: 1; }
+  100% { top: calc(100% - 4px); opacity: 0; }
 }

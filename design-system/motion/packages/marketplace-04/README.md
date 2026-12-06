@@ -9,19 +9,16 @@ Paths for images and fonts are relative to the repo root (see `<base>` in index.
 
 ## What it does
 - Desktop: moves. Phone: moves.
-- scroll-driven (pinned) on phone; CSS loop; entrance when it comes into view.
+- scroll-driven (pinned) on phone; CSS loop; entrance when it comes into view; Live in 3 days: on phones the store preview fills the screen and the days are three cards in a row (Idan, 6 Dec 2026).
 - CSS animation: brand-coral-flow · 5s · loops · linear
 - CSS animation: web-animation · 1s · once · linear
 
 ## Files
 - `index.html`: the section's markup from the page source, with its wrappers and the SVG symbols it uses.
-- `animation.css`: every CSS rule from the site that can apply to this section (431 rules), with media queries,
+- `animation.css`: every CSS rule from the site that can apply to this section (440 rules), with media queries,
   keyframes and fonts. Values follow the site today; the design system tokens are the target values.
 - `brand-flow-motion.js`: from `brand-flow-motion.js`.
 - `marketplace-launch.js`: from `marketplace-launch.js`.
-- `brand-section-labels.js`: from `brand-section-labels.js`.
-- `brand-consistency.js`: from `brand-consistency.js`.
-- `scroll-entrances.js`: from `scroll-entrances.js`.
 - `mobile/`: from `mobile/load.js`.
 
 ## Using it in the new site

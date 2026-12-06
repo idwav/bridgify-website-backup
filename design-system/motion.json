@@ -1,5 +1,5 @@
 {
- "$description": "Every animation on the live site (21 Nov 2026; phone and tablet changes added 22 Nov 2026), found by scanning all 16 pages at 1440 and 390. Each entry: what moves and when, the CSS animations measured in the browser, the source files that build it, and a viewer that runs it alone with the site's own code (serve the repo root, then open design-system/motion/view.html).",
+ "$description": "Every animation on the live site (21 Nov 2026; phone and tablet changes added 22 Nov 2026), found by scanning all 16 pages at 1440 and 390. Each entry: what moves and when, the CSS animations measured in the browser, the source files that build it, and a viewer that runs it alone with the site's own code (serve the repo root, then open design-system/motion/view.html); brought up to date with the owner-notes rounds of 4-6 Dec 2026.",
  "global": [
   {
    "name": "Coral ink in headings",
@@ -40,6 +40,16 @@
     "mobile/patterns.js (pin)"
    ],
    "reduced_motion": "no pinning; steps by tap"
+  },
+  {
+   "name": "Kept title on held phone sections",
+   "what": "Phones: in a held (pinned) section the tag and title stay above the held block while it plays; the intro moves up and fades out under the title. Links and buttons in the kept title stay pressable. When nothing sits between title and block, the gap is the same before and during the hold.",
+   "timing": "follows the scroll",
+   "files": [
+    "output/element-lab/adaptive/patterns.js",
+    "mobile/patterns.js"
+   ],
+   "reduced_motion": "The block shows its final state; nothing is held."
   }
  ],
  "items": [
@@ -56,7 +66,8 @@
    "behaviour": [
     "JavaScript-driven loop",
     "phone: the hero scene opens after the copy, in order: the 1M+ line, the map, the pins, Bridgify, the three partner tiles, the caption",
-    "a slowly turning dotted globe behind the scene (about-globe.js); land is a soft texture, no country is readable"
+    "a slowly turning dotted globe behind the scene (about-globe.js); land is a soft texture, no country is readable",
+    "phone: the globe-and-cards scene with the title kept above, no facts row (Idan, 5 Dec 2026)"
    ],
    "css_animations": [],
    "files": [
@@ -70,7 +81,7 @@
    ],
    "live": "https://bridgify-website.vercel.app/about-us.html?version=2#top",
    "view": "motion/view.html?page=about-us&i=0",
-   "updated": "2026-12-05: globe added (PR #140)"
+   "updated": "2026-12-06: owner-notes rounds of 4-6 Dec (Idan)"
   },
   {
    "id": "about-us-02",
@@ -84,7 +95,8 @@
    "phone": "moves",
    "behaviour": [
     "scroll-driven (pinned) on desktop",
-    "phone: each chapter is one card with its own diagram, held in the middle of the screen; the next card rises over it"
+    "phone: each chapter is one card with its own diagram, held in the middle of the screen; the next card rises over it",
+    "mission: glass on desktop, scroll steps on iPad, a held section with pills on phone (Idan, 5 Dec 2026)"
    ],
    "css_animations": [],
    "files": [
@@ -96,7 +108,8 @@
     "output/element-lab/adaptive/pages/about-us.css"
    ],
    "live": "https://bridgify-website.vercel.app/about-us.html?version=2#story",
-   "view": "motion/view.html?page=about-us&i=2"
+   "view": "motion/view.html?page=about-us&i=2",
+   "updated": "2026-12-06: owner-notes rounds of 4-6 Dec (Idan)"
   },
   {
    "id": "airlines-00",
@@ -109,7 +122,8 @@
    "desktop": "moves",
    "phone": "moves",
    "behaviour": [
-    "scroll-driven (pinned) on phone"
+    "scroll-driven (pinned) on phone",
+    "phone: the hero cards are of equal height and the hero is held as one screen, with the title kept above it (Idan, 4-6 Dec 2026)"
    ],
    "css_animations": [],
    "files": [
@@ -127,7 +141,8 @@
     "output/element-lab/adaptive/pages/airlines.css"
    ],
    "live": "https://bridgify-website.vercel.app/airlines.html?version=2#section-1",
-   "view": "motion/view.html?page=airlines&i=0"
+   "view": "motion/view.html?page=airlines&i=0",
+   "updated": "2026-12-06: owner-notes rounds of 4-6 Dec (Idan)"
   },
   {
    "id": "airlines-02",
@@ -141,7 +156,8 @@
    "phone": "moves",
    "behaviour": [
     "scroll-driven (pinned) on desktop",
-    "scroll-driven (pinned) on phone"
+    "scroll-driven (pinned) on phone",
+    "iPad: the steps follow the scroll; phone: held with the title kept above; Read more opens in place, keeps the card that was showing and the scroll keeps playing the held block (Idan, 6 Dec 2026)"
    ],
    "css_animations": [],
    "files": [
@@ -159,7 +175,8 @@
     "output/element-lab/adaptive/pages/airlines.css"
    ],
    "live": "https://bridgify-website.vercel.app/airlines.html?version=2#section-3",
-   "view": "motion/view.html?page=airlines&i=2"
+   "view": "motion/view.html?page=airlines&i=2",
+   "updated": "2026-12-06: owner-notes rounds of 4-6 Dec (Idan)"
   },
   {
    "id": "airlines-03",
@@ -173,7 +190,8 @@
    "phone": "moves",
    "behaviour": [
     "scroll-driven (pinned) on phone",
-    "entrance when it comes into view"
+    "entrance when it comes into view",
+    "Earn beyond the flight: the panels match in size (Idan, 5 Dec 2026)"
    ],
    "css_animations": [
     "transform · 0.5s · once · cubic-bezier(0.16, 1, 0.3, 1)",
@@ -191,7 +209,8 @@
     "output/element-lab/adaptive/pages/airlines.css"
    ],
    "live": "https://bridgify-website.vercel.app/airlines.html?version=2#section-4",
-   "view": "motion/view.html?page=airlines&i=3"
+   "view": "motion/view.html?page=airlines&i=3",
+   "updated": "2026-12-06: owner-notes rounds of 4-6 Dec (Idan)"
   },
   {
    "id": "api-00",
@@ -322,7 +341,8 @@
    "desktop": "moves",
    "phone": "still",
    "behaviour": [
-    "scroll-driven (pinned) on desktop"
+    "scroll-driven (pinned) on desktop",
+    "iPad and phone layouts reworked (Idan, 5 Dec 2026)"
    ],
    "css_animations": [],
    "files": [
@@ -334,7 +354,8 @@
     "output/element-lab/adaptive/pages/careers.css"
    ],
    "live": "https://bridgify-website.vercel.app/careers.html?version=2#why-now",
-   "view": "motion/view.html?page=careers&i=1"
+   "view": "motion/view.html?page=careers&i=1",
+   "updated": "2026-12-06: owner-notes rounds of 4-6 Dec (Idan)"
   },
   {
    "id": "careers-02",
@@ -347,7 +368,8 @@
    "desktop": "moves",
    "phone": "moves",
    "behaviour": [
-    "JavaScript-driven loop"
+    "JavaScript-driven loop",
+    "iPad and phone layouts reworked (Idan, 5 Dec 2026)"
    ],
    "css_animations": [],
    "files": [
@@ -358,7 +380,8 @@
     "output/element-lab/adaptive/pages/careers.css"
    ],
    "live": "https://bridgify-website.vercel.app/careers.html?version=2#reach",
-   "view": "motion/view.html?page=careers&i=2"
+   "view": "motion/view.html?page=careers&i=2",
+   "updated": "2026-12-06: owner-notes rounds of 4-6 Dec (Idan)"
   },
   {
    "id": "careers-03",
@@ -372,7 +395,8 @@
    "phone": "moves",
    "behaviour": [
     "scroll-driven (pinned) on desktop",
-    "CSS loop"
+    "CSS loop",
+    "iPad and phone layouts reworked (Idan, 5 Dec 2026)"
    ],
    "css_animations": [
     "cm-flag · 4.4s · loops · linear",
@@ -389,7 +413,8 @@
     "output/element-lab/adaptive/pages/careers.css"
    ],
    "live": "https://bridgify-website.vercel.app/careers.html?version=2#what-makes-bridgify",
-   "view": "motion/view.html?page=careers&i=3"
+   "view": "motion/view.html?page=careers&i=3",
+   "updated": "2026-12-06: owner-notes rounds of 4-6 Dec (Idan)"
   },
   {
    "id": "careers-04",
@@ -402,7 +427,8 @@
    "desktop": "moves",
    "phone": "moves",
    "behaviour": [
-    "JavaScript-driven loop"
+    "JavaScript-driven loop",
+    "iPad and phone layouts reworked (Idan, 5 Dec 2026)"
    ],
    "css_animations": [],
    "files": [
@@ -415,7 +441,8 @@
     "output/element-lab/adaptive/pages/careers.css"
    ],
    "live": "https://bridgify-website.vercel.app/careers.html?version=2#problems",
-   "view": "motion/view.html?page=careers&i=4"
+   "view": "motion/view.html?page=careers&i=4",
+   "updated": "2026-12-06: owner-notes rounds of 4-6 Dec (Idan)"
   },
   {
    "id": "demo-00",
@@ -517,7 +544,8 @@
    "phone": "moves",
    "behaviour": [
     "scroll-driven (pinned) on phone",
-    "CSS loop"
+    "CSS loop",
+    "the hero map is a street map with the routes on the roads; on phones the hero is one held screen and the map cycles on its own (Idan, 5 Dec 2026)"
    ],
    "css_animations": [
     "brand-coral-flow · 5s · loops · linear",
@@ -537,7 +565,8 @@
     "output/element-lab/adaptive/pages/hotels.css"
    ],
    "live": "https://bridgify-website.vercel.app/hotels.html?version=2#section-1",
-   "view": "motion/view.html?page=hotels&i=0"
+   "view": "motion/view.html?page=hotels&i=0",
+   "updated": "2026-12-06: owner-notes rounds of 4-6 Dec (Idan)"
   },
   {
    "id": "hotels-01",
@@ -584,7 +613,8 @@
     "scroll-driven (pinned) on desktop",
     "scroll-driven (pinned) on phone",
     "CSS loop",
-    "entrance when it comes into view"
+    "entrance when it comes into view",
+    "phone: a clean frame, held with the title kept above; iPad: scroll-driven (Idan, 5 Dec 2026)"
    ],
    "css_animations": [
     "brand-coral-flow · 5s · loops · linear",
@@ -605,7 +635,8 @@
     "output/element-lab/adaptive/pages/hotels.css"
    ],
    "live": "https://bridgify-website.vercel.app/hotels.html?version=2#section-3",
-   "view": "motion/view.html?page=hotels&i=2"
+   "view": "motion/view.html?page=hotels&i=2",
+   "updated": "2026-12-06: owner-notes rounds of 4-6 Dec (Idan)"
   },
   {
    "id": "hotels-03",
@@ -650,23 +681,28 @@
    "phone": "moves",
    "behaviour": [
     "Scroll drives one continuous film (assets/hero-world/take-d.mp4 on desktop and tablet, take-m.mp4 on phones): storm, grid, cable, the camera follows the cable to a phone",
-    "the White-Label store comes on inside the phone once the camera stops (screen position tracked frame by frame in hero-world.js), and the page holds on the hero until it has built",
-    "a short loop (loop.mp4) plays while waiting; a thin coral line shows how much of the film has arrived on a slow connection",
+    "at the top a 5s storm loop (loop.mp4) plays; it starts and ends on the film's first frame. On the first scroll it speeds up smoothly (to 4x within 0.35s) to its own last frame and hands over to the film there, so the same cards carry on; back at the very top the loop takes over again from its start",
+    "the phone screen shows the White-Label Marketplace store itself (marketplace.html?embed=phone: the store alone, no settings panel or browser bar, a 390x824 page scaled into the 300x634 screen); it comes on as the camera arrives (film 20.2s), positioned on the phone screen measured in every frame of the film (PATH, 18.0-23.04s) and the frame actually shown",
+    "when the store comes on, the customer types Paris and taps Search, and the store switches to the results: a wide Louvre card, then Seine | food tour and live music | weather (marketplace-customization.js embed hook window.__mk)",
+    "desktop and tablet: a glass chip beside the phone, 'Try a brand' and four colours, rises in once the results show; every 3.2s it presses the next colour visibly and the store rebrands (Your brand, Horizon, Roam, Afterhours); a visitor's click pauses this for 9s",
+    "scrolling back, the store fades out in 0.3s and stays out; it builds again when the visitor comes forward to the phone",
+    "desktop and tablet: the header shows only the logo while the film plays and opens again with the store (rule.header-hero)",
     "reduce motion: one screen with the last frame (end.jpg) and the store already on; no video loads and the scroll is never held",
     "phone: the Hub sorts itself from the tangle into order, then the buttons rise in (label, title and intro, tangle, sort, buttons)"
    ],
    "css_animations": [],
    "files": [
     "hero-funnel-v2.css",
-    "hero-stack-v3.css",
     "hero-funnel-v2.js",
-    "hero-v2.css",
-    "home-glass.css",
-    "hero-v2.js",
+    "hero-stack-v3.css",
     "hero-stack-v3.js",
-    "homepage-v2.css",
+    "hero-v2.css",
+    "hero-v2.js",
     "hero-world.css",
-    "hero-world.js"
+    "hero-world.js",
+    "home-glass.css",
+    "homepage-v2.css",
+    "marketplace-customization.js"
    ],
    "phone_files": [
     "output/element-lab/adaptive/pages/index-v2.js",
@@ -674,7 +710,7 @@
    ],
    "live": "https://bridgify-website.vercel.app/?version=2#home",
    "view": "motion/view.html?page=index-v2&i=0",
-   "updated": "2026-12-05: the 3D-world hero (PR #142-#144) replaced the earlier hero visual; the hero copy is unchanged"
+   "updated": "2026-12-06: loop hand-over, the live Marketplace store in the phone, the brand chip (PRs #147, #152)"
   },
   {
    "id": "index-v2-01",
@@ -755,7 +791,8 @@
    "behaviour": [
     "scroll-driven (pinned) on desktop",
     "entrance when it comes into view",
-    "phone: scroll-driven, one frame size while Safari's toolbar moves, each frame starts under its own step's text"
+    "phone: scroll-driven, one frame size while Safari's toolbar moves, each frame starts under its own step's text",
+    "phone: held with the title kept above (Idan, 5 Dec 2026)"
    ],
    "css_animations": [
     "transform · 0.9s · once · cubic-bezier(0.16, 1, 0.3, 1)",
@@ -777,7 +814,8 @@
     "output/element-lab/adaptive/pages/index-v2.css"
    ],
    "live": "https://bridgify-website.vercel.app/?version=2#why-bridgify",
-   "view": "motion/view.html?page=index-v2&i=3"
+   "view": "motion/view.html?page=index-v2&i=3",
+   "updated": "2026-12-06: owner-notes rounds of 4-6 Dec (Idan)"
   },
   {
    "id": "index-v2-04",
@@ -827,7 +865,8 @@
    "behaviour": [
     "scroll-driven (pinned) on phone",
     "CSS loop",
-    "entrance when it comes into view"
+    "entrance when it comes into view",
+    "phone: the text is open (no Read more); the tag and title stay while the cards rise (Idan, 5 Dec 2026)"
    ],
    "css_animations": [
     "transform · 0.5s · once · cubic-bezier(0.16, 1, 0.3, 1)",
@@ -850,7 +889,8 @@
     "output/element-lab/adaptive/pages/index-v2.css"
    ],
    "live": "https://bridgify-website.vercel.app/?version=2#products",
-   "view": "motion/view.html?page=index-v2&i=5"
+   "view": "motion/view.html?page=index-v2&i=5",
+   "updated": "2026-12-06: owner-notes rounds of 4-6 Dec (Idan)"
   },
   {
    "id": "index-v2-07",
@@ -948,7 +988,8 @@
    "desktop": "moves",
    "phone": "moves",
    "behaviour": [
-    "scroll-driven (pinned) on phone"
+    "scroll-driven (pinned) on phone",
+    "phone: the hero is one held screen and the demo rises into the place of the intro and buttons; Redeem in the demo is not clickable (Idan, 5 Dec 2026)"
    ],
    "css_animations": [],
    "files": [
@@ -965,7 +1006,8 @@
     "output/element-lab/adaptive/pages/loyalty-finance.css"
    ],
    "live": "https://bridgify-website.vercel.app/loyalty-finance.html?version=2#section-1",
-   "view": "motion/view.html?page=loyalty-finance&i=0"
+   "view": "motion/view.html?page=loyalty-finance&i=0",
+   "updated": "2026-12-06: owner-notes rounds of 4-6 Dec (Idan)"
   },
   {
    "id": "loyalty-finance-01",
@@ -979,7 +1021,8 @@
    "phone": "moves",
    "behaviour": [
     "scroll-driven (pinned) on phone",
-    "entrance when it comes into view"
+    "entrance when it comes into view",
+    "Points: on phones the demo is held at screen size with the result rows inside the ledger card (Idan, 5 Dec 2026)"
    ],
    "css_animations": [
     "filter · 0.7s · once · ease-out",
@@ -1001,7 +1044,8 @@
     "output/element-lab/adaptive/pages/loyalty-finance.css"
    ],
    "live": "https://bridgify-website.vercel.app/loyalty-finance.html?version=2#section-2",
-   "view": "motion/view.html?page=loyalty-finance&i=1"
+   "view": "motion/view.html?page=loyalty-finance&i=1",
+   "updated": "2026-12-06: owner-notes rounds of 4-6 Dec (Idan)"
   },
   {
    "id": "loyalty-finance-02",
@@ -1108,7 +1152,8 @@
    "behaviour": [
     "scroll-driven (pinned) on phone",
     "CSS loop",
-    "entrance when it comes into view"
+    "entrance when it comes into view",
+    "Brand settings sit in near-black glass; iPad: the settings panel stays in one place, always open and smaller; tablet and phone keep the title above; the phone toolbar holds still (Idan, 5 Dec 2026)"
    ],
    "css_animations": [
     "opacity · 0.25s · once · ease",
@@ -1132,7 +1177,8 @@
     "output/element-lab/adaptive/pages/marketplace.css"
    ],
    "live": "https://bridgify-website.vercel.app/marketplace.html?version=2#section-1",
-   "view": "motion/view.html?page=marketplace&i=0"
+   "view": "motion/view.html?page=marketplace&i=0",
+   "updated": "2026-12-06: owner-notes rounds of 4-6 Dec (Idan)"
   },
   {
    "id": "marketplace-01",
@@ -1249,7 +1295,8 @@
    "behaviour": [
     "scroll-driven (pinned) on phone",
     "CSS loop",
-    "entrance when it comes into view"
+    "entrance when it comes into view",
+    "Live in 3 days: on phones the store preview fills the screen and the days are three cards in a row (Idan, 6 Dec 2026)"
    ],
    "css_animations": [
     "brand-coral-flow · 5s · loops · linear",
@@ -1269,7 +1316,8 @@
     "output/element-lab/adaptive/pages/marketplace.css"
    ],
    "live": "https://bridgify-website.vercel.app/marketplace.html?version=2#section-5",
-   "view": "motion/view.html?page=marketplace&i=4"
+   "view": "motion/view.html?page=marketplace&i=4",
+   "updated": "2026-12-06: owner-notes rounds of 4-6 Dec (Idan)"
   },
   {
    "id": "marketplace-05",
@@ -1350,7 +1398,8 @@
    "behaviour": [
     "numbered accordion beside a stage: the open item's scene plays and its coral bar fills over 7s, then the next item opens",
     "stops out of view, on hover or focus, and with Pause",
-    "reduce motion: bars full, no autoplay; without JavaScript the first item is open with its scene shown"
+    "reduce motion: bars full, no autoplay; without JavaScript the first item is open with its scene shown",
+    "the scroll walks through steps 01-04 on every device, with 01-04 pills on phone and iPad; the four scenes are redrawn (weeks, emails, a Gantt on a grid, a link to an offer); on phones Read more keeps the scene (Idan, 6 Dec 2026)"
    ],
    "css_animations": [],
    "files": [
@@ -1363,7 +1412,8 @@
    ],
    "live": "https://bridgify-website.vercel.app/marketplace.html?version=2#marketplace-activation",
    "view": "motion/view.html?page=marketplace&i=8",
-   "added": "2026-12-05"
+   "added": "2026-12-05",
+   "updated": "2026-12-06: owner-notes rounds of 4-6 Dec (Idan)"
   },
   {
    "id": "otas-00",
@@ -1438,7 +1488,8 @@
    "desktop": "still",
    "phone": "moves",
    "behaviour": [
-    "scroll-driven (pinned) on phone"
+    "scroll-driven (pinned) on phone",
+    "phone: held with the title kept above; the intro moves up and fades under the title (Idan, 5 Dec 2026)"
    ],
    "css_animations": [],
    "files": [
@@ -1454,7 +1505,8 @@
     "output/element-lab/adaptive/pages/otas.css"
    ],
    "live": "https://bridgify-website.vercel.app/otas.html?version=2#section-3",
-   "view": "motion/view.html?page=otas&i=2"
+   "view": "motion/view.html?page=otas&i=2",
+   "updated": "2026-12-06: owner-notes rounds of 4-6 Dec (Idan)"
   },
   {
    "id": "otas-03",
@@ -1497,7 +1549,8 @@
    "phone": "moves",
    "behaviour": [
     "runs in its own page (iframe)",
-    "JavaScript-driven loop"
+    "JavaScript-driven loop",
+    "the chat sits in glass; phone: the title is kept above; no tilt on desktop (Idan, 5 Dec 2026)"
    ],
    "css_animations": [],
    "files": [],
@@ -1506,7 +1559,8 @@
     "output/element-lab/adaptive/pages/personalization.css"
    ],
    "live": "https://bridgify-website.vercel.app/personalization.html?version=2#section-1",
-   "view": "motion/view.html?page=personalization&i=0"
+   "view": "motion/view.html?page=personalization&i=0",
+   "updated": "2026-12-06: owner-notes rounds of 4-6 Dec (Idan)"
   },
   {
    "id": "personalization-01",
@@ -1712,7 +1766,8 @@
    "phone": "moves",
    "behaviour": [
     "scroll-driven (pinned) on desktop",
-    "scroll-driven (pinned) on phone"
+    "scroll-driven (pinned) on phone",
+    "iPad: scroll steps; phone: the title is kept above, with pills (Idan, 5 Dec 2026)"
    ],
    "css_animations": [],
    "files": [
@@ -1726,7 +1781,8 @@
     "output/element-lab/adaptive/pages/super-apps.css"
    ],
    "live": "https://bridgify-website.vercel.app/super-apps.html?version=2#section-3",
-   "view": "motion/view.html?page=super-apps&i=2"
+   "view": "motion/view.html?page=super-apps&i=2",
+   "updated": "2026-12-06: owner-notes rounds of 4-6 Dec (Idan)"
   },
   {
    "id": "super-apps-03",

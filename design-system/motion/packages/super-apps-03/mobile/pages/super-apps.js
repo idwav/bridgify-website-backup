@@ -3,7 +3,7 @@
   const A = window.BridgifyAdaptive; if (!A) return;
   const $ = (s, r = document) => r.querySelector(s);
   if (A.MQ.mobile.matches) {
-    A.fold($('#section-1 .sc-hero-copy > p'), 3);
+    /* hero intro is open (owner, 5 Dec 2026: no Read more on held sections) */
   }
   /* Choose how: the two product cards stack as on the homepage (patterns.js "Product cards as a stack"). */
 })();
@@ -27,15 +27,29 @@
     addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(paint); }, {passive: true}); paint();
   };
 
-  rise($('#section-1 .sc-hero-copy'), $('#section-1 .sc-preview'));
+  /* Owner, 5 Dec 2026: the hero works like the other held sections. The tag and title stay; the intro and buttons move
+     up with the page and slide out under the title; the phone arrives under the title and is held a moment. */
+  { const pv = $('#section-1 .sc-preview'), h1 = $('#section-1 h1');
+    if (pv && h1) A.pin([pv], {steps: 2, per: .35, className: 'ad-sc-pin', title: h1}); }
   /* Connect experiences to what users are planning: the three moments are stations. The steps, the words for the
      chosen one and the phone stay on screen; the page's scroll moves from one to the next. */
   const steps = $('#section-3 .up-story-steps'), phone = $('#section-3 .up-story-phone');
   if (steps && phone) {
     const tabs = $$('button', steps), copies = $$('#section-3 .up-story-copy');
-    A.pin([steps, ...copies, phone], {steps: tabs.length, per: .5, className: 'ad-up-pin', onStep: i => {
-      tabs[i].click();
-      steps.scrollTo({left: tabs[i].offsetLeft - steps.offsetLeft - (steps.clientWidth - tabs[i].offsetWidth) / 2, behavior: 'smooth'});
-    }});
+    /* Owner, 5 Dec 2026: the tag and title stay above the held block. The three steps sit in one row (no sideways
+       scroll), the words for the chosen step keep one height so nothing below them jumps, and the phone is drawn as
+       large as the screen leaves. */
+    const sec3 = $('#section-3'), h2 = $('#section-3 h2'), tag = $('#section-3 .sc-eyebrow');
+    const hh = () => parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--ad-header-h')) || 52;
+    const size = () => { const head = (h2 ? h2.offsetHeight : 0) + (tag ? tag.offsetHeight + 16 : 0);
+      const room = innerHeight - hh() - 8 - head - 16 - 24 - (48 + 16 + 132 + 32);
+      sec3.style.setProperty('--up-z', Math.max(.6, Math.min(1, room / 540)).toFixed(3)); };
+    size(); addEventListener('resize', size);
+    A.pin([steps, ...copies, phone], {steps: tabs.length, per: .5, className: 'ad-up-pin', title: h2, onStep: i => { tabs[i].click();
+      /* a step with fewer words (Mobility) leaves a hole above the phone: the phone moves up to the usual 32px under
+         the words, and the AIyelet line under the block comes up by the same amount, so they arrive together */
+      requestAnimationFrame(() => { const c = copies[i], k = c && c.lastElementChild; if (!k) return;
+        const rise = Math.max(0, Math.round(c.getBoundingClientRect().bottom - k.getBoundingClientRect().bottom));
+        sec3.style.setProperty('--up-rise', rise + 'px'); if (i === tabs.length - 1) sec3.style.setProperty('--up-foot-rise', rise + 'px'); }); }});
   }
 })();

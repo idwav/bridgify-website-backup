@@ -13,13 +13,12 @@ Paths for images and fonts are relative to the repo root (see `<base>` in index.
 
 ## Files
 - `index.html`: the section's markup from the page source, with its wrappers and the SVG symbols it uses.
-- `animation.css`: every CSS rule from the site that can apply to this section (97 rules), with media queries,
+- `animation.css`: every CSS rule from the site that can apply to this section (169 rules), with media queries,
   keyframes and fonts. Values follow the site today; the design system tokens are the target values.
-- `brand-section-labels.js`: from `brand-section-labels.js`.
-- `brand-consistency.js`: from `brand-consistency.js`.
 - `brand-flow-motion.js`: from `brand-flow-motion.js`.
 - `careers-roles.js`: from `careers-roles.js`.
 - `careers-motion.js`: from `careers-motion.js`.
+- `mobile/`: from `mobile/load.js`.
 
 ## Using it in the new site
 Copy the markup into a component, load `animation.css` with it, and run the scripts after the markup is in the page.

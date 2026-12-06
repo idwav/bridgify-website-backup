@@ -157,6 +157,19 @@
  },
  {
   "tag": "svg",
+  "w": 575,
+  "h": 486,
+  "section": "performance",
+  "section_title": "What makes a tours and activities API high performing?",
+  "src": "",
+  "label": "",
+  "id": "developers-01",
+  "page": "developers",
+  "png": "img/elements/developers-01.webp",
+  "svg": "assets/elements/developers-01.svg"
+ },
+ {
+  "tag": "svg",
   "w": 1325,
   "h": 580,
   "section": "integration",
@@ -171,7 +184,7 @@
  {
   "tag": "svg",
   "w": 366,
-  "h": 688,
+  "h": 458,
   "section": "section-5",
   "section_title": "Live in 3 business days",
   "src": "",
@@ -206,19 +219,6 @@
   "page": "personalization",
   "png": "img/elements/personalization-02.webp",
   "svg": "assets/elements/personalization-02.svg"
- },
- {
-  "tag": "svg",
-  "w": 575,
-  "h": 486,
-  "section": "performance",
-  "section_title": "What makes a tours and activities API high performing?",
-  "src": "",
-  "label": "",
-  "id": "developers-01",
-  "page": "developers",
-  "png": "img/elements/developers-01.webp",
-  "svg": "assets/elements/developers-01.svg"
  },
  {
   "tag": "svg",

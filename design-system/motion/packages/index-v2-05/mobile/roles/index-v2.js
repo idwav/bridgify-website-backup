@@ -17,19 +17,16 @@ window.BridgifyRoles = {
      "div.bv2-hero-copy > p"
     ],
     [
-     "actions",
-     "#start"
-    ],
-    [
-     "link",
-     "div.bv2-hero-actions > a"
-    ],
-    [
      "visual",
      "div.bv2-hero-copy > div.ad-hero-flow"
+    ],
+    [
+     "actions",
+     "div.bv2-hero-actions"
     ]
    ],
-   "hero": true
+   "hero": true,
+   "center": true
   },
   {
    "section": "#sources",
@@ -37,10 +34,6 @@ window.BridgifyRoles = {
     [
      "title",
      "div.trust-copy > h2"
-    ],
-    [
-     "sub",
-     "div.trust-copy > p"
     ],
     [
      "content",
@@ -151,6 +144,10 @@ window.BridgifyRoles = {
     [
      "title",
      "#sec2-title"
+    ],
+    [
+     "text",
+     "div.sec2-copy > p"
     ],
     [
      "content",
